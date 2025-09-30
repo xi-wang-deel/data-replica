@@ -14,6 +14,7 @@ Current value for onboarding timeline update type.
 
 {% docs cs_onboarding__activated_contracts %}
 Number of attributed contracts within the success plan scope (by product):
+Number of attributed contracts within the success plan scope (by product):
 * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the first day of the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater - plus 4 months.
 * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Created Date and the first day of the month of Closed Date plus 4 months.
 {% enddocs %}
@@ -39,7 +40,7 @@ Calculated field by product for the realized MRR (project duration). It is deter
 {% enddocs %}
 
 {% docs cs_onboarding__realized_mrr_first_cycle %}
-Calculated field by product for the realized MRR (first cycle). It is determined by multiplying the attributed contracts (first_cycle) by the sales price.
+Calculated field by product for the realized MRR (first cycle). It is determined by multiplying the activated contracts (first_cycle) by the sales price.
 {% enddocs %}
 
 {% docs cs_onboarding__days_onboarding_go_live %}

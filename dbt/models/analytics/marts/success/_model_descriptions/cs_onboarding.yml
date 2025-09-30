@@ -5,7 +5,8 @@ models:
     config:
       group: customer_success
     description: |      
-      This model is intended to be a representation of all onboarding plans, which are created after 2024-01-01 and have a successful link to salesforce opportunities.
+      This model is intended to be a representation of all onboarding success plans,
+      which are created after 2024-01-01 and have a successful link to salesforce opportunities.
 
       The model should allow for the comparison between sales <> onboarding <> actual.
 
@@ -20,33 +21,9 @@ models:
         description: |
           { doc("stg_gainsight_deel__success_plan__success_plan_id") }}
 
-      - name: gs_creator_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__gs_creator_id") }}
-
       - name: sf_owner_id
         description: |
           {{ doc("stg_gainsight_deel__user__sf_user_id") }}
-
-      - name: gs_owner_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__gs_owner_id") }}
-
-      - name: pim_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__pim_id") }}
-
-      - name: gs_manager_id
-        description: |
-          {{ doc("stg_gainsight_deel__user__manager_id") }}
-
-      - name: success_plan_type_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
-
-      - name: gs_company_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__gs_company_id") }}
 
       - name: organization_id
         description: |
@@ -68,29 +45,9 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__sf_opportunity_id") }}
 
-      - name: cor_opportunity_line_item_id
+      - name: sf_opportunity_line_item_id
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__cor_opportunity_line_item_id") }}
-
-      - name: eor_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__eor_opportunity_line_item_id") }}
-
-      - name: gp_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__gp_opportunity_line_item_id") }}
-
-      - name: ic_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__ic_opportunity_line_item_id") }}
-
-      - name: peo_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__peo_opportunity_line_item_id") }}
-
-      - name: usp_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__usp_opportunity_line_item_id") }}
+          {{ doc("stg_gainsight_deel__success_plan__sf_opportunity_line_item_id") }}
 
       - name: onboarding_project_id
         description: |
@@ -192,13 +149,13 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan__pim_manager_name") }}
 
-      - name: primary_product_code
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__primary_product_code") }}
-
       - name: pim_implementation_type
         description: |
           {{ doc("stg_gainsight_deel__success_plan__pim_implementation_type") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__primary_product_code") }}
 
       - name: onboarding_project_name
         description: |
@@ -284,34 +241,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}
 
-      - name: sales_expected_total_quantity
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__sales_expected_total_quantity") }}
-
-      - name: sales_expected_first_pay_cycle_quantity
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__sales_expected_first_pay_cycle_quantity") }}
-
-      - name: obm_expected_first_pay_cycle_quantity
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_quantity") }}
-
-      - name: sales_price_cpq
-        description: |
-          {{ doc("int_gainsight_success_plan_by_product__sales_price_cpq") }}
-
-      - name: activated_contracts_project_duration
-        description: |
-           {{ doc("cs_onboarding__activated_contracts_project_duration") }}
-
-      - name: activated_contracts_first_cycle
-        description: |
-           {{ doc("cs_onboarding__activated_contracts_first_cycle") }}
-
-      - name: activated_contracts
-        description: |
-           {{ doc("cs_onboarding__activated_contracts") }}
-
       - name: initial_mrr_sales
         description: |
           {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
@@ -319,18 +248,6 @@ models:
       - name: obm_expected_first_pay_cycle_mrr
         description: |
           {{ doc("int_gainsight_success_plan_by_product__obm_expected_first_pay_cycle_mrr") }}
-
-      - name: realized_mrr
-        description: |
-           {{ doc("cs_onboarding__realized_mrr") }}
-
-      - name: realized_mrr_project_duration
-        description: |
-           {{ doc("cs_onboarding__realized_mrr_project_duration") }}
-
-      - name: realized_mrr_first_cycle
-        description: |
-           {{ doc("cs_onboarding__realized_mrr_first_cycle") }}
 
       - name: onboarding_complexity_score
         description: |
@@ -356,6 +273,46 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
 
+      - name: complexity_index
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__complexity_index") }}
+
+      - name: count_parallel_runs
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__count_parallel_runs") }}
+
+      - name: sales_expected_first_pay_cycle_quantity
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity") }}
+
+      - name: sales_expected_total_quantity
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity") }}
+
+      - name: obm_expected_first_pay_cycle_quantity
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity") }}
+
+      - name: price
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__price") }}
+
+      - name: days_obm_assigned_to_first_status_movement
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__days_obm_assigned_to_first_status_movement") }}
+
+      - name: activated_contracts
+        description: |
+           {{ doc("cs_onboarding__activated_contracts") }}
+
+      - name: activated_contracts_project_duration
+        description: |
+           {{ doc("cs_onboarding__activated_contracts_project_duration") }}
+
+      - name: activated_contracts_first_cycle
+        description: |
+           {{ doc("cs_onboarding__activated_contracts_first_cycle") }}
+
       - name: days_onboarding_go_live
         description: |
           {{ doc("cs_onboarding__days_onboarding_go_live") }}
@@ -372,13 +329,17 @@ models:
         description: |
           {{ doc("cs_onboarding__days_onboarding_delay_full") }}
 
-      - name: complexity_index
+      - name: realized_mrr
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__complexity_index") }}
+           {{ doc("cs_onboarding__realized_mrr") }}
 
-      - name: count_parallel_runs
+      - name: realized_mrr_project_duration
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__count_parallel_runs") }}
+           {{ doc("cs_onboarding__realized_mrr_project_duration") }}
+
+      - name: realized_mrr_first_cycle
+        description: |
+           {{ doc("cs_onboarding__realized_mrr_first_cycle") }}
 
       - name: is_created
         description: |
@@ -483,6 +444,10 @@ models:
       - name: latest_commitment_month
         description: |
           {{ doc("int_gainsight_success_plan__latest_commitment_month") }}
+
+      - name: first_status_movement_date
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__first_status_movement_date") }}
       
       - name: delay_cutoff_date_sales
         description: |

@@ -37,31 +37,11 @@ GS status ID associated with the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__sf_opportunity_id %}
-Salesforce id - used for mapping between sales opportunities and gainsight success plans.
+Salesforce Opportunity ID - used for mapping between sales opportunities and gainsight success plans.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__cor_opportunity_line_item_id %}
-Salesforce Opportunity Line Item ID for a COR product.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__eor_opportunity_line_item_id %}
-Salesforce Opportunity Line Item ID for an EOR product.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__gp_opportunity_line_item_id %}
-Salesforce Opportunity Line Item ID for a GP product.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__ic_opportunity_line_item_id %}
-Salesforce Opportunity Line Item ID for an IC product.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__peo_opportunity_line_item_id %}
-Salesforce Opportunity Line Item ID for a PEO product.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__usp_opportunity_line_item_id %}
-Salesforce Opportunity Line Item ID for a USP product.
+{% docs stg_gainsight_deel__success_plan__sf_opportunity_line_item_id %}
+Salesforce Opportunity Line Item ID.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__onboarding_project_id %}
@@ -133,7 +113,7 @@ US Payroll Onboarding Checklist Tracker.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__pim_implementation_type %}
-This is defined as the type of implementation that a PIM will run. Dropdown options are: "Fully Managed", "Partially Managed" & "PRM Managed".
+This is defined as the type of implementation that a PIM will run. Dropdown options are: 'Fully Managed', 'Partially Managed' & 'PRM Managed'.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__client_integrations_list %}
@@ -220,118 +200,6 @@ Onboarding status for the employees included in the success plan.
 Link to Monday board.
 {% enddocs %}
 
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_gp %}
-Total expected sales GP quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_eor %}
-Total expected sales EOR quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_hris %}
-Total expected sales HRIS quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_ic %}
-Total expected sales IC quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_shield %}
-Total expected sales Shield quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_peo %}
-Total expected sales PEO quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_usp %}
-Total expected sales USP quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_gp %}
-First paycycle expected sales GP quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_eor %}
-First paycycle expected sales EOR quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_hris %}
-First paycycle expected sales HRIS quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_ic %}
-First paycycle expected sales IC quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_shield %}
-First paycycle expected sales Shield quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_peo %}
-First paycycle expected sales PEO quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_usp %}
-First paycycle expected sales USP quantity. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_gp %}
-First GP pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_eor %}
-First EOR pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_hris %}
-First HRIS pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_ic %}
-First IC pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_shield %}
-First COR pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_peo %}
-First PEO pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_usp %}
-First USP pay-cycle expected based on the OBM's input.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_gp %}
-GP sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_eor %}
-EOR sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_hris %}
-HRIS sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_ic %}
-IC sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_shield %}
-Shield sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_peo %}
-PEO sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
-{% docs stg_gainsight_deel__success_plan__sales_price_cpq_usp %}
-USP sales price in the first year from CPQ. Auto-populated from Salesforce.
-{% enddocs %}
-
 {% docs stg_gainsight_deel__success_plan__initial_mrr_sales %}
 Initial MRR defined in Gainsight.
 {% enddocs %}
@@ -386,6 +254,70 @@ Complexity index of the success plan.
 
 {% docs stg_gainsight_deel__success_plan__count_parallel_runs %}
 Count of parallel runs associated with the success plan.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_eor %}
+Sales' expected number of first cycle EOR employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_eor %}
+Sales' expected total number of EOR employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_eor %}
+OBM's expected number of EOR employees in the first pay cycle.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_eor %}
+Sales' expected price per EOR employee.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_ic %}
+Sales' expected number of first cycle IC employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_ic %}
+Sales' expected total number of IC employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_ic %}
+OBM's expected number of IC employees in the first pay cycle.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_ic %}
+Sales' expected price per IC employee.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_cor %}
+Sales' expected number of first cycle COR employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity_cor %}
+Sales' expected total number of COR employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_cor %}
+OBM's expected number of COR employees in the first pay cycle.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_price_cpq_cor %}
+Sales' expected price per COR employee.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity %}
+Sales' expected number of employees in the first pay cycle.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__sales_expected_total_quantity %}
+Sales' expected total number of employees.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity %}
+OBM's expected number of employees in the first pay cycle.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__price %}
+Expected price per employee.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__is_created %}
@@ -469,7 +401,7 @@ Timestamp of creation for the success plan.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__updated_at %}
-Timestamp that the success plan records was last updated
+Timestamp when the success plan records were last updated.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan___fivetran_synced %}

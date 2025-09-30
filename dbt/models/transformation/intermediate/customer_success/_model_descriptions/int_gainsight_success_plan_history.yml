@@ -18,10 +18,6 @@ models:
         description: |
           { doc("stg_gainsight_deel__success_plan__success_plan_id") }}
 
-      - name: gs_company_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__gs_company_id") }}
-
       - name: gs_creator_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__gs_creator_id") }}
@@ -34,49 +30,77 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__pim_id") }}
 
+      - name: success_plan_type_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
+
+      - name: gs_company_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__gs_company_id") }}
+
+      - name: relationship_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__relationship_id") }}
+
       - name: status_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__status_id") }}
-
-      - name: sf_opportunity_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sf_opportunity_id") }}
-
-      - name: cor_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__cor_opportunity_line_item_id") }}
-
-      - name: eor_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__eor_opportunity_line_item_id") }}
-
-      - name: gp_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__gp_opportunity_line_item_id") }}
-
-      - name: ic_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__ic_opportunity_line_item_id") }}
-
-      - name: peo_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__peo_opportunity_line_item_id") }}
-
-      - name: usp_opportunity_line_item_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__usp_opportunity_line_item_id") }}
-
-      - name: onboarding_project_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_id") }}
 
       - name: entity_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__entity_id") }}
 
-      - name: success_plan_type_id
+      - name: sf_opportunity_id
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__success_plan_type_id") }}
+          {{ doc("stg_gainsight_deel__success_plan__sf_opportunity_id") }}
+
+      - name: sf_opportunity_line_item_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sf_opportunity_line_item_id") }}
+
+      - name: onboarding_project_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_id") }}
+
+      - name: sf_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
+
+      - name: gs_manager_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__manager_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__sf_account_id") }}
+
+      - name: success_plan_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
+
+      - name: success_plan_country
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_country") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_country__alpha_2") }}
+
+      - name: success_plan_type
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+
+      - name: success_plan_status
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_name") }}
 
       - name: success_plan_url
         description: |
@@ -110,302 +134,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__obm_pulse") }}
 
-      - name: objective_total
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__objective_total") }}
-
-      - name: objective_closed_won
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__objective_closed_won") }}
-
-      - name: objective_open
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__objective_open") }}
-
-      - name: objective_closed_lost
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__objective_closed_lost") }}
-
-      - name: task_closed
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__task_closed") }}
-
-      - name: task_open
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__task_open") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_gp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_gp") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_eor
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_eor") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_hris
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_hris") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_ic
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_ic") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_shield
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_shield") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_peo
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_peo") }}
-
-      - name: obm_expected_first_pay_cycle_quantity_usp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_usp") }}
-
-      - name: sales_expected_total_quantity_gp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_gp") }}
-
-      - name: sales_expected_total_quantity_eor
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_eor") }}
-
-      - name: sales_expected_total_quantity_hris
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_hris") }}
-
-      - name: sales_expected_total_quantity_ic
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_ic") }}
-
-      - name: sales_expected_total_quantity_shield
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_shield") }}
-
-      - name: sales_expected_total_quantity_peo
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_peo") }}
-
-      - name: sales_expected_total_quantity_usp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_usp") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_gp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_gp") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_eor
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_eor") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_hris
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_hris") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_ic
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_ic") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_shield
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_shield") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_peo
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_peo") }}
-
-      - name: sales_expected_first_pay_cycle_quantity_usp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_usp") }}
-
-      - name: sales_price_cpq_gp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_gp") }}
-
-      - name: sales_price_cpq_eor
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_eor") }}
-
-      - name: sales_price_cpq_hris
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_hris") }}
-
-      - name: sales_price_cpq_ic
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_ic") }}
-
-      - name: sales_price_cpq_shield
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_shield") }}
-
-      - name: sales_price_cpq_peo
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_peo") }}
-
-      - name: sales_price_cpq_usp
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_usp") }}
-
-      - name: days_obm_assigned_to_in_progress
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress") }}
-
-      - name: target_gld_delta
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__target_gld_delta") }}
-
-      - name: days_onboarding_closure
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
-
-      - name: onboarding_complexity_score
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
-
-      - name: is_closed
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
-
-      - name: has_target_gld_delta
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__has_target_gld_delta") }}
-
-      - name: is_open
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_open") }}
-
-      - name: is_created
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_created") }}
-
-      - name: success_plan_name
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
-
-      - name: success_plan_country
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__success_plan_country") }}
-
-      - name: entity_name
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__entity_name") }}
-
-      - name: created_at
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__created_at") }}
-
-      - name: created_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
-
-      - name: closed_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
-
-      - name: current_expected_go_live_date
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
-
-      - name: actual_start_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__actual_start_date") }}
-
-      - name: target_first_payment_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
-
-      - name: of_expected_go_live_date 
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__of_expected_go_live_date") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
-
-      - name: fivetran_synced
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan___fivetran_synced") }}
-
-      - name: country_code
-        description: |
-          {{ doc("int_country__alpha_2") }}
-
-      - name: owner_email
-        description: |
-          {{ doc("int_gainsight_success_plan__owner_email") }}
-
-      - name: owner_name
-        description: |
-          {{ doc("int_gainsight_success_plan__owner_name") }}
-
-      - name: manager_email
-        description: |
-          {{ doc("int_gainsight_success_plan__manager_email") }}
-
-      - name: manager_name
-        description: |
-          {{ doc("int_gainsight_success_plan__manager_name") }}
-
-      - name: is_cancelled
-        description: |
-          {{ doc("int_gainsight_success_plan__is_cancelled") }}
-
-      - name: sf_owner_id
-        description: |
-          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
-
-      - name: gs_manager_id
-        description: |
-          {{ doc("stg_gainsight_deel__user__manager_id") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("stg_gainsight_deel__company__organization_id") }}
-
-      - name: sf_account_id
-        description: |
-          {{ doc("stg_gainsight_deel__company__sf_account_id") }}
-
-      - name: relationship_id
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__relationship_id") }}
-
-      - name: success_plan_type
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
-
-      - name: success_plan_status
-        description: |
-          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
-
-      - name: is_high_potential_account 
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
-
-      - name: onboarding_project_created_date
-        description: |
-          {{ doc('stg_gainsight_deel__success_plan__onboarding_project_created_date') }}
-
-      - name: pim_email
-        description: |
-          {{ doc("int_gainsight_success_plan__pim_email") }}
-
-      - name: pim_name
-        description: |
-          {{ doc("int_gainsight_success_plan__pim_name") }}
-
-      - name: pim_manager_email
-        description: |
-          {{ doc("int_gainsight_success_plan__pim_manager_email") }}
-
-      - name: pim_manager_name
-        description: |
-          {{ doc("int_gainsight_success_plan__pim_manager_name") }}
-
-      - name: expected_total_mass_termination_contracts
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__expected_total_mass_termination_contracts") }}
-
       - name: mutual_action_plan
         description: |
           {{ doc("stg_gainsight_deel__success_plan__mutual_action_plan") }}
@@ -430,14 +158,6 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__client_integrations_list") }}
 
-      - name: has_payroll_gl_configurations
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__has_payroll_gl_configurations") }}
-
-      - name: has_payroll_parallel_run
-        description: |
-          {{ doc("stg_gainsight_deel__success_plan__has_payroll_parallel_run") }}
-
       - name: entity_services_required_for_onboarding
         description: |
           {{ doc("stg_gainsight_deel__success_plan__entity_services_required_for_onboarding") }}
@@ -446,22 +166,231 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__payment_method") }}
 
-      - name: target_start_date
+      - name: onboarding_project_name
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__target_start_date") }}
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}
 
-      - name: is_benefit_included
+      - name: owner_email
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__is_benefit_included") }}
+          {{ doc("int_gainsight_success_plan__owner_email") }}
 
-      - name: partition_date
+      - name: owner_name
         description: |
-          {{ doc("stg_gainsight_deel__success_plan_history__partition_date") }}
+          {{ doc("int_gainsight_success_plan__owner_name") }}
+
+      - name: manager_email
+        description: |
+          {{ doc("int_gainsight_success_plan__manager_email") }}
+
+      - name: manager_name
+        description: |
+          {{ doc("int_gainsight_success_plan__manager_name") }}
+
+      - name: pim_email
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_email") }}
+
+      - name: pim_name
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_name") }}
+
+      - name: pim_manager_email
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_manager_email") }}
+
+      - name: pim_manager_name
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_manager_name") }}
+
+      - name: objective_closed_won
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__objective_closed_won") }}
+
+      - name: objective_open
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__objective_open") }}
+
+      - name: objective_closed_lost
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__objective_closed_lost") }}
+
+      - name: objective_total
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__objective_total") }}
+
+      - name: task_open
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__task_open") }}
+
+      - name: task_closed
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__task_closed") }}
+
+      - name: expected_total_mass_termination_contracts
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__expected_total_mass_termination_contracts") }}
+
+      - name: days_obm_assigned_to_in_progress
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_obm_assigned_to_in_progress") }}
+
+      - name: target_gld_delta
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_gld_delta") }}
+
+      - name: days_onboarding_closure
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
+
+      - name: onboarding_complexity_score
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_complexity_score") }}
 
       - name: days_since_success_plan_creation 
         description: |
           {{ doc("int_gainsight_success_plan_history__days_since_success_plan_creation") }}
 
-      - name: onboarding_project_name
+      - name: sales_expected_first_pay_cycle_quantity_eor
         description: |
-          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_eor") }}
+
+      - name: sales_expected_total_quantity_eor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_eor") }}
+
+      - name: obm_expected_first_pay_cycle_quantity_eor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_eor") }}
+
+      - name: sales_price_cpq_eor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_eor") }}
+
+      - name: sales_expected_first_pay_cycle_quantity_ic
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_ic") }}
+
+      - name: sales_expected_total_quantity_ic
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_ic") }}
+
+      - name: obm_expected_first_pay_cycle_quantity_ic
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_ic") }}
+
+      - name: sales_price_cpq_ic
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_ic") }}
+
+      - name: sales_expected_first_pay_cycle_quantity_cor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity_cor") }}
+
+      - name: sales_expected_total_quantity_cor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity_cor") }}
+
+      - name: obm_expected_first_pay_cycle_quantity_cor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity_cor") }}
+
+      - name: sales_price_cpq_cor
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_price_cpq_cor") }}
+
+      - name: sales_expected_first_pay_cycle_quantity
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_first_pay_cycle_quantity") }}
+
+      - name: sales_expected_total_quantity
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__sales_expected_total_quantity") }}
+
+      - name: obm_expected_first_pay_cycle_quantity
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__obm_expected_first_pay_cycle_quantity") }}
+
+      - name: price
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__price") }}
+
+      - name: is_created
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_created") }}
+
+      - name: is_open
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_open") }}
+
+      - name: is_cancelled
+        description: |
+          {{ doc("int_gainsight_success_plan__is_cancelled") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
+
+      - name: has_target_gld_delta
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__has_target_gld_delta") }}
+
+      - name: has_payroll_parallel_run
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__has_payroll_parallel_run") }}
+
+      - name: has_payroll_gl_configurations
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__has_payroll_gl_configurations") }}
+
+      - name: is_benefit_included
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_benefit_included") }}
+
+      - name: is_high_potential_account 
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: closed_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
+
+      - name: of_expected_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__of_expected_go_live_date") }}
+
+      - name: current_expected_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__current_expected_go_live_date") }}
+
+      - name: target_go_live_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_go_live_date") }}
+
+      - name: target_first_payment_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_first_payment_date") }}
+
+      - name: onboarding_project_created_date
+        description: |
+          {{ doc('stg_gainsight_deel__success_plan__onboarding_project_created_date') }}
+
+      - name: target_start_date 
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_start_date") }}
+
+      - name: partition_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan_history__partition_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__updated_at") }}
+

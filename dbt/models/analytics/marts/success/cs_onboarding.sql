@@ -14,8 +14,6 @@ with
 success_plan as (
     select
         *,
-        date_trunc(month, actual_start_date) as actual_start_month,
-        date_trunc(month, closed_date) as closed_month,
 
         iff(
             success_plan_type in ('Core', 'IC', 'EOR', 'COR', 'GP', 'Embedded Payroll', 'Managed USP', 'PEO'),
@@ -53,27 +51,14 @@ gainsight_activity_timeline as (
     qualify row_number() over (partition by success_plan_id order by activity_date desc) = 1
 ),
 
--- Entity specific CTEs
-dim_legal_entity as (
-    select *
-    from {{ ref('dim_legal_entity') }}
-),
-
-dim_gp_entities as (
-    select *
-    from {{ ref('dim_gp_entities') }}
-),
-
-sp_enriched_by_entity as (
+sp_attribution_window as (
     select
-        sp.*,
+        *,
         case
-            when lower(sp.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') 
-                then dge.first_regular_approved_cycle_start_date::date
-            when lower(sp.success_plan_type) = 'peo' 
-                then dle.first_peo_regular_cycle_start_date::date
-            when lower(sp.success_plan_type) in ('hris', 'deel engage', 'deel ats', 'wfp', 'compensation')
-                then sp.closed_date
+            when success_plan_type in ('GP', 'Embedded Payroll', 'Managed USP', 'PEO') 
+                then payroll_kickoff_date
+            when success_plan_type in ('HRIS', 'Deel Engage', 'Deel ATS', 'WFP', 'Compensation')
+                then closed_date
             else null
         end as actual_go_live_date,
 
@@ -91,11 +76,11 @@ sp_enriched_by_entity as (
                 greatest(
                     coalesce(
                         actual_go_live_date,
-                        sp.current_expected_go_live_date,
-                        sp.of_expected_go_live_date
+                        current_expected_go_live_date,
+                        of_expected_go_live_date
                     ),
                     coalesce(
-                        sp.closed_date,
+                        closed_date,
                         '1900-01-01'
                     )
                 )
@@ -107,25 +92,18 @@ sp_enriched_by_entity as (
         -- * The attribution window ends 4 months after the 1st day of the month of the Closed Date
         date_trunc(
             month,
-            sp.created_date
+            created_date
         ) as attribution_window_beginning_other,
         dateadd(
             month,
             4,
             date_trunc(
                 month,
-                sp.closed_date
+                closed_date
             )
         ) as attribution_window_end_other
 
-    from
-        success_plan as sp
-        left join dim_legal_entity as dle
-            on
-                sp.entity_id = dle.legal_entity_id
-        left join dim_gp_entities as dge
-            on
-                sp.entity_id = dge.payroll_legal_entity_id
+    from success_plan
 ),
 
 fact_revenues as (
@@ -139,7 +117,6 @@ fact_revenues as (
         left join {{ ref('int_child_invoices') }} as ici
             on frb.invoice_id = ici.invoice_id
     where
-        --frb.primary_product_code in ('ic', 'eor', 'cor')
         frb.contract_id is not null
         and frb.new_revenue_type = 'SaaS Subscription'
 
@@ -203,27 +180,26 @@ contracts_activity as (
         left join fact_revenues as fr
             on ic.contract_id = fr.contract_id
 
-    where
-        ic.activated_at is not null
+    where ic.activated_at is not null
 ),
 
 -- For payroll success plans:
 -- * The contract attribution window depends on Actual Go-Live Date
 -- * Actual Go-Live Date does NOT depend on contract attribution
 -- Therefore, we can immediately calculate Activated Contracts / Activated Contracts Project Duration / Activated Contracts First Cycle
-spee_enriched_by_contract_payroll as (
+spaw_enriched_by_contract_payroll as (
     select
-        spee.* exclude (actual_go_live_date),
-        spee.actual_go_live_date,
+        spaw.* exclude (actual_go_live_date),
+        spaw.actual_go_live_date,
         count(distinct contracts.contract_id) as activated_contracts,
         count(distinct case
             when
                 contracts.contract_attribution_month_payroll <= date_trunc(
                     month,
                     greatest(
-                        spee.actual_go_live_date,
+                        spaw.actual_go_live_date,
                         coalesce(
-                            spee.closed_date,
+                            spaw.closed_date,
                             '1900-01-01'
                         )
                     )
@@ -234,24 +210,23 @@ spee_enriched_by_contract_payroll as (
             when
                 contracts.contract_attribution_month_payroll <= date_trunc(
                     month,
-                    spee.actual_go_live_date
+                    spaw.actual_go_live_date
                 )
                 then contracts.contract_id
         end) as activated_contracts_first_cycle
 
     from
-        sp_enriched_by_entity as spee
+        sp_attribution_window as spaw
         left join contracts_activity as contracts on
-            spee.organization_id = contracts.organization_id
-            and spee.primary_product_code = contracts.contract_type_main_adjusted
+            spaw.organization_id = contracts.organization_id
+            and spaw.primary_product_code = contracts.contract_type_main_adjusted
             and (
-                spee.entity_id = contracts.client_legal_entity_id
-                or spee.country_code = contracts.country
+                spaw.entity_id = contracts.client_legal_entity_id
+                or spaw.country_code = contracts.country
             )
-            and spee.attribution_window_end_payroll >= contracts.contract_attribution_date_payroll
+            and spaw.attribution_window_end_payroll >= contracts.contract_attribution_date_payroll
 
-    where
-        lower(spee.success_plan_type) in ('gp', 'embedded payroll', 'managed usp', 'peo')
+    where success_plan_type in ('GP', 'Embedded Payroll', 'Managed USP', 'PEO')
 
     group by all
 ),
@@ -262,43 +237,43 @@ spee_enriched_by_contract_payroll as (
 -- * Actual Go-Live Date also depends on contract attribution
 -- Therefore, we must start by calculating Actual Go-Live Date 
 -- by looking at the minimum Contract Attribution Date within the attribution window...
-spee_enriched_by_contract_core_stg1 as (
+spaw_enriched_by_contract_core_stg1 as (
     select
-        spee.* exclude (actual_go_live_date),
+        spaw.* exclude (actual_go_live_date),
         min(contracts.contract_attribution_date_other) as actual_go_live_date,
         count(distinct contracts.contract_id) as activated_contracts
 
     from
-        sp_enriched_by_entity as spee
-        left join contracts_activity as contracts on
-            spee.organization_id = contracts.organization_id
-            and spee.primary_product_code = contracts.contract_type_main_adjusted
-            and spee.attribution_window_beginning_other <= contracts.contract_attribution_date_other
-            and spee.attribution_window_end_other >= contracts.contract_attribution_date_other
+        sp_attribution_window as spaw
+        left join contracts_activity as contracts
+            on
+                spaw.organization_id = contracts.organization_id
+                and spaw.primary_product_code = contracts.contract_type_main_adjusted
+                and spaw.attribution_window_beginning_other <= contracts.contract_attribution_date_other
+                and spaw.attribution_window_end_other >= contracts.contract_attribution_date_other
 
-    where
-        lower(spee.success_plan_type) in ('core', 'ic', 'eor', 'cor')
+    where spaw.success_plan_type in ('Core', 'IC', 'EOR', 'COR')
 
     group by all
 ),
 
 -- ... and only then can we calculate Activated Contracts Project Duration / Activated Contracts First Cycle
-spee_enriched_by_contract_core_stg2 as (
+spaw_enriched_by_contract_core_stg2 as (
     select
-        speeeco1.*,
+        spaweco1.*,
         count(distinct case
             when
                 contracts.contract_attribution_month_other between date_trunc(
                     month,
                     least(
-                        speeeco1.actual_go_live_date,
-                        speeeco1.closed_date
+                        spaweco1.actual_go_live_date,
+                        spaweco1.closed_date
                     )
                 ) and date_trunc(
                     month,
                     greatest(
-                        speeeco1.actual_go_live_date,
-                        speeeco1.closed_date
+                        spaweco1.actual_go_live_date,
+                        spaweco1.closed_date
                     )
                 )
                 then contracts.contract_id
@@ -307,49 +282,49 @@ spee_enriched_by_contract_core_stg2 as (
             when
                 contracts.contract_attribution_month_other = date_trunc(
                     month,
-                    speeeco1.actual_go_live_date
+                    spaweco1.actual_go_live_date
                 )
                 then contracts.contract_id
         end) as activated_contracts_first_cycle
 
     from
-        spee_enriched_by_contract_core_stg1 as speeeco1
-        left join contracts_activity as contracts on
-            speeeco1.organization_id = contracts.organization_id
-            and speeeco1.primary_product_code = contracts.contract_type_main_adjusted
-            and speeeco1.attribution_window_beginning_other <= contracts.contract_attribution_date_other
-            and speeeco1.attribution_window_end_other >= contracts.contract_attribution_date_other
+        spaw_enriched_by_contract_core_stg1 as spaweco1
+        left join contracts_activity as contracts
+            on
+                spaweco1.organization_id = contracts.organization_id
+                and spaweco1.primary_product_code = contracts.contract_type_main_adjusted
+                and spaweco1.attribution_window_beginning_other <= contracts.contract_attribution_date_other
+                and spaweco1.attribution_window_end_other >= contracts.contract_attribution_date_other
 
     group by all
 ),
 
-spee_enriched_by_contract_other as (
+spaw_enriched_by_contract_other as (
     select
-        spee.* exclude (actual_go_live_date),
-        spee.actual_go_live_date,
+        * exclude (actual_go_live_date),
+        actual_go_live_date,
         null as activated_contracts,
         null as activated_contracts_project_duration,
         null as activated_contracts_first_cycle
     
-    from
-        sp_enriched_by_entity as spee
+    from sp_attribution_window
 
     where success_plan_type not in ('GP', 'Embedded Payroll', 'Managed USP', 'PEO', 'Core', 'IC', 'EOR', 'COR')
 ),
 
-spee_enriched_by_contract_union as (
-    select * from spee_enriched_by_contract_payroll
+sp_enriched_by_contract as (
+    select * from spaw_enriched_by_contract_payroll
 
     union all
 
-    select * from spee_enriched_by_contract_core_stg2
+    select * from spaw_enriched_by_contract_core_stg2
 
     union all
 
-    select * from spee_enriched_by_contract_other
+    select * from spaw_enriched_by_contract_other
 ),
 
-spee_enriched_by_contract as (
+sp_timeliness as (
     select
         * exclude (attribution_window_end_payroll, attribution_window_beginning_other, attribution_window_end_other),
         actual_go_live_date is not null as is_onboarding_completed,
@@ -373,7 +348,6 @@ spee_enriched_by_contract as (
                 then null
             when 
                 is_included_in_delay_analysis
-                and target_go_live_date is not null
                 and actual_go_live_date is not null
                 and actual_go_live_date <= delay_cutoff_date_target
                 then true
@@ -443,8 +417,7 @@ spee_enriched_by_contract as (
                 then datediff(day, target_go_live_date, coalesce(actual_go_live_date, current_date))
         end as days_onboarding_delay_full
 
-    from
-        spee_enriched_by_contract_union
+    from sp_enriched_by_contract
 ),
 
 orgs_with_obm_preventable_delays as (
@@ -455,157 +428,143 @@ orgs_with_obm_preventable_delays as (
         left join {{ ref('int_contracts') }} as ic
             on ijdi.contract_oid = ic.contract_oid
 
-    where
-        lower(ijdi.customfield_16781_onboarding_is_delay_preventable_by_obm) = 'yes'
+    where lower(ijdi.customfield_16781_onboarding_is_delay_preventable_by_obm) = 'yes'
 ),
-
 --------------------
 
 final as (
     select
         --IDs
-        speeec.unique_key,
-        speeec.success_plan_id,
-        speeec.gs_creator_id,
-        speeec.sf_owner_id,
-        speeec.gs_owner_id,
-        speeec.pim_id,
-        speeec.gs_manager_id,
-        speeec.success_plan_type_id,
-        speeec.gs_company_id,
-        speeec.organization_id,
-        speeec.sf_account_id,
-        speeec.entity_id,
-        speeec.status_id,
-        speeec.sf_opportunity_id,
-        speeec.cor_opportunity_line_item_id,
-        speeec.eor_opportunity_line_item_id,
-        speeec.gp_opportunity_line_item_id,
-        speeec.ic_opportunity_line_item_id,
-        speeec.peo_opportunity_line_item_id,
-        speeec.usp_opportunity_line_item_id,
-        speeec.onboarding_project_id,
+        spt.unique_key,
+        spt.success_plan_id,
+        spt.sf_owner_id,
+        spt.organization_id,
+        spt.sf_account_id,
+        spt.entity_id,
+        spt.sf_opportunity_id,
+        spt.sf_opportunity_line_item_id,
+        spt.onboarding_project_id,
 
         -- Strings
-        speeec.success_plan_name,
-        speeec.success_plan_country,
-        speeec.country_code,
-        speeec.success_plan_location,
-        speeec.location_code,
-        speeec.success_plan_type,
-        speeec.success_plan_status,
-        speeec.entity_name,
-        speeec.success_plan_url,
-        speeec.prmpim_email,
-        speeec.prm_1_email,
-        speeec.prm_2_email,
-        speeec.pim_1_email,
-        speeec.pim_2_email,
-        speeec.onboarding_journey,
-        speeec.obm_pulse,
-        speeec.owner_email,
-        speeec.owner_name,
-        speeec.manager_email,
-        speeec.manager_name,
-        speeec.pim_email,
-        speeec.pim_name,
-        speeec.pim_manager_email,
-        speeec.pim_manager_name,
-        speeec.primary_product_code,
-        speeec.pim_implementation_type,
-        speeec.onboarding_project_name,
-        speeec.kickoff_status,
-        speeec.payroll_activation_status,
-        speeec.payroll_discovery_call_status,
-        speeec.onboarding_status,
-        speeec.document_submission_status,
-        speeec.deposit_payment_status,
-        speeec.pay_pro_setup,
-        speeec.review_benefits_requirements,
-        speeec.future_benefits_deduction_alignment,
-        speeec.benefits_deduction_setup_status,
-        speeec.ytdparallel_data_review_status,
-        speeec.state_and_local_registration_status,
-        speeec.deel_training_status,
-        speeec.pim_first_payroll_status,
-        speeec.onboarding_internal_handover_status,
-        speeec.employees_onboarding_status,
+        spt.success_plan_name,
+        spt.success_plan_country,
+        spt.country_code,
+        spt.success_plan_location,
+        spt.location_code,
+        spt.success_plan_type,
+        spt.success_plan_status,
+        spt.entity_name,
+        spt.success_plan_url,
+        spt.prmpim_email,
+        spt.prm_1_email,
+        spt.prm_2_email,
+        spt.pim_1_email,
+        spt.pim_2_email,
+        spt.onboarding_journey,
+        spt.obm_pulse,
+        spt.owner_email,
+        spt.owner_name,
+        spt.manager_email,
+        spt.manager_name,
+        spt.pim_email,
+        spt.pim_name,
+        spt.pim_manager_email,
+        spt.pim_manager_name,
+        spt.pim_implementation_type,
+        spt.primary_product_code,
+        spt.onboarding_project_name,
+        spt.kickoff_status,
+        spt.payroll_activation_status,
+        spt.payroll_discovery_call_status,
+        spt.onboarding_status,
+        spt.document_submission_status,
+        spt.deposit_payment_status,
+        spt.pay_pro_setup,
+        spt.review_benefits_requirements,
+        spt.future_benefits_deduction_alignment,
+        spt.benefits_deduction_setup_status,
+        spt.ytdparallel_data_review_status,
+        spt.state_and_local_registration_status,
+        spt.deel_training_status,
+        spt.pim_first_payroll_status,
+        spt.onboarding_internal_handover_status,
+        spt.employees_onboarding_status,
         gat.current_notes_plain_text,
         gat.current_onboarding_delay_reason,
         gat.current_onboarding_timeline_update_type,
-        speeec.monday_com_board,
+        spt.monday_com_board,
 
         -- Numbers
-        speeec.sales_expected_total_quantity,
-        speeec.sales_expected_first_pay_cycle_quantity,
-        speeec.obm_expected_first_pay_cycle_quantity,
-        speeec.sales_price_cpq,
-        speeec.activated_contracts,
-        speeec.activated_contracts_project_duration,
-        speeec.activated_contracts_first_cycle,
-        speeec.initial_mrr_sales,
-        speeec.obm_expected_first_pay_cycle_mrr,
-        speeec.activated_contracts * speeec.sales_price_cpq as realized_mrr,
-        speeec.activated_contracts_project_duration * speeec.sales_price_cpq as realized_mrr_project_duration,
-        speeec.activated_contracts_first_cycle * speeec.sales_price_cpq as realized_mrr_first_cycle,
-        speeec.onboarding_complexity_score,
-        speeec.hours_system_sync,
-        speeec.days_obm_assigned_to_first_status_movement,
-        speeec.days_obm_assigned_to_in_progress,
-        speeec.target_gld_delta,
-        speeec.days_onboarding_closure,
-        speeec.days_onboarding_go_live,
-        speeec.days_onboarding_delay,
-        speeec.days_onboarding_delay_forecast,
-        speeec.days_onboarding_delay_full,
-        speeec.complexity_index,
-        speeec.count_parallel_runs,
+        spt.initial_mrr_sales,
+        spt.obm_expected_first_pay_cycle_mrr,
+        spt.onboarding_complexity_score,
+        spt.hours_system_sync,
+        spt.days_obm_assigned_to_in_progress,
+        spt.target_gld_delta,
+        spt.days_onboarding_closure,
+        spt.complexity_index,
+        spt.count_parallel_runs,
+        spt.sales_expected_first_pay_cycle_quantity,
+        spt.sales_expected_total_quantity,
+        spt.obm_expected_first_pay_cycle_quantity,
+        spt.price,
+        spt.days_obm_assigned_to_first_status_movement,
+        spt.activated_contracts,
+        spt.activated_contracts_project_duration,
+        spt.activated_contracts_first_cycle,
+        spt.days_onboarding_go_live,
+        spt.days_onboarding_delay,
+        spt.days_onboarding_delay_forecast,
+        spt.days_onboarding_delay_full,
+        spt.activated_contracts * spt.price as realized_mrr,
+        spt.activated_contracts_project_duration * spt.price as realized_mrr_project_duration,
+        spt.activated_contracts_first_cycle * spt.price as realized_mrr_first_cycle,
 
         -- Booleans
-        speeec.is_created,
-        speeec.is_open,
-        speeec.is_cancelled,
-        speeec.is_closed,
-        speeec.is_high_potential_account,
-        speeec.has_target_gld_delta,
-        speeec.is_rapid_implementation,
-        speeec.is_onboarding_completed,
-        speeec.is_included_in_delay_analysis,
-        speeec.is_completed_on_time,
-        iff(owopd.organization_id is not null, true, speeec.is_completed_on_time) as is_completed_on_time_excluding_delays,
-        speeec.is_commitment_delivery,
-        iff(owopd.organization_id is not null, true, speeec.is_commitment_delivery) as is_commitment_delivery_excluding_delays,
-        speeec.is_onboarding_delayed,
+        spt.is_created,
+        spt.is_open,
+        spt.is_cancelled,
+        spt.is_closed,
+        spt.is_high_potential_account,
+        spt.has_target_gld_delta,
+        spt.is_rapid_implementation,
+        spt.is_onboarding_completed,
+        spt.is_included_in_delay_analysis,
+        spt.is_completed_on_time,
+        iff(owopd.organization_id is not null, true, spt.is_completed_on_time) as is_completed_on_time_excluding_delays,
+        spt.is_commitment_delivery,
+        iff(owopd.organization_id is not null, true, spt.is_commitment_delivery) as is_commitment_delivery_excluding_delays,
+        spt.is_onboarding_delayed,
         coalesce(lower(gat.current_onboarding_delay_reason) like '%client%', false) as is_client_delay,
 
         -- Dates
-        speeec.actual_start_date,
-        speeec.created_date,
-        speeec.first_status_movement_date,
-        speeec.active_date,
-        speeec.cancelled_date,
-        speeec.closed_date,
-        speeec.target_first_payment_date,
-        speeec.of_expected_go_live_date,
-        speeec.current_expected_go_live_date,
-        speeec.target_go_live_date,
-        speeec.latest_commitment_month,
-        speeec.delay_cutoff_date_sales,
-        speeec.delay_cutoff_date_current,
-        speeec.delay_cutoff_date_target,
-        speeec.actual_go_live_date,
+        spt.actual_start_date,
+        spt.created_date,
+        spt.active_date,
+        spt.cancelled_date,
+        spt.closed_date,
+        spt.target_first_payment_date,
+        spt.of_expected_go_live_date,
+        spt.current_expected_go_live_date,
+        spt.target_go_live_date,
+        spt.latest_commitment_month,
+        spt.first_status_movement_date,
+        spt.delay_cutoff_date_sales,
+        spt.delay_cutoff_date_current,
+        spt.delay_cutoff_date_target,
+        spt.actual_go_live_date,
         gat.latest_onboarding_timeline_update_date,
 
         -- Timestamps
-        speeec.created_at,
-        speeec.updated_at,
-        speeec.onboarding_assignment_timestamp
+        spt.created_at,
+        spt.updated_at,
+        spt.onboarding_assignment_timestamp
 
-    from spee_enriched_by_contract as speeec
+    from sp_timeliness as spt
         left join gainsight_activity_timeline as gat
-            on speeec.success_plan_id = gat.success_plan_id
+            on spt.success_plan_id = gat.success_plan_id
         left join orgs_with_obm_preventable_delays as owopd
-            on speeec.organization_id = owopd.organization_id
+            on spt.organization_id = owopd.organization_id
 )
 
 select *

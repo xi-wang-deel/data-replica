@@ -136,12 +136,7 @@ final as (
         success_plan.relationship_id,
         success_plan.status_id,
         success_plan.sf_opportunity_id,
-        success_plan.cor_opportunity_line_item_id,
-        success_plan.eor_opportunity_line_item_id,
-        success_plan.gp_opportunity_line_item_id,
-        success_plan.ic_opportunity_line_item_id,
-        success_plan.peo_opportunity_line_item_id,
-        success_plan.usp_opportunity_line_item_id,
+        success_plan.sf_opportunity_line_item_id,
         success_plan.onboarding_project_id,
 
         -- Strings
@@ -196,16 +191,7 @@ final as (
         success_plan.employees_onboarding_status,
         success_plan.monday_com_board,
 
-        -- Numbers
-        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
-        {% for field in product %}
-
-            success_plan.sales_expected_total_quantity_{{ field }},
-            success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
-            success_plan.obm_expected_first_pay_cycle_quantity_{{ field }},
-            success_plan.sales_price_cpq_{{ field }},
-
-        {% endfor %}
+        -- Numeric --
         success_plan.initial_mrr_sales,
         success_plan.onboarding_complexity_score,
         datediff(hour, op.onboarding_assignment_timestamp, success_plan.created_at) as hours_system_sync,
@@ -221,6 +207,22 @@ final as (
         success_plan.task_closed,
         success_plan.complexity_index,
         success_plan.count_parallel_runs,
+        success_plan.sales_expected_first_pay_cycle_quantity_eor,
+        success_plan.sales_expected_total_quantity_eor,
+        success_plan.obm_expected_first_pay_cycle_quantity_eor,
+        success_plan.sales_price_cpq_eor,
+        success_plan.sales_expected_first_pay_cycle_quantity_ic,
+        success_plan.sales_expected_total_quantity_ic,
+        success_plan.obm_expected_first_pay_cycle_quantity_ic,
+        success_plan.sales_price_cpq_ic,
+        success_plan.sales_expected_first_pay_cycle_quantity_cor,
+        success_plan.sales_expected_total_quantity_cor,
+        success_plan.obm_expected_first_pay_cycle_quantity_cor,
+        success_plan.sales_price_cpq_cor,
+        success_plan.sales_expected_first_pay_cycle_quantity,
+        success_plan.sales_expected_total_quantity,
+        success_plan.obm_expected_first_pay_cycle_quantity,
+        success_plan.price,
 
         -- Booleans
         success_plan.is_created,

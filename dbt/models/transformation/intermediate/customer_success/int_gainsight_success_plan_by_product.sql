@@ -8,7 +8,7 @@
   )
 }}
 
-with 
+with
 
 success_plan as (
     select *
@@ -16,56 +16,82 @@ success_plan as (
     from {{ ref('int_gainsight_success_plan') }}
 ),
 
-unpivot_by_product as (
-    {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
+normal_sps as (
+    select
+        *,
+        case
+            when success_plan_type in ('ATS') then 'ats'
+            when success_plan_type in ('Deel Engage') then 'eng'
+            when success_plan_type in ('Deel IT / Hofy') then 'it'
+            when success_plan_type in ('EOR') then 'eor'
+            when success_plan_type in ('Embedded Payroll', 'Managed USP') then 'usp'
+            when success_plan_type in ('GP') then 'gp'
+            when success_plan_type in ('HRIS', 'Compensation', 'CS HRIS') then 'hris'
+            when success_plan_type in ('IC') then 'ic'
+            when success_plan_type in ('PEO') then 'peo'
+            when success_plan_type in ('COR') then 'cor'
+            when success_plan_type in ('WFP') then 'wfp'
+            else 'no_primary_product_attributed'
+        end as primary_product_code,
+        obm_expected_first_pay_cycle_quantity * price as obm_expected_first_pay_cycle_mrr
+    
+    from success_plan
+
+    where success_plan_type not in ('Core', 'Onboarding Core Low')
+),
+
+core_sps_stg1 as (
+    {% set product = ["eor", "ic", "cor"] %}
     {% for field in product %}
 
         select
             success_plan_id,
-            '{{ field }}' as product,
+            '{{ field }}' as primary_product_code,
+            sales_expected_first_pay_cycle_quantity_{{ field }} as sales_expected_first_pay_cycle_quantity,
             sales_expected_total_quantity_{{ field }} as sales_expected_total_quantity,
             obm_expected_first_pay_cycle_quantity_{{ field }} as obm_expected_first_pay_cycle_quantity,
-            sales_price_cpq_{{ field }} as sales_price_cpq,
-            sales_expected_first_pay_cycle_quantity_{{ field }} as sales_expected_first_pay_cycle_quantity
+            sales_price_cpq_{{ field }} as price
 
         from success_plan
+
+        where success_plan_type in ('Core', 'Onboarding Core Low')
 
         {% if not loop.last -%} union all {%- endif %}
     {% endfor %}
 ),
 
-existing_products as (
+core_sps_stg2 as (
     select *
 
-    from unpivot_by_product
+    from core_sps_stg1
 
-    where coalesce(sales_expected_total_quantity, obm_expected_first_pay_cycle_quantity, sales_price_cpq) is not null
+    where coalesce(sales_expected_first_pay_cycle_quantity, obm_expected_first_pay_cycle_quantity, price) is not null
 ),
 
-sp_product as (
+core_sps_stg3 as (
     select
         sp.*,
-        -- For success plans that have values in the product-specific measures, the relevant information can be extracted
-        -- from the product-specific fields, such as sales_price_cpq_peo.
-        -- For the remaining success plans, the product can be enhanced based on the success plan type,
-        -- which enables the identification of products such as GP, HRIS, and USP.
-        case
-            when coalesce(p.product, lower(sp.success_plan_type)) = 'embedded payroll'
-                then 'usp'
-            when coalesce(p.product, lower(sp.success_plan_type)) = 'shield'
-                then 'cor'
-            else coalesce(p.product, lower(sp.success_plan_type))
-        end as primary_product_code,
-        p.sales_expected_total_quantity,
-        p.sales_expected_first_pay_cycle_quantity,
-        p.obm_expected_first_pay_cycle_quantity,
-        p.sales_price_cpq,
-        p.obm_expected_first_pay_cycle_quantity * p.sales_price_cpq as obm_expected_first_pay_cycle_mrr,
+        css.primary_product_code,
+        css.obm_expected_first_pay_cycle_quantity * css.price as obm_expected_first_pay_cycle_mrr
 
     from
         success_plan as sp
-        left join existing_products as p
-            on sp.success_plan_id = p.success_plan_id
+        left join core_sps_stg2 as css
+            on sp.success_plan_id = css.success_plan_id
+
+    where sp.success_plan_type in ('Core', 'Onboarding Core Low')
+),
+
+sps_union as (
+    select *
+
+    from normal_sps
+
+    union all
+    
+    select *
+
+    from core_sps_stg3
 ),
 
 first_status_movement as (
@@ -80,19 +106,16 @@ first_status_movement as (
     group by all
 ),
 
-spp_enhanced as (
+sps_enhanced as (
     select
-        spp.*,
-        date_trunc(month, spp.actual_start_date) as actual_start_month,
-        date_trunc(month, spp.closed_date) as closed_month,
-
+        su.*,
         fsm.first_status_movement_date,
-        datediff(day, spp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement,
+        datediff(day, su.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement
 
     from
-        sp_product as spp
+        sps_union as su
         left join first_status_movement as fsm
-            on spp.success_plan_id = fsm.success_plan_id
+            on su.success_plan_id = fsm.success_plan_id
 ),
 
 int_legal_entity as (
@@ -120,23 +143,23 @@ first_regular_approved_cycle_start_dates as (
     group by 1
 ),
 
-sppe_enriched_by_entity as (
+sps_enriched_by_entity as (
     select
-        sppe.*,
+        se.*,
         case
-            when lower(sppe.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') 
+            when lower(se.success_plan_type) in ('gp', 'embedded payroll', 'managed usp') 
                 then fracsd.first_regular_approved_cycle_start_date
-            when lower(sppe.success_plan_type) = 'peo' 
+            when lower(se.success_plan_type) = 'peo' 
                 then ile.first_peo_regular_cycle_start_date
             else null
-        end as payroll_kickoff_date,
+        end as payroll_kickoff_date
 
     from
-        spp_enhanced as sppe
+        sps_enhanced as se
         left join int_legal_entity as ile
-            on sppe.entity_id = ile.legal_entity_id
+            on se.entity_id = ile.legal_entity_id
         left join first_regular_approved_cycle_start_dates as fracsd
-            on sppe.entity_id = fracsd.payroll_legal_entity_id
+            on se.entity_id = fracsd.payroll_legal_entity_id
 ),
 
 final as (
@@ -157,12 +180,7 @@ final as (
         relationship_id,
         status_id,
         sf_opportunity_id,
-        cor_opportunity_line_item_id,
-        eor_opportunity_line_item_id,
-        gp_opportunity_line_item_id,
-        ic_opportunity_line_item_id,
-        peo_opportunity_line_item_id,
-        usp_opportunity_line_item_id,
+        sf_opportunity_line_item_id,
         onboarding_project_id,
 
         -- Strings
@@ -190,8 +208,8 @@ final as (
         pim_name,
         pim_manager_email,
         pim_manager_name,
-        primary_product_code,
         pim_implementation_type,
+        primary_product_code,
         onboarding_project_name,
         kickoff_status,
         payroll_activation_status,
@@ -212,10 +230,6 @@ final as (
         monday_com_board,
         
         -- Numbers
-        sales_expected_total_quantity,
-        sales_expected_first_pay_cycle_quantity,
-        obm_expected_first_pay_cycle_quantity,
-        sales_price_cpq,
         initial_mrr_sales,
         obm_expected_first_pay_cycle_mrr,
         onboarding_complexity_score,
@@ -231,6 +245,10 @@ final as (
         task_closed,
         complexity_index,
         count_parallel_runs,
+        sales_expected_first_pay_cycle_quantity,
+        sales_expected_total_quantity,
+        obm_expected_first_pay_cycle_quantity,
+        price,
         days_obm_assigned_to_first_status_movement,
 
         -- Booleans
@@ -242,7 +260,7 @@ final as (
         has_target_gld_delta,
         is_rapid_implementation,
 
-        -- Dates
+        -- Timestamps
         actual_start_date,
         created_date,
         active_date,
@@ -253,8 +271,6 @@ final as (
         current_expected_go_live_date,
         target_go_live_date,
         latest_commitment_month,
-        actual_start_month,
-        closed_month,
         first_status_movement_date,
         payroll_kickoff_date,
 
@@ -264,7 +280,7 @@ final as (
         _fivetran_synced,
         onboarding_assignment_timestamp
 
-    from sppe_enriched_by_entity
+    from sps_enriched_by_entity
 )
 
 select *

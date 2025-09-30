@@ -26,12 +26,7 @@ with final as (
         relationship_id,
         status_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
-        shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
-        eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
-        gp_opportunity_line_item_id_gc as gp_opportunity_line_item_id,
-        ic_opportunity_line_item_id_gc as ic_opportunity_line_item_id,
-        peo_opportunity_line_item_id_gc as peo_opportunity_line_item_id,
-        usp_opportunity_line_item_id_gc as usp_opportunity_line_item_id,
+        opportunity_line_item_id_gc as sf_opportunity_line_item_id,
         onboarding_project_id_gc as onboarding_project_id,
 
         -- Strings
@@ -76,39 +71,6 @@ with final as (
         monday_com_board_gc as monday_com_board,
 
         -- Numbers
-        {% set product = {
-            "gp" : "gp",
-            "eors" : "eor",
-            "hris" : "hris",
-            "ics" : "ic",
-            "shield" : "shield",
-            "peo" : "peo",
-            "usp" : "usp"
-        }
-        %}
-
-        {% for (key, value) in product.items() %}
-
-            expected_total_{{ key }}_sales_gc as sales_expected_total_quantity_{{ value }},
-            expected_{{ key }}_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_{{ value }},
-
-        {% endfor %}
-        -- These can be added to the loop above
-        of_gp_gc as obm_expected_first_pay_cycle_quantity_gp,
-        of_eors_gc as obm_expected_first_pay_cycle_quantity_eor,
-        coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as obm_expected_first_pay_cycle_quantity_hris,
-        of_ics_gc as obm_expected_first_pay_cycle_quantity_ic,
-        of_shield_gc as obm_expected_first_pay_cycle_quantity_shield,
-        of_peo_gc as obm_expected_first_pay_cycle_quantity_peo,
-        of_usp_gc as obm_expected_first_pay_cycle_quantity_usp,
-        gp_sales_price_cpq_gc as sales_price_cpq_gp,
-        eor_sales_price_cpq_gc as sales_price_cpq_eor,
-        hris_sales_price_cpq_gc as sales_price_cpq_hris,
-        ic_sales_price_cpq_gc as sales_price_cpq_ic,
-        shield_sales_price_cpq_gc as sales_price_cpq_shield,
-        peo_sales_price_cpq_gc as sales_price_cpq_peo,
-        usp_sales_price_cpq_gc as sales_price_cpq_usp,
-        --
         expected_mrr_gc as initial_mrr_sales,
         onboarding_complexity_score_gc as onboarding_complexity_score,
         case
@@ -135,6 +97,22 @@ with final as (
         closed_task_count as task_closed,
         complexity_index_gc as complexity_index,
         count_parallel_runs_gc as count_parallel_runs,
+        expected_eors_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_eor,
+        expected_total_eors_sales_gc as sales_expected_total_quantity_eor,
+        of_eors_gc as obm_expected_first_pay_cycle_quantity_eor,
+        eor_sales_price_cpq_gc as sales_price_cpq_eor,
+        expected_ics_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_ic,
+        expected_total_ics_sales_gc as sales_expected_total_quantity_ic,
+        of_ics_gc as obm_expected_first_pay_cycle_quantity_ic,
+        ic_sales_price_cpq_gc as sales_price_cpq_ic,
+        expected_shield_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_cor,
+        expected_total_shield_sales_gc as sales_expected_total_quantity_cor,
+        of_shield_gc as obm_expected_first_pay_cycle_quantity_cor,
+        shield_sales_price_cpq_gc as sales_price_cpq_cor,
+        expected_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity,
+        expected_total_sales_gc as sales_expected_total_quantity,
+        expected_total_first_pay_cycle_gc as obm_expected_first_pay_cycle_quantity,
+        price_gc as price,
 
         -- Booleans
         created_date::date = current_date() as is_created,

@@ -34,6 +34,12 @@ final as (
         prm_2_email,
         pim_1_email,
         pim_2_email,
+        onboarding_journey,
+        obm_pulse,
+        owner_email,
+        owner_name,
+        manager_email,
+        manager_name,
         mutual_action_plan,
         gp_discovery_link,
         mass_termination_tracker,
@@ -42,62 +48,56 @@ final as (
         client_integrations_list,
         entity_services_required_for_onboarding,
         payment_method,
-        onboarding_journey,
-        obm_pulse,
-        owner_email,
-        owner_name,
-        manager_email,
-        manager_name,
         onboarding_project_name,
 
         -- Numbers
+        days_obm_assigned_to_in_progress,
+        target_gld_delta,
+        days_onboarding_closure,
+        expected_total_mass_termination_contracts,
         objective_closed_won,
         objective_open,
         objective_closed_lost,
         objective_total,
         task_open,
         task_closed,
-        days_obm_assigned_to_in_progress,
-        target_gld_delta,
-        days_onboarding_closure,
-        expected_total_mass_termination_contracts,
-
-        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
-        {% for field in product %}
-
-            obm_expected_first_pay_cycle_quantity_{{ field }},
-            sales_expected_total_quantity_{{ field }},
-            sales_price_cpq_{{ field }},
-            sales_expected_first_pay_cycle_quantity_{{ field }},
-
-        {% endfor %}
-        /*
-         * The above iterates over a list of product codes and dynamically generates multiple field names
-         * for each product, appending the product code to the base names.
-         */
+        sales_expected_first_pay_cycle_quantity_eor,
+        sales_expected_total_quantity_eor,
+        obm_expected_first_pay_cycle_quantity_eor,
+        sales_price_cpq_eor,
+        sales_expected_first_pay_cycle_quantity_ic,
+        sales_expected_total_quantity_ic,
+        obm_expected_first_pay_cycle_quantity_ic,
+        sales_price_cpq_ic,
+        sales_expected_first_pay_cycle_quantity_cor,
+        sales_expected_total_quantity_cor,
+        obm_expected_first_pay_cycle_quantity_cor,
+        sales_price_cpq_cor,
+        sales_expected_first_pay_cycle_quantity,
+        sales_expected_total_quantity,
+        obm_expected_first_pay_cycle_quantity,
+        price,
 
         -- Booleans
         is_created,
         is_open,
         is_cancelled,
         is_closed,
+        is_high_potential_account,
         has_target_gld_delta,
         has_payroll_parallel_run,
         has_payroll_gl_configurations,
         is_benefit_included,
-        is_high_potential_account,
 
         -- Dates
         created_date,
-        closed_date,
         cancelled_date,
+        closed_date,
+        target_first_payment_date,
         of_expected_go_live_date,
         current_expected_go_live_date,
         target_go_live_date,
         target_start_date,
-        target_first_payment_date,
-        onboarding_project_created_date,
-        due_date,
 
         -- Timestamps
         created_at,

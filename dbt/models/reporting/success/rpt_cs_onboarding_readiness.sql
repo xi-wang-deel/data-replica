@@ -9,6 +9,19 @@
 
 with
 
+base_gainsight_deel__success_plan as (
+    select
+        gsid,
+        shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
+        eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
+        gp_opportunity_line_item_id_gc as gp_opportunity_line_item_id,
+        ic_opportunity_line_item_id_gc as ic_opportunity_line_item_id,
+        peo_opportunity_line_item_id_gc as peo_opportunity_line_item_id,
+        usp_opportunity_line_item_id_gc as usp_opportunity_line_item_id
+    
+    from {{ ref('base_gainsight_deel__success_plan') }}
+),
+
 contracts as (
     select distinct
         organization_id,
@@ -17,11 +30,9 @@ contracts as (
         created_at::date as contract_creation_date,
         start_date::date as contract_start_date
 
-    from
-        {{ ref('dim_contracts') }}
+    from {{ ref('dim_contracts') }}
 
-    where
-        lower(primary_product_code) in ('cor', 'eor', 'ic', 'gp', 'peo', 'usp')
+    where lower(primary_product_code) in ('cor', 'eor', 'ic', 'gp', 'peo', 'usp')
 ),
 
 cso_enriched as (
@@ -54,31 +65,31 @@ cso_enriched as (
             false
         ) as is_specialized_gp,
         lower(cso.success_plan_status) as success_plan_status,
-        cso.cor_opportunity_line_item_id,
-        cso.eor_opportunity_line_item_id,
-        cso.gp_opportunity_line_item_id,
-        cso.ic_opportunity_line_item_id,
-        cso.peo_opportunity_line_item_id,
-        cso.usp_opportunity_line_item_id,
+        bgdsp.cor_opportunity_line_item_id,
+        bgdsp.eor_opportunity_line_item_id,
+        bgdsp.gp_opportunity_line_item_id,
+        bgdsp.ic_opportunity_line_item_id,
+        bgdsp.peo_opportunity_line_item_id,
+        bgdsp.usp_opportunity_line_item_id,
         case
             when lower(cso.primary_product_code) in ('cor', 'shield')
-                then cso.cor_opportunity_line_item_id
+                then bgdsp.cor_opportunity_line_item_id
             when lower(cso.primary_product_code) = 'core'
                 then coalesce(
-                    cso.cor_opportunity_line_item_id,
-                    cso.eor_opportunity_line_item_id,
-                    cso.ic_opportunity_line_item_id
+                    bgdsp.cor_opportunity_line_item_id,
+                    bgdsp.eor_opportunity_line_item_id,
+                    bgdsp.ic_opportunity_line_item_id
                 )
             when lower(cso.primary_product_code) = 'eor'
-                then cso.eor_opportunity_line_item_id
+                then bgdsp.eor_opportunity_line_item_id
             when lower(cso.primary_product_code) = 'gp'
-                then cso.gp_opportunity_line_item_id
+                then bgdsp.gp_opportunity_line_item_id
             when lower(cso.primary_product_code) = 'ic'
-                then cso.ic_opportunity_line_item_id
+                then bgdsp.ic_opportunity_line_item_id
             when lower(cso.primary_product_code) = 'peo'
-                then cso.peo_opportunity_line_item_id
+                then bgdsp.peo_opportunity_line_item_id
             when lower(cso.primary_product_code) = 'usp'
-                then cso.usp_opportunity_line_item_id
+                then bgdsp.usp_opportunity_line_item_id
         end as opportunity_line_item_id,
         coalesce(soli.opportunity_id, cso.sf_opportunity_id) as opportunity_id,
         cso.onboarding_project_id,
@@ -213,6 +224,8 @@ cso_enriched as (
         {{ ref('cs_onboarding') }} as cso
         inner join {{ ref('base_organization') }} as bo
             on cso.organization_id = bo.organization_id
+        inner join base_gainsight_deel__success_plan as bgdsp
+            on cso.success_plan_id = bgdsp.gsid
         left join {{ ref('salesforce_opportunity_line_items') }} as soli
             on opportunity_line_item_id = soli.line_item_id
         left join {{ ref('salesforce_opportunities') }} as so
@@ -276,18 +289,18 @@ aux as (
         success_plan_id,
         count(distinct opportunity_line_item_id) as count_opportunity_line_items_sp_level
 
-    from
-        cso_enriched
+    from cso_enriched
 
-    group by
-        1
+    group by 1
 ),
 
 -- Change granularity to success_plan_id level - in the future, this change should happen upstream
 csoe_transformed as (
     -- Non-Core SPs only have 1 product per success_plan_id - no adjustments required
     select csoe.*
+
     from cso_enriched as csoe
+
     where csoe.success_plan_type <> 'core'
 
     union all
@@ -298,9 +311,12 @@ csoe_transformed as (
 
     -- If there is a match for 1 opportunity line item, we take that product
     select csoe.*
+
     from
         cso_enriched as csoe
-        inner join aux on csoe.success_plan_id = aux.success_plan_id
+        inner join aux
+            on csoe.success_plan_id = aux.success_plan_id
+
     where
         csoe.success_plan_type = 'core'
         and aux.count_opportunity_line_items_sp_level = 1
@@ -368,12 +384,12 @@ csoe_transformed as (
     from
         cso_enriched as csoe
         inner join aux on csoe.success_plan_id = aux.success_plan_id
+
     where
         csoe.success_plan_type = 'core'
         and aux.count_opportunity_line_items_sp_level = 0
 
-    group by
-        all
+    group by all
 ),
 
 csoet_enhanced as (
@@ -608,8 +624,7 @@ csoet_enhanced as (
         datediff(day, onboarding_date, current_expected_go_live_date) as onboarding_days_current_gld,
         datediff(day, onboarding_date, target_go_live_date) as onboarding_days_target_gld
 
-    from
-        csoe_transformed
+    from csoe_transformed
 ),
 
 final as (
@@ -683,11 +698,9 @@ final as (
         onboarding_days_current_gld,
         onboarding_days_target_gld
 
-    from
-        csoet_enhanced
+    from csoet_enhanced
 )
 
 select *
 
-from
-    final
+from final

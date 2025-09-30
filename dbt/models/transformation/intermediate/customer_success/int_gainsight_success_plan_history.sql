@@ -8,7 +8,9 @@
   )
 }}
 
-with success_plan_history as (
+with 
+
+success_plan_history as (
     select
         -- IDs
         unique_key,
@@ -25,12 +27,7 @@ with success_plan_history as (
                 then coalesce(nullif(cast(entity_id_gc as varchar), '0'), nullif(vitaly_entity_id_gc, ''))
         end as entity_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
-        shield_opportunity_line_item_id_gc as cor_opportunity_line_item_id,
-        eor_opportunity_line_item_id_gc as eor_opportunity_line_item_id,
-        gp_opportunity_line_item_id_gc as gp_opportunity_line_item_id,
-        ic_opportunity_line_item_id_gc as ic_opportunity_line_item_id,
-        peo_opportunity_line_item_id_gc as peo_opportunity_line_item_id,
-        usp_opportunity_line_item_id_gc as usp_opportunity_line_item_id,
+        opportunity_line_item_id_gc as sf_opportunity_line_item_id,
         onboarding_project_id_gc as onboarding_project_id,
 
         -- Strings
@@ -62,39 +59,7 @@ with success_plan_history as (
         total_objective_count as objective_total,
         open_task_count as task_open,
         closed_task_count as task_closed,
-
-        {% set product = {
-            "gp" : "gp",
-            "eors" : "eor",
-            "hris" : "hris",
-            "ics" : "ic",
-            "shield" : "shield",
-            "peo" : "peo",
-            "usp" : "usp"
-        }
-        %}
-
-        {% for (key, value) in product.items() %}
-
-            expected_total_{{ key }}_sales_gc as sales_expected_total_quantity_{{ value }},
-            expected_{{ key }}_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_{{ value }},
-
-        {% endfor %}
         expected_total_mass_termination_contracts_gc as expected_total_mass_termination_contracts,
-        of_gp_gc as obm_expected_first_pay_cycle_quantity_gp,
-        of_eors_gc as obm_expected_first_pay_cycle_quantity_eor,
-        coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as obm_expected_first_pay_cycle_quantity_hris,
-        of_ics_gc as obm_expected_first_pay_cycle_quantity_ic,
-        of_shield_gc as obm_expected_first_pay_cycle_quantity_shield,
-        of_peo_gc as obm_expected_first_pay_cycle_quantity_peo,
-        of_usp_gc as obm_expected_first_pay_cycle_quantity_usp,
-        gp_sales_price_cpq_gc as sales_price_cpq_gp,
-        eor_sales_price_cpq_gc as sales_price_cpq_eor,
-        hris_sales_price_cpq_gc as sales_price_cpq_hris,
-        ic_sales_price_cpq_gc as sales_price_cpq_ic,
-        shield_sales_price_cpq_gc as sales_price_cpq_shield,
-        peo_sales_price_cpq_gc as sales_price_cpq_peo,
-        usp_sales_price_cpq_gc as sales_price_cpq_usp,
         datediff(day, created_date::date, actual_start_date_gc::date) as days_obm_assigned_to_in_progress,
         case
             when target_go_live_date_gc::date <= expected_first_payroll_start_date_gc::date
@@ -104,6 +69,22 @@ with success_plan_history as (
         datediff(days, actual_start_date_gc::date, closed_date::date) as days_onboarding_closure,
         onboarding_complexity_score_gc as onboarding_complexity_score,
         datediff(days, created_date::date, partition_date) as days_since_success_plan_creation,
+        expected_eors_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_eor,
+        expected_total_eors_sales_gc as sales_expected_total_quantity_eor,
+        of_eors_gc as obm_expected_first_pay_cycle_eor,
+        eor_sales_price_cpq_gc as sales_price_cpq_eor,
+        expected_ics_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_ic,
+        expected_total_ics_sales_gc as sales_expected_total_quantity_ic,
+        of_ics_gc as obm_expected_first_pay_cycle_ic,
+        ic_sales_price_cpq_gc as sales_price_cpq_ic,
+        expected_shield_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_cor,
+        expected_total_shield_sales_gc as sales_expected_total_quantity_cor,
+        of_shield_gc as obm_expected_first_pay_cycle_cor,
+        shield_sales_price_cpq_gc as sales_price_cpq_cor,
+        expected_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity,
+        expected_total_sales_gc as sales_expected_total_quantity,
+        expected_total_first_pay_cycle_gc as obm_expected_first_pay_cycle_quantity,
+        price_gc as price,
 
         -- Booleans
         created_date::date = partition_date as is_created,
@@ -115,7 +96,6 @@ with success_plan_history as (
         benefits_included_gc as is_benefit_included,
 
         -- Dates
-        start_date::date as start_date,
         actual_start_date_gc::date as actual_start_date,
         created_date::date as created_date,
         closed_date::date as closed_date,
@@ -136,7 +116,9 @@ with success_plan_history as (
 
 success_plan_picklist as (
     select *
+
     from {{ ref('stg_gainsight_deel__da_picklist') }}
+
     where category like 'success_plan_%'
 ),
 
@@ -147,6 +129,7 @@ gs_user as (
         gs_manager_id,
         name,
         email as user_email
+
     from {{ ref('stg_gainsight_deel__user') }}
 ),
 
@@ -155,6 +138,7 @@ gs_company as (
         gs_company_id,
         sf_account_id,
         organization_id
+
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
@@ -162,6 +146,7 @@ sf_account as (
     select
         account_id,
         is_high_potential_account
+
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
@@ -169,6 +154,7 @@ countries as (
     select
         name,
         alpha_2 as country_code
+
     from {{ ref('stg_seeds_countries') }}
 ),
 
@@ -180,23 +166,18 @@ final as (
         success_plan.gs_creator_id,
         success_plan.gs_owner_id,
         success_plan.pim_id,
-        gs_user.sf_user_id as sf_owner_id,
-        gs_user.gs_manager_id,
         success_plan.success_plan_type_id,
         success_plan.gs_company_id,
-        gs_company.organization_id,
-        gs_company.sf_account_id,
-        success_plan.entity_id,
         success_plan.relationship_id,
         success_plan.status_id,
+        success_plan.entity_id,
         success_plan.sf_opportunity_id,
-        success_plan.cor_opportunity_line_item_id,
-        success_plan.eor_opportunity_line_item_id,
-        success_plan.gp_opportunity_line_item_id,
-        success_plan.ic_opportunity_line_item_id,
-        success_plan.peo_opportunity_line_item_id,
-        success_plan.usp_opportunity_line_item_id,
+        success_plan.sf_opportunity_line_item_id,
         success_plan.onboarding_project_id,
+        gs_user.sf_user_id as sf_owner_id,
+        gs_user.gs_manager_id,
+        gs_company.organization_id,
+        gs_company.sf_account_id,
 
         -- Strings
         success_plan.success_plan_name,
@@ -213,15 +194,6 @@ final as (
         success_plan.pim_2_email,
         success_plan.onboarding_journey,
         success_plan.obm_pulse,
-        success_plan.onboarding_project_created_date,
-        gs_user.user_email as owner_email,
-        gs_user.name as owner_name,
-        gs_manager.user_email as manager_email,
-        gs_manager.name as manager_name,
-        pim.user_email as pim_email,
-        pim.name as pim_name,
-        pim_manager.user_email as pim_manager_email,
-        pim_manager.name as pim_manager_name,
         success_plan.mutual_action_plan,
         success_plan.gp_discovery_link,
         success_plan.mass_termination_tracker,
@@ -231,6 +203,14 @@ final as (
         success_plan.entity_services_required_for_onboarding,
         success_plan.payment_method,
         success_plan.onboarding_project_name,
+        gs_user.user_email as owner_email,
+        gs_user.name as owner_name,
+        gs_manager.user_email as manager_email,
+        gs_manager.name as manager_name,
+        pim.user_email as pim_email,
+        pim.name as pim_name,
+        pim_manager.user_email as pim_manager_email,
+        pim_manager.name as pim_manager_name,
 
         -- Numbers
         success_plan.objective_closed_won,
@@ -239,23 +219,28 @@ final as (
         success_plan.objective_total,
         success_plan.task_open,
         success_plan.task_closed,
-
-        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
-        {% for field in product %}
-
-            success_plan.obm_expected_first_pay_cycle_quantity_{{ field }},
-            success_plan.sales_expected_total_quantity_{{ field }},
-            success_plan.sales_price_cpq_{{ field }},
-            success_plan.sales_expected_first_pay_cycle_quantity_{{ field }},
-
-        {% endfor %}
-
+        success_plan.expected_total_mass_termination_contracts,
         success_plan.days_obm_assigned_to_in_progress,
         success_plan.target_gld_delta,
         success_plan.days_onboarding_closure,
         success_plan.onboarding_complexity_score,
         success_plan.days_since_success_plan_creation,
-        success_plan.expected_total_mass_termination_contracts,
+        success_plan.sales_expected_first_pay_cycle_quantity_eor,
+        success_plan.sales_expected_total_quantity_eor,
+        success_plan.obm_expected_first_pay_cycle_eor,
+        success_plan.sales_price_cpq_eor,
+        success_plan.sales_expected_first_pay_cycle_quantity_ic,
+        success_plan.sales_expected_total_quantity_ic,
+        success_plan.obm_expected_first_pay_cycle_ic,
+        success_plan.sales_price_cpq_ic,
+        success_plan.sales_expected_first_pay_cycle_quantity_cor,
+        success_plan.sales_expected_total_quantity_cor,
+        success_plan.obm_expected_first_pay_cycle_cor,
+        success_plan.sales_price_cpq_cor,
+        success_plan.sales_expected_first_pay_cycle_quantity,
+        success_plan.sales_expected_total_quantity,
+        success_plan.obm_expected_first_pay_cycle_quantity,
+        success_plan.price,
 
         -- Booleans
         success_plan.is_created,
@@ -263,19 +248,19 @@ final as (
         success_plan_status = 'Cancelled' as is_cancelled,
         success_plan.is_closed,
         success_plan.has_target_gld_delta,
-        sf_account.is_high_potential_account,
         success_plan.has_payroll_parallel_run,
         success_plan.has_payroll_gl_configurations,
         success_plan.is_benefit_included,
+        sf_account.is_high_potential_account,
 
         -- Dates
-        success_plan.actual_start_date,
         success_plan.created_date,
         success_plan.closed_date,
         success_plan.of_expected_go_live_date,
         success_plan.current_expected_go_live_date,
         success_plan.target_go_live_date,
         success_plan.target_first_payment_date,
+        success_plan.onboarding_project_created_date,
         success_plan.target_start_date,
         success_plan.partition_date,
 
