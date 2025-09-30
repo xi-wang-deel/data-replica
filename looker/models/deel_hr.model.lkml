@@ -21,6 +21,7 @@ include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_organization_settings.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
+include: "/looker/views/core/product_usage/*/*fact_organization_product_features_usage_monthly.view.lkml"
 include: "/looker/views/success/*/*cs_tech_stack.view.lkml"
 include: "/looker/views/core/utilities/base/dim_date.view.lkml"
 include: "/looker/views/core/utilities/base/dim_country.view.lkml"
@@ -61,6 +62,13 @@ explore: deel_hr_daily {
     type: left_outer
     relationship: many_to_many
     sql_on: ${deel_hr_daily.organization_id} = ${fact_organization_monthly.organization_id} and ${deel_hr_daily.reporting_month} = ${fact_organization_monthly.reporting_month};;
+  }
+
+  join: fact_organization_product_features_usage_monthly {
+    view_label: "PDH Monthly"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: to_char(${deel_hr_daily.organization_id}) = ${fact_organization_product_features_usage_monthly.organization_id} and ${deel_hr_daily.reporting_month} = ${fact_organization_product_features_usage_monthly.reporting_month};;
   }
 }
 
