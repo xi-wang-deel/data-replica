@@ -134,6 +134,20 @@ view: revenues {
     sql: ${TABLE}."REVENUE_DATE" ;;
   }
 
+  dimension_group: revenue_ts {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    description: "Timestamp from revenue date. This is the date that revenue is recognized"
+    sql: ${TABLE}."revenue_date_ts" ;;
+  }
+
   dimension_group: sales_revenue {
     type: time
     timeframes: [
