@@ -1,6 +1,7 @@
 {% macro generate_custom_payment_method_name() %}
 
 case
+    when p.provider = 'payoneer' and w.currency = 'BBD' then 'SWIFT Bank Transfer (not local)'
     -- e-wallet bank transfer
     when w.payment_method = 'bank_transfer'
             and p.provider = 'dlocal'
