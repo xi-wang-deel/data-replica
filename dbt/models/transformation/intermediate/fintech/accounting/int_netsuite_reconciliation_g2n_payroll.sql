@@ -12,6 +12,7 @@
 with int_netsuite_transaction_lines as (
     select
         transaction_date,
+        reconciliation_id,
         transaction_subsidiary_name,
         transaction_subsidiary_full_name,
         account_number,
@@ -19,7 +20,7 @@ with int_netsuite_transaction_lines as (
         lc_amount,
         subsidiary_currency_amount
     from {{ ref('int_netsuite_transaction_lines') }}
-    where reversal_date is null --?
+    where reversal_date is null
 ),
 
 int_payroll_events as (
@@ -80,6 +81,7 @@ base_netsuite as (
                 then 'Gross Salary PL'
             else 'Other'
         end as account_category,
+        reconciliation_id is not null as has_tms_reconciliation,
         sum(usd_amount) as usd_amount,
         sum(lc_amount) as lc_amount,
         sum(subsidiary_currency_amount) as sc_amount
@@ -108,7 +110,11 @@ netsuite_final as (
         sum(case when bn.account_category = 'Payroll Contributions liability' then sc_amount end) as sc_amount_payroll_contributions_liability,
         sum(case when bn.account_category = 'ER Contributions PL' then sc_amount end) as sc_amount_er_contributions_pl,
         sum(case when bn.account_category = 'Gross Salary PL' then sc_amount end) as sc_amount_gross_salary_pl,
-        sum(case when bn.account_category = 'Other' then sc_amount end) as sc_amount_other
+        sum(case when bn.account_category = 'Other' then sc_amount end) as sc_amount_other,
+        sum(case when bn.account_category = 'Net Payroll Liability' and bn.has_tms_reconciliation
+            then sc_amount end) as to_deduct_balancing_figure_net_payroll,
+        sum(case when bn.account_category = 'Payroll Contributions liability' and bn.has_tms_reconciliation
+            then sc_amount end) as to_deduct_balancing_figure_payroll_contributions
     from base_netsuite as bn
         left join subsidiary_countries as sc
             on bn.transaction_subsidiary_full_name = sc.transaction_subsidiary_full_name
@@ -170,6 +176,8 @@ ns_g2n_union as (
         sc_amount_er_contributions_pl,
         sc_amount_gross_salary_pl,
         sc_amount_other,
+        to_deduct_balancing_figure_net_payroll,
+        to_deduct_balancing_figure_payroll_contributions,
         'Netsuite' as data_source
     from netsuite_final
 
@@ -191,6 +199,8 @@ ns_g2n_union as (
         null as sc_amount_er_contributions_pl,
         null as sc_amount_gross_salary_pl,
         null as sc_amount_other,
+        null as to_deduct_balancing_figure_net_payroll,
+        null as to_deduct_balancing_figure_payroll_contributions,
         'G2N'
     from g2n_final
 ),
@@ -212,9 +222,42 @@ ns_g2n_grouped as (
         sum(sc_amount_payroll_contributions_liability) as sc_amount_payroll_contributions_liability,
         sum(sc_amount_er_contributions_pl) as sc_amount_er_contributions_pl,
         sum(sc_amount_gross_salary_pl) as sc_amount_gross_salary_pl,
-        sum(sc_amount_other) as sc_amount_other
+        sum(sc_amount_other) as sc_amount_other,
+        sum(to_deduct_balancing_figure_net_payroll) as to_deduct_balancing_figure_net_payroll,
+        sum(to_deduct_balancing_figure_payroll_contributions) as to_deduct_balancing_figure_payroll_contributions
     from ns_g2n_union
     group by all
+),
+
+transformed as (
+    select
+        g2n_report_id,
+        client_legal_entity_id,
+        legal_entity_name,
+        transaction_subsidiary_name,
+        country_code,
+        country_name,
+        data_source,
+        gross_pay,
+        er_contribution,
+        ee_contribution,
+        sc_amount_net_payroll_liability,
+        sc_amount_payroll_contributions_liability,
+        sc_amount_er_contributions_pl,
+        sc_amount_gross_salary_pl,
+        sc_amount_other,
+        to_deduct_balancing_figure_net_payroll,
+        to_deduct_balancing_figure_payroll_contributions,
+        sum(sc_amount_net_payroll_liability) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_net_payroll_liability,
+        sum(sc_amount_payroll_contributions_liability) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_payroll_contributions_liability,
+        sum(sc_amount_er_contributions_pl) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_er_contributions_pl,
+        sum(sc_amount_gross_salary_pl) over (partition by transaction_subsidiary_name order by report_month)
+            as sc_running_total_gross_salary_pl,
+        report_month
+    from ns_g2n_grouped
 ),
 
 final as (
@@ -238,20 +281,20 @@ final as (
         sc_amount_er_contributions_pl,
         sc_amount_gross_salary_pl,
         sc_amount_other,
-        sum(sc_amount_net_payroll_liability) over (partition by transaction_subsidiary_name order by report_month)
-            as sc_running_total_net_payroll_liability,
-        sum(sc_amount_payroll_contributions_liability) over (partition by transaction_subsidiary_name order by report_month)
-            as sc_running_total_payroll_contributions_liability,
-        sum(sc_amount_er_contributions_pl) over (partition by transaction_subsidiary_name order by report_month)
-            as sc_running_total_er_contributions_pl,
-        sum(sc_amount_gross_salary_pl) over (partition by transaction_subsidiary_name order by report_month)
-            as sc_running_total_gross_salary_pl,
+        to_deduct_balancing_figure_net_payroll,
+        to_deduct_balancing_figure_payroll_contributions,
+        sc_running_total_net_payroll_liability,
+        sc_running_total_payroll_contributions_liability,
+        lag(sc_running_total_net_payroll_liability) over (partition by transaction_subsidiary_name order by report_month)
+            as lag_sc_running_total_net_payroll_liability,
+        lag(sc_running_total_payroll_contributions_liability) over (partition by transaction_subsidiary_name order by report_month)
+            as lag_sc_running_total_payroll_contributions_liability,
         -- Booleans
         -- Dates
         report_month
         -- Timestamps
         -- Semi-structured data
-    from ns_g2n_grouped
+    from transformed
 )
 
 select *

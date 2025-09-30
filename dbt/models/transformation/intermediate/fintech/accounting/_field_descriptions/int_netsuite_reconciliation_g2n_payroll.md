@@ -56,6 +56,14 @@ Netsuite data: sum of subsidiary_currency_amount for accounts in Gross Salary PL
 Netsuite data: sum of subsidiary_currency_amount for accounts that don't belong to the 4 payroll groups
 {% enddocs %}
 
+{% docs int_netsuite_reconciliation_g2n_payroll__to_deduct_balancing_figure_net_payroll %}
+Netsuite data: sum of subsidiary_currency_amount payments for Net Payroll
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_g2n_payroll__to_deduct_balancing_figure_payroll_contributions %}
+Netsuite data: sum of subsidiary_currency_amount payments for Payroll Contributions
+{% enddocs %}
+
 {% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_net_payroll_liability %}
 Netsuite data: running sum of subsidiary_currency_amount for accounts in Net Payroll Liability group
 {% enddocs %}
@@ -64,12 +72,12 @@ Netsuite data: running sum of subsidiary_currency_amount for accounts in Net Pay
 Netsuite data: running sum of subsidiary_currency_amount for accounts in Payroll Contributions liability group
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_er_contributions_pl %}
-Netsuite data: running sum of subsidiary_currency_amount for accounts in ER Contributions PL group
+{% docs int_netsuite_reconciliation_g2n_payroll__lag_sc_running_total_net_payroll_liability %}
+Netsuite data: running sum of subsidiary_currency_amount for accounts in Net Payroll Liability group at the end of previous month
 {% enddocs %}
 
-{% docs int_netsuite_reconciliation_g2n_payroll__sc_running_total_gross_salary_pl %}
-Netsuite data: running sum of subsidiary_currency_amount for accounts in Gross Salary PL group
+{% docs int_netsuite_reconciliation_g2n_payroll__lag_sc_running_total_payroll_contributions_liability %}
+Netsuite data: running sum of subsidiary_currency_amount for accounts in Payroll Contributions liability group at the end of previous month
 {% enddocs %}
 
 {% docs int_netsuite_reconciliation_g2n_payroll__report_month %}

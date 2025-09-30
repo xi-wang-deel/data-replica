@@ -28,10 +28,12 @@ with final as (
         sc_amount_er_contributions_pl,
         sc_amount_gross_salary_pl,
         sc_amount_other,
+        to_deduct_balancing_figure_net_payroll,
+        to_deduct_balancing_figure_payroll_contributions,
         sc_running_total_net_payroll_liability,
         sc_running_total_payroll_contributions_liability,
-        sc_running_total_er_contributions_pl,
-        sc_running_total_gross_salary_pl,
+        lag_sc_running_total_net_payroll_liability,
+        lag_sc_running_total_payroll_contributions_liability,
         -- Booleans
         -- Dates
         report_month

@@ -76,6 +76,14 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_amount_other") }}
 
+      - name: to_deduct_balancing_figure_net_payroll
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__to_deduct_balancing_figure_net_payroll") }}
+
+      - name: to_deduct_balancing_figure_payroll_contributions
+        description: |
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__to_deduct_balancing_figure_payroll_contributions") }}
+
       - name: sc_running_total_net_payroll_liability
         description: |
           {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_net_payroll_liability") }}
@@ -84,13 +92,13 @@ models:
         description: |
           {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_payroll_contributions_liability") }}
 
-      - name: sc_running_total_er_contributions_pl
+      - name: lag_sc_running_total_net_payroll_liability
         description: |
-          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_er_contributions_pl") }}
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__lag_sc_running_total_net_payroll_liability") }}
 
-      - name: sc_running_total_gross_salary_pl
+      - name: lag_sc_running_total_payroll_contributions_liability
         description: |
-          {{ doc("int_netsuite_reconciliation_g2n_payroll__sc_running_total_gross_salary_pl") }}
+          {{ doc("int_netsuite_reconciliation_g2n_payroll__lag_sc_running_total_payroll_contributions_liability") }}
 
       - name: report_month
         description: |
