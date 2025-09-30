@@ -995,7 +995,7 @@ view: fact_success_organization_monthly {
     label: "Total Escalations"
     type: number
     sql: ${TABLE}.total_escalations ;;
-    description: "Total count of escalations."
+    description: "Total count of escalations created in the Reporting Month."
   }
 
   dimension: total_escalations_1m_ {
@@ -1020,6 +1020,14 @@ view: fact_success_organization_monthly {
     type: number
     sql: ${TABLE}.total_escalations_3m ;;
     description: "Total count of escalations created 3 months prior to the Reporting Month."
+  }
+
+  dimension: cumulative_total_escalations_6m_rolling_ {
+    group_label: "CS Dimensions"
+    label: "Cumulative Total Escalations (6M Rolling)"
+    type: number
+    sql: ${TABLE}.cumulative_total_escalations_6m_rolling ;;
+    description: "Total count of escalations created within 6 months (and including) of the Reporting Month."
   }
 
   dimension: open_escalations_ {

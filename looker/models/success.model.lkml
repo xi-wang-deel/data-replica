@@ -283,13 +283,15 @@ explore: cs_tech_stack {
       fact_success_organization_monthly.saas_revenue_usd,
       fact_success_organization_monthly.saas_revenue_usd_0m,
       fact_success_organization_monthly.saas_revenue_usd_12m,
+      fact_success_organization_monthly.cumulative_total_escalations_6m_rolling_,
       fact_success_organization_monthly.count_organizations,
       fact_success_organization_monthly.count_organizations_active_start_of_month,
       fact_success_organization_monthly.count_organizations_churning,
       fact_success_organization_monthly.mrr,
       fact_success_organization_monthly.perc_organizations_churning,
       fact_success_organization_monthly.arr,
-      fact_success_organization_monthly.saas_nrr
+      fact_success_organization_monthly.saas_nrr,
+      fact_success_organization_monthly.count_cumulative_total_escalations_6m_rolling,
     ]
     sql_on:
     dateadd('month', -1, date_trunc('month', to_date(${cs_tech_stack.reporting_date}))) = ${fact_success_organization_monthly.reporting_month_date}

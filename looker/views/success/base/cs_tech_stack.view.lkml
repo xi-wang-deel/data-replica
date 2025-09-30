@@ -80,6 +80,12 @@ view: cs_tech_stack {
     description: "Date to which the information on the table refers."
   }
 
+  dimension: last_csm_assignment_date {
+    type: date
+    sql: ${TABLE}.last_csm_assignment_date ;;
+    description: "Last date when a new CSM was assigned to the organization."
+  }
+
   dimension_group: last_hris_provider_update {
     type: time
     timeframes: [

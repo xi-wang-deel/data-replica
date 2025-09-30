@@ -936,8 +936,17 @@ view: +fact_success_organization_monthly {
   measure: count_total_escalations {
     group_label: "CS Metrics"
     label: "Count Total Escalations"
-    description: "Number of total escalations created on the Reporting Month."
+    description: "Number of total escalations created on the Reporting Timeframe."
     sql: ${total_escalations_};;
+    type: sum
+    value_format_name: decimal_0
+  }
+
+  measure: count_cumulative_total_escalations_6m_rolling {
+    group_label: "CS Metrics"
+    label: "Count Cumulative Total Escalations (6M Rolling)"
+    description: "Total count of escalations created within 6 months (and including) of the Reporting Timeframe."
+    sql: ${cumulative_total_escalations_6m_rolling_};;
     type: sum
     value_format_name: decimal_0
   }
@@ -945,7 +954,7 @@ view: +fact_success_organization_monthly {
   measure: count_open_escalations {
     group_label: "CS Metrics"
     label: "Count Open Escalations"
-    description: "Number of open escalations created on the Reporting Month."
+    description: "Number of open escalations created on the Reporting Timeframe."
     sql: ${open_escalations_};;
     type: sum
     value_format_name: decimal_0
@@ -954,7 +963,7 @@ view: +fact_success_organization_monthly {
   measure: count_closed_escalations {
     group_label: "CS Metrics"
     label: "Count Closed Escalations"
-    description: "Number of closed escalations created on the Reporting Month."
+    description: "Number of closed escalations created on the Reporting Timeframe."
     sql: ${closed_escalations_};;
     type: sum
     value_format_name: decimal_0
@@ -963,7 +972,7 @@ view: +fact_success_organization_monthly {
   measure: total_time_to_close_escalations {
     group_label: "CS Metrics"
     label: "Total Time To Close Escalations"
-    description: "Total amount of time spent (in days) to close the escalations created on the Reporting Month."
+    description: "Total amount of time spent (in days) to close the escalations created on the Reporting Timeframe."
     sql: ${total_days_to_close_};;
     type: sum
     value_format_name: decimal_0
@@ -973,7 +982,7 @@ view: +fact_success_organization_monthly {
   measure: perc_closed_escalations {
     group_label: "CS Metrics"
     label: "% Closed Escalations"
-    description: "Percentage of closed escalations out of all escalations created on the Reporting Month."
+    description: "Percentage of closed escalations out of all escalations created on the Reporting Timeframe."
     sql: ${count_closed_escalations} / nullif(${count_total_escalations},0);;
     type: number
     value_format_name: decimal_2
