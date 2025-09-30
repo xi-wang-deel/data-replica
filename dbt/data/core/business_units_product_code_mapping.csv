@@ -506,3 +506,5 @@ BGC_Standard US criminal check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
 BGC_Digital Reference Check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
 BGC_Pro US criminal check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
 BGC_Identity check,,expert_services,FALSE,FALSE,,FALSE,FALSE,44
+Strategic Workforce Management,eor,eor,TRUE,,EOR,FALSE,TRUE,
+Employee of Record (Onsite),eor,eor,TRUE,,EOR,FALSE,TRUE,
