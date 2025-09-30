@@ -75,7 +75,7 @@ final as (
         c.total_applies,
         c.total_accepts,
         c.total_rejects,
-        c.total_accepts / nullif(c.total_applies, 0) as acceptance_rate,
+        c.total_accepts / nullif(c.total_accepts + c.total_rejects, 0) as acceptance_rate,
 
         -- Completion Suggestions
         c.total_tabs_shown as total_completion_suggestions,

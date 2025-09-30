@@ -176,11 +176,11 @@ view: +fact_cursor_daily_usage {
 
   measure: acceptance_rate_measure {
     type: number
-    label: "Acceptance Rate"
+    label: "Acceptance Rate for Chat/Agent/Composer"
     group_label: "AI Suggestions"
     value_format_name: percent_2
-    sql: ${sum_total_accepts} / nullif(${sum_total_applies}, 0) ;;
-    description: "Average acceptance rate (accepted suggestions / total applies)"
+    sql: ${sum_total_accepts} / nullif(coalesce(${sum_total_accepts}, 0) + coalesce(${sum_total_rejects}, 0), 0) ;;
+    description: "Average acceptance rate (accepted suggestions / total suggestions)"
   }
 
   measure: acceptance_rate_for_completion_suggestions_measure {
@@ -190,6 +190,15 @@ view: +fact_cursor_daily_usage {
     value_format_name: percent_2
     sql: ${sum_total_accepted_completion_suggestions} / nullif(${sum_total_completion_suggestions}, 0) ;;
     description: "Average acceptance rate for completion suggestions"
+  }
+
+  measure: overall_acceptance_rate_measure {
+    type: number
+    label: "Overall Acceptance Rate"
+    group_label: "AI Suggestions"
+    value_format_name: percent_2
+    sql: (coalesce(${sum_total_accepts}, 0) + coalesce(${sum_total_accepted_completion_suggestions}, 0)) / nullif(coalesce(${sum_total_accepts}, 0) + coalesce(${sum_total_rejects}, 0) + coalesce(${sum_total_completion_suggestions}, 0), 0) ;;
+    description: "Average acceptance rate for all AI suggestions"
   }
 
   measure: ai_lines_changed_rate_measure {
