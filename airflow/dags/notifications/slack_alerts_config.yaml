@@ -1269,9 +1269,9 @@
   schedule_interval: '@daily'
   channel: C08S8E03GG4
   message: |
-    The following organization has >= 3 active terminations, with at least 1 termination requested in the past day.
+    The following organization has >= 5 active terminations, with at least 1 termination requested in the past day.
     
-    cc: <@U03TXCL6325>
+    cc: <@U03TXCL6325> <@S0884RGN01H>
   slack_users_column: slack_user_ids
   slack_users_column_type: array
   model: alert_eor_mass_terminations

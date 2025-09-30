@@ -66,7 +66,7 @@ final as (
         and c.termination_type = 'TERMINATION'
     group by all
     having
-        active_terminations >= 3
+        active_terminations >= 5
         and most_recent_termination_requested_at >= current_date - 1
 )
 
