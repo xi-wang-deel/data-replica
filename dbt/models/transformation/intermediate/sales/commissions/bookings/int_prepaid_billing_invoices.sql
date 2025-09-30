@@ -2,7 +2,7 @@
 {{ config(
     materialized = 'table',
     schema = 'sales',
-    tags = 'daily'
+    tags = 'hourly'
 ) }}
 
 with invoices as (
