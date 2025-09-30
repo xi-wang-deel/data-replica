@@ -1,3 +1,14 @@
+################
+#---ACCESS. ---#
+################
+
+access_grant: can_access_jira_risk_data {
+  user_attribute: can_access_jira_risk_data
+  allowed_values: [ "yes" ]
+}
+
+
+
 view: fact_jira_issues {
   sql_table_name:
     -- if dev -- dev_analytics.jira.fact_jira_issues
@@ -15,6 +26,7 @@ view: fact_jira_issues {
 ## Description:' Table stores all JIRA issues current details. Only Requested Projects are synced in Looker - If you need to sync a new project reach out through #deel-data. Deleted Issues are filtered out and wont be visible in this table. ';;
 
 #}
+
 
 ##################
 #---DIMENSIONS---#
@@ -115,6 +127,7 @@ view: fact_jira_issues {
       type: string
       sql: ${TABLE}.risk_issue_summary;;
       description: "Risk project Summary - Restricted field for Risk Team only. Business Owner: matthew.simko@deel.com"
+      required_access_grants: [can_access_jira_risk_data]
     }
 
   dimension: risk_issue_description {
@@ -124,6 +137,7 @@ view: fact_jira_issues {
     sql: ${TABLE}.risk_issue_description;;
     description: "Risk project Description - Restricted field for Risk Team only
                   Business Owner: matthew.simko@deel.com"
+    required_access_grants: [can_access_jira_risk_data]
   }
 
   dimension: resolution {
