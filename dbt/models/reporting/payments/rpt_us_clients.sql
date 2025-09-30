@@ -47,6 +47,14 @@ ubo as (
     where contains(us.responsibilities, 'owner')
 ),
 
+-- entities that have used bank transfer
+invoice_payment_methods as (
+    select distinct recipient_legal_entity_id
+    from {{ ref('dim_child_invoices') }} as i
+    where i.status in ('paid', 'processing')
+        and payment_method = 'bank_transfer'
+),
+
 final as (
     select
         dim_organization.organization_id,
@@ -91,8 +99,30 @@ final as (
             else 'no_wallet'
         end as wallet_status,
         dim_legal_entity.registration_number as duns,
+        cdd.status as cdd_status,
+        cdd.type as cdd_type,
+        ipm.recipient_legal_entity_id is not null as has_used_bank_transfer,
+
+        -- contract counts
+        dim_legal_entity.count_total_contracts_active,
+        dim_legal_entity.count_eor_contracts_active,
+        dim_legal_entity.count_milestone_contracts_active,
+        dim_legal_entity.count_fixed_contracts_active,
+        dim_legal_entity.count_payg_contracts_active,
+        dim_legal_entity.count_shielded_contracts_active,
+        dim_legal_entity.count_hris_contracts_active,
+        dim_legal_entity.count_gp_contracts_active,
+        dim_legal_entity.count_peo_contracts_active,
+        dim_legal_entity.count_total_contracts_active_w_work_visa,
+        dim_legal_entity.count_total_contracts_active_w_premium,
+        dim_legal_entity.count_eor_contracts_active_with_mobility,
+        dim_legal_entity.count_hourly_eor_contracts_active,
+        dim_legal_entity.count_usp_contracts_active,
+        dim_legal_entity.count_hris_not_lw_contracts_active,
 
         count(distinct dim_contracts.worker_profile_id) as total_active_contractors,
+        sum(iff(dim_contracts.employment_country = 'US', 1, 0)) as total_active_us_contractors,
+        sum(iff(dim_contracts.employment_country != 'US', 1, 0)) as total_active_non_us_contractors,
         count(distinct wallets.profile_id) as total_usc_wallet_enabled,
 
         payment_statements.recipient_legal_entity_id is not null as is_active_in_alviere,
@@ -124,9 +154,12 @@ final as (
                 and dim_contracts.contract_id = invoices_last_3_months.contract_id
         left join ubo
             on dim_legal_entity.legal_entity_id = ubo.legal_entity_id
-
         left join {{ ref('client_wallets') }}
             on dim_contracts.client_legal_entity_id = client_wallets.legal_entity_id
+        left join {{ ref('int_cdd_core') }} as cdd
+            on dim_legal_entity.legal_entity_id = cdd.legal_entity_id
+        left join invoice_payment_methods as ipm
+            on dim_contracts.client_legal_entity_id = ipm.recipient_legal_entity_id
 
     where
         dim_contracts.contract_type_main = 'ic'

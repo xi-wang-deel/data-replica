@@ -100,3 +100,75 @@ models:
       - name: wallet_status
         description: |
           {{ doc("rpt_us_clients__wallet_status") }}
+
+      - name: cdd_status
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__status") }}
+
+      - name: cdd_type
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__type") }}
+
+      - name: has_used_bank_transfer
+        description: |
+          {{ doc("rpt_us_clients__has_used_bank_transfer") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_eor_contracts_active") }}
+
+      - name: count_milestone_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_milestone_contracts_active") }}
+
+      - name: count_fixed_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_fixed_contracts_active") }}
+
+      - name: count_payg_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_payg_contracts_active") }}
+
+      - name: count_shielded_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_shielded_contracts_active") }}
+
+      - name: count_hris_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_hris_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_gp_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_peo_contracts_active") }}
+
+      - name: count_total_contracts_active_w_work_visa
+        description: |
+          {{ doc("int_legal_entity__count_total_contracts_active_w_work_visa") }}
+
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("int_legal_entity__count_total_contracts_active_w_premium") }}
+
+      - name: count_eor_contracts_active_with_mobility
+        description: |
+          {{ doc("int_legal_entity__count_eor_contracts_active_with_mobility") }}
+
+      - name: count_hourly_eor_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_hourly_eor_contracts_active") }}
+
+      - name: count_usp_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_usp_contracts_active") }}
+
+      - name: count_hris_not_lw_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_hris_not_lw_contracts_active") }}

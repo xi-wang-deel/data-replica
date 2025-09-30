@@ -137,6 +137,96 @@ view: rpt_us_clients {
     description: "A boolean flag (True/False) that indicates if the entity had at least one payment that exceeded the Alviere single transaction limits ([$]250,000 for push payments, [$]2,500,000 for others)."
   }
 
+  dimension: cdd_status {
+    type: string
+    sql: ${TABLE}.cdd_status ;;
+  }
+
+  dimension: has_used_bank_transfer {
+    type: yesno
+    sql: ${TABLE}.recipient_legal_entity_id IS NOT NULL ;;
+  }
+
+  dimension: count_total_contracts_active {
+  type: number
+  sql: ${TABLE}.count_total_contracts_active ;;
+}
+
+dimension: count_eor_contracts_active {
+  type: number
+  sql: ${TABLE}.count_eor_contracts_active ;;
+}
+
+dimension: count_milestone_contracts_active {
+  type: number
+  sql: ${TABLE}.count_milestone_contracts_active ;;
+}
+
+dimension: count_fixed_contracts_active {
+  type: number
+  sql: ${TABLE}.count_fixed_contracts_active ;;
+}
+
+dimension: count_payg_contracts_active {
+  type: number
+  sql: ${TABLE}.count_payg_contracts_active ;;
+}
+
+dimension: count_shielded_contracts_active {
+  type: number
+  sql: ${TABLE}.count_shielded_contracts_active ;;
+}
+
+dimension: count_hris_contracts_active {
+  type: number
+  sql: ${TABLE}.count_hris_contracts_active ;;
+}
+
+dimension: count_gp_contracts_active {
+  type: number
+  sql: ${TABLE}.count_gp_contracts_active ;;
+}
+
+dimension: count_peo_contracts_active {
+  type: number
+  sql: ${TABLE}.count_peo_contracts_active ;;
+}
+
+dimension: count_total_contracts_active_w_work_visa {
+  type: number
+  sql: ${TABLE}.count_total_contracts_active_w_work_visa ;;
+}
+
+dimension: count_total_contracts_active_w_premium {
+  type: number
+  sql: ${TABLE}.count_total_contracts_active_w_premium ;;
+}
+
+dimension: count_eor_contracts_active_with_mobility {
+  type: number
+  sql: ${TABLE}.count_eor_contracts_active_with_mobility ;;
+}
+
+dimension: count_hourly_eor_contracts_active {
+  type: number
+  sql: ${TABLE}.count_hourly_eor_contracts_active ;;
+}
+
+dimension: count_usp_contracts_active {
+  type: number
+  sql: ${TABLE}.count_usp_contracts_active ;;
+}
+
+dimension: count_hris_not_lw_contracts_active {
+  type: number
+  sql: ${TABLE}.count_hris_not_lw_contracts_active ;;
+}
+
+dimension: cdd_type {
+  type: string
+  sql: ${TABLE}.cdd_type ;;
+}
+
   measure: alviere_push_payment_amount {
     type: sum
     sql: ${TABLE}.alviere_push_payment_amount ;;

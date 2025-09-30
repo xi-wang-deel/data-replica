@@ -51,3 +51,7 @@ Amount paid in the last 3 months
 {% docs rpt_us_clients__wallet_status %}
 The status of the client-side business wallet: wallet_enabled, wallet_active, wallet_created, or no_wallet
 {% enddocs %}
+
+{% docs rpt_us_clients__has_used_bank_transfer %}
+Flags if the legal entity has used bank transfer payment method to pay for any invoice
+{% enddocs %}
