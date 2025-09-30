@@ -39,8 +39,8 @@ default_args = {
 
 
 @dag(
-    dag_id=get_current_folder_name(),
-    schedule=[DatasetEnum.CORE_DEEL_DATABASES.value],
+    dag_id=get_current_folder_name(),  # send_my_sales_s3
+    schedule=[DatasetEnum.DBT_CORE_DEEL_DATABASES__CHECK_DBT_EXECUTION.value],
     start_date=datetime(2025, 2, 27),
     on_failure_callback=dag_failure_callback,
     max_active_runs=1,

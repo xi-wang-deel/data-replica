@@ -33,6 +33,9 @@ class DatasetEnum(Enum):
     DBT_PDH_GOLDEN_DEEL_REFRESH__DBT_BUILD = Dataset(
         uri="dbt_pdh_golden_deel_refresh.dbt_build", extra={}
     )
+    DBT_CORE_DEEL_DATABASES__CHECK_DBT_EXECUTION = Dataset(
+        uri="dbt_core_deel_databases.check_dbt_execution", extra={}
+    )
 
 
 def is_prod() -> bool:

@@ -164,6 +164,9 @@ def dbt_deel_core_databases():
         task_id="check_dbt_execution",
         python_callable=branch_execution,
         trigger_rule="all_done",
+        outlets=[
+            DatasetEnum.DBT_CORE_DEEL_DATABASES__CHECK_DBT_EXECUTION.value
+        ],
     )
 
     delete_dups = SnowflakeOperator(
