@@ -110,14 +110,12 @@ view: fact_jira_issues {
   }
 
   dimension: risk_issue_summary {
-    label: "Risk Summary - Restricted"
-    group_label: "Risk Reporting"
-    group
-    type: string
-    sql: ${TABLE}.risk_issue_summary;;
-    description: "Risk project Summary - Restricted field for Risk Team only
-                 Business Owner: matthew.simko@deel.com"
-  }
+      label: "Risk Summary - Restricted"
+      group_label: "Risk Reporting"
+      type: string
+      sql: ${TABLE}.risk_issue_summary;;
+      description: "Risk project Summary - Restricted field for Risk Team only. Business Owner: matthew.simko@deel.com"
+    }
 
   dimension: risk_issue_description {
     label: "Risk Description - Restricted"
