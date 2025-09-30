@@ -192,9 +192,13 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan__pim_manager_name") }}
 
-      - name: product
+      - name: primary_product_code
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__product") }}
+          {{ doc("int_gainsight_success_plan_by_product__primary_product_code") }}
+
+      - name: pim_implementation_type
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_implementation_type") }}
 
       - name: onboarding_project_name
         description: |
@@ -266,15 +270,15 @@ models:
 
       - name: current_notes_plain_text
         description: |
-          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
+          {{ doc("cs_onboarding__current_notes_plain_text") }}
 
       - name: current_onboarding_delay_reason
         description: |
-          {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
+          {{ doc("cs_onboarding__current_onboarding_delay_reason") }}
 
       - name: current_onboarding_timeline_update_type
         description: |
-          {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
+          {{ doc("cs_onboarding__current_onboarding_timeline_update_type") }}
 
       - name: monday_com_board
         description: |
@@ -338,7 +342,7 @@ models:
 
       - name: days_obm_assigned_to_first_status_movement
         description: |
-          {{ doc("cs_onboarding__days_obm_assigned_to_first_status_movement") }}
+          {{ doc("int_gainsight_success_plan_by_product__days_obm_assigned_to_first_status_movement") }}
 
       - name: days_obm_assigned_to_in_progress
         description: |
@@ -446,7 +450,7 @@ models:
 
       - name: first_status_movement_date
         description: |
-          {{ doc("cs_onboarding__first_status_movement_date") }}
+          {{ doc("int_gainsight_success_plan_by_product__first_status_movement_date") }}
 
       - name: active_date
         description: |
@@ -496,9 +500,9 @@ models:
         description: |
           {{ doc("cs_onboarding__actual_go_live_date") }}
 
-      - name: gainsight_latest_activity_date
+      - name: latest_onboarding_timeline_update_date
         description: |
-          {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}
+          {{ doc("cs_onboarding__latest_onboarding_timeline_update_date") }}
 
       - name: created_at
         description: |

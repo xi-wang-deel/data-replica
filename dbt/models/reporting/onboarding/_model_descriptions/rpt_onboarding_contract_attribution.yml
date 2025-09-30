@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: rpt_onboarding_contract_attribution
+    config:
+      group: customer_success
+    description: |      
+      This model establishes the bridge between contracts and success plans / opportunities.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+        
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: attributed_opportunity_id
+        description: |
+          {{ doc("rpt_onboarding_contract_attribution__attributed_opportunity_id") }}
+
+      - name: attributed_success_plan_id
+        description: |
+          {{ doc("rpt_onboarding_contract_attribution__attributed_success_plan_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: attribution_strength
+        description: |
+          {{ doc("rpt_onboarding_contract_attribution__attribution_strength") }}
+
+      - name: is_strong_attribution
+        description: |
+          {{ doc("rpt_onboarding_contract_attribution__is_strong_attribution") }}
+
+      - name: contract_attribution_date
+        description: |
+          {{ doc("rpt_onboarding_contract_attribution__contract_attribution_date") }}

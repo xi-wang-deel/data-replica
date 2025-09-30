@@ -40,7 +40,7 @@ cso_enriched as (
             ),
             false
         ) as is_fake_entity_id,
-        lower(cso.product) as success_plan_product,
+        lower(cso.primary_product_code) as success_plan_product,
         lower(cso.success_plan_type) as success_plan_type,
         coalesce(
             success_plan_product = 'gp'
@@ -61,23 +61,23 @@ cso_enriched as (
         cso.peo_opportunity_line_item_id,
         cso.usp_opportunity_line_item_id,
         case
-            when lower(cso.product) in ('cor', 'shield')
+            when lower(cso.primary_product_code) in ('cor', 'shield')
                 then cso.cor_opportunity_line_item_id
-            when lower(cso.product) = 'core'
+            when lower(cso.primary_product_code) = 'core'
                 then coalesce(
                     cso.cor_opportunity_line_item_id,
                     cso.eor_opportunity_line_item_id,
                     cso.ic_opportunity_line_item_id
                 )
-            when lower(cso.product) = 'eor'
+            when lower(cso.primary_product_code) = 'eor'
                 then cso.eor_opportunity_line_item_id
-            when lower(cso.product) = 'gp'
+            when lower(cso.primary_product_code) = 'gp'
                 then cso.gp_opportunity_line_item_id
-            when lower(cso.product) = 'ic'
+            when lower(cso.primary_product_code) = 'ic'
                 then cso.ic_opportunity_line_item_id
-            when lower(cso.product) = 'peo'
+            when lower(cso.primary_product_code) = 'peo'
                 then cso.peo_opportunity_line_item_id
-            when lower(cso.product) = 'usp'
+            when lower(cso.primary_product_code) = 'usp'
                 then cso.usp_opportunity_line_item_id
         end as opportunity_line_item_id,
         coalesce(soli.opportunity_id, cso.sf_opportunity_id) as opportunity_id,
@@ -225,43 +225,43 @@ cso_enriched as (
         left join contracts as c1
             on
                 cso.organization_id = c1.organization_id
-                and cso.product in ('cor', 'shield', 'core', 'cor')
+                and cso.primary_product_code in ('cor', 'shield', 'core', 'cor')
                 and c1.primary_product_code in ('cor')
                 and date_trunc(month, c1.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c2
             on
                 cso.organization_id = c2.organization_id
-                and cso.product in ('eor', 'core')
+                and cso.primary_product_code in ('eor', 'core')
                 and c2.primary_product_code = 'eor'
                 and date_trunc(month, c2.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c3
             on
                 cso.organization_id = c3.organization_id
-                and cso.product in ('ic', 'core')
+                and cso.primary_product_code in ('ic', 'core')
                 and c3.primary_product_code = ('ic')
                 and date_trunc(month, c3.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c4
             on
                 cso.organization_id = c4.organization_id
-                and cso.product in ('gp')
+                and cso.primary_product_code in ('gp')
                 and c4.primary_product_code = 'gp'
                 and date_trunc(month, c4.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c5
             on
                 cso.organization_id = c5.organization_id
-                and cso.product in ('peo')
+                and cso.primary_product_code in ('peo')
                 and c5.primary_product_code = 'peo'
                 and date_trunc(month, c5.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
         left join contracts as c6
             on
                 cso.organization_id = c6.organization_id
-                and cso.product in ('usp')
+                and cso.primary_product_code in ('usp')
                 and c6.primary_product_code = 'usp'
                 and date_trunc(month, c6.contract_start_date) >= date_trunc(month, cso.of_expected_go_live_date)
 
     where
         -- List of products to be included in the report
-        lower(cso.product) in ('cor', 'core', 'eor', 'gp', 'ic', 'peo', 'shield', 'usp')
+        lower(cso.primary_product_code) in ('cor', 'core', 'eor', 'gp', 'ic', 'peo', 'shield', 'usp')
         -- Eliminate manual SPs
         and cso.sf_opportunity_id is not null
         -- Eliminate legacy SPs

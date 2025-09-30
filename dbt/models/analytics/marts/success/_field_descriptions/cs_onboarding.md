@@ -1,37 +1,45 @@
 # cs_onboarding
 
+{% docs cs_onboarding__current_notes_plain_text %}
+Current values for notes plain text.
+{% enddocs %}
+
+{% docs cs_onboarding__current_onboarding_delay_reason %}
+Current value for onboarding delay reason.
+{% enddocs %}
+
+{% docs cs_onboarding__current_onboarding_timeline_update_type %}
+Current value for onboarding timeline update type.
+{% enddocs %}
+
 {% docs cs_onboarding__activated_contracts %}
-Number of activated contracts within the success plan scope (by product):
+Number of attributed contracts within the success plan scope (by product):
 * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the first day of the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater - plus 4 months.
 * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Created Date and the first day of the month of Closed Date plus 4 months.
 {% enddocs %}
 
 {% docs cs_onboarding__activated_contracts_project_duration %}
-Number of activated contracts within the duration of the success plan (by product):
+Number of attributed contracts within the duration of the success plan (by product):
 * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
 * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater.
 {% enddocs %}
 
 {% docs cs_onboarding__activated_contracts_first_cycle %}
-Number of activated contracts within the first cycle of the success plan (by product):
+Number of attributed contracts within the first cycle of the success plan (by product):
 * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
 * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date.
 {% enddocs %}
 
 {% docs cs_onboarding__realized_mrr %}
-Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price.
+Calculated field by product for the realized MRR. It is determined by multiplying the attributed contracts by the sales price.
 {% enddocs %}
 
 {% docs cs_onboarding__realized_mrr_project_duration %}
-Calculated field by product for the realized MRR (project duration). It is determined by multiplying the activated contracts (project duration) by the sales price.
+Calculated field by product for the realized MRR (project duration). It is determined by multiplying the attributed contracts (project duration) by the sales price.
 {% enddocs %}
 
 {% docs cs_onboarding__realized_mrr_first_cycle %}
-Calculated field by product for the realized MRR (first cycle). It is determined by multiplying the activated contracts (first_cycle) by the sales price.
-{% enddocs %}
-
-{% docs cs_onboarding__days_obm_assigned_to_first_status_movement %}
-Number of days between Created Date and First Status Movement Date.
+Calculated field by product for the realized MRR (first cycle). It is determined by multiplying the attributed contracts (first_cycle) by the sales price.
 {% enddocs %}
 
 {% docs cs_onboarding__days_onboarding_go_live %}
@@ -92,10 +100,6 @@ Depends on the success plan type, and returns TRUE if:
 Flag indicating whether the success plan experienced any delays on the client's side.
 {% enddocs %}
 
-{% docs cs_onboarding__first_status_movement_date %}
-Date when the success plan first moved status in 'Not Started Yet' / 'Not Started Yet OLD' to 'Planned' / 'Planned OLD' / 'In Progress'.
-{% enddocs %}
-
 {% docs cs_onboarding__delay_cutoff_date_sales %}
 This date represents the cutoff point from which a success plan is considered delayed (based on OF Expected Go-Live Date):
 * Core, IC, EOR & COR, PEO, GP, Embedded Payroll, Managed USP: After OF Expected Go-Live Month.
@@ -118,4 +122,8 @@ True Go-live Date marked by product-specific indicators confirming client is liv
 * PEO: First PEO Regular Cycle Start Date.
 * GP, Embedded Payroll, Managed USP: First Regular Approved Cycle Start Date.
 * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Closed Date.
+{% enddocs %}
+
+{% docs cs_onboarding__latest_onboarding_timeline_update_date %}
+This date represents the last gainsight activity registered for a success plan.
 {% enddocs %}

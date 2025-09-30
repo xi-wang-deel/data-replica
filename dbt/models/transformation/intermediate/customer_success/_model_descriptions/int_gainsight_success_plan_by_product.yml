@@ -193,9 +193,13 @@ models:
         description: |
           {{ doc("int_gainsight_success_plan__pim_manager_name") }}
 
-      - name: product
+      - name: primary_product_code
         description: |
-          {{ doc("int_gainsight_success_plan_by_product__product") }}
+          {{ doc("int_gainsight_success_plan_by_product__primary_product_code") }}
+
+      - name: pim_implementation_type
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_implementation_type") }}
 
       - name: onboarding_project_name
         description: |
@@ -345,6 +349,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__count_parallel_runs") }}
 
+      - name: days_obm_assigned_to_first_status_movement
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__days_obm_assigned_to_first_status_movement") }}
+
       - name: is_created
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_created") }}
@@ -412,6 +420,22 @@ models:
       - name: latest_commitment_month
         description: |
           {{ doc("int_gainsight_success_plan__latest_commitment_month") }}
+
+      - name: actual_start_month
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__actual_start_month") }}
+
+      - name: closed_month
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__closed_month") }}
+
+      - name: first_status_movement_date
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__first_status_movement_date") }}
+
+      - name: payroll_kickoff_date
+        description: |
+          {{ doc("int_gainsight_success_plan_by_product__payroll_kickoff_date") }}
 
       - name: created_at
         description: |

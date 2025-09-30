@@ -176,19 +176,6 @@ activities as (
     from gong_activity_timeline
 ),
 
-current_onboarding_timeline as (
-    select
-        context_id as success_plan_id,
-        activity_date as gainsight_latest_activity_date,
-        notes_plain_text as current_notes_plain_text,
-        onboarding_delay_reason as current_onboarding_delay_reason,
-        onboarding_timeline_update_type as current_onboarding_timeline_update_type
-    from {{ ref('stg_gainsight_deel__activity_timeline') }}
-    where type_name = 'Onboarding Timeline Update'
-    qualify row_number() over (partition by context_id order by activity_date desc) = 1
-),
-
-
 salesforce_users as (
     select
         user_id,
@@ -228,8 +215,6 @@ activities_enriched as (
                 then true
         end as is_last_high_exec_activity
     from activities as act
-        left join current_onboarding_timeline as onboarding
-            on act.success_plan_id = onboarding.success_plan_id
         left join salesforce_users as su
             on act.sf_owner_id = su.user_id
         left join {{ ref('int_csm_segment') }} as cs
@@ -239,84 +224,78 @@ activities_enriched as (
 final as (
     select
         -- IDs
-        act.activity_timeline_id,
-        act.gong_conversation_key,
-        act.sf_creator_id,
-        act.sf_last_modifier_id,
-        act.gs_creator_id,
-        act.activity_id,
-        act.gs_owner_id,
-        act.sf_owner_id,
-        coalesce(act.owner_email, act.email) as owner_email,
-        coalesce(act.user_name, act.name) as owner_name,
-        act.gs_company_id,
-        act.sf_account_id,
-        act.external_id,
-        cast(act.organization_id as int) as organization_id,
+        activity_timeline_id,
+        gong_conversation_key,
+        sf_creator_id,
+        sf_last_modifier_id,
+        gs_creator_id,
+        activity_id,
+        gs_owner_id,
+        sf_owner_id,
+        coalesce(owner_email, email) as owner_email,
+        coalesce(user_name, name) as owner_name,
+        gs_company_id,
+        sf_account_id,
+        external_id,
+        cast(organization_id as int) as organization_id,
 
         -- Strings
-        act.account_csm_job_title,
-        act.notes_plain_text,
-        act.type_name,
-        act.reporting_category,
-        act.source,
-        act.notes,
-        act.subject,
-        act.notes_context,
-        act.notes_one_line_description,
-        act.success_plan_id,
-        act.onboarding_delay_reason,
-        act.onboarding_timeline_update_type,
-        act.escalation_link,
-        onboarding.current_notes_plain_text,
-        onboarding.current_onboarding_delay_reason,
-        onboarding.current_onboarding_timeline_update_type,
-        act.external_participants_enriched,
-        act.internal_participants,
+        account_csm_job_title,
+        notes_plain_text,
+        type_name,
+        reporting_category,
+        source,
+        notes,
+        subject,
+        notes_context,
+        notes_one_line_description,
+        success_plan_id,
+        onboarding_delay_reason,
+        onboarding_timeline_update_type,
+        escalation_link,
+        external_participants_enriched,
+        internal_participants,
 
         -- Booleans
-        act.is_client_visit_request_approval,
-        act.is_escalation,
-        act.is_future_expansion_opp,
-        act.is_gp_pitch,
-        act.is_sent_to_slack,
-        act.has_the_issue_been_escalated,
-        act.is_issue_raised_in_fast_lane,
-        act.is_addressable,
-        act.is_prod_ops_feedback_logged,
-        act.is_approved,
-        act.is_integration_live,
-        act.is_declined_qbr_meeting,
-        act.is_submitted_referral,
-        act.is_decision_maker_attended,
-        act.is_director_led,
-        act.is_manager_led,
-        act.is_csm_led,
-        act.is_low_engagement,
-        act.is_high_engagement,
-        act.is_high_exec_activity,
-        act.is_last_high_exec_activity,
-        act.is_conversation_host,
-        act.has_scorecard,
-        act.avg_scorecard_score,
+        is_client_visit_request_approval,
+        is_escalation,
+        is_future_expansion_opp,
+        is_gp_pitch,
+        is_sent_to_slack,
+        has_the_issue_been_escalated,
+        is_issue_raised_in_fast_lane,
+        is_addressable,
+        is_prod_ops_feedback_logged,
+        is_approved,
+        is_integration_live,
+        is_declined_qbr_meeting,
+        is_submitted_referral,
+        is_decision_maker_attended,
+        is_director_led,
+        is_manager_led,
+        is_csm_led,
+        is_low_engagement,
+        is_high_engagement,
+        is_high_exec_activity,
+        is_last_high_exec_activity,
+        is_conversation_host,
+        has_scorecard,
+        avg_scorecard_score,
 
         -- Numerics
-        act.duration_in_mins,
+        duration_in_mins,
 
         -- Dates
-        act.activity_date,
-        act.created_date,
-        onboarding.gainsight_latest_activity_date,
+        activity_date,
+        created_date,
 
         -- Timestamps
-        act.activity_at,
-        act.created_at,
-        act.updated_at,
-        act._fivetran_synced
+        activity_at,
+        created_at,
+        updated_at,
+        _fivetran_synced
 
-    from activities_enriched as act
-        left join current_onboarding_timeline as onboarding
-            on act.success_plan_id = onboarding.success_plan_id
+    from activities_enriched
 )
 
 select *

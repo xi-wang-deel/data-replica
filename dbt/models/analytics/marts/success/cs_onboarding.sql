@@ -11,91 +11,46 @@
 
 with
 
-success_plan_history as (
-    select
-        success_plan_id,
-        partition_date as status_movement_date
-
-    from {{ ref('int_gainsight_success_plan_history') }}
-
-    qualify
-        success_plan_status in ('Planned', 'Planned OLD', 'In Progress')
-        and lag(success_plan_status) over (partition by success_plan_id order by partition_date asc) in ('Not Started Yet', 'Not Started Yet OLD')
-),
-
-first_status_movement as (
-    select
-        success_plan_id,
-        min(status_movement_date) as first_status_movement_date
-
-    from success_plan_history
-
-    group by 1
-),
-
 success_plan as (
     select
-        sp.*,
-        date_trunc(month, sp.actual_start_date) as actual_start_month,
-        date_trunc(month, sp.closed_date) as closed_month,
+        *,
+        date_trunc(month, actual_start_date) as actual_start_month,
+        date_trunc(month, closed_date) as closed_month,
 
         iff(
-            lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo'),
-            dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.of_expected_go_live_date))),
+            success_plan_type in ('Core', 'IC', 'EOR', 'COR', 'GP', 'Embedded Payroll', 'Managed USP', 'PEO'),
+            dateadd(day, -1, dateadd(month, 1, date_trunc(month, of_expected_go_live_date))),
             null
         ) as delay_cutoff_date_sales,
         iff(
-            lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo'),
-            dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.current_expected_go_live_date))),
+            success_plan_type in ('Core', 'IC', 'EOR', 'COR', 'GP', 'Embedded Payroll', 'Managed USP', 'PEO'),
+            dateadd(day, -1, dateadd(month, 1, date_trunc(month, current_expected_go_live_date))),
             null
         ) as delay_cutoff_date_current,
         case
-            when lower(sp.success_plan_type) in ('core', 'ic', 'eor', 'cor', 'gp', 'embedded payroll', 'managed usp', 'peo')
-                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, sp.target_go_live_date)))
-            when lower(sp.success_plan_type) in ('hris', 'deel engage', 'deel ats', 'wfp', 'compensation')
-                then dateadd(day, 14, sp.target_go_live_date)
+            when success_plan_type in ('Core', 'IC', 'EOR', 'COR', 'GP', 'Embedded Payroll', 'Managed USP', 'PEO')
+                then dateadd(day, -1, dateadd(month, 1, date_trunc(month, target_go_live_date)))
+            when success_plan_type in ('HRIS', 'Deel Engage', 'Deel ATS', 'WFP', 'Compensation')
+                then dateadd(day, 14, target_go_live_date)
             else null
-        end as delay_cutoff_date_target,
+        end as delay_cutoff_date_target
 
-        coalesce(
-            delay_cutoff_date_target is not null
-            and current_date > delay_cutoff_date_target,
-            false
-        ) as is_included_in_delay_analysis,
-
-        fsm.first_status_movement_date,
-        datediff(day, sp.created_date, fsm.first_status_movement_date) as days_obm_assigned_to_first_status_movement,
-
-        lower(success_plan_type) in (
-            'core',
-            'ic',
-            'eor',
-            'cor',
-            'peo',
-            'gp',
-            'embedded payroll',
-            'managed usp',
-            'hris',
-            'deel engage',
-            'deel ats',
-            'wfp',
-            'compensation'
-        ) as is_included_in_timeliness_analysis
-
-    from
-        {{ ref('int_gainsight_success_plan_by_product') }} as sp
-        left join first_status_movement as fsm
-            on sp.success_plan_id = fsm.success_plan_id
+    from {{ ref('int_gainsight_success_plan_by_product') }}
 ),
 
 gainsight_activity_timeline as (
-    select distinct
+    select
         success_plan_id,
-        gainsight_latest_activity_date,
-        current_notes_plain_text,
-        current_onboarding_delay_reason,
-        current_onboarding_timeline_update_type
-    from {{ ref('gainsight_activity_timeline') }}
+        activity_date as latest_onboarding_timeline_update_date,
+        notes_plain_text as current_notes_plain_text,
+        onboarding_delay_reason as current_onboarding_delay_reason,
+        onboarding_timeline_update_type as current_onboarding_timeline_update_type
+
+    from {{ ref('int_gainsight_activity_timeline') }}
+    
+    where type_name = 'Onboarding Timeline Update'
+
+    qualify row_number() over (partition by success_plan_id order by activity_date desc) = 1
 ),
 
 -- Entity specific CTEs
@@ -288,7 +243,7 @@ spee_enriched_by_contract_payroll as (
         sp_enriched_by_entity as spee
         left join contracts_activity as contracts on
             spee.organization_id = contracts.organization_id
-            and spee.product = contracts.contract_type_main_adjusted
+            and spee.primary_product_code = contracts.contract_type_main_adjusted
             and (
                 spee.entity_id = contracts.client_legal_entity_id
                 or spee.country_code = contracts.country
@@ -317,7 +272,7 @@ spee_enriched_by_contract_core_stg1 as (
         sp_enriched_by_entity as spee
         left join contracts_activity as contracts on
             spee.organization_id = contracts.organization_id
-            and spee.product = contracts.contract_type_main_adjusted
+            and spee.primary_product_code = contracts.contract_type_main_adjusted
             and spee.attribution_window_beginning_other <= contracts.contract_attribution_date_other
             and spee.attribution_window_end_other >= contracts.contract_attribution_date_other
 
@@ -361,7 +316,7 @@ spee_enriched_by_contract_core_stg2 as (
         spee_enriched_by_contract_core_stg1 as speeeco1
         left join contracts_activity as contracts on
             speeeco1.organization_id = contracts.organization_id
-            and speeeco1.product = contracts.contract_type_main_adjusted
+            and speeeco1.primary_product_code = contracts.contract_type_main_adjusted
             and speeeco1.attribution_window_beginning_other <= contracts.contract_attribution_date_other
             and speeeco1.attribution_window_end_other >= contracts.contract_attribution_date_other
 
@@ -379,8 +334,7 @@ spee_enriched_by_contract_other as (
     from
         sp_enriched_by_entity as spee
 
-    where
-        lower(success_plan_type) not in ('gp', 'embedded payroll', 'managed usp', 'peo', 'core', 'ic', 'eor', 'cor')
+    where success_plan_type not in ('GP', 'Embedded Payroll', 'Managed USP', 'PEO', 'Core', 'IC', 'EOR', 'COR')
 ),
 
 spee_enriched_by_contract_union as (
@@ -400,13 +354,25 @@ spee_enriched_by_contract as (
         * exclude (attribution_window_end_payroll, attribution_window_beginning_other, attribution_window_end_other),
         actual_go_live_date is not null as is_onboarding_completed,
 
+        coalesce(
+            delay_cutoff_date_target is not null
+            and (
+                current_date > delay_cutoff_date_target
+                or (
+                    actual_go_live_date is not null
+                    and actual_go_live_date <= delay_cutoff_date_target
+                )
+            ),
+            false
+        ) as is_included_in_delay_analysis,
+
         -- Compares Target Expected Go-live to Actual Go-live
         case
             when 
-                not is_included_in_timeliness_analysis
+                not is_included_in_delay_analysis
                 then null
             when 
-                is_included_in_timeliness_analysis
+                is_included_in_delay_analysis
                 and target_go_live_date is not null
                 and actual_go_live_date is not null
                 and actual_go_live_date <= delay_cutoff_date_target
@@ -416,10 +382,10 @@ spee_enriched_by_contract as (
         -- Compares Current Expected Go-live to Actual Go-live
         case
             when
-                lower(success_plan_type) not in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                success_plan_type not in ('Core', 'IC', 'EOR', 'COR', 'PEO', 'GP', 'Embedded Payroll', 'Managed USP')
                 then null
             when
-                lower(success_plan_type) in ('core', 'ic', 'eor', 'cor', 'peo', 'gp', 'embedded payroll', 'managed usp')
+                success_plan_type in ('Core', 'IC', 'EOR', 'COR', 'PEO', 'GP', 'Embedded Payroll', 'Managed USP')
                 and current_expected_go_live_date is not null
                 and actual_go_live_date is not null
                 and actual_go_live_date <= delay_cutoff_date_current
@@ -428,10 +394,10 @@ spee_enriched_by_contract as (
 
         case
             when 
-                not is_included_in_timeliness_analysis
+                not is_included_in_delay_analysis
                 then null
             when
-                is_included_in_timeliness_analysis
+                is_included_in_delay_analysis
                 and coalesce(actual_go_live_date, current_date) > delay_cutoff_date_target
                 then true
             else false
@@ -439,41 +405,41 @@ spee_enriched_by_contract as (
 
         case
             when
-                not is_included_in_timeliness_analysis
+                not is_included_in_delay_analysis
                 then null
             when 
-                is_included_in_timeliness_analysis
+                is_included_in_delay_analysis
                 then datediff(day, active_date, actual_go_live_date)
         end as days_onboarding_go_live,
 
         case
             when
-                not is_included_in_timeliness_analysis
+                not is_included_in_delay_analysis
                 or not is_onboarding_delayed
                 then 0
             when 
-                is_included_in_timeliness_analysis
+                is_included_in_delay_analysis
                 then datediff(day, delay_cutoff_date_target, coalesce(actual_go_live_date, current_date))
         end as days_onboarding_delay,
 
         case
             when
-                not is_included_in_timeliness_analysis
+                not is_included_in_delay_analysis
                 or current_expected_go_live_date is null
                 or current_expected_go_live_date <= delay_cutoff_date_target
                 then 0
             when
-                is_included_in_timeliness_analysis
+                is_included_in_delay_analysis
                 then datediff(day, delay_cutoff_date_target, current_expected_go_live_date)
         end as days_onboarding_delay_forecast,
 
         case
             when
-                not is_included_in_timeliness_analysis
+                not is_included_in_delay_analysis
                 or not is_onboarding_delayed
                 then 0
             when 
-                is_included_in_timeliness_analysis
+                is_included_in_delay_analysis
                 then datediff(day, target_go_live_date, coalesce(actual_go_live_date, current_date))
         end as days_onboarding_delay_full
 
@@ -545,7 +511,8 @@ final as (
         speeec.pim_name,
         speeec.pim_manager_email,
         speeec.pim_manager_name,
-        speeec.product,
+        speeec.primary_product_code,
+        speeec.pim_implementation_type,
         speeec.onboarding_project_name,
         speeec.kickoff_status,
         speeec.payroll_activation_status,
@@ -602,8 +569,8 @@ final as (
         speeec.is_high_potential_account,
         speeec.has_target_gld_delta,
         speeec.is_rapid_implementation,
-        iff(speeec.actual_go_live_date is not null, true, speeec.is_included_in_delay_analysis) as is_included_in_delay_analysis,
         speeec.is_onboarding_completed,
+        speeec.is_included_in_delay_analysis,
         speeec.is_completed_on_time,
         iff(owopd.organization_id is not null, true, speeec.is_completed_on_time) as is_completed_on_time_excluding_delays,
         speeec.is_commitment_delivery,
@@ -627,7 +594,7 @@ final as (
         speeec.delay_cutoff_date_current,
         speeec.delay_cutoff_date_target,
         speeec.actual_go_live_date,
-        gat.gainsight_latest_activity_date,
+        gat.latest_onboarding_timeline_update_date,
 
         -- Timestamps
         speeec.created_at,

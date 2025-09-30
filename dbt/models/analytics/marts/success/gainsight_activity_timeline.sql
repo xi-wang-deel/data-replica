@@ -33,12 +33,9 @@ final as (
         subject,
         notes_one_line_description,
         notes_plain_text,
-        current_notes_plain_text,
         notes_context,
         onboarding_delay_reason,
-        current_onboarding_delay_reason,
         onboarding_timeline_update_type,
-        current_onboarding_timeline_update_type,
         escalation_link,
         external_participants_enriched,
         internal_participants,
@@ -75,7 +72,6 @@ final as (
         -- Dates
         activity_date,
         created_date,
-        gainsight_latest_activity_date,
 
         -- Timestamps
         activity_at,

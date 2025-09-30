@@ -55,25 +55,13 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__notes_plain_text") }}
 
-      - name: current_notes_plain_text
-        description: |
-          {{ doc("int_gainsight_activity_timeline__current_notes_plain_text") }}
-
       - name: onboarding_delay_reason
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__onboarding_delay_reason") }}
 
-      - name: current_onboarding_delay_reason
-        description: |
-          {{ doc("int_gainsight_activity_timeline__current_onboarding_delay_reason") }}
-
       - name: onboarding_timeline_update_type
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__onboarding_timeline_update_type") }}
-
-      - name: current_onboarding_timeline_update_type
-        description: |
-          {{ doc("int_gainsight_activity_timeline__current_onboarding_timeline_update_type") }}
 
       - name: escalation_link
         description: |
@@ -142,10 +130,6 @@ models:
       - name: created_date
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__created_date") }}
-
-      - name: gainsight_latest_activity_date
-        description: |
-          {{ doc("int_gainsight_activity_timeline__gainsight_latest_activity_date") }}
 
       - name: activity_at
         description: |
