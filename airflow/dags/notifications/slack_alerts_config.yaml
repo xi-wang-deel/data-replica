@@ -1267,9 +1267,9 @@
   owner: eor
   type: send_query_results_loop
   schedule_interval: '@daily'
-  channel: U05LV7MKGKT
+  channel: C08S8E03GG4
   message: |
-    The following organizations have >= 3 active terminations, with at least one termination requested in the past day.
+    The following organization has >= 3 active terminations, with at least 1 termination requested in the past day.
     
     cc: <@U03TXCL6325>
   slack_users_column: slack_user_ids
