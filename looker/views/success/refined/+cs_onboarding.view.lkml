@@ -21,7 +21,7 @@ view:  +cs_onboarding {
       organization_id,
       dim_organization.company_name,
       dim_organization.account_owner,
-      obm,
+      owner_name,
       count_success_plan,
       sum_obm_expected_first_pay_cycle_mrr
     ]
@@ -31,7 +31,7 @@ view:  +cs_onboarding {
     fields: [
       success_plan_id,
       success_plan_name,
-      obm,
+      owner_name,
       success_plan_type,
       organization_id,
       dim_organization.company_name,
@@ -50,7 +50,7 @@ view:  +cs_onboarding {
       dim_organization.company_name,
       success_plan_id,
       success_plan_name,
-      obm,
+      owner_name,
       success_plan_type,
       of_expected_go_live_date,
       current_expected_go_live_date,
@@ -443,11 +443,11 @@ view:  +cs_onboarding {
   }
 
   ### Revenue ###
-  measure: sum_sales_price_cpq {
+  measure: avg_price {
     group_label: "Revenue Metrics"
-    type: sum
-    sql: ${TABLE}.sales_price_cpq ;;
-    description: "Sum of sales price"
+    type: average
+    sql: ${TABLE}.price ;;
+    description: "Average price per employee."
     drill_fields: [detail*]
     value_format_name: usd_0
   }
@@ -550,7 +550,7 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts ;;
-    description: "Number of activated contracts contracts with first generated invoice within the success plan scope (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    description: "Number of attributed contracts contracts with first generated invoice within the success plan scope (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
     * GP, PEO, USP: Between Actual Go-Live Month (or Current Expected Go-Live Month) and Closed Month + 3 months.
     * Other: Between Current Expected Go-Live Month / OF Go-Live Month and Closed Month + 3 months."
     drill_fields: [success_plan_detail_v3*]
@@ -561,7 +561,7 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts_project_duration ;;
-    description: "Number of activated contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    description: "Number of attributed contracts contracts with first generated invoice within the duration of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
     * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
     * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
     drill_fields: [success_plan_detail_v3*]
@@ -582,7 +582,7 @@ view:  +cs_onboarding {
     group_label: "Contract Metrics"
     type: sum
     sql: ${TABLE}.activated_contracts_first_cycle ;;
-    description: "Number of activated contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
+    description: "Number of attributed contracts contracts with first generated invoice within the first cycle of the success plan (by product). In case there are no generated invoices, default to First Revenue Date / Activation Date / Creation Date - in this order:
     * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
     * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date."
     drill_fields: [success_plan_detail_v3*]
@@ -590,13 +590,13 @@ view:  +cs_onboarding {
   }
 
   measure: obm_expected_first_pay_cycle_quantity_product_detail {
-    drill_fields: [product, sum_obm_expected_first_pay_cycle_quantity]
+    drill_fields: [primary_product_code, sum_obm_expected_first_pay_cycle_quantity]
     hidden:yes
     sql: 1=1 ;;
   }
 
   measure: obm_expected_first_pay_cycle_mrr_product_detail {
-    drill_fields: [product, sum_obm_expected_first_pay_cycle_mrr]
+    drill_fields: [primary_product_code, sum_obm_expected_first_pay_cycle_mrr]
     hidden:yes
     sql: 1=1 ;;
   }

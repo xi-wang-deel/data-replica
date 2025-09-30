@@ -67,49 +67,15 @@ view: +gainsight_success_plan {
     group_label: "Employee Measures"
     type: sum
     sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_gp ;;
+    filters: [success_plan_type: "GP"]
     description: "First GP pay-cycle expected based on the OBM's input."
   }
 
-  measure: sum_obm_expected_first_pay_cycle_quantity_eor {
+  measure: sum_obm_expected_first_pay_cycle_quantity {
     group_label: "Employee Measures"
     type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_eor ;;
-    description: "First EOR pay-cycle expected based on the OBM's input."
-  }
-
-  measure: sum_obm_expected_first_pay_cycle_quantity_hris {
-    group_label: "Employee Measures"
-    type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_hris ;;
-    description: "First HRIS pay-cycle expected based on the OBM's input."
-  }
-
-  measure: sum_obm_expected_first_pay_cycle_quantity_ic {
-    group_label: "Employee Measures"
-    type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_ic ;;
-    description: "First IC pay-cycle expected based on the OBM's input."
-  }
-
-  measure: sum_obm_expected_first_pay_cycle_quantity_shield {
-    group_label: "Employee Measures"
-    type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_shield ;;
-    description: "First COR pay-cycle expected based on the OBM's input."
-  }
-
-  measure: sum_obm_expected_first_pay_cycle_quantity_usp {
-    group_label: "Employee Measures"
-    type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_usp ;;
-    description: "First USP pay-cycle expected based on the OBM's input."
-  }
-
-  measure: sum_obm_expected_first_pay_cycle_quantity_peo {
-    group_label: "Employee Measures"
-    type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_peo ;;
-    description: "First PEO pay-cycle expected based on the OBM's input."
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
+    description: "First pay-cycle expected based on the OBM's input."
   }
 
   measure: sum_expected_total_mass_termination_contracts {
@@ -145,7 +111,7 @@ view: +gainsight_success_plan {
   measure: sum_obm_expected_first_pay_cycle_quantity_gp_cancelled {
     group_label: "SP Onboarding Measures"
     type: sum
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_gp ;;
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
     filters: [success_plan_type: "GP", is_cancelled: "Yes"]
     description: "Sum of obm_expected_first_pay_cycle_quantity_gp where the success plan has a status of 'Cancelled'"
   }
@@ -200,7 +166,7 @@ view: +gainsight_success_plan {
       {% else %}
         ${count_onboardings_gp_cancelled}
       {% endif %} ;;
-    drill_fields: [detail*, obm_expected_first_pay_cycle_quantity_gp]
+    drill_fields: [detail*, obm_expected_first_pay_cycle_quantity]
   }
 
   measure: dynamic_gp_onboarding_kpi_2 {

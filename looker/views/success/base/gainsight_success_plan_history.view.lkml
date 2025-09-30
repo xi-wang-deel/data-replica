@@ -38,6 +38,13 @@ view: gainsight_success_plan_history {
     description: "GS unique ID for the success plan object"
   }
 
+  dimension: entity_id {
+    group_label: "Success Plan FK"
+    type: string
+    sql: ${TABLE}.entity_id ;;
+    description: "Entity number - this is sourced from the gainsight"
+  }
+
   dimension: sf_owner_id {
     group_label: "Success Plan FK"
     type: string
@@ -50,13 +57,6 @@ view: gainsight_success_plan_history {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "The Deel organization ID extracted from the GS company"
-  }
-
-  dimension: entity_id {
-    group_label: "Success Plan FK"
-    type: string
-    sql: ${TABLE}.entity_id ;;
-    description: "Entity number - this is sourced from the gainsight"
   }
 
   dimension: success_plan_name {
@@ -75,6 +75,13 @@ view: gainsight_success_plan_history {
     type: string
     sql: ${TABLE}.success_plan_country ;;
     description: "Country of onboarding project for the success plan"
+  }
+
+  dimension: country_code {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.country_code ;;
+    description: "2-letter country code."
   }
 
   dimension: success_plan_type {
@@ -140,6 +147,20 @@ view: gainsight_success_plan_history {
     description: "Email for the second Payroll Implementation Manager who was involved in the GP/USP project"
   }
 
+  dimension: onboarding_journey {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_journey ;;
+    description: "Name of the onboarding journey."
+  }
+
+  dimension: obm_pulse {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.obm_pulse ;;
+    description: "OBM's most up to date Pulse of how the onboarding is progressing."
+  }
+
   dimension: mutual_action_plan {
     group_label: "Success Plan Dimensions"
     type: string
@@ -189,13 +210,6 @@ view: gainsight_success_plan_history {
     description: "Choose this if Entity Services (FER/NEP) are required for this GP Onboarding."
   }
 
-  dimension: onboarding_project_name {
-    group_label: "SP Onboarding Dimensions"
-    type: string
-    sql: ${TABLE}.onboarding_project_name ;;
-    description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
-  }
-
   dimension: payment_method {
     group_label: "Success Plan Dimensions"
     type: string
@@ -203,18 +217,11 @@ view: gainsight_success_plan_history {
     description: "This is a manual input to identify how the client will be paying. Deel - means deel pays. Client - means client pays."
   }
 
-  dimension: onboarding_journey {
+  dimension: onboarding_project_name {
     group_label: "SP Onboarding Dimensions"
     type: string
-    sql: ${TABLE}.onboarding_journey ;;
-    description: "Name of the onboarding journey."
-  }
-
-  dimension: obm_pulse {
-    group_label: "SP Onboarding Dimensions"
-    type: string
-    sql: ${TABLE}.obm_pulse ;;
-    description: "OBM's most up to date Pulse of how the onboarding is progressing."
+    sql: ${TABLE}.onboarding_project_name ;;
+    description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
   }
 
   dimension: owner_email {
@@ -287,6 +294,13 @@ view: gainsight_success_plan_history {
     description: "The number of Tasks that are closed in a success plan (Closed tasks from all objectives in a success plan)"
   }
 
+  dimension: expected_total_mass_termination_contracts {
+    group_label: "Success Plan Dimensions"
+    type: number
+    sql: ${TABLE}.expected_total_mass_termination_contracts ;;
+    description: "Expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination."
+  }
+
   dimension: target_gld_delta {
     group_label: "SP Onboarding Dimensions"
     type: number
@@ -308,207 +322,123 @@ view: gainsight_success_plan_history {
     description: "Complexity Score of the OB Project (pulled from SFDC)."
   }
 
-  dimension: expected_total_mass_termination_contracts {
+  dimension: days_since_success_plan_creation {
     group_label: "Success Plan Dimensions"
     type: number
-    sql: ${TABLE}.expected_total_mass_termination_contracts ;;
-    description: "Expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination."
-  }
-
-  dimension: obm_expected_first_pay_cycle_quantity_gp {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_gp ;;
-    description: "First GP pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_gp {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_gp ;;
-    description: "Total expected sales GP quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_gp {
-    group_label: "SP Sales Dimensions"
-    type: string
-    sql: ${TABLE}.sales_price_cpq_gp ;;
-    description: "GP sales price in the first year from CPQ. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_expected_first_pay_cycle_quantity_gp {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_gp ;;
-    description: "First paycycle expected sales GP quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: obm_expected_first_pay_cycle_quantity_eor {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_eor ;;
-    description: "First EOR pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_eor {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_eor ;;
-    description: "Total expected sales EOR quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_eor {
-    group_label: "SP Sales Dimensions"
-    type: string
-    sql: ${TABLE}.sales_price_cpq_eor ;;
-    description: "EOR sales price in the first year from CPQ. Auto-populated from Salesforce."
+    sql: ${TABLE}.days_since_success_plan_creation ;;
+    description: "Number of days since the success plan has been created. The creation date is compared to the partition date."
   }
 
   dimension: sales_expected_first_pay_cycle_quantity_eor {
-    group_label: "SP Sales Dimensions"
-    type: number
+    group_label: "Success Plan Dimensions"
+    type: string
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_eor ;;
-    description: "First paycycle expected sales EOR quantity. Auto-populated from Salesforce."
+    description: "Sales' expected number of first cycle EOR employees."
   }
 
-  dimension: obm_expected_first_pay_cycle_quantity_hris {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_hris ;;
-    description: "First HRIS pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_hris {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_hris ;;
-    description: "Total expected sales HRIS quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_hris {
-    group_label: "SP Sales Dimensions"
+  dimension: sales_expected_total_quantity_eor {
+    group_label: "Success Plan Dimensions"
     type: string
-    sql: ${TABLE}.sales_price_cpq_hris ;;
-    description: "HRIS sales price in the first year from CPQ. Auto-populated from Salesforce."
+    sql: ${TABLE}.sales_expected_total_quantity_eor ;;
+    description: "Sales' expected total number of EOR employees."
   }
 
-  dimension: sales_expected_first_pay_cycle_quantity_hris {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_hris ;;
-    description: "First paycycle expected sales HRIS quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: obm_expected_first_pay_cycle_quantity_ic {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_ic ;;
-    description: "First IC pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_ic {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_ic ;;
-    description: "Total expected sales IC quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_ic {
-    group_label: "SP Sales Dimensions"
+  dimension: obm_expected_first_pay_cycle_quantity_eor {
+    group_label: "Success Plan Dimensions"
     type: string
-    sql: ${TABLE}.sales_price_cpq_ic ;;
-    description: "IC sales price in the first year from CPQ. Auto-populated from Salesforce."
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_eor ;;
+    description: "OBM's expected number of EOR employees in the first pay cycle."
+  }
+
+  dimension: sales_price_cpq_eor {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.sales_price_cpq_eor ;;
+    description: "Sales' expected price per EOR employee."
   }
 
   dimension: sales_expected_first_pay_cycle_quantity_ic {
-    group_label: "SP Sales Dimensions"
-    type: number
+    group_label: "Success Plan Dimensions"
+    type: string
     sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_ic ;;
-    description: "First paycycle expected sales IC quantity. Auto-populated from Salesforce."
+    description: "Sales' expected number of first cycle IC employees."
   }
 
-  dimension: obm_expected_first_pay_cycle_quantity_shield {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_shield ;;
-    description: "First COR pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_shield {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_shield ;;
-    description: "Total expected sales Shield quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_shield {
-    group_label: "SP Sales Dimensions"
+  dimension: sales_expected_total_quantity_ic {
+    group_label: "Success Plan Dimensions"
     type: string
-    sql: ${TABLE}.sales_price_cpq_shield ;;
-    description: "Shield sales price in the first year from CPQ. Auto-populated from Salesforce."
+    sql: ${TABLE}.sales_expected_total_quantity_ic ;;
+    description: "Sales' expected total number of IC employees."
   }
 
-  dimension: sales_expected_first_pay_cycle_quantity_shield {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_shield ;;
-    description: "First paycycle expected sales Shield quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: obm_expected_first_pay_cycle_quantity_peo {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_peo ;;
-    description: "First PEO pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_peo {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_peo ;;
-    description: "Total expected sales PEO quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_peo {
-    group_label: "SP Sales Dimensions"
+  dimension: obm_expected_first_pay_cycle_quantity_ic {
+    group_label: "Success Plan Dimensions"
     type: string
-    sql: ${TABLE}.sales_price_cpq_peo ;;
-    description: "PEO sales price in the first year from CPQ. Auto-populated from Salesforce."
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_ic ;;
+    description: "OBM's expected number of IC employees in the first pay cycle."
   }
 
-  dimension: sales_expected_first_pay_cycle_quantity_peo {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_peo ;;
-    description: "First paycycle expected sales PEO quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: obm_expected_first_pay_cycle_quantity_usp {
-    group_label: "SP Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_usp ;;
-    description: "First USP pay-cycle expected based on the OBM's input."
-  }
-
-  dimension: sales_expected_total_quantity_usp {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity_usp ;;
-    description: "Total expected sales USP quantity. Auto-populated from Salesforce."
-  }
-
-  dimension: sales_price_cpq_usp {
-    group_label: "SP Sales Dimensions"
+  dimension: sales_price_cpq_ic {
+    group_label: "Success Plan Dimensions"
     type: string
-    sql: ${TABLE}.sales_price_cpq_usp ;;
-    description: "USP sales price in the first year from CPQ. Auto-populated from Salesforce."
+    sql: ${TABLE}.sales_price_cpq_ic ;;
+    description: "Sales' expected price per IC employee."
   }
 
-  dimension: sales_expected_first_pay_cycle_quantity_usp {
-    group_label: "SP Sales Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_usp ;;
-    description: "First paycycle expected sales USP quantity. Auto-populated from Salesforce."
+  dimension: sales_expected_first_pay_cycle_quantity_cor {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity_cor ;;
+    description: "Sales' expected number of first cycle COR employees."
+  }
+
+  dimension: sales_expected_total_quantity_cor {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.sales_expected_total_quantity_cor ;;
+    description: "Sales' expected total number of COR employees."
+  }
+
+  dimension: obm_expected_first_pay_cycle_quantity_cor {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity_cor ;;
+    description: "OBM's expected number of COR employees in the first pay cycle."
+  }
+
+  dimension: sales_price_cpq_cor {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.sales_price_cpq_cor ;;
+    description: "Sales' expected price per COR employee."
+  }
+
+  dimension: sales_expected_first_pay_cycle_quantity {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
+    description: "Sales' expected number of first cycle employees."
+  }
+
+  dimension: sales_expected_total_quantity {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.sales_expected_total_quantity ;;
+    description: "Sales' expected total number of employees."
+  }
+
+  dimension: obm_expected_first_pay_cycle_quantity {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
+    description: "OBM's expected number of employees in the first pay cycle."
+  }
+
+  dimension: price {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.price ;;
+    description: "Expected price per employee."
   }
 
   dimension: is_created {
@@ -574,13 +504,6 @@ view: gainsight_success_plan_history {
     description: "A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes"
   }
 
-  dimension: days_since_success_plan_creation {
-    group_label: "Success Plan Dimensions"
-    type: number
-    sql: ${TABLE}.days_since_success_plan_creation ;;
-    description: "Number of days since the success plan has been created. The creation date is compared to the partition date."
-  }
-
   dimension: created_date {
     group_label: "Success Plan Dates"
     type: date
@@ -595,6 +518,13 @@ view: gainsight_success_plan_history {
     description: "Date when success plan was closed"
   }
 
+  dimension: of_expected_go_live_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.of_expected_go_live_date ;;
+    description: "Go-live date Sales committed to within the Order Form."
+  }
+
   dimension: current_expected_go_live_date {
     group_label: "Success Plan Dates"
     type: date
@@ -602,11 +532,11 @@ view: gainsight_success_plan_history {
     description: "Current expected go-live date of the success plan."
   }
 
-  dimension: target_start_date {
+  dimension: target_go_live_date {
     group_label: "Success Plan Dates"
     type: date
-    sql: ${TABLE}.target_start_date ;;
-    description: "Target start date as confirmed by the OBM with the client at the commencement of onboarding."
+    sql: ${TABLE}.target_go_live_date ;;
+    description: "Target go-live date of the success plan."
   }
 
   dimension: target_first_payment_date {
@@ -616,18 +546,18 @@ view: gainsight_success_plan_history {
     description: "Target first payment date as confirmed by the OBM with the client at the commencement of onboarding. Manual input by OBM."
   }
 
-  dimension: of_expected_go_live_date {
-    group_label: "Success Plan Dates"
-    type: date
-    sql: ${TABLE}.of_expected_go_live_date ;;
-    description: "Go-live date Sales committed to within the Order Form."
-  }
-
   dimension: onboarding_project_created_date {
     group_label: "Success Plan Dates"
     type: date
     sql: ${TABLE}.onboarding_project_created_date ;;
     description: "The date on which the opportunity was created in Salesforce."
+  }
+
+  dimension: target_start_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.target_start_date ;;
+    description: "Target start date as confirmed by the OBM with the client at the commencement of onboarding."
   }
 
   dimension_group: partition {

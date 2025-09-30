@@ -10,10 +10,10 @@ view: cs_onboarding {
 
 #{
 
-## Owner:'MONIKA_PAVLOVA' ;;
+## Owner:'MONIKA_PAVLOVA';;
 ## Created date:05/24/24;;
 ## Updated date:05/24/24;;
-## Description:'';;
+## Description: 'This model is intended to be a representation of all onboarding success plans, which are created after 2024-01-01 and have a successful link to salesforce opportunities.The model should allow for the comparison between sales <> onboarding <> actual.';;
 
 #}
 
@@ -27,14 +27,16 @@ view: cs_onboarding {
     fields: [
       success_plan_id,
       organization_id,
-      obm,
-      product,
+      owner_name,
+      primary_product_code,
       success_plan_name,
       success_plan_status,
       actual_start_date,
       closed_date,
-      expected_first_payroll_start_date,
-      current_expected_go_live_date
+      of_expected_go_live_date,
+      current_expected_go_live_date,
+      target_go_live_date,
+      actual_go_live_date
     ]
   }
 
@@ -61,54 +63,12 @@ view: cs_onboarding {
     description: "GS unique ID for the success plan object."
   }
 
-#  dimension: gs_creator_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.gs_creator_id ;;
-#    description: "GS User ID for the user that created the success plan."
-#  }
-
   dimension: sf_owner_id {
     group_label: "SP FKs"
     type: string
     sql: ${TABLE}.sf_owner_id ;;
     description: "Identifier for a user (Deel employee) in Salesforce."
   }
-
-#  dimension: gs_owner_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.gs_owner_id ;;
-#    description: "Identifier for the owner of the success plan, usually the OBM."
-#  }
-
-#  dimension: pim_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.pim_id ;;
-#    description: "Payroll Implementation Manager ID."
-#  }
-
-#  dimension: gs_manager_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.gs_manager_id ;;
-#    description: "Identifier for the manager of the success plan owner."
-#  }
-
-#  dimension: success_plan_type_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.success_plan_type_id ;;
-#    description: "GS type ID for the success plan."
-#  }
-
-#  dimension: gs_company_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.gs_company_id ;;
-#    description: "GS company ID associated with the success plan."
-#  }
 
   dimension: organization_id {
     group_label: "SP FKs"
@@ -131,13 +91,6 @@ view: cs_onboarding {
     description: "Entity number - this is sourced from the GS field: vitaly_entity_id_gc."
   }
 
-#  dimension: status_id {
-#    group_label: "SP FKs"
-#    type: string
-#    sql: ${TABLE}.status_id ;;
-#    description: "GS status ID associated with the success plan."
-#  }
-
   dimension: sf_opportunity_id {
     group_label: "SP FKs"
     type: string
@@ -145,39 +98,11 @@ view: cs_onboarding {
     description: "Salesforce id - used for mapping between sales opportunities and gainsight success plans."
   }
 
-  dimension: cor_opportunity_line_item_id {
+  dimension: sf_opportunity_line_item_id {
     group_label: "SP FKs"
     type: string
-    sql: ${TABLE}.cor_opportunity_line_item_id ;;
-    description: "Salesforce Opportunity Line Item ID for a COR product."
-  }
-
-  dimension: eor_opportunity_line_item_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.eor_opportunity_line_item_id ;;
-    description: "Salesforce Opportunity Line Item ID for a EOR product."
-  }
-
-  dimension: gp_opportunity_line_item_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.gp_opportunity_line_item_id ;;
-    description: "Salesforce Opportunity Line Item ID for a GP product."
-  }
-
-  dimension: ic_opportunity_line_item_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.ic_opportunity_line_item_id ;;
-    description: "Salesforce Opportunity Line Item ID for an IC product."
-  }
-
-  dimension: usp_opportunity_line_item_id {
-    group_label: "SP FKs"
-    type: string
-    sql: ${TABLE}.usp_opportunity_line_item_id ;;
-    description: "Salesforce Opportunity Line Item ID for a USP product."
+    sql: ${TABLE}.sf_opportunity_line_item_id ;;
+    description: "Salesforce Opportunity Line Item ID."
   }
 
   dimension: onboarding_project_id {
@@ -304,14 +229,14 @@ view: cs_onboarding {
     description: "OBM's most recent Pulse on how the onboarding is progressing"
   }
 
-  dimension: obm_email {
+  dimension: owner_email {
     group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.owner_email ;;
     description: "Success plan owner email"
   }
 
-  dimension: obm {
+  dimension: owner_name {
     group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.owner_name ;;
@@ -339,7 +264,7 @@ view: cs_onboarding {
     description: "Payroll Implementation Manager email"
   }
 
-  dimension: pim {
+  dimension: pim_name {
     group_label: "PRM/PIM Dimensions"
     type: string
     sql: ${TABLE}.pim_name ;;
@@ -360,15 +285,22 @@ view: cs_onboarding {
     description: "Name of the manager of the Payroll Implementation Manager"
   }
 
-  dimension: product {
+  dimension: pim_implementation_type {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_implementation_type ;;
+    description: "This is defined as the type of implementation that a PIM will run. Dropdown options are: 'Fully Managed', 'Partially Managed' & 'PRM Managed'."
+  }
+
+  dimension: primary_product_code {
     group_label: "SP Dimensions"
     type: string
-    sql: ${TABLE}.product ;;
-    description: "Success plan product"
+    sql: ${TABLE}.primary_product_code ;;
+    description: "Primary product code associated with the success plan."
   }
 
   dimension: onboarding_project_name {
-    group_label: "Onboarding Dimensions"
+    group_label: "SP Dimensions"
     type: string
     sql: ${TABLE}.onboarding_project_name ;;
     description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
@@ -518,61 +450,6 @@ view: cs_onboarding {
     }
   }
 
-  dimension: sales_expected_total_quantity {
-    group_label: "Revenue Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_total_quantity ;;
-    description: "Total expected sales quantity"
-  }
-
-  dimension: sales_expected_first_pay_cycle_quantity {
-    group_label: "Revenue Dimensions"
-    type: number
-    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
-    description: "First pay-cycle expected based on Order Form commitment. Auto-populated from Salesforce. Unpivoted from product specific total expected sales quantities."
-  }
-
-  dimension: obm_expected_first_pay_cycle_quantity {
-    group_label: "Onboarding Dimensions"
-    type: number
-    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
-    description: "First pay-cycle expected based on the OBM's input. Unpivoted from product specific total expected sales quantities."
-  }
-
-  dimension: sales_price_cpq {
-    group_label: "Revenue Dimensions"
-    type: number
-    sql: ${TABLE}.sales_price_cpq ;;
-    description: "Sales price"
-  }
-
-  dimension: activated_contracts {
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.activated_contracts ;;
-    description: "Number of activated contracts within the success plan scope (by product):
-    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the first day of the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater - plus 4 months.
-    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Created Date and the first day of the month of Closed Date plus 4 months."
-  }
-
-  dimension: activated_contracts_project_duration {
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.activated_contracts_project_duration ;;
-    description: "Number of activated contracts within the duration of the success plan (by product):
-    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
-    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
-  }
-
-  dimension: activated_contracts_first_cycle {
-    group_label: "Contract Dimensions"
-    type: number
-    sql: ${TABLE}.activated_contracts_first_cycle ;;
-    description: "Number of activated contracts within the first cycle of the success plan (by product):
-    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
-    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date."
-  }
-
   dimension: initial_mrr_sales {
     group_label: "Revenue Dimensions"
     type: number
@@ -585,30 +462,6 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.obm_expected_first_pay_cycle_mrr ;;
     description: "Calculated field by product for the the first cycle's expected MRR from the OBM's perspective."
-  }
-
-  dimension: realized_mrr {
-    group_label: "Revenue Dimensions"
-    label: "Realized MRR"
-    type: number
-    sql: ${TABLE}.realized_mrr ;;
-    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price."
-  }
-
-  dimension: realized_mrr_project_duration {
-    group_label: "Revenue Dimensions"
-    label: "Realized MRR Project Duration"
-    type: number
-    sql: ${TABLE}.realized_mrr_project_duration ;;
-    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts (project duration) by the sales price."
-  }
-
-  dimension: realized_mrr_first_cycle {
-    group_label: "Revenue Dimensions"
-    label: "Realized MRR First Cycle"
-    type: number
-    sql: ${TABLE}.realized_mrr_first_cycle ;;
-    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts (first cycle) by the sales price."
   }
 
   dimension: onboarding_complexity_score {
@@ -625,20 +478,6 @@ view: cs_onboarding {
     description: "Hours between Onboarding Project Onboarding Assignment Timestamp and Success Plan Created At."
   }
 
-  dimension: days_obm_assigned_to_first_status_movement {
-    group_label: "SP Dimensions"
-    type: number
-    sql: ${TABLE}.days_obm_assigned_to_first_status_movement ;;
-    description: "Number of days between Created Date and First Status Movement Date."
-  }
-
-  dimension: days_obm_assigned_to_in_progress {
-    group_label: "SP Dimensions"
-    type: number
-    sql: ${TABLE}.days_obm_assigned_to_in_progress ;;
-    description: "Number of days between Created Date and Active Date."
-  }
-
   dimension: target_gld_delta {
     group_label: "SP Dimensions"
     type: number
@@ -651,6 +490,89 @@ view: cs_onboarding {
     type: number
     sql: ${TABLE}.days_onboarding_closure ;;
     description: "Number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
+  }
+
+  dimension: complexity_index {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.complexity_index ;;
+    description: "Complexity index of the success plan."
+  }
+
+  dimension: count_parallel_runs {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.count_parallel_runs ;;
+    description: "Count of parallel runs associated with the success plan."
+  }
+
+  dimension: days_obm_assigned_to_first_status_movement {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_obm_assigned_to_first_status_movement ;;
+    description: "Number of days between Created Date and First Status Movement Date."
+  }
+
+  dimension: sales_expected_first_pay_cycle_quantity {
+    group_label: "Revenue Dimensions"
+    type: number
+    sql: ${TABLE}.sales_expected_first_pay_cycle_quantity ;;
+    description: "Sales' expected number of employees in the first pay cycle."
+  }
+
+  dimension: sales_expected_total_quantity {
+    group_label: "Revenue Dimensions"
+    type: number
+    sql: ${TABLE}.sales_expected_total_quantity ;;
+    description: "Sales' expected total number of employees."
+  }
+
+  dimension: obm_expected_first_pay_cycle_quantity {
+    group_label: "Onboarding Dimensions"
+    type: number
+    sql: ${TABLE}.obm_expected_first_pay_cycle_quantity ;;
+    description: "OBM's expected number of employees in the first pay cycle."
+  }
+
+  dimension: price {
+    group_label: "Revenue Dimensions"
+    type: number
+    sql: ${TABLE}.price ;;
+    description: "Expected price per employee."
+  }
+
+  dimension: days_obm_assigned_to_in_progress {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_obm_assigned_to_in_progress ;;
+    description: "Number of days between Created Date and Active Date."
+  }
+
+  dimension: activated_contracts {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.activated_contracts ;;
+    description: "Number of attributed contracts within the success plan scope (by product):
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the first day of the month of Actual Go-Live Date (default to Current Expected Go-Live Date / OF Expected Go-Live Date) or Closed Date - whichever is greater - plus 4 months.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Created Date and the first day of the month of Closed Date plus 4 months."
+  }
+
+  dimension: activated_contracts_project_duration {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.activated_contracts_project_duration ;;
+    description: "Number of attributed contracts within the duration of the success plan (by product):
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on the same month or before the month of Actual Go-Live Date or Closed Date - whichever is greater.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is between the first day of the month of Actual Go-Live Date or Closed Date - whichever is lesser - and the last day of the month of Actual Go-Live Date or Closed Date - whichever is greater."
+  }
+
+  dimension: activated_contracts_first_cycle {
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.activated_contracts_first_cycle ;;
+    description: "Number of attributed contracts within the first cycle of the success plan (by product):
+    * GP, PEO, USP: First Contract Cycle Date (default to First Revenue Date / Activated Date / Created Date) is on or before the month of Actual Go-Live Date.
+    * Other: Start Date (default to First Contract Cycle Date / First Revenue Date) is within the month of Actual Go-Live Date."
   }
 
   dimension: days_onboarding_go_live {
@@ -681,18 +603,28 @@ view: cs_onboarding {
     description: "Number of days between Target Go-Live Date and Actual Go-Live Date, for delayed success plans only."
   }
 
-  dimension: complexity_index {
-    group_label: "SP Dimensions"
+  dimension: realized_mrr {
+    group_label: "Revenue Dimensions"
+    label: "Realized MRR"
     type: number
-    sql: ${TABLE}.complexity_index ;;
-    description: "Complexity index of the success plan."
+    sql: ${TABLE}.realized_mrr ;;
+    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts by the sales price."
   }
 
-  dimension: count_parallel_runs {
-    group_label: "SP Dimensions"
+  dimension: realized_mrr_project_duration {
+    group_label: "Revenue Dimensions"
+    label: "Realized MRR Project Duration"
     type: number
-    sql: ${TABLE}.count_parallel_runs ;;
-    description: "Count of parallel runs associated with the success plan."
+    sql: ${TABLE}.realized_mrr_project_duration ;;
+    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts (project duration) by the sales price."
+  }
+
+  dimension: realized_mrr_first_cycle {
+    group_label: "Revenue Dimensions"
+    label: "Realized MRR First Cycle"
+    type: number
+    sql: ${TABLE}.realized_mrr_first_cycle ;;
+    description: "Calculated field by product for the realized MRR. It is determined by multiplying the activated contracts (first cycle) by the sales price."
   }
 
   dimension: is_created {
@@ -744,18 +676,19 @@ view: cs_onboarding {
     description: "Flag defining whether or not the success plan has rapid implementation (10 days implementation)."
   }
 
-  dimension: is_included_in_delay_analysis {
-    group_label: "SP Flags"
-    type: yesno
-    sql: ${TABLE}.is_included_in_delay_analysis ;;
-    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Target Go-Live Date). Returns TRUE if the Delay Cutoff Date (Target GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
-  }
-
   dimension: is_onboarding_completed {
     group_label: "SP Flags"
     type: yesno
     sql: ${TABLE}.is_onboarding_completed ;;
     description: "Returns TRUE if Actual Go-Live Date exists."
+  }
+
+
+  dimension: is_included_in_delay_analysis {
+    group_label: "SP Flags"
+    type: yesno
+    sql: ${TABLE}.is_included_in_delay_analysis ;;
+    description: "Flag determining whether the success plan should be included in any analysis regarding onboarding delays (based on Target Go-Live Date). Returns TRUE if the Delay Cutoff Date (Target GLD) has already been reached, and if the Success Plan Type is in ('Core', 'COR', 'EOR', 'IC', 'PEO', 'Embedded Payroll', 'Managed USP')."
   }
 
   dimension: is_completed_on_time {
@@ -843,19 +776,6 @@ view: cs_onboarding {
     description: "Creation date of the success plan."
   }
 
-  dimension_group: first_status_movement {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_status_movement_date ;;
-    description: "Date when the success plan first moved status in 'Not Started Yet' / 'Not Started Yet OLD' to 'Planned' / 'Planned OLD' / 'In Progress'."
-  }
-
   dimension_group: active {
     type: time
     timeframes: [
@@ -908,19 +828,6 @@ view: cs_onboarding {
     description: "Target first payment date as confirmed by the OBM with the client at the commencement of onboarding."
   }
 
-  dimension_group: expected_first_payroll_start {
-    type: time
-    timeframes: [
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.expected_first_payroll_start_date ;;
-    description: "Expected start date coming from the opportunity product which is linked to the onboarding project."
-  }
-
   dimension_group: of_expected_go_live {
     type: time
     timeframes: [
@@ -969,6 +876,19 @@ view: cs_onboarding {
     ]
     sql: ${TABLE}.latest_commitment_month ;;
     description: "Latest planned go-live month for the success plan, as established on the last available 1st day of the month (if status is 'in progress', 'not started yet' or 'planned')."
+  }
+
+  dimension_group: first_status_movement {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_status_movement_date ;;
+    description: "Date when the success plan first moved status in 'Not Started Yet' / 'Not Started Yet OLD' to 'Planned' / 'Planned OLD' / 'In Progress'."
   }
 
   dimension_group: delay_cutoff_sales {
@@ -1031,7 +951,7 @@ view: cs_onboarding {
     * HRIS, Deel Engage, Deel ATS, WFP, Compensation: Closed Date."
   }
 
-  dimension_group: gainsight_latest_activity {
+  dimension_group: latest_onboarding_timeline_update {
     type: time
     timeframes: [
       date,
@@ -1040,8 +960,8 @@ view: cs_onboarding {
       quarter,
       year
     ]
-    sql: ${TABLE}.gainsight_latest_activity_date ;;
-    description: "Last gainsight activity registered for a success plan."
+    sql: ${TABLE}.latest_onboarding_timeline_update_date ;;
+    description: "Last date when Gainsight activity was registered for the success plan."
   }
 
   dimension_group: created_at {
@@ -1055,7 +975,21 @@ view: cs_onboarding {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "Timestamp of creation for the success plan."
+    description: "Timeframe of creation for the success plan."
+  }
+
+  dimension_group: updated_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Timeframe when the success plan records were last updated."
   }
 
   dimension_group: onboarding_assignment {
