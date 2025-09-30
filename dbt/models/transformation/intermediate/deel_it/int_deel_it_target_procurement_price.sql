@@ -32,20 +32,34 @@ first_assignments as (
 
 ),
 
-rental_items as (
+rental_items_raw as (
 
     select
         rental_contracts.id as rental_contract_id,
         rental_contracts.contract_id,
         rental_contracts.variant_id,
         rental_contracts.country_multiplier,
-        first_assignments.item_id
+        first_assignments.item_id,
+        row_number() over (partition by rental_contracts.contract_id order by rental_contracts.created_at desc) as rn
     from {{ ref('stg_deel_it_public__rental_contracts') }} as rental_contracts
         inner join first_assignments
             on rental_contracts.id = first_assignments.rental_contract_id
     where
         first_assignments.item_id is not null
         and rental_contracts.is_main = true
+
+),
+
+rental_items as (
+
+    select
+        rental_contract_id,
+        contract_id,
+        variant_id,
+        country_multiplier,
+        item_id
+    from rental_items_raw
+    where rn = 1
 
 ),
 

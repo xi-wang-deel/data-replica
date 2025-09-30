@@ -35,6 +35,7 @@ rentals as (
     where
         status not in ('cancelled', 'ended')
         and is_main
+    group by contract_id, variant_id
 
 ),
 
