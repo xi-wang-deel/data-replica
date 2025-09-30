@@ -10,9 +10,9 @@ view: fact_deel_it_shipments {
     
 #{
 
-## Owner:'PETE_OWLETT' ;;
-## Created date:10/23/24;;
-## Updated date:10/23/24;;
+## Owner:'Alcan / Alessandro' ;;
+## Created date:23/10/24;;
+## Updated date:30/09/25;;
 ## Description:'Tracker for shipments. A shipment is a collection of one or more boxes each containing one or more items to be either delivered to or collected from a customer. Here we track origin, destination, dates and tracking info. Mostly used by the fulfillment team. Note we do not separately model consignments (which a set of item to be delivered is split across multiple shipments).';;
 
 #}
@@ -299,6 +299,20 @@ view: fact_deel_it_shipments {
     group_label: "Destination"
     sql: ${TABLE}.to_country_is_core ;;
     description: "Whether the shipment is going to a core country"
+  }
+
+  dimension: assignments_count {
+    type: number
+    group_label: "Counts"
+    sql: ${TABLE}.assignments_count ;;
+    description: "The number of assignments associated with this shipment."
+  }
+
+  dimension: items_count {
+    type: number
+    group_label: "Counts"
+    sql: ${TABLE}.items_count ;;
+    description: "The number of items associated with this shipment. This only populates once the assignment has been sent to end user/warehouse."
   }
 
   dimension_group: backorder_on {
