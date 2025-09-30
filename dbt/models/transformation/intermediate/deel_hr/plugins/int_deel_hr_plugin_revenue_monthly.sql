@@ -42,6 +42,7 @@ invoiced_engage_user_count as (
         quantity
     from {{ ref('int_invoice_line_item') }}
     where type = 'ENGAGE_HR_SUITE_SUBSCRIPTION_FEE'
+    qualify row_number() over (partition by invoice_id order by updated_at desc) = 1
 ),
 
 joined as (
@@ -58,8 +59,12 @@ joined as (
         ieuc.quantity as engage_bundle_invoiced_user_count,
         r.total_revenue_deel_plugins_mrr_in_usd,
         r.total_revenue_deel_engage_mrr_in_usd,
-        iff(psu.package_type = 'ENGAGE_BUNDLE' and total_seats > 0, true, false) as has_engage_and_plugins,
-        iff(psu.package_type = 'ENGAGE_BUNDLE' and greatest(max_legacy_seats, max_platform_seats) > engage_bundle_invoiced_user_count, true, false)
+        iff(psu.package_type = 'ENGAGE_BUNDLE' and psu.total_seats > 0, true, false) as has_engage_and_plugins,
+        iff(
+            psu.package_type = 'ENGAGE_BUNDLE' and greatest(psu.max_legacy_seats, psu.max_platform_seats) > engage_bundle_invoiced_user_count,
+            true,
+            false
+        )
             as has_more_active_plugin_than_engage_users
 
     from plugin_seat_usages as psu
