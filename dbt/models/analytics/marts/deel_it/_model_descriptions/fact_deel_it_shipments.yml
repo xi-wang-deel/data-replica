@@ -208,6 +208,14 @@ models:
         description: |
           {{ doc("int_deel_it_shipments__assigned_user_name") }}
 
+      - name: assignments_count
+        description: |
+          {{ doc("fact_deel_it_shipments__assignments_count") }}  
+
+      - name: items_count
+        description: |
+          {{ doc("fact_deel_it_shipments__items_count") }} 
+
       - name: with_courier_on
         description: |
           {{ doc("fact_deel_it_shipments__with_courier_on") }}

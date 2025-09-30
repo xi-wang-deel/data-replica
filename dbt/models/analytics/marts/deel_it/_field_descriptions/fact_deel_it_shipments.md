@@ -1,3 +1,5 @@
+# fact_deel_it_shipments 
+
 {% docs fact_deel_it_shipments__from_address_id %}
 Foreign key for the address where this shipment is being picked up. Includes warehouse addresses.
 {% enddocs %}
@@ -189,6 +191,14 @@ Region name of the warehouse. Null if no warehouse involved (transfer user to us
 {% docs fact_deel_it_shipments__warehouse_name %}
 Name of the warehouse. Null if no warehouse involved (transfer user to user).
 {% enddocs %}
+
+{% docs fact_deel_it_shipments__assignments_count %}
+The number of assignments associated with this shipment. 
+{% enddocs %} 
+
+{% docs fact_deel_it_shipments__items_count %}
+The number of items associated with this shipment. This only populates once the assignment has been sent to end user/warehouse. 
+{% enddocs %} 
 
 {% docs fact_deel_it_shipments__with_courier_on %}
 When the courier picked up the shipment.

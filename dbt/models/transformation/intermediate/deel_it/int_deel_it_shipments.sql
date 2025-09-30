@@ -129,6 +129,47 @@ shipment_tracking_updates as (
 
 ),
 
+assignments as (
+
+    select
+        id,
+        item_id,
+        delivery_shipment_id,
+        collection_shipment_id
+    from {{ ref('stg_deel_it_public__assignments') }}
+
+),
+
+assignments_exploded as (
+
+    -- create one row per (shipment_id, item_id) whether the assignment is a delivery or a collection
+    select
+        delivery_shipment_id as shipment_id,
+        item_id
+    from {{ ref('stg_deel_it_public__assignments') }}
+    where delivery_shipment_id is not null
+
+    union all
+
+    select
+        collection_shipment_id as shipment_id,
+        item_id
+    from {{ ref('stg_deel_it_public__assignments') }}
+    where collection_shipment_id is not null
+
+),
+
+assignments_counts as (
+
+    select
+        shipment_id,
+        count(*) as assignment_count,
+        count(item_id) as item_count
+    from assignments_exploded
+    group by shipment_id
+
+),
+
 admin_assigned as (
     select
         admin_id,
@@ -210,7 +251,9 @@ shipments as (
         shipment_tracking_updates.message as last_shipment_tracking_update_message,
         shipment_tracking_updates.location as last_shipment_tracking_update_location,
         shipment_tracking_updates.is_late as last_shipment_tracking_update_is_late,
-        admin_assigned.full_name as assigned_user_name
+        admin_assigned.full_name as assigned_user_name,
+        coalesce(assignments_counts.assignment_count, 0) as assignments_count,
+        coalesce(assignments_counts.item_count, 0) as items_count -- this only populates once the assignment has been sent to end user/warehouse
     from raw_shipments
         left join warehouses
             on raw_shipments.warehouse_id = warehouses.warehouse_id
@@ -236,6 +279,8 @@ shipments as (
             )
         left join admin_assigned
             on raw_shipments.assigned_user_id = admin_assigned.admin_id
+        left join assignments_counts
+            on raw_shipments.id = assignments_counts.shipment_id
     where
         raw_shipments.status != 'cancelled'
 

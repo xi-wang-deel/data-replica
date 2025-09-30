@@ -193,3 +193,9 @@ models:
       - name: last_shipment_tracking_update_is_late
         description: |
           {{ doc("int_deel_it_shipments__last_shipment_tracking_update_is_late") }}
+      - name: assignments_count
+        description: |
+          {{ doc("int_deel_it_shipments__assignments_count") }}
+      - name: items_count
+        description: |    
+          {{ doc("int_deel_it_shipments__items_count") }}

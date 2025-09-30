@@ -243,3 +243,11 @@ tbd
 {% docs int_deel_it_shipments__last_shipment_tracking_update_is_late %}
 tbd
 {% enddocs %}
+
+{% docs int_deel_it_shipments__assignments_count %}
+The number of assignments associated with this shipment. 
+{% enddocs %} 
+
+{% docs int_deel_it_shipments__items_count %}
+The number of items associated with this shipment. This only populates once the assignment has been sent to end user/warehouse. 
+{% enddocs %} 

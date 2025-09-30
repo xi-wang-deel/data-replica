@@ -49,6 +49,8 @@ with final as (
         assigned_user_name,
 
         -- numerics
+        assignments_count,
+        items_count,
 
         -- booleans
         from_country_is_core,
