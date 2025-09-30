@@ -539,3 +539,63 @@
   named_range: country_tiers
   schedule: DAYS_01
   owner: people
+
+- table_name: ashby_applications
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=0#gid=0
+  named_range: applications
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_interview_scorecards
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=1932372394#gid=1932372394
+  named_range: interview_scorecards
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_interviews
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=1134617588#gid=1134617588
+  named_range: interviews
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_jobs
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=604581536#gid=604581536
+  named_range: jobs
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_offers
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=768934426#gid=768934426
+  named_range: offers
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_openings
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=243430475#gid=243430475
+  named_range: openings
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_stage_progression
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=595480920#gid=595480920
+  named_range: stage_progression
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_pipeline
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=1001171830#gid=1001171830
+  named_range: pipeline
+  schedule: DAYS_01
+  owner: people
+
+- table_name: ashby_requisitions
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=163329831#gid=163329831
+  named_range: requisitions
+  schedule: DAYS_01
+  owner: people
+
+- table_name: volume
+  sheet_url: https://docs.google.com/spreadsheets/d/1K296fdlkGyPOsuCK6khHDLEdgHSQpsDWycdF5uCvDTw/edit?gid=1648492206#gid=1648492206
+  named_range: volume
+  schedule: DAYS_01
+  owner: people
