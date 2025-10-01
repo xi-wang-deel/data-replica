@@ -1,7 +1,7 @@
 view: wallet_transactions {
   sql_table_name:
-    -- if dev -- dev_analytics.payments.wallet_transactions
-    -- if prod -- analytics.payments.wallet_transactions
+    -- if dev -- dev_analytics.payments.fact_wallets_transactions
+    -- if prod -- analytics.payments.fact_wallets_transactions
     ;;
 
   ##################

@@ -11,6 +11,13 @@ models:
         description: |
           {{ doc("stg_deel_wallets__transactions__operation_id") }}
 
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: wallet_id
         description: |
           {{ doc("stg_deel_wallets__transactions__wallet_id") }}
@@ -19,7 +26,12 @@ models:
         description: |
           {{ doc("stg_deel_wallets__transactions__transaction_id") }}
         data_tests:
-          - not_null
+          - unique
+
+      - name: wallet_transaction_id
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__wallet_transaction_id") }}
+        data_tests:
           - unique
 
       - name: transaction_group_id
