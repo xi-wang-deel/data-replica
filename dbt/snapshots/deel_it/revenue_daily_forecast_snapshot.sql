@@ -8,7 +8,7 @@
     strategy = 'check',
     check_cols = ['unique_key']
 ) }}
-
+--Snapshot of daily revenue changes in the forecast model for deel it
     select *
     from {{ ref('int_deel_it_revenue_forecast') }}
 

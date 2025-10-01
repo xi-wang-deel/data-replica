@@ -8,12 +8,15 @@ snapshots:
       This snapshot is for tracking historical snapshots for a revenue forecast model for Deel IT.
 
     columns:
-      - name: unique_key
+      - name: dbt_scd_id
         description: '{{ doc("common_fields__unique_key") }}'
         data_tests:
           - unique
           - not_null
 
+      - name: unique_key
+        description: '{{ doc("common_fields__unique_key") }}'
+ 
       - name: revenue_month
         description: |
           {{ doc("revenue_forecast_snapshot__revenue_month") }}
