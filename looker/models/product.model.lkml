@@ -43,7 +43,6 @@ include: "/looker/views/core/*/*dim_shareholders.view.lkml"
 include: "/looker/views/core/*/*dim_team_profiles.view.lkml"
 include: "/looker/views/core/*/*dim_user.view.lkml"
 include: "/looker/views/onboarding/*/*metrics_onboarding__product_org_daily.view.lkml"
-include: "/looker/views/core/*/*churn_and_retention.view.lkml"
 include: "/looker/views/core/*/*fact_profile_events.view.lkml"
 
 include: "/looker/views/core/emails/*/*fact_emails.view.lkml"
@@ -430,15 +429,7 @@ explore: fact_connectivity_org_monthly_activity {
     relationship: many_to_one
     sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${organization.id};;
   }
-  join: churn_and_retention {
-    from: churn_and_retention
-    view_label: "Monthly Churn Metrics (Join with 2 month lag)"
-    type: full_outer
-    relationship: one_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${fact_connectivity_org_monthly_activity.organization_id}
-          AND ${churn_and_retention.analysed_month_raw} =  dateadd(month,2, ${fact_connectivity_org_monthly_activity.activity_month_raw}) --connectivity activity has to be before analysed month
-          ;;
-  }
+
   join: custom_domain_settings {
     from: dim_organization_custom_domains
     relationship: one_to_one
@@ -455,11 +446,10 @@ explore: fact_connectivity_org_monthly_activity {
     sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${dim_whitelabel_resellers.organization_id} ;;
     }
 
-
   join: dim_organization {
-    view_label: "Churn and Retention Organization Info"
+    view_label: "Organization Info"
     relationship: many_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${dim_organization.organization_id} ;;
   }
 
 }

@@ -5,6 +5,7 @@
     schema = 'customer_success',
     unique_key = 'gainsight_churn_reasons_id',
     tags = ['daily'],
+    enabled = false
 ) }}
 
 with gainsight_company_history_with_churn_reason as (

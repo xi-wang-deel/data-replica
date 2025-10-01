@@ -4,7 +4,8 @@
   config(
     materialized = 'table',
     schema = 'customer_success',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 

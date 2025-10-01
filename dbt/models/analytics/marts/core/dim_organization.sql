@@ -292,7 +292,10 @@ churn_reason as (
         organization_id,
         min_by(churned_reason, last_churn_month) as churned_reason,
         min_by(churned_sub_reason, last_churn_month) as churned_sub_reason
-    from {{ ref('int_churn_reasons') }}
+    from {{ ref('int_gs_company_history') }}
+    where
+        last_churn_month is not null
+        and (churned_reason is not null or churned_sub_reason is not null)
     group by 1
 ),
 

@@ -19,7 +19,6 @@ include: "/looker/views/connectivity/ops_workbench/*/*fact_ops_workbench_task_ji
 include: "/looker/views/core/*/*dim_contracts.view.lkml"
 include: "/looker/views/core/*/*dim_organization.view.lkml"
 include: "/looker/views/core/*/*dim_legal_entity.view.lkml"
-include: "/looker/views/core/*/*churn_and_retention.view.lkml"
 include: "/looker/views/core/utilities/*/*dim_country.view.lkml"
 
 include: "/looker/views/deel_growth/salesforce/*/*salesforce_users.view.lkml"
@@ -52,42 +51,6 @@ include: "/looker/views/reporting/success/*/*rpt_cs_ic_risk_smb_pooled.view.lkml
 ################
 #---EXPLORES---#
 ################
-
-explore: churn_and_retention {
-  hidden: yes
-  description: "🚨 [DEPRECATED] This explore will be removed end of March 2025."
-  view_label: "Churn Metrics Monthly"
-  join: dim_organization {
-    view_label: "Organization"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
-  }
-  join: account_owner {
-    from: salesforce_users
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.owner_id} = ${account_owner.user_id} ;;
-  }
-  join: customer_success_manager {
-    from: salesforce_users
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.csm_id} = ${customer_success_manager.user_id} ;;
-  }
-  join: org_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_organization.legal_entity_country_code} = ${org_country.alpha_2} ;;
-  }
-  join: dim_country {
-    view_label:  "Contract Country"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${churn_and_retention.contract_country} = ${dim_country.alpha_2} ;;
-  }
-}
 
 explore: cs_csat {
   label: "CSAT"
