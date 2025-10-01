@@ -510,6 +510,8 @@ sources:
       - name: plugin_seat_usages
       - name: icp_countries
       - name: equity_daily_mrr_metrics
+      - name: rate_codes
+      - name: contract_rate_codes
 
   - name: deel_public_stream_demo
     database: demo_raw
