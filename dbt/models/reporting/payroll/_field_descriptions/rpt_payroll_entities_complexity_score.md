@@ -43,3 +43,14 @@ The frequency factor multiplier based on the cycle_type:
 the size factor for the entity, based on the average number of number of employee in the last three completed months, multiply by the frequency_factor
 {% enddocs %}
 
+{% docs rpt_payroll_entities_complexity_score__count_payslips_per_prm %}
+The count of payslips per PRM of that legal entity in the month
+{% enddocs %}
+
+{% docs rpt_payroll_entities_complexity_score__count_published_payslips %}
+The count of payslips in the month
+{% enddocs %}
+
+{% docs rpt_payroll_entities_complexity_score__payroll_month %}
+Month of the payroll cycle
+{% enddocs %}

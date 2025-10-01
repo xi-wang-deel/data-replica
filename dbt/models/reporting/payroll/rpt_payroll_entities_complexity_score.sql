@@ -4,14 +4,35 @@
     config(
         materialized = 'table',
         database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+        unique_key = 'unique_key',
         schema = 'payroll',
         tags = ['bi_daily']
     )
 }}
 
-with get_avg_gp_employees_for_last_3_months as (
+with agg_cycle as (
+    select
+        pc.payroll_event_id,
+        pc.cycle_start_date,
+        pc.payroll_legal_entity_id,
+        count(distinct case when ps.payslip_status = 'published' then ps.payslip_id end) as count_published_payslips,
+        count(distinct ea.admin_profile_id) as count_prm_assigned,
+        count(distinct case when ps.payslip_status = 'published' then ps.payslip_id end) / nullif(count(distinct ea.admin_profile_id), 0) as count_payslips_per_prm
+    from {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('fact_payslips') }} as ps
+            on pc.payroll_event_id = ps.payroll_event_external_id
+        left join {{ ref('int_entity_assignments_activity') }} as ea
+            on
+                pc.payroll_legal_entity_id = ea.legal_entity_id
+                and pc.cycle_end_date = ea.calendar_activity_date
+                and ea.assigned_role in ('PRM', 'GP PRM', 'EOR PRM')
+    group by all
+),
+
+get_avg_gp_employees_for_last_3_months as (
     select
         {{ dbt_utils.generate_surrogate_key(['b.legal_entity_id', 'c.cycle_type']) }} as unique_key,
+        date_trunc('month', a.cycle_start_date) as payroll_month,
         b.legal_entity_id as legal_entity_id,
         b.legal_entity_name as entity_name,
         a.payroll_legal_entity_country_code as country_code,
@@ -22,15 +43,19 @@ with get_avg_gp_employees_for_last_3_months as (
             when c.cycle_type = 'WEEKLY' then 1.5
             when c.cycle_type in ('BIMONTHLY', 'BIWEEKLY') then 1.25
         end as frequency_factor,
-        avg(a.g2n_total_employees) as average_of_total_employees
+        avg(a.g2n_total_employees) as average_of_total_employees,
+        f.count_published_payslips,
+        sum(count_payslips_per_prm) as count_payslips_per_prm
     from {{ ref('fact_payroll_cycles') }} as a
         inner join {{ ref('dim_legal_entity') }} as b on a.payroll_legal_entity_id = b.legal_entity_id
         left join {{ ref('dim_payroll_entities') }} as c on a.payroll_legal_entity_id = c.payroll_legal_entity_id
         left join {{ ref('dim_entity_assignments') }} as d on a.payroll_legal_entity_id = d.legal_entity_id
         left join {{ ref('dim_payroll_settings') }} as e on a.payroll_legal_entity_id = e.payroll_legal_entity_id
+        left join agg_cycle as f on a.payroll_event_id = f.payroll_event_id
     where
         a.experience_type in ('GP', 'EOR')
         and b.registration_status = 'READY'
+        and a.cycle_action_state = 'COMPLETE'
         and b.archived_at is null
         and (
             a.cycle_end_date >= dateadd('month', -3, date_trunc('month', current_date()))
@@ -44,18 +69,22 @@ with get_avg_gp_employees_for_last_3_months as (
 get_frequency_size_factor as (
     select
         *,
-        coalesce(frequency_factor * average_of_total_employees, 0) as frequency_size
+        coalesce(frequency_factor * average_of_total_employees, 0) as frequency_size,
     from get_avg_gp_employees_for_last_3_months
+    qualify row_number() over (partition by legal_entity_id order by payroll_month desc) = 1
 ),
 
 final as (
     select
         unique_key,
+        payroll_month,
         legal_entity_id,
         entity_name,
         country_code,
         cycle_type,
         experience_type,
+        count_published_payslips,
+        count_payslips_per_prm,
         frequency_factor,
         average_of_total_employees,
         frequency_size,

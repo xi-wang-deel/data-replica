@@ -54,27 +54,33 @@ get_percent_ranking as (
         tenure_in_month,
         percent_rank() over (order by tenure_in_month) as tenure_month_ranking
     from get_tenure_in_month
+),
+final AS (
+    select
+        a.country_code,
+        a.tenure_in_month,
+        a.tenure_month_ranking,
+        case
+            when a.tenure_month_ranking <= 0.2 then 5
+            when a.tenure_month_ranking <= 0.4 then 4
+            when a.tenure_month_ranking <= 0.6 then 3
+            when a.tenure_month_ranking <= 0.8 then 2
+            else 1
+        end as country_tenure,
+        a.number_of_entities,
+        a.n_entities_ranking,
+        case
+            when a.number_of_entities <= 5 then 3
+            when a.n_entities_ranking <= 0.2 then 5
+            when a.n_entities_ranking <= 0.4 then 4
+            when a.n_entities_ranking <= 0.6 then 3
+            when a.n_entities_ranking <= 0.8 then 2
+            else 1
+        end as country_scale_complexity,
+       COALESCE(b.external_benchmarks, 3) as external_benchmarks,
+       COALESCE(b.combined_lead_score, 3) as combined_lead_score,
+    from get_percent_ranking as a
+    left join {{ ref('payroll_company_complexity_score') }} as b on a.country_code = b.country_code
 )
-
-select
-    country_code,
-    tenure_in_month,
-    tenure_month_ranking,
-    case
-        when tenure_month_ranking <= 0.2 then 5
-        when tenure_month_ranking <= 0.4 then 4
-        when tenure_month_ranking <= 0.6 then 3
-        when tenure_month_ranking <= 0.8 then 2
-        else 1
-    end as country_tenure,
-    number_of_entities,
-    n_entities_ranking,
-    case
-        when number_of_entities <= 5 then 3
-        when n_entities_ranking <= 0.2 then 5
-        when n_entities_ranking <= 0.4 then 4
-        when n_entities_ranking <= 0.6 then 3
-        when n_entities_ranking <= 0.8 then 2
-        else 1
-    end as country_scale_complexity
-from get_percent_ranking
+select *
+from final

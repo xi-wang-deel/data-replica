@@ -16,6 +16,12 @@ models:
           - unique
           - not_null
 
+      - name: payroll_month
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__payroll_month") }}
+        tests:
+          - not_null
+
       - name: legal_entity_id
         description: |
           {{ doc("rpt_payroll_entities_complexity_score__legal_entity_id") }}
@@ -42,6 +48,14 @@ models:
       - name: experience_type
         description: |
           {{ doc("rpt_payroll_entities_complexity_score__experience_type") }}
+      
+      - name: count_published_payslips
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__count_published_payslips") }}
+
+      - name: count_payslips_per_prm
+        description: |
+          {{ doc("rpt_payroll_entities_complexity_score__count_payslips_per_prm") }}
 
       - name: entity_complexity_score
         description: |
