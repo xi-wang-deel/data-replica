@@ -599,6 +599,13 @@ explore: fact_integration_status_events {
 
 }
 
+explore: dim_published_integrations {
+  label: "Published Integrations"
+  group_label: "Connectivity - Integrations published"
+  description: "This model contains one row for each published integration on the AppStore."
+
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {
