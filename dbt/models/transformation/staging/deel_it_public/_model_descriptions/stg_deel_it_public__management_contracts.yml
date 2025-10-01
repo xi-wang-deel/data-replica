@@ -44,6 +44,18 @@ models:
       - name: updated_by
         description: '{{ doc("stg_deel_it_public__management_contracts__updated_by") }}'
 
+      - name: active_at
+        description: '{{ doc("stg_deel_it_public__management_contracts__active_at") }}'
+
+      - name: cancelled_at
+        description: '{{ doc("stg_deel_it_public__management_contracts__cancelled_at") }}'
+
+      - name: ended_at
+        description: '{{ doc("stg_deel_it_public__management_contracts__ended_at") }}'
+
+      - name: management_contract_type
+        description: '{{ doc("stg_deel_it_public__management_contracts__management_contract_type") }}'
+
       - name: billing_to_address_id
         description: '{{ doc("stg_deel_it_public__management_contracts__billing_to_address_id") }}'
 

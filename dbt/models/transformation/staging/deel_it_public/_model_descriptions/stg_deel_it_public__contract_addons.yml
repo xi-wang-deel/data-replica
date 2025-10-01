@@ -23,6 +23,12 @@ models:
       - name: addon_type
         description: '{{ doc("stg_deel_it_public__contract_addons__addon_type") }}'
 
+      - name: addon_name
+        description: '{{ doc("stg_deel_it_public__contract_addons__addon_name") }}'
+
+      - name: addon_items
+        description: '{{ doc("stg_deel_it_public__contract_addons__addon_items") }}'
+
       - name: is_premium
         description: '{{ doc("stg_deel_it_public__contract_addons__is_premium") }}'
 
@@ -46,6 +52,15 @@ models:
 
       - name: payment_schema
         description: '{{ doc("stg_deel_it_public__contract_addons__payment_schema") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("stg_deel_it_public__contract_addons__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("stg_deel_it_public__contract_addons__unit_price_currency") }}'
+
+      - name: end_at
+        description: '{{ doc("stg_deel_it_public__contract_addons__end_at") }}'
 
       - name: discount
         description: '{{ doc("stg_deel_it_public__contract_addons__discount") }}' 

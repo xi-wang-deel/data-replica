@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: int_deel_it_contract_addons_base
+    config:
+      group: deel_it
+    description: |
+      Base contract addons model that consolidates common addon logic across all contract types.
+      This model eliminates code duplication by providing shared addon data for rental, management, and purchase contracts.
+      Used as a foundation for contract-specific addon models.
+    columns:
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__contract_addon_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: addon_id
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_id") }}
+        data_tests:
+          - not_null
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__rental_contract_id") }}
+
+      - name: management_contract_id
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__management_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__purchase_contract_id") }}
+
+      - name: addon_type
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_type") }}
+        data_tests:
+          - not_null
+
+      - name: addon_items
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_items") }}
+
+      - name: addon_name
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_name") }}
+        data_tests:
+          - not_null
+
+      - name: is_premium
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__is_premium") }}
+        data_tests:
+          - not_null
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__payment_schema") }}
+
+      - name: duration
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__duration") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__price_currency") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__unit_price_amount") }}
+
+      - name: unit_price_currency
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__unit_price_currency") }}
+
+      - name: addon_active_at
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_active_at") }}
+
+      - name: addon_end_at
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_end_at") }}
+
+      - name: addon_master_name
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_master_name") }}
+
+      - name: addon_master_is_premium
+        description: |
+          {{ doc("int_deel_it_contract_addons_base__addon_master_is_premium") }}

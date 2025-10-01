@@ -22,6 +22,10 @@ with final as (
         created_by,
         cast(updated_at as timestamp) as updated_at,
         updated_by,
+        active_on as active_at,
+        cancelled_on as cancelled_at,
+        ended_on as ended_at,
+        type as management_contract_type,
         billing_to_address_id,
         billing_entity_id,
         hofy_subsidiary_id

@@ -11,22 +11,35 @@
 with final as (
 
     select
+        -- IDs
         id,
         active_on,
         addon_id,
-        addon_type,
-        is_premium,
         rental_contract_id,
         purchase_contract_id,
         management_contract_id,
-        price_amount,
-        duration,
+        
+        -- Strings
+        addon_type,
+        addon_name,
+        addon_items,
         price_currency,
+        unit_price_currency,
         payment_schema,
-        discount / 100 as discount
+        
+        -- Numerics
+        price_amount,
+        unit_price_amount,
+        duration,
+        discount / 100 as discount,
+        
+        -- Booleans
+        is_premium,
+        
+        -- timestapms
+        end_on as end_at
 
     from {{ source('deelit_public_stream', 'contract_addons') }}
-
     -- Estuary ingestion column to remove soft deletes
     where "_meta/op" != 'd'
 

@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: int_deel_it_contracts_base
+    config:
+      group: deel_it
+    description: |
+      Base contract model that consolidates common contract logic across all contract types.
+      This model eliminates code duplication by providing shared contract, organization, item, and variant data.
+      Used as a foundation for rental, management, and purchase contract models.
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contracts_base__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_contracts_base__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deel_it_contracts_base__contract_type") }}
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['rental', 'management', 'purchase']
+              config:
+                severity: warn
+
+      - name: main_item_id
+        description: |
+          {{ doc("int_deel_it_contracts_base__main_item_id") }}
+
+      - name: rental_term
+        description: |
+          {{ doc("int_deel_it_contracts_base__rental_term") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_contracts_base__created_at") }}
+        data_tests:
+          - not_null
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_contracts_base__created_date") }}
+        data_tests:
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_contracts_base__organization_name") }}
+        data_tests:
+          - not_null
+
+      - name: organization_status
+        description: |
+          {{ doc("int_deel_it_contracts_base__organization_status") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_contracts_base__user_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_contracts_base__variant_id") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_contracts_base__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_contracts_base__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_contracts_base__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_contracts_base__parent_product_category") }}
