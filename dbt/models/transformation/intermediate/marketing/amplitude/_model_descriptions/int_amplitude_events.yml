@@ -224,3 +224,15 @@ models:
       - name: page_url_query
         description: |
           {{ doc("stg_amplitude_events__page_url_query") }}
+
+      - name: report_name
+        description: |
+          {{ doc("stg_amplitude_events__report_name") }}       
+
+      - name: report_id
+        description: |
+          {{ doc("stg_amplitude_events__report_name") }}      
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_amplitude_events__report_name") }}      

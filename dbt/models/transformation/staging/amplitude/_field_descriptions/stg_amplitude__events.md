@@ -240,3 +240,15 @@ Name of the Optimizely variation shown within the experiment.
 {% docs stg_amplitude_events__page_url_query %}
 Key-value pair attached to the end of a URL to define specific content or actions based on the data being passed.
 {% enddocs %}
+
+{% docs stg_amplitude_events__report_name %}
+The report name in the Custom Report page of the App
+{% enddocs %}
+
+{% docs stg_amplitude_events__report_id %}
+The report id in the Custom Report page of the App
+{% enddocs %}
+
+{% docs stg_amplitude_events__dashboard_id %}
+The dashboard id in the Custom Report page of the App
+{% enddocs %}

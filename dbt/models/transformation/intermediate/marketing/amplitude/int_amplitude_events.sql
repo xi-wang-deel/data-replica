@@ -49,6 +49,8 @@ final as (
         try_to_number(entity_id) as entity_id,
         optimizely_experiment_id,
         optimizely_variation_id,
+        report_id,
+        dashboard_id,
 
         -- Strings
         page_domain,
@@ -89,6 +91,7 @@ final as (
         payroll_product,
         optimizely_experiment_name,
         optimizely_variation_name,
+        report_name,
 
         -- Booleans
         is_deel_internal,

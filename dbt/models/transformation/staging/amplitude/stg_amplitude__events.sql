@@ -38,6 +38,8 @@ final as (
         event_properties['entity_id']::varchar as entity_id,
         event_properties['optimizely_experiment_id']::varchar as optimizely_experiment_id,
         event_properties['optimizely_variation_id']::varchar as optimizely_variation_id,
+        event_properties['report_id']::varchar as report_id,
+        event_properties['dashboard_id']::varchar as dashboard_id,
 
         -- Strings
         country,
@@ -85,6 +87,7 @@ final as (
         event_properties['type_of_worker']::varchar as type_of_worker,
         user_properties['referrer']::varchar as referrer,
         user_properties['account']::varchar as account_type,
+        event_properties['report_name']::varchar as report_name,
         -- remove [] and replace the commas with semicolons
         nullif(translate(event_properties['page_product']::varchar, ',[]"', ';'), '') as page_product,
         -- mapping referral traffic
