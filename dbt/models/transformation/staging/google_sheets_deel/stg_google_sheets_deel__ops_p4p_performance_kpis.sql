@@ -14,12 +14,13 @@ final as (
     select
         -- IDs
         kpi_id as kpi_id,
-        {{ dbt_utils.generate_surrogate_key(['kpi_id', 'team', 'subteam', 'weight', 'valid_from']) }} as score_id,
+        {{ dbt_utils.generate_surrogate_key(['_row']) }} as score_id,
         -- Strings
         team as team,
         subteam as subteam,
         kpi_assignment_type as kpi_assignment_type,
         kpi_assignment_id as kpi_assignment_id,
+        kpi_assignment_exclude_id as kpi_assignment_exclude_email,
         kpi_source as kpi_source,
         kpi_type as kpi_type,
         kpi_name as kpi_name,

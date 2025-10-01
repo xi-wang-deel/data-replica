@@ -6,8 +6,8 @@
     tags = ['daily']
 ) }}
 
-{# 
-This model contains one row for each employee and month, 
+{#
+This model contains one row for each employee and month,
 with the total score combining all KPIs, and an array with each individual KPI contibution to the total score.
 
 #}
@@ -158,21 +158,22 @@ metrics_config as (
                     -- If KPI is assigned to manager(s), join by manager to get direct reports
                     when k.kpi_assignment_type = 'Manager Email' then array_contains(m.manager_email::variant, split(k.kpi_assignment_id, ','))
                 end
+                -- Exclude provided emails from the KPI assignment group
+                and not array_contains(m.employee_email::variant, split(k.kpi_assignment_exclude_email, ','))
 ),
 
--- Calculate percentile values based on metrics_config (not metrics_pivoted)
+-- Calculate percentile values based on metrics_config
 {% set percentiles = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9] %}
 
 percentile_thresholds as (
     {% for p in percentiles %}
         (select
             reporting_month,
-            kpi_id,
-            team,
+            score_id, -- Percentiles are calculated for that given assignment group (score_id)
             {{ p }} as percentile,
             percentile_cont({{ p }}) within group (order by kpi_value) as value
         from metrics_config
-        group by reporting_month, kpi_id, team)
+        group by reporting_month, score_id)
         {% if not loop.last %}union all{% endif %}
     {% endfor %}
 ),
@@ -191,16 +192,14 @@ metrics_config_with_thresholds as (
             on
                 mc.threshold_type = 'Percentile'
                 and mc.reporting_month = low_pctl.reporting_month
-                and mc.kpi_id = low_pctl.kpi_id
-                and mc.team = low_pctl.team
+                and mc.score_id = low_pctl.score_id
                 and mc.low_threshold = low_pctl.percentile
         -- Left join for high threshold percentiles
         left join percentile_thresholds as high_pctl
             on
                 mc.threshold_type = 'Percentile'
                 and mc.reporting_month = high_pctl.reporting_month
-                and mc.kpi_id = high_pctl.kpi_id
-                and mc.team = high_pctl.team
+                and mc.score_id = high_pctl.score_id
                 and mc.high_threshold = high_pctl.percentile
 ),
 

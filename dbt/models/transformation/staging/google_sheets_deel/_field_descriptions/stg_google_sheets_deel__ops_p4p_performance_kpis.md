@@ -24,6 +24,10 @@ Assignment type of the KPI, indicating if it's based on role(s) or specific empl
 Value corresponding to the assignment type. It's a comma separated set of strings, that can be roles or specific email addresses.
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_assignment_exclude_email%}
+Emails to exclude from the KPI assignment group.
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_category %}
 Indicates the category of the KPI (Productivity, Speed or Quality)
 {% enddocs %}
