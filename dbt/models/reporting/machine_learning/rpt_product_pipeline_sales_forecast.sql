@@ -442,7 +442,7 @@ gld_estimation as (
         line_items_stage_analysis as lisa
 ),
 
-final as (
+buffer_application as (
     select
         e.*,
         bv.buffer_value,
@@ -474,7 +474,25 @@ final as (
     from gld_estimation as e
         left join buffer_values as bv
             on e.segment = bv.segment and e.stage_name = bv.stage_name
+),
+
+expected_mrr as (
+    select
+        line_item_id,
+        expected_mrr
+    from {{ ref('int_salesforce_opportunity_line_items') }}
+    where product_code = 'GP'
+),
+
+final as (
+    select
+        b.*,
+        b.dynamic_adjusted_entity_quantity * m.expected_mrr as expected_mrr
+    from buffer_application as b
+        left join expected_mrr as m
+            on b.line_item_id = m.line_item_id
 )
+
 
 select *
 from

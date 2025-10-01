@@ -31,3 +31,11 @@ Boolean of whether or not onboarding project is for a new entity
 {% docs rpt_product_pipeline_onboardings_forecast__coalesced_go_live_date %}
 Coalesce of gainsight actual go live date, gainsight current expected go live date and order form expected go live date
 {% enddocs %}
+
+{% docs rpt_product_pipeline_onboardings_forecast__success_plan_status %}
+Cs Onboarding success plan status
+{% enddocs %}
+
+{% docs rpt_product_pipeline_onboardings_forecast__expected_mrr %}
+Expected success plan MRR calculated as price times first cycle quantity
+{% enddocs %}

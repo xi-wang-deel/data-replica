@@ -115,3 +115,7 @@ Dynamic estimation of number of days until go live from current stage
 {% docs rpt_product_pipeline_sales_forecast__dynamic_is_stale_opportunity %}
 Flag is stale opportunity with dynamic estimation
 {% enddocs %}
+
+{% docs rpt_product_pipeline_sales_forecast__expected_mrr %}
+Expected line item MRR
+{% enddocs %}

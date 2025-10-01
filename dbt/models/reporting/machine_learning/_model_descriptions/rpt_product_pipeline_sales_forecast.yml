@@ -190,3 +190,7 @@ models:
       - name: dynamic_is_stale_opportunity
         description: |
           {{ doc("rpt_product_pipeline_sales_forecast__dynamic_is_stale_opportunity") }}
+
+      - name: expected_mrr
+        description: |
+          {{ doc("rpt_product_pipeline_sales_forecast__expected_mrr") }}

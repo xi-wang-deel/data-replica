@@ -62,3 +62,9 @@ models:
       - name: is_new_entity
         description: |
           {{ doc("rpt_product_pipeline_onboardings_forecast__is_new_entity") }}
+      - name: success_plan_status
+        description: |
+          {{ doc("rpt_product_pipeline_onboardings_forecast__success_plan_status") }}
+      - name: expected_mrr
+        description: |
+          {{ doc("rpt_product_pipeline_onboardings_forecast__expected_mrr") }}
