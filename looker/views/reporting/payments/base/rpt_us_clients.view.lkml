@@ -140,92 +140,110 @@ view: rpt_us_clients {
   dimension: cdd_status {
     type: string
     sql: ${TABLE}.cdd_status ;;
+    description: "record status"
+  }
+
+  dimension: cdd_type {
+    type: string
+    sql: ${TABLE}.cdd_type ;;
+    description: "record type"
   }
 
   dimension: has_used_bank_transfer {
     type: yesno
-    sql: ${TABLE}.recipient_legal_entity_id IS NOT NULL ;;
+    sql: ${TABLE}.has_used_bank_transfer ;;
+    description: "Flags if the legal entity has used bank transfer payment method to pay for any invoice"
   }
 
   dimension: count_total_contracts_active {
-  type: number
-  sql: ${TABLE}.count_total_contracts_active ;;
-}
+    type: number
+    sql: ${TABLE}.count_total_contracts_active ;;
+    description: "Total number of active contracts"
+  }
 
-dimension: count_eor_contracts_active {
-  type: number
-  sql: ${TABLE}.count_eor_contracts_active ;;
-}
+  dimension: count_eor_contracts_active {
+    type: number
+    sql: ${TABLE}.count_eor_contracts_active ;;
+    description: "Total number of active contracts, only for EOR contracts"
+  }
 
-dimension: count_milestone_contracts_active {
-  type: number
-  sql: ${TABLE}.count_milestone_contracts_active ;;
-}
+  dimension: count_milestone_contracts_active {
+    type: number
+    sql: ${TABLE}.count_milestone_contracts_active ;;
+    description: "Total number of active contracts, only for milestone contracts"
+  }
 
-dimension: count_fixed_contracts_active {
-  type: number
-  sql: ${TABLE}.count_fixed_contracts_active ;;
-}
+  dimension: count_fixed_contracts_active {
+    type: number
+    sql: ${TABLE}.count_fixed_contracts_active ;;
+    description: "Total number of active contracts, only for ongoing_time_based contracts"
+  }
 
-dimension: count_payg_contracts_active {
-  type: number
-  sql: ${TABLE}.count_payg_contracts_active ;;
-}
+  dimension: count_payg_contracts_active {
+    type: number
+    sql: ${TABLE}.count_payg_contracts_active ;;
+    description: "Total number of active contracts, only for pay_as_you_go_time_based and payg_tasks contracts"
+  }
 
-dimension: count_shielded_contracts_active {
-  type: number
-  sql: ${TABLE}.count_shielded_contracts_active ;;
-}
+  dimension: count_shielded_contracts_active {
+    type: number
+    sql: ${TABLE}.count_shielded_contracts_active ;;
+    description: "Total number of active contracts, only for shielded contracts"
+  }
 
-dimension: count_hris_contracts_active {
-  type: number
-  sql: ${TABLE}.count_hris_contracts_active ;;
-}
+  dimension: count_hris_contracts_active {
+    type: number
+    sql: ${TABLE}.count_hris_contracts_active ;;
+    description: "Total number of active contracts, only for HRIS contracts"
+  }
 
-dimension: count_gp_contracts_active {
-  type: number
-  sql: ${TABLE}.count_gp_contracts_active ;;
-}
+  dimension: count_gp_contracts_active {
+    type: number
+    sql: ${TABLE}.count_gp_contracts_active ;;
+    description: "Total number of active contracts, only for Global Payroll contracts"
+  }
 
-dimension: count_peo_contracts_active {
-  type: number
-  sql: ${TABLE}.count_peo_contracts_active ;;
-}
+  dimension: count_peo_contracts_active {
+    type: number
+    sql: ${TABLE}.count_peo_contracts_active ;;
+    description: "Total number of active contracts, only for PEO contracts"
+  }
 
-dimension: count_total_contracts_active_w_work_visa {
-  type: number
-  sql: ${TABLE}.count_total_contracts_active_w_work_visa ;;
-}
+  dimension: count_total_contracts_active_w_work_visa {
+    type: number
+    sql: ${TABLE}.count_total_contracts_active_w_work_visa ;;
+    description: "Total number of active contracts, only for EOR contracts with active work visa"
+  }
 
-dimension: count_total_contracts_active_w_premium {
-  type: number
-  sql: ${TABLE}.count_total_contracts_active_w_premium ;;
-}
+  dimension: count_total_contracts_active_w_premium {
+    type: number
+    sql: ${TABLE}.count_total_contracts_active_w_premium ;;
+    description: "Total number of active contracts, only for premium contracts"
+  }
 
-dimension: count_eor_contracts_active_with_mobility {
-  type: number
-  sql: ${TABLE}.count_eor_contracts_active_with_mobility ;;
-}
+  dimension: count_eor_contracts_active_with_mobility {
+    type: number
+    sql: ${TABLE}.count_eor_contracts_active_with_mobility ;;
+    description: "Total number of active contracts, only for EOR contracts with mobility"
+  }
 
-dimension: count_hourly_eor_contracts_active {
-  type: number
-  sql: ${TABLE}.count_hourly_eor_contracts_active ;;
-}
+  dimension: count_hourly_eor_contracts_active {
+    type: number
+    sql: ${TABLE}.count_hourly_eor_contracts_active ;;
+    description: "Total number of active hourly EOR contracts"
+  }
 
-dimension: count_usp_contracts_active {
-  type: number
-  sql: ${TABLE}.count_usp_contracts_active ;;
-}
+  dimension: count_usp_contracts_active {
+    type: number
+    sql: ${TABLE}.count_usp_contracts_active ;;
+    description: "Total number of active contracts, only for USP embedded contracts"
+  }
 
-dimension: count_hris_not_lw_contracts_active {
-  type: number
-  sql: ${TABLE}.count_hris_not_lw_contracts_active ;;
-}
-
-dimension: cdd_type {
-  type: string
-  sql: ${TABLE}.cdd_type ;;
-}
+  dimension: count_hris_not_lw_contracts_active {
+    type: number
+    sql: ${TABLE}.count_hris_not_lw_contracts_active ;;
+    description: "Total number of active contracts, only for HRIS contracts with not light weight app experience"
+  }
 
   measure: alviere_push_payment_amount {
     type: sum
