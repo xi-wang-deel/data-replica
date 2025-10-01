@@ -80,3 +80,11 @@ NetSuite posting period id
 {% docs stg_netsuite_deel__transactions__original_credited_invoice_id %}
 NS origina credit notes invoice id
 {% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__memo %}
+Transaction memo field from Netsuite
+{% enddocs %}
+
+{% docs stg_netsuite_deel__transactions__approval_status_id %}
+Approval status ID for the transaction
+{% enddocs %}

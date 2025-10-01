@@ -31,7 +31,7 @@ with final as (
         account_category,
         currency,
         subsidiary_currency,
-        memo,
+        transaction_line_memo,
         created_by_email,
         account_subsidiary_name,
         account_subsidiary_full_name,

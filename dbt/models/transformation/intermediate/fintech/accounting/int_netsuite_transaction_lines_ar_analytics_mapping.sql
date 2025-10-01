@@ -163,7 +163,7 @@ final as (
             when (ns.usd_amount < 0 and ns.invoice_id is not null) then 'k. negative_ar_unrec_invoice'
             else 'l. other'
         end as analytics_ns_mapping,
-        ns.memo,
+        ns.transaction_line_memo,
         ns.created_by_email,
         ns.transaction_subsidiary_name,
         r.deel_platform_type as tms_platform_type,

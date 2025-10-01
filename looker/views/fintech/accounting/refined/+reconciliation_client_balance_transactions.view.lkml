@@ -78,7 +78,15 @@ view: +reconciliation_client_balance_transactions {
         client_balance_transaction_id_array,
         ns_journal_entry_id_array,
         ns_journal_entry_id_paired_array,
-        ns_posting_date_array
+        ns_posting_date_array,
+        ns_transaction_id_array,
+        ns_created_by_email_array,
+        ns_memo_array,
+        organization_id_array,
+        tms_receiver_id,
+        tms_sender_id,
+        tms_explanation,
+        tms_financial_transaction_id_array
     ]
   }
 #}

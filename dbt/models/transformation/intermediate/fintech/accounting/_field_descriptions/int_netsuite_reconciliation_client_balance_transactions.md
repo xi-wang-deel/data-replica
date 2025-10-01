@@ -123,3 +123,27 @@ Array listing NS created_by_email
 {% docs int_netsuite_reconciliation_client_balance_transactions__ns_journal_entry_id_paired_array %}
 Array listing of NS journal entries that are linked to the same client_balance_transaction_id and matched
 {% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__ns_memo_array %}
+Array listing all related Netsuite transaction memos
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__organization_id_array %}
+Array listing all related organization IDs
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__tms_receiver_id %}
+TMS receiver ID from treasury reconciliations
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__tms_sender_id %}
+TMS sender ID from treasury reconciliations
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__tms_explanation %}
+TMS explanation from treasury reconciliations
+{% enddocs %}
+
+{% docs int_netsuite_reconciliation_client_balance_transactions__tms_financial_transaction_id_array %}
+Array listing all related TMS financial transaction IDs
+{% enddocs %}

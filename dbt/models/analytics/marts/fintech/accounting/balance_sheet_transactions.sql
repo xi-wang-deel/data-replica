@@ -28,7 +28,7 @@ with final as (
         currency,
         account_category,
         subsidiary_currency,
-        memo,
+        transaction_line_memo,
 
         -- Numerics
         account_number,

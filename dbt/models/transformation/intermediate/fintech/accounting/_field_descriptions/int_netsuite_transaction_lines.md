@@ -107,3 +107,31 @@ External ID type from vendor table
 {% docs int_netsuite_transaction_lines__vendor_external_id %}
 External ID from vendor table
 {% enddocs %}
+
+{% docs int_netsuite_transaction_lines__subsidiary_currency_fx_rate %}
+FX rate applied in the transaction in subsidiary currency
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__transaction_entity_name %}
+Transaction entity name from vendor table
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__approval_status_name %}
+Approval status name for the transaction
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__transaction_created_at %}
+Creation timestamp of the transaction in Netsuite
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__admin_link_invoice_id %}
+Invoice ID extracted from admin link in memo field
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__client_deposit_invoice_id %}
+Invoice ID extracted from client deposit memo field
+{% enddocs %}
+
+{% docs int_netsuite_transaction_lines__transaction_line_invoice_id %}
+Unified invoice ID from various sources (admin link, client deposit, custom fields)
+{% enddocs %}

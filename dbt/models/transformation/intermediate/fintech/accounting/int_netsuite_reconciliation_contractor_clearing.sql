@@ -103,7 +103,7 @@ ns_adjusted_invoice as (
         external_id_prefix as ns_external_id_prefix,
         external_id_suffix as ns_external_id_suffix,
         journal_entry_id as ns_journal_entry_id,
-        memo as ns_memo,
+        transaction_line_memo as ns_memo,
         created_by_email as ns_created_by_email,
         is_ns_automated_creation as ns_is_ns_automated_creation,
         external_id_prefix in (

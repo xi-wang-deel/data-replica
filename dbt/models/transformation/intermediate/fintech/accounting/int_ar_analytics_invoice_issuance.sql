@@ -19,7 +19,7 @@ with create_cases as (
         ns.reconciliation_id,
         ns.external_id,
         ns.analytics_ns_mapping,
-        ns.memo,
+        ns.transaction_line_memo,
         ns.amount_lc,
         ns.amount_usd,
         ns.amount_lc + ci.amount as diff_lc,
@@ -79,7 +79,7 @@ final as (
         --Strings
         analytics_ns_mapping,
         match_case_description,
-        memo,
+        transaction_line_memo,
 
         --Numerics
         amount_lc,

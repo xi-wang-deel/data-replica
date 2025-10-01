@@ -244,7 +244,7 @@ view: netsuite_transaction_lines {
 
   dimension: memo {
     type: string
-    sql: ${TABLE}.memo ;;
+    sql: ${TABLE}.transaction_line_memo ;;
     description: "Memo"
   }
 

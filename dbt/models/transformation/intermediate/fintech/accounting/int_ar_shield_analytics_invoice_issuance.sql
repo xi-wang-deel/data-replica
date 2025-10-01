@@ -32,7 +32,7 @@ shield_invoice_match as (
         ns.amount_lc + shield_agg.amount_lc_sum as diff_lc,
         ns.amount_usd + shield_agg.amount_usd_sum as diff_usd,
         ns.analytics_ns_mapping,
-        ns.memo,
+        ns.transaction_line_memo,
         case
             when
                 abs(diff_lc) < 1
@@ -78,7 +78,7 @@ final as (
         --Strings
         analytics_ns_mapping,
         match_case_description,
-        memo,
+        transaction_line_memo,
 
         --Numerics
         amount_lc,

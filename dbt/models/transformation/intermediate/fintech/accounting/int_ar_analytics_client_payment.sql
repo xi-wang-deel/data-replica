@@ -31,7 +31,7 @@ netsuite_grouped as (
     select
         invoice_id,
         array_to_string(array_agg(distinct analytics_ns_mapping), ', ') as analytics_ns_mapping,
-        array_to_string(array_agg(distinct memo), ', ') as memo,
+        array_to_string(array_agg(distinct transaction_line_memo), ', ') as transaction_line_memo,
         array_to_string(array_agg(distinct transaction_line_invoice_id), ', ') as transaction_line_invoice_id,
         array_to_string(array_agg(distinct journal_entry_id), ', ') as journal_entry_id,
         array_to_string(array_agg(distinct transaction_id), ', ') as transaction_id,
@@ -56,7 +56,7 @@ client_payment_match as (
         ns.reconciliation_id,
         ns.external_id,
         ns.analytics_ns_mapping,
-        ns.memo,
+        ns.transaction_line_memo,
         ns.amount_lc,
         ns.amount_usd,
         pi.payment_amount,
@@ -155,7 +155,7 @@ final as (
         --Strings
         analytics_ns_mapping,
         match_case_description,
-        memo,
+        transaction_line_memo,
 
         --Dates
         posting_date,

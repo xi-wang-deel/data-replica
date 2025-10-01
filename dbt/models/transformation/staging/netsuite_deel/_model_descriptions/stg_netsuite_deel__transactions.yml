@@ -92,3 +92,7 @@ models:
       - name: original_credited_invoice_id
         description: |
           {{ doc("stg_netsuite_deel__transactions__original_credited_invoice_id") }}
+
+      - name: memo
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__memo") }}

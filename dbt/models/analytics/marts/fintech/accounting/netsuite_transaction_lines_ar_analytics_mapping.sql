@@ -28,7 +28,7 @@ with final as (
 
         --Strings
         analytics_ns_mapping,
-        memo,
+        transaction_line_memo,
         created_by_email,
         transaction_subsidiary_name,
         tms_platform_type,

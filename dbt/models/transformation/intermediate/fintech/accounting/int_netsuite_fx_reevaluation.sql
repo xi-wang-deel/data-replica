@@ -68,7 +68,7 @@ final as (
         sub.subsidiary_full_name as transaction_subsidiary_full_name,
         crr.symbol as transaction_currency,
         crr2.symbol as subsidiary_currency,
-        tl.memo,
+        tl.memo as transaction_line_memo,
         nsacc.account_category,
         -- Numerics
         crt.exchange_rate,

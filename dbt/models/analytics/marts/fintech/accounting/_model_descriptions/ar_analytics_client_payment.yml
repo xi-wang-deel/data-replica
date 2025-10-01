@@ -119,7 +119,7 @@ models:
         description: |
           {{ doc("int_ar_analytics_client_payment__is_same_quarter") }}
       
-      - name: memo
+      - name: transaction_line_memo
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
         data_type: string

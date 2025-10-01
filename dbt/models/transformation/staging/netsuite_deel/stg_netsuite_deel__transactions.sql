@@ -29,6 +29,7 @@ with final as (
         custbody_deel_link_to_inv as link_to_inv,
         custbodymanual_transaction_pair as manual_transaction_pair_id,
         type,
+        memo,
 
         -- Numerics
         exchangerate as exchange_rate,

@@ -264,6 +264,53 @@ view: reconciliation_client_balance_transactions {
     description: "Array listing all related Netsuite posting date"
   }
 
+  dimension: ns_created_by_email_array {
+    type: string
+    group_label: " IDs"
+    sql: array_to_string(${TABLE}.ns_created_by_email_array, ', ') ;;
+    description: "Array listing NS created_by_email"
+  }
+
+  dimension: ns_memo_array {
+    type: string
+    sql: array_to_string(${TABLE}.ns_memo_array, ', ') ;;
+    description: "Array listing all related Netsuite transaction memos"
+  }
+
+  dimension: organization_id_array {
+    type: string
+    group_label: " IDs"
+    sql: array_to_string(${TABLE}.organization_id_array, ', ') ;;
+    description: "Array listing all related organization IDs"
+  }
+
+  dimension: tms_receiver_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.tms_receiver_id ;;
+    description: "TMS receiver ID from treasury reconciliations"
+  }
+
+  dimension: tms_sender_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.tms_sender_id ;;
+    description: "TMS sender ID from treasury reconciliations"
+  }
+
+  dimension: tms_explanation {
+    type: string
+    sql: ${TABLE}.tms_explanation ;;
+    description: "TMS explanation from treasury reconciliations"
+  }
+
+  dimension: tms_financial_transaction_id_array {
+    type: string
+    group_label: " IDs"
+    sql: array_to_string(${TABLE}.tms_financial_transaction_id_array, ', ') ;;
+    description: "Array listing all related TMS financial transaction IDs"
+  }
+
   dimension: dbt_scd_id {
     type: string
     hidden: yes

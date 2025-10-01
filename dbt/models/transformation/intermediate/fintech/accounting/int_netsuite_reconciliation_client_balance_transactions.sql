@@ -63,12 +63,26 @@ load_client_balance_transactions_reconciliation as (
         or ct.type is null
 ),
 
+int_treasury_reconciliations as (
+    select
+        itr.reconciliation_id,
+        itr.explanation as tms_explanation,
+        itr.receiver_id as tms_receiver_id,
+        itr.sender_id as tms_sender_id,
+        array_agg(distinct itt.financial_transaction_id) as tms_financial_transaction_id_array
+    from {{ ref('int_treasury_reconciliations') }} as itr
+        left join {{ ref('int_treasury_transactions') }} as itt
+            on itr.reconciliation_id = itt.reconciliation_id
+    group by all
+),
+
 /* the join with NS can happen using 4 different IDs: item_id, client_balance_transaction_id, tms_reconciliation_id, parent_invoice_id */
 client_balance_transactions_reconciliation__item_id as (
     select
         item_id,
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
+        array_agg(distinct organization_id) as organization_id_array,
         array_agg(distinct type)[0]::string as type,
         max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
@@ -95,6 +109,7 @@ client_balance_transactions_reconciliation__id as (
     select
         client_balance_transaction_id,
         array_agg(item_id)[0]::string as item_id,
+        array_agg(organization_id) as organization_id_array,
         max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
         sum(amount_usd) as amount_usd,
@@ -109,6 +124,7 @@ client_balance_transactions_reconciliation__reconciliation_id as (
         reconciliation_id,
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
+        array_agg(distinct organization_id) as organization_id_array,
         array_agg(item_id)[0]::string as item_id,
         max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
@@ -127,6 +143,8 @@ netsuite_client_balance__invoice_id as (
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
         array_agg(distinct transaction_id) as ns_transaction_id_array,
+        array_agg(distinct transaction_memo) as ns_memo_array,
+
         sum(usd_amount) as ns_amount_usd,
         sum(lc_amount) as ns_amount_lc,
         min(transaction_date) as ns_transaction_date,
@@ -148,6 +166,7 @@ netsuite_client_balance__external_id as (
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
         array_agg(distinct transaction_id) as ns_transaction_id_array,
+        array_agg(distinct transaction_memo) as ns_memo_array,
         sum(usd_amount) as ns_amount_usd,
         sum(lc_amount) as ns_amount_lc,
         min(transaction_date) as ns_transaction_date,
@@ -169,6 +188,7 @@ netsuite_client_balance__reconciliation_id as (
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
         array_agg(distinct transaction_id) as ns_transaction_id_array,
+        array_agg(distinct transaction_memo) as ns_memo_array,
         sum(usd_amount) as ns_amount_usd,
         sum(lc_amount) as ns_amount_lc,
         min(transaction_date) as ns_transaction_date,
@@ -215,11 +235,13 @@ joined_netsuite_platform__item_id as (
 
         -- Semi-structured data
         p.client_balance_transaction_id_array,
+        p.organization_id_array,
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
         ns.ns_posting_date_array,
-        ns.ns_created_by_email_array
+        ns.ns_created_by_email_array,
+        ns.ns_memo_array
 
     from client_balance_transactions_reconciliation__item_id as p
         inner join netsuite_client_balance__invoice_id as ns
@@ -268,11 +290,13 @@ joined_netsuite_platform__client_balance_id as (
 
         -- Semi-structured data
         to_array(p.client_balance_transaction_id) as client_balance_transaction_id_array,
+        p.organization_id_array,
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
         ns.ns_posting_date_array,
-        ns.ns_created_by_email_array
+        ns.ns_created_by_email_array,
+        ns.ns_memo_array
 
     from client_balance_transactions_reconciliation__id as p
         inner join netsuite_client_balance__external_id as ns
@@ -320,11 +344,13 @@ joined_netsuite_platform__tms_reconciliation_id as (
 
         -- Semi-structured data
         p.client_balance_transaction_id_array,
+        p.organization_id_array,
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
         ns.ns_posting_date_array,
-        ns.ns_created_by_email_array
+        ns.ns_created_by_email_array,
+        ns.ns_memo_array
 
     from client_balance_transactions_reconciliation__reconciliation_id as p
         inner join netsuite_client_balance__reconciliation_id as ns
@@ -363,6 +389,7 @@ client_balance_transactions_reconciliation__parent_invoice_id as ( -- aggregate 
         parent_invoice_id,
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
+        array_agg(distinct organization_id) as organization_id_array,
         array_agg(item_id)[0]::string as item_id,
         max(is_amount_consistent_usd) as is_amount_usd_consistent,
         sum(amount) as amount_lc,
@@ -388,6 +415,7 @@ netsuite_client_balance__parent_invoice_id as ( -- aggregate per invoice, exclud
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
         array_agg(distinct transaction_id) as ns_transaction_id_array,
+        array_agg(distinct transaction_memo) as ns_memo_array,
         sum(usd_amount) as ns_amount_usd,
         sum(lc_amount) as ns_amount_lc,
         min(transaction_date) as ns_transaction_date,
@@ -441,11 +469,13 @@ joined_netsuite_platform__parent_invoice_id as ( -- join one-off-funding using t
 
         -- Semi-structured data
         p.client_balance_transaction_id_array,
+        p.organization_id_array,
         ns.ns_journal_entry_id_array,
         ns.ns_reconciliation_id_array,
         ns.ns_transaction_id_array,
         ns.ns_posting_date_array,
-        ns.ns_created_by_email_array
+        ns.ns_created_by_email_array,
+        ns.ns_memo_array
 
     from client_balance_transactions_reconciliation__parent_invoice_id as p
         inner join netsuite_client_balance__parent_invoice_id as ns
@@ -502,11 +532,13 @@ platform_only as ( /* capture all client_balance_transaction_id that are platfor
 
         -- Semi-structured data
         to_array(p.client_balance_transaction_id) as client_balance_transaction_id_array,
+        to_array(p.organization_id) as organization_id_array,
         null as ns_journal_entry_id_array,
         null as ns_reconciliation_id_array,
         null as ns_transaction_id_array,
         null as ns_posting_date_array,
-        null as ns_created_by_email_array
+        null as ns_created_by_email_array,
+        null as ns_memo_array
 
     from load_client_balance_transactions_reconciliation as p
     where
@@ -561,11 +593,13 @@ netsuite_only as (
 
         -- Semi-structured data
         to_array(client_balance_transaction_id) as client_balance_transaction_id_array,
+        to_array(organization_id) as organization_id_array,
         to_array(ns.journal_entry_id) as ns_journal_entry_id_array,
         to_array(ns.reconciliation_id) as ns_reconciliation_id_array,
         to_array(ns.transaction_id) as ns_transaction_id_array,
         to_array(ns.posting_date) as ns_posting_date_array,
-        to_array(created_by_email) as ns_created_by_email_array
+        to_array(created_by_email) as ns_created_by_email_array,
+        to_array(ns.transaction_memo) as ns_memo_array
 
     from load_netsuite as ns
     where
@@ -600,7 +634,11 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
         pfr.reconciliation_id is not null as is_tms_failed_or_returned,
         cb.is_paired as is_cb_is_paired,
         npp.ns_journal_entry_id_array as ns_journal_entry_id_paired_array,
-        coalesce(pn.amount_lc, pn.ns_amount_lc) > 0 as is_incoming
+        coalesce(pn.amount_lc, pn.ns_amount_lc) > 0 as is_incoming,
+        itr.tms_explanation,
+        itr.tms_receiver_id,
+        itr.tms_sender_id,
+        itr.tms_financial_transaction_id_array
     from union_all_platform_netsuite as pn
         left join load_client_balance_transactions_reconciliation as cb
             on pn.client_balance_transaction_id = cb.client_balance_transaction_id
@@ -612,6 +650,8 @@ union_all_platform_netsuite_enriched as ( /* with the final union all, enrich th
             on pn.ns_invoice_id = fps.invoice_id
         left join fintech_payout_failed_and_returned as pfr
             on pn.reconciliation_id = pfr.reconciliation_id
+        left join int_treasury_reconciliations as itr
+            on pn.reconciliation_id = itr.reconciliation_id
 ),
 
 final as (
@@ -624,11 +664,14 @@ final as (
         reconciliation_id as ns_reconciliation_id,
         ns_journal_entry_id_array[0]::string as ns_journal_entry_id,
         ns_transaction_id_array[0]::string as ns_transaction_id,
+        tms_receiver_id,
+        tms_sender_id,
         -- Strings
         transaction_type,
         join_type,
         client_balance_type,
         ns_external_id_prefix,
+        tms_explanation,
         case
             when ns_journal_entry_id_array is null and client_balance_type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
                 then '03.01 platform only | eor_funding'
@@ -722,12 +765,15 @@ final as (
 
         -- Semi-structured data
         client_balance_transaction_id_array,
+        organization_id_array,
         ns_journal_entry_id_array,
         ns_reconciliation_id_array,
         ns_transaction_id_array,
         ns_posting_date_array,
         ns_created_by_email_array,
-        ns_journal_entry_id_paired_array
+        ns_journal_entry_id_paired_array,
+        ns_memo_array,
+        tms_financial_transaction_id_array
 
     from union_all_platform_netsuite_enriched
 )

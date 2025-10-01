@@ -148,7 +148,7 @@ It's created on analytics, it does not exist in the raw data"
 
   dimension: memo {
     type: string
-    sql: ${TABLE}.memo ;;
+    sql: ${TABLE}.transaction_line_memo ;;
     description: "Transaction line text field, might contain invoice_id or transaction detail"
   }
 

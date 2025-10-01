@@ -32,7 +32,7 @@ with data_union as ( /* union JE and FX revaluations */
         transaction_subsidiary_full_name,
         currency,
         subsidiary_currency,
-        memo,
+        transaction_line_memo,
         account_category,
 
         case when reversal_date is null then 'je_standard' else 'je_reversal' end as transaction_type,
@@ -71,7 +71,7 @@ with data_union as ( /* union JE and FX revaluations */
         transaction_subsidiary_full_name,
         transaction_currency as currency,
         subsidiary_currency,
-        memo,
+        transaction_line_memo,
         account_category,
 
         case when reversal_date is null then 'fx_reevaluation_standard' else 'fx_reevaluation_reversal' end as transaction_type,
@@ -107,7 +107,7 @@ final as (
         currency,
         account_category,
         subsidiary_currency,
-        memo,
+        transaction_line_memo,
 
         -- Numerics
         account_number,

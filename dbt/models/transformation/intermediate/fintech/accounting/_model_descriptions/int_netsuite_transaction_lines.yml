@@ -94,11 +94,6 @@ models:
           {{ doc("stg_netsuite_deel__currencies__symbol") }}
         data_type: varchar
 
-      - name: memo
-        description: |
-          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
-        data_type: varchar
-
       - name: entity_id
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}
@@ -268,3 +263,15 @@ models:
       - name: original_credited_invoice_id
         description: |
           {{ doc("stg_netsuite_deel__transactions__original_credited_invoice_id") }}
+
+      - name: transaction_line_memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+
+      - name: transaction_memo
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__memo") }}
+
+      - name: transaction_line_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__transaction_line_id") }}

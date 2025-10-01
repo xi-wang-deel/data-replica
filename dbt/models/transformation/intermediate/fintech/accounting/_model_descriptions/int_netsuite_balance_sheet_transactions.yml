@@ -60,7 +60,7 @@ models:
         description: |
           {{ doc("stg_netsuite_deel__currencies__symbol") }}
       
-      - name: memo
+      - name: transaction_line_memo
         description: |
           {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
 

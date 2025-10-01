@@ -21,7 +21,7 @@ select
     --Strings
     analytics_ns_mapping,
     match_case_description,
-    memo,
+    transaction_line_memo,
 
     --Numerics
     amount_lc,
