@@ -51,7 +51,7 @@ with final as (
         user_provided_industry,
         industry_category,
         division,
-        product_codes,
+        array_distinct(product_codes) as product_codes,
 
         -- Numerics
         sequence_number_of_entity_per_org,
