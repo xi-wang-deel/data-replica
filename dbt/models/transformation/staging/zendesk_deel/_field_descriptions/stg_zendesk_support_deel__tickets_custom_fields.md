@@ -16,3 +16,9 @@ Custom Field Title
 Custom Field Type
 {% enddocs %}
 
+## Timestamps
+
+{% docs stg_zendesk_support_deel__tickets_custom_fields__updated %}
+Timestamp of when the record has been updated
+{% enddocs %}
+

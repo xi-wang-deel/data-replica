@@ -19,8 +19,7 @@ with final as (
         -- Numerics
 
         -- Booleans
-        iff(gm.group_id in ('360007931978', '360007960678'), true, false) as is_support_agent,
-        gm._fivetran_deleted
+        iff(gm.group_id in ('360007931978', '360007960678'), true, false) as is_support_agent
 
         -- Dates
 
@@ -28,7 +27,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'group_member') }} as gm
+    from {{ source('zendesk_support_stream', 'group_memberships') }} as gm
 )
 
 select *

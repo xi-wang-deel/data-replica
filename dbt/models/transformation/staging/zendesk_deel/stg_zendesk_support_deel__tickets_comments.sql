@@ -1,16 +1,37 @@
 -- stg_zendesk_support_deel__tickets_comments.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'incremental',
+    transient = false,
+    incremental_strategy = 'delete+insert',
+    unique_key = 'comment_id',
     schema = 'zendesk_support',
+    on_schema_change = 'sync_all_columns',
     tags = ['zendesk_support']
 ) }}
 
-with final as (
+with ticket_comments_base as (
+    select
+        tc.id as comment_id,
+        ta.ticket_id,
+        tc.author_id as user_id,
+        tc.body,
+        tc."via/channel" as via_channel,
+        tc.public,
+        tc."via/channel" = 'voice' as voice_comment,
+        tc."via/channel" = 'twitter' as tweet,
+        tc."via/channel" = 'facebook_post' as facebook_comment,
+        tc.created_at
+    from {{ source('zendesk_support_stream', 'ticket_comments') }} as tc
+        inner join {{ source('zendesk_support_stream', 'ticket_audits') }} as ta
+            on tc.audit_id = ta.id
+),
+
+final as (
     select     --- This is for every channel but chats (chats come from API request zendesk_chats endpoint)
 
         -- IDs
-        tc.id as comment_id,
+        tc.comment_id,
         tc.ticket_id,
         tc.user_id,
 
@@ -35,11 +56,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        tc.created
+        tc.created_at::timestamp_tz as created
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'ticket_comment') }} as tc
+    from ticket_comments_base as tc
+
+    {% if is_incremental() %}
+        where tc.created_at >= (select max(created_at) from {{ this }})  -- noqa
+    {% endif %}
 )
 
 select *

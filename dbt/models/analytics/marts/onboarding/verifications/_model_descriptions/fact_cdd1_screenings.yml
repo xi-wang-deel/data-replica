@@ -40,3 +40,24 @@ models:
 
       - name: updated_at
         description: "Timestamp - CDD1 screening data updated at"
+
+      - name: rejected_at
+        description: "Timestamp when the screening was rejected."
+
+      - name: reviewer_email
+        description: "Email of the reviewer who processed the screening."
+
+      - name: rejected_by_id
+        description: "ID of the user who rejected the screening."
+
+      - name: date_of_screening
+        description: "Date when the screening took place."
+
+      - name: organization_id
+        description: "ID of the organization."
+
+      - name: reviewer_team_name
+        description: "Name of the reviewer's team."
+
+      - name: screening_number_per_organization
+        description: "Screening number within the organization."

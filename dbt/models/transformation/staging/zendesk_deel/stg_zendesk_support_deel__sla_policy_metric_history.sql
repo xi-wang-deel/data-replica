@@ -6,7 +6,20 @@
     tags = ['zendesk_support']
 ) }}
 
-with final as (
+with base_sla_policy_metrics as (
+    select
+        slp.sla_policy_id,
+        pm.value:priority::varchar as priority,
+        pm.value:metric::varchar as metric,
+        pm.value:target::number as target,
+        pm.value:business_hours::boolean as business_hours,
+        pm.index as index,
+        slp.updated_at as sla_policy_updated_at
+    from {{ ref('stg_zendesk_support_deel__sla_policy_history') }} as slp,
+        lateral flatten(input => slp.policy_metrics) as pm
+),
+
+final as (
     select
 
         -- IDs
@@ -39,7 +52,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'sla_policy_metric_history') }}
+    from base_sla_policy_metrics
 
     -- qualify included to filter out rows that only have a difference in "updated_at" timestamp,
     -- but none of the other fields change

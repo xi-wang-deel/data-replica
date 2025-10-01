@@ -34,3 +34,9 @@ The time of the last update of the SLA policy
 The time the SLA policy was created
 {% enddocs %}
 
+## Semi-structured data
+
+{% docs stg_zendesk_support_deel__sla_policy_history__policy_metrics %}
+Policy metrics for the SLA policy history
+{% enddocs %}
+

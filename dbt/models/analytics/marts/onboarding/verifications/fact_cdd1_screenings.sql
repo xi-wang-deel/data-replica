@@ -18,7 +18,6 @@ with fincrime_group_members as (
             on groups_members.group_id = zd_groups.group_id
     where
         zd_groups.name = 'FinCrime Operations'
-        and groups_members._fivetran_deleted = false
 ),
 
 final as (

@@ -1,6 +1,21 @@
 version: 2
 
 sources:
+  - name: zendesk_support_stream
+    database: RAW
+    tables:
+      - name: groups
+      - name: group_memberships
+      - name: organizations
+      - name: organization_memberships
+      - name: sla_policies
+      - name: tickets
+      - name: ticket_audits
+      - name: ticket_comments
+      - name: ticket_fields
+      - name: ticket_forms
+      - name: users
+
   - name: zendesk_support
     database: RAW
     tables:

@@ -1,20 +1,28 @@
 -- stg_zendesk_support_deel__tickets_tag.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'zendesk_support',
     tags = ['zendesk_support']
 ) }}
 
-with final as (
+with base_ticket_tags as (
+    select distinct
+        t.id as ticket_id,
+        tg.value::varchar as tag
+    from {{ source('zendesk_support_stream', 'tickets') }} as t,
+        lateral flatten(input => t.tags) as tg
+),
+
+final as (
     select
 
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['tag.ticket_id', 'tag.tag']) }} as unique_key,
-        tag.ticket_id,
+        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'tag']) }} as unique_key,
+        ticket_id,
 
         -- Strings
-        tag.tag
+        tag
 
         -- Numerics
 
@@ -26,7 +34,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'ticket_tag') }} as tag
+    from base_ticket_tags
 )
 
 select *

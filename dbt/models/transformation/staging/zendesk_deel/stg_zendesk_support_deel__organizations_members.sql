@@ -26,7 +26,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'organization_member') }}
+    from {{ source('zendesk_support_stream', 'organization_memberships') }}
 )
 
 select *

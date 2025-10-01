@@ -26,12 +26,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        t.updated_at,
-        t.created_at
+        t.updated_at::timestamp_tz as updated_at,
+        t.created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'ticket_form_history') }} as t
+    from {{ source('zendesk_support_stream', 'ticket_forms') }} as t
 )
 
 select *

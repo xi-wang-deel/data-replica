@@ -42,3 +42,8 @@ models:
   - name: created_at
     description: |
       {{ doc("stg_zendesk_support_deel__sla_policy_history__created_at") }}
+
+    # Semi-structured data
+  - name: policy_metrics
+    description: | 
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__policy_metrics") }}

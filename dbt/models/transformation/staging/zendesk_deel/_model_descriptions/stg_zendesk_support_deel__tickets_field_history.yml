@@ -46,6 +46,10 @@ models:
   - name: updated
     description: |
       {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
+  
+  - name: synced_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__synced_at") }}
 
   - name: _fivetran_synced
     description: |

@@ -31,7 +31,3 @@ models:
   - name: is_support_agent
     description: |
       {{ doc("stg_zendesk_support_deel__groups_members__is_support_agent") }}
-
-  - name: _fivetran_deleted
-    description: |
-      {{ doc("stg_zendesk_support_deel__groups_members___fivetran_deleted") }}

@@ -1,30 +1,40 @@
 -- stg_zendesk_support_deel__tickets_field_option.sql
 
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'zendesk_support',
     tags = ['zendesk_support']
 ) }}
 
-with final as (
+with ticket_field_options_base as (
+    select
+        tfo.value:id::number as id,
+        tf.id as ticket_custom_field_id,
+        tfo.value:name::varchar as name,
+        tfo.value:value::varchar as value,
+        tfo.value:default::varchar as default
+    from {{ source('zendesk_support_stream', 'ticket_fields') }} as tf,
+        lateral flatten(input => tf.custom_field_options) as tfo
+    where
+        tf.custom_field_options is not null
+        and tf.custom_field_options != []
+),
+
+final as (
     select
 
         -- IDs
-        t.ticket_custom_field_id,
-        {{ dbt_utils.generate_surrogate_key(
-            ['t.ticket_custom_field_id',
-            't.name',
-            't.value']
-        ) }} as unique_key,
+        tfo.ticket_custom_field_id,
+        {{ dbt_utils.generate_surrogate_key(['tfo.ticket_custom_field_id','tfo.name','tfo.value']) }} as unique_key,
 
         -- Strings
-        t.name,
-        t.value,
+        tfo.name,
+        tfo.value,
 
         -- Numerics
 
         -- Booleans
-        t.default as is_default
+        tfo.default as is_default
 
         -- Dates
 
@@ -32,7 +42,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support', 'ticket_field_option') }} as t
+    from ticket_field_options_base as tfo
 )
 
 select *
