@@ -28,6 +28,7 @@ with final as (
         metadata
 
     from {{ ref('stg_deel_public_stream__equity_daily_mrr_metrics') }}
+    where organization_id not in ('34305', '169771')
 )
 
 select *
