@@ -1034,6 +1034,14 @@ explore: credit_notes {
     relationship: one_to_many
   }
 
+  join: fact_invoice_line_item {
+    view_label: "Invoice Line Items"
+    from: fact_invoice_line_item
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${credit_notes.invoice_id} = ${fact_invoice_line_item.invoice_id} ;;
+  }
+
   join: cor_contracts {
     from:  dim_contracts
     type: left_outer
