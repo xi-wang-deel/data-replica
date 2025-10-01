@@ -236,7 +236,22 @@ unioned_platform_and_netsuite_enriched as (/*enrich final union with platform da
         ps.invoice_id is not null as is_payment_statement_ns_invoice,
         itt.tms_deel_platform_type,
         itt.tms_direction_array,
-        itt.tms_reconciliation_tag_array
+        itt.tms_reconciliation_tag_array,
+        -- Boolean flags to simplify complex conditions
+        (
+            array_to_string(u.ns_external_id_prefix_array, ',') ilike '%manual upload%'
+            or array_to_string(u.ns_external_id_prefix_array, ',') ilike '%GP payment%'
+        ) as ns_manual_upload_or_gp_payment,
+        (
+            itt.tms_reconciliation_tag_array is not null
+            and array_size(itt.tms_reconciliation_tag_array) > 0
+            and array_size(
+                array_except(
+                    itt.tms_reconciliation_tag_array,
+                    array_construct('Client Payment', 'Global Payroll Payment', 'Global Customer Receipts')
+                )
+            ) = 0
+        ) as tms_tags_match_expected
     from unioned_platform_and_netsuite as u
         left join stg_deel_public__invoice as i
             on coalesce(u.invoice_id, u.ns_invoice_id) = i.invoice_id
@@ -288,8 +303,13 @@ final as (
                     case
                         when is_payment_statement_ns_invoice then '04.03 ns only: payment statement invoice'
                         when ns_invoice_id is null and ns_reconciliation_id is null then '04.01 ns only: invoice_id and reconciliation_id are null'
-                        when ns_invoice_id is null and tms_direction_array[0] = 'INCOMING' then '04.02.01 ns only: invoice_id is null (TMS Incoming)'
-                        when ns_invoice_id is null and tms_direction_array[0] = 'OUTGOING' then '04.02.02 ns only: invoice_id is null (TMS Outgoing)'
+                        when
+                            ns_invoice_id is null and tms_direction_array[0] = 'INCOMING'
+                            and ns_manual_upload_or_gp_payment
+                            and tms_tags_match_expected
+                            then '04.02.01 ns only: manual upload GP pay-in (TMS Incoming)'
+                        when ns_invoice_id is null and tms_direction_array[0] = 'INCOMING' then '04.02.02 ns only: invoice_id is null (TMS Incoming)'
+                        when ns_invoice_id is null and tms_direction_array[0] = 'OUTGOING' then '04.02.03 ns only: invoice_id is null (TMS Outgoing)'
                         when
                             array_to_string(ns_external_id_prefix_array, ',') like '%GP_PAYOUT_IC_PARENT'
                             or array_to_string(ns_external_id_prefix_array, ',') like '%GP_PAYOUT'
