@@ -10,7 +10,9 @@
 }}
 
 with load_netsuite as (
-    select *
+    select
+        *,
+        usd_amount > 0 as is_credit
     from {{ ref('int_netsuite_transaction_lines') }}
     where
         account_number in ('260115')
@@ -49,8 +51,8 @@ load_client_balance_transactions_reconciliation as (
         ct.*,
         ct.amount as amount_lc,
         ftt.reconciliation_id,
-        ci.parent_invoice_id
-
+        ci.parent_invoice_id,
+        ct.amount > 0 as is_credit
     from {{ ref('int_client_balance_transactions_reconciliation') }} as ct
         left join {{ ref('int_treasury_transactions') }} as ftt
             on ct.financial_transaction_id = ftt.financial_transaction_id
@@ -80,6 +82,7 @@ int_treasury_reconciliations as (
 client_balance_transactions_reconciliation__item_id as (
     select
         item_id,
+        is_credit,
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
         array_agg(distinct organization_id) as organization_id_array,
@@ -108,6 +111,7 @@ client_balance_transactions_reconciliation__item_id as (
 client_balance_transactions_reconciliation__id as (
     select
         client_balance_transaction_id,
+        is_credit,
         array_agg(item_id)[0]::string as item_id,
         array_agg(organization_id) as organization_id_array,
         max(is_amount_consistent_usd) as is_amount_usd_consistent,
@@ -122,6 +126,7 @@ client_balance_transactions_reconciliation__id as (
 client_balance_transactions_reconciliation__reconciliation_id as (
     select
         reconciliation_id,
+        is_credit,
         array_agg(distinct client_balance_transaction_id) as client_balance_transaction_id_array,
         array_agg(distinct client_balance_transaction_id)[0]::string as client_balance_transaction_id,
         array_agg(distinct organization_id) as organization_id_array,
@@ -139,6 +144,7 @@ client_balance_transactions_reconciliation__reconciliation_id as (
 netsuite_client_balance__invoice_id as (
     select
         invoice_id as ns_invoice_id,
+        is_credit,
         array_agg(distinct external_id_prefix)[0]::string as ns_external_id_prefix,
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
@@ -183,6 +189,7 @@ netsuite_client_balance__external_id as (
 netsuite_client_balance__reconciliation_id as (
     select
         reconciliation_id,
+        is_credit,
         array_agg(distinct invoice_id)[0]::string as ns_invoice_id,
         array_agg(distinct external_id_prefix)[0]::string as ns_external_id_prefix,
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
@@ -245,7 +252,9 @@ joined_netsuite_platform__item_id as (
 
     from client_balance_transactions_reconciliation__item_id as p
         inner join netsuite_client_balance__invoice_id as ns
-            on try_to_number(ns.ns_invoice_id) = p.item_id
+            on
+                try_to_number(ns.ns_invoice_id) = p.item_id
+                and p.is_credit = ns.is_credit
     where
         ns.ns_external_id_prefix not in ('CLIENT_BALANCE_ALLOCATION', 'CLIENT_BALANCE_APPLIED_ON_WITHDRAWAL')
         or (ns.ns_external_id_prefix is null and p.type = 'BALANCE_TRANSFER') --manual transactions
@@ -354,7 +363,9 @@ joined_netsuite_platform__tms_reconciliation_id as (
 
     from client_balance_transactions_reconciliation__reconciliation_id as p
         inner join netsuite_client_balance__reconciliation_id as ns
-            on try_to_number(ns.reconciliation_id) = p.reconciliation_id
+            on
+                try_to_number(ns.reconciliation_id) = p.reconciliation_id
+                and p.is_credit = ns.is_credit
     where
         ns.ns_external_id_prefix in ('CLIENT_BALANCE_APPLIED_ON_WITHDRAWAL')
 ),
@@ -544,11 +555,6 @@ platform_only as ( /* capture all client_balance_transaction_id that are platfor
     where
         not exists (
             select 1
-            from union_all_joined_netsuite_platform as np1
-            where p.item_id = np1.item_id
-        )
-        and not exists (
-            select 1
             from list_union_all_joined_netsuite_platform_with_pair as np2
             where p.client_balance_transaction_id = np2.client_balance_transaction_id
         )
@@ -675,7 +681,7 @@ final as (
         case
             when ns_journal_entry_id_array is null and client_balance_type in ('EOR_FUNDING_PAY_IN', 'EOR_FUNDING_PAY_OUT')
                 then '03.01 platform only | eor_funding'
-            when ns_journal_entry_id in ('JEINC56405274', 'JEINC60116742', 'JEINC55400330') then '02.99 match with issues: Klarna manual pairing' /*one off from payops*/
+            when ns_journal_entry_id in ('JEINC56405274', 'JEINC60116742', 'JEINC55400330') or ns_client_balance_transaction_id in (28479) then '02.99 match with issues: Klarna manual pairing' /*one off from payops*/
 
             /*03. platform only*/
             when source = 'platform_only'
