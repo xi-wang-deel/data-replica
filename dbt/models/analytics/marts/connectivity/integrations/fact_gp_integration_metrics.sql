@@ -26,7 +26,12 @@ gp_integration as (
     select
         organization_id,
         listagg(distinct integration_name, ', ') within group (order by integration_name) as integration_names,
-        true as has_gp_integration_activated
+        true as has_gp_integration_activated,
+        min(integration_activated_at) as first_integration_activated_at,
+        max(integration_deleted_at) as last_integration_deactivated_at,
+        -- this approximates the start and end of using GP integrations, but if there are gaps in between, they are ignored for simplier logic.
+        max(integration_activated_at) < max(coalesce(integration_deleted_at, '1900-01-01')) as is_last_gp_integration_deactivated
+        -- true if the last activation is before the last deletion, meaning the last integration is currently deactivated
     from {{ ref('fact_integrations') }}
     where
         integration_category = 'hris'
@@ -91,7 +96,10 @@ final as (
         combined.revenue_usd,
         combined.gmv_usd,
         gp_integration.integration_names,
-        coalesce(gp_integration.has_gp_integration_activated, false) as has_gp_integration_activated
+        coalesce(gp_integration.has_gp_integration_activated, false) as has_gp_integration_activated,
+        coalesce(gp_integration.is_last_gp_integration_deactivated, false) as is_last_gp_integration_deactivated,
+        gp_integration.first_integration_activated_at,
+        gp_integration.last_integration_deactivated_at
 
     from combined
         inner join active_orgs_monthly /* to get orgs with active contract only,

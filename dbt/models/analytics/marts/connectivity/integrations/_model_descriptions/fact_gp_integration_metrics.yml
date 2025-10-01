@@ -35,7 +35,19 @@ models:
       - name: integration_names
         description: |
           {{ doc("fact_gp_integration_metrics__integration_names") }}
-      
+
       - name: has_gp_integration_activated
         description: |
           {{ doc("fact_gp_integration_metrics__has_gp_integration_activated") }}
+
+      - name: is_last_gp_integration_deactivated
+        description: |
+          {{ doc("fact_gp_integration_metrics__is_last_gp_integration_deactivated") }}
+
+      - name: first_integration_activated_at
+        description: |
+          {{ doc("fact_gp_integration_metrics__first_integration_activated_at") }}
+
+      - name: last_integration_deactivated_at
+        description: |
+          {{ doc("fact_gp_integration_metrics__last_integration_deactivated_at") }}
