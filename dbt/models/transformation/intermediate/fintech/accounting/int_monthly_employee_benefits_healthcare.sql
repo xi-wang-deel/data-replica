@@ -64,6 +64,15 @@ with stg_monthly_employee_benefits_healthcare as ( /*date spine, all accounts fo
     having sum(coalesce(allianz_only_total, 0)) <> 0
 ),
 
+forex as (
+    select
+        date_trunc(month, conversion_date) as month,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+    where extract(day from conversion_date) = 2
+),
+
 gf_fx_rates as (
     select
         date_trunc(month, gf_fx_date) as month,
@@ -71,6 +80,18 @@ gf_fx_rates as (
         gf_fx_rate_to_usd
     from {{ ref('stg_google_sheets_deel__monthly_employee_benefits_healthcare') }}
     where gf_fx_rate_to_usd is not null
+),
+
+conversion as (
+    select
+        f.month,
+        f.to_currency as currency,
+        coalesce(gf.gf_fx_rate_to_usd, f.fx_rate) as fx_rate
+    from forex as f
+        left join gf_fx_rates as gf
+            on
+                f.month = gf.month
+                and f.to_currency = gf.currency
 ),
 
 int_finance_contracts as (
@@ -104,14 +125,14 @@ deel_invoice as (
         date_trunc(month, c.issued_at) as month,
         sum(f.total) as invoice_health_allowance_plan_cost,
         sum(f.total * 0.05) as invoice_health_allowance_markup,
-        sum(case when gf_fx_rate_to_usd > 0 then f.total / gf_fx_rate_to_usd else f.total_usd end) as invoice_health_allowance_plan_cost_usd
+        sum(case when fx.fx_rate > 0 then f.total / fx.fx_rate else f.total_usd end) as invoice_health_allowance_plan_cost_usd
     from {{ ref('int_hourly_report') }} as f
         left join {{ ref('int_child_invoices') }} as c
             on f.invoice_id = c.invoice_id
-        left join gf_fx_rates as gf
+        left join conversion as fx
             on
-                coalesce(f.currency, c.currency) = gf.currency
-                and date_trunc(month, c.issued_at) = gf.month
+                coalesce(f.currency, c.currency) = fx.currency
+                and date_trunc(month, c.issued_at) = fx.month
 
     where
         f.type in ('health_allowance_plan_cost', 'health_allowance')
@@ -158,8 +179,8 @@ pre_final as (
         b.adult_dependent_coverage_cost_usd,
         b.child_dependent_coverage_cost_usd,
         b.employee_coverage_cost_usd
-            + coalesce(b.adult_dependent_coverage_cost_usd * b.number_of_adult_dependents_on_plan, 0)
-            + coalesce(b.child_dependent_coverage_cost_usd * b.number_of_child_dependents_on_plan, 0) as full_contract_coverage_cost_usd,
+        + coalesce(b.adult_dependent_coverage_cost_usd * b.number_of_adult_dependents_on_plan, 0)
+        + coalesce(b.child_dependent_coverage_cost_usd * b.number_of_child_dependents_on_plan, 0) as full_contract_coverage_cost_usd,
         b.allianz_total_cost_usd,
         case
             when b.allianz_total_cost_usd > 0 then 5
@@ -173,8 +194,9 @@ pre_final as (
         di.invoice_health_allowance_plan_cost_usd,
         di.invoice_health_allowance_plan_cost_usd * 0.05 as invoice_health_allowance_markup_usd,
         di.invoice_health_allowance_plan_cost_usd - invoice_health_allowance_markup_usd as invoice_net_amount_usd,
-        case when coalesce(di.invoice_health_allowance_plan_cost, 0) <> 0
-            then di.invoice_health_allowance_plan_cost_usd / di.invoice_health_allowance_plan_cost
+        case
+            when coalesce(di.invoice_health_allowance_plan_cost, 0) <> 0
+                then di.invoice_health_allowance_plan_cost_usd / di.invoice_health_allowance_plan_cost
         end as fx_rate,
         g2n.private_medical_insurance * fx_rate as private_medical_insurance,
         g2n.health__wellness_allowance * fx_rate as health__wellness_allowance,
