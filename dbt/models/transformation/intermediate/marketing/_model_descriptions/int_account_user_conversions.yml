@@ -148,3 +148,7 @@ models:
       - name: event_asset
         description: |
           {{ doc("int_lead_scoring_events__event_asset") }}
+
+      - name: activities
+        description: |
+          {{ doc("int_account_user_conversions__activities") }}

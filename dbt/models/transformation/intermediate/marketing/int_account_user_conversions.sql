@@ -203,7 +203,8 @@ activities_aggregated as (
             when meeting_type = 'Inbound Demo' and is_no_show = false and activity_at::date <= current_date
                 then activity_at
         end) as first_demo_occurred_at,
-        min_by(activity_owner_id, created_at) as first_activity_owner_id
+        min_by(activity_owner_id, created_at) as first_activity_owner_id,
+        count(*) as activities
     from
         activities
     group by 1
@@ -297,6 +298,9 @@ final as (
         me.utm_content,
         me.utm_term,
         me.account_user_email_domain,
+
+        -- Numerics
+        aa.activities,
 
         -- Booleans
         me.is_unrouted,

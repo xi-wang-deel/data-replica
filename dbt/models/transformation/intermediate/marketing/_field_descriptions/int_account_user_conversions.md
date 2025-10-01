@@ -64,3 +64,6 @@ True if the prospect has been routed to the correct role; AE for demo requests, 
 True if the prospect has been routed to the correct role and correct product
 {% enddocs %}
 
+{% docs int_account_user_conversions__activities %}
+Number of activities by our sales team connected to an MQL within 90 days
+{% enddocs %}

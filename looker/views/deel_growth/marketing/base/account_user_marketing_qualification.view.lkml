@@ -522,6 +522,13 @@ view: account_user_marketing_qualification {
     drill_fields: [drill_set*]
   }
 
+  measure: num_activities {
+    group_label: "Activities"
+    type: sum
+    label: "# Activities"
+    sql: ${TABLE}.activities ;;
+  }
+
   measure: perc_sales_accepted {
     group_label: "User Ratios"
     type: number
@@ -650,7 +657,7 @@ view: account_user_marketing_qualification {
     value_format_name: percent_1
   }
 
-
+# Account level measures
 
   measure: num_accounts {
     group_label: "Account Counts"
@@ -871,6 +878,40 @@ view: account_user_marketing_qualification {
     label: "% Accounts Sales Qualified - Cross-Sell"
     sql: ${num_cross_sell_sales_qualified} / nullif(${num_accounts}, 0) ;;
     value_format_name: percent_1
+  }
+
+  measure: avg_activities {
+    group_label: "Activities"
+    type: number
+    label: "Avg # Activities / MQL"
+    sql: ${num_activities} / nullif(${num_account_users}, 0) ;;
+    value_format_name: decimal_1
+  }
+
+  # Duration
+
+  measure: avg_hours_marketing_qualified_first_activity {
+    group_label: "Durations"
+    type: average
+    label: "Avg # Hours MQL > SAL"
+    sql: datediff(hours, ${marketing_qualified_raw}, ${first_sales_activity_raw}) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: avg_hours_marketing_qualified_demo_booked {
+    group_label: "Durations"
+    type: average
+    label: "Avg # Hours MQL > Demo Booked"
+    sql: datediff(hours, ${marketing_qualified_raw}, ${first_demo_booked_raw}) ;;
+    value_format_name: decimal_1
+  }
+
+  measure: avg_hours_marketing_qualified_sqo {
+    group_label: "Durations"
+    type: average
+    label: "Avg # Hours MQL > SQO"
+    sql: datediff(hours, ${marketing_qualified_raw}, ${sales_qualified_date}) ;;
+    value_format_name: decimal_1
   }
 
   #}
