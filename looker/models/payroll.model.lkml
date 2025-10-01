@@ -3440,8 +3440,64 @@ explore: fact_usp_omitted_payroll_cycles {
 
 }
 
+    explore: fact_contract_rate_codes {
+      view_label: "» Payroll Contract Rate Codes"
+      label: "Payroll Contract Rate Codes"
+
+    join: dim_contracts {
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_contract_rate_codes.contract_id} = ${dim_contracts.contract_id};;
+      fields: [dim_contracts.contract_id, dim_contracts.contract_oid, dim_contracts.worker_name, dim_contracts.worker_first_name, dim_contracts.worker_last_name, dim_contracts.status, dim_contracts.country]
+    }
+
+    join: dim_gp_employments {
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_contract_rate_codes.contract_id} = ${dim_gp_employments.gp_contract_id};;
+      fields: [dim_gp_employments.gp_contract_id, dim_gp_employments.contract_oid, dim_gp_employments.payroll_settings_id, dim_gp_employments.payroll_settings_name, dim_gp_employments.employee_number, dim_gp_employments.admin_link_to_contract]
+    }
+
+    join: dim_payroll_settings {
+      type: left_outer
+      view_label: "Payroll Settings"
+      relationship: many_to_one
+      sql_on: ${dim_gp_employments.payroll_settings_id} = ${dim_payroll_settings.payroll_settings_id};;
+      fields: [dim_payroll_settings.payroll_settings_id, dim_payroll_settings.payroll_settings_name, dim_payroll_settings.cycle_type, dim_payroll_settings.is_payroll_entity_setting_active]
+    }
+
+    join: dim_legal_entity {
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_contract_rate_codes.legal_entity_id} = ${dim_legal_entity.legal_entity_id};;
+      fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name]
+    }
+
+    join: dim_organization {
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${fact_contract_rate_codes.organization_id} = ${dim_organization.organization_id};;
+      fields: [dim_organization.organization_id, dim_organization.company_name]
+    }
+
+    join: dim_payroll_entities_v2 {
+      type: left_outer
+      view_label: "Payroll Entities"
+      relationship: many_to_one
+      sql_on: ${fact_contract_rate_codes.legal_entity_id} = ${dim_payroll_entities_v2.payroll_legal_entity_id};;
+      fields: [dim_payroll_entities_v2.payroll_legal_entity_id, dim_payroll_entities_v2.list_prm_email]
+    }
+
+      join: fact_payroll_cycles {
+        type: left_outer
+        relationship: many_to_many
+        sql_on: ${dim_gp_employments.payroll_settings_id} = ${fact_payroll_cycles.payroll_settings_id};;
+      }
+}
+
 explore: derived_prm_wfm {
   from: derived_prm_wfm
   label: "PRM WFM Contracts per PRM per Month"
   group_label: "PRM WFM"   # optional; replace view_label
+
 }
