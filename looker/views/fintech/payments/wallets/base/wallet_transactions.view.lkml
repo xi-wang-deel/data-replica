@@ -76,6 +76,18 @@ view: wallet_transactions {
     sql: ${TABLE}.amount_usd ;;
   }
 
+  dimension: is_new_schema {
+    type: yesno
+    description: "Boolean if the transactions is tracked in the new Wallets schema"
+    sql: ${TABLE}.is_new_schema ;;
+  }
+
+  dimension: currency_fx_rate {
+    type: number
+    description: "Currency FX Rate in the transaction"
+    sql: ${TABLE}.currency_fx_rate ;;
+  }
+
   dimension_group: created {
     type: time
     description: "Time when the wallet transaction was created"

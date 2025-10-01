@@ -121,6 +121,9 @@ include: "/looker/views/fintech/payments/*/*payout_packages.view.lkml"
 include: "/looker/views/fintech/payments/*/*share_authorizations.view.lkml"
 include: "/looker/views/fintech/payments/wallets/*/*wallets.view.lkml"
 include: "/looker/views/fintech/payments/wallets/*/*wallet_transactions.view.lkml"
+include: "/looker/views/fintech/payments/wallets/*/*dim_wallets.view.lkml"
+include: "/looker/views/fintech/payments/wallets/*/*dim_wallets_accounts.view.lkml"
+include: "/looker/views/fintech/payments/wallets/*/*dim_wallets_provider_accounts.view.lkml"
 include: "/looker/views/fintech/payments/*/*withdrawal_notifications.view.lkml"
 include: "/looker/views/fintech/payments/invoices/*/*dim_invoicing_service_invoices.view.lkml"
 include: "/looker/views/fintech/payments/*/*dim_client_method.view.lkml"
@@ -2842,7 +2845,7 @@ explore: hris_and_gp_contract_amendments {
 
 
 explore: client_wallets {
-  view_label: "» Client Wallets"
+  view_label: "≈ Client Wallets"
 
   join: dim_legal_entity {
     view_label: "Legal Entity"
@@ -2947,6 +2950,36 @@ explore: client_wallets {
       dim_profile.email]
     relationship: one_to_one
   }
+}
+
+explore: dim_wallets {
+  label: "Wallets | New Schema"
+  view_label: "» Wallets"
+
+  join: dim_wallets_provider_accounts {
+    view_label: "Provider Data"
+    sql_on: ${dim_wallets.wallet_id} = ${dim_wallets_provider_accounts.wallet_id} ;;
+    relationship: one_to_one
+  }
+
+  join: dim_wallets_accounts {
+    view_label: "Accounts Data"
+    sql_on: ${dim_wallets.account_id} = ${dim_wallets_accounts.wallet_account_id} ;;
+    relationship: one_to_one
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity Data"
+    sql_on: ${dim_wallets_accounts.external_id} = ${dim_legal_entity.legal_entity_id} ;;
+    relationship: one_to_one
+  }
+
+  join: wallet_transactions {
+    view_label: "Wallets Transactions"
+    sql_on: ${dim_wallets.wallet_id} = ${wallet_transactions.wallet_id} ;;
+    relationship: one_to_many
+  }
+
 }
 
 explore: contractor_wallets {
