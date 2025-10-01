@@ -4,7 +4,7 @@ view: +fact_ops_p4p_scores {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:Simon Chami ;;
@@ -33,6 +33,13 @@ view: +fact_ops_p4p_scores {
 #########################
 
 #{
+  dimension: employee_name {
+    link: {
+      label: "Individual Metrics Drill Down"
+      url: "https://deel.cloud.looker.com/dashboards/8291?Reporting%20Date%20Month=6%20month&%20Agent%20Email={{ employee_email }}"
+    }
+  }
+
   dimension: reporting_month_date {
     type: date
     sql: ${TABLE}.reporting_month ;;
@@ -54,13 +61,13 @@ view: +fact_ops_p4p_scores {
 #################
 
 #{
-  
+
   measure: sum_total_score {
     label: "Total Score"
     group_label: "Total Score"
     value_format_name: decimal_1
     type: sum
-    sql: ${total_score} ;;  
+    sql: ${total_score} ;;
   }
 
   measure: count_total_scores {
@@ -80,14 +87,14 @@ view: +fact_ops_p4p_scores {
     label: "Count Employees with Scores"
     group_label: "Count Employees"
     type: count_distinct
-    sql: ${employee_email} ;;  
+    sql: ${employee_email} ;;
   }
 
   measure: count_employees_with_positive_score {
     label: "Count Employees with Positive Scores"
     group_label: "Count Employees"
     type: count_distinct
-    sql: ${employee_email} ;;  
+    sql: ${employee_email} ;;
     filters: [total_score: ">0"]
   }
 
@@ -154,27 +161,27 @@ view: +kpi_scores {
 #################
 
 #{
-  
+
   measure: sum_kpi_score {
     label: "KPI Score"
     group_label: "KPI Score"
     type:sum
     value_format_name: decimal_1
-    sql: ${kpi_score} ;;  
+    sql: ${kpi_score} ;;
   }
-  
+
   measure: count_total_kpi_scores {
     label: "Count Total KPI Scores"
     group_label: "Count KPI Scores"
     type: count_distinct
-    sql: ${scoring_instance} ;;  
+    sql: ${scoring_instance} ;;
   }
 
   measure: count_positive_kpi_scores {
     label: "Count Positive KPI Scores"
     group_label: "Count KPI Scores"
     type: count_distinct
-    sql: ${scoring_instance} ;;  
+    sql: ${scoring_instance} ;;
     filters: [kpi_score: ">0"]
   }
 
@@ -199,7 +206,7 @@ view: +kpi_scores {
   measure: p20_kpi_score {
     type: percentile
     percentile: 20
-    group_label: "KPI Score"    
+    group_label: "KPI Score"
     value_format_name: decimal_1
     sql: ${kpi_score} ;;
     description: "20th percentile of the Total Score."
@@ -208,7 +215,7 @@ view: +kpi_scores {
   measure: p80_kpi_score {
     type: percentile
     percentile: 80
-    group_label: "KPI Score"    
+    group_label: "KPI Score"
     value_format_name: decimal_1
     sql: ${kpi_score} ;;
     description: "80th percentile of the Total Score."
@@ -243,7 +250,7 @@ view: +kpi_scores {
   measure: p20_kpi_value {
     type: percentile
     percentile: 20
-    group_label: "KPI Value"    
+    group_label: "KPI Value"
     value_format_name: decimal_2
     sql: ${kpi_value} ;;
     description: "20th percentile of the KPI value."
@@ -252,7 +259,7 @@ view: +kpi_scores {
   measure: p80_kpi_value {
     type: percentile
     percentile: 80
-    group_label: "KPI Value"    
+    group_label: "KPI Value"
     value_format_name: decimal_2
     sql: ${kpi_value} ;;
     description: "80th percentile of the KPI value."
@@ -261,4 +268,3 @@ view: +kpi_scores {
 #}
 
 }
-
