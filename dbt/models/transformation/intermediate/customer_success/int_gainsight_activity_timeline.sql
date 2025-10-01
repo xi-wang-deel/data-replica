@@ -100,6 +100,7 @@ gong_activities as (
 gong_activities_exploded_sf_user as (
     -- This explodes the activities at participant id level
     select distinct
+        regexp_substr(trim(f.value), '^[^ ]+@[^ ]+', 1, 1, 'e') as participant_email,
         regexp_substr(trim(f.value), '\\(SF ID: ([A-Za-z0-9]+)\\)', 1, 1, 'e') as sf_owner_id,
         regexp_substr(trim(f.value), '\\(Participant Type: ([^)]+)\\)', 1, 1, 'e') as participant_type,
         coalesce(participant_type in ('attendee', 'organizer'), false) as is_conversation_host,
@@ -118,7 +119,7 @@ gong_activity_timeline as (
         conversation_id as activity_id,
         null as gs_owner_id,
         sf_owner_id,
-        null as owner_email,
+        participant_email as owner_email,
         null as gs_company_id,
         sf_account_id,
         null as external_id,

@@ -106,7 +106,7 @@ conversation_participants as (
     select
         conversation_key,
         user_id,
-        participant_email,
+        coalesce(salesforce_email, participant_email) as email,
         salesforce_user_id,
         participant_name,
         participant_type
@@ -117,16 +117,6 @@ conversation_participants as (
             'invitee', -- for non-hosted calls
             'organizer', 'required', 'optional' -- for meetings only
         )
-    -- The same participant can join both as attendee & invitee so we just take the name once
-    qualify row_number() over (
-        partition by conversation_key, participant_email
-        order by
-            case
-                when participant_type = 'attendee' then 1 -- Highest priority
-                when participant_type = 'invitee' then 2
-                else 3 -- Other roles
-            end
-    ) = 1
 ),
 
 conversation_participants_enrichment as (
@@ -136,24 +126,24 @@ conversation_participants_enrichment as (
         ip.poc_level
     from conversation_participants as cp
         left join {{ ref('int_account_user_enriched') }} as ia
-            on cp.participant_email = ia.account_user_email
+            on cp.email = ia.account_user_email
         left join {{ ref('int_profile') }} as ip
-            on cp.participant_email = ip.email
+            on cp.email = ip.email
 ),
 
 distinct_conversation_participants as (
     select distinct
         conversation_key,
-        participant_email,
+        email,
         participant_name,
         participant_type,
         salesforce_user_id,
         management_level_enriched,
         poc_level,
-        coalesce(participant_email like '%deel.com', false) as is_deeler,
+        coalesce(email like '%deel.com', false) as is_deeler,
         case
-            when participant_name is not null then participant_email || '|' || participant_name
-            else participant_email
+            when participant_name is not null then email || '|' || participant_name
+            else email
         end as unique_participant_id
     from
         conversation_participants_enrichment
@@ -162,13 +152,13 @@ distinct_conversation_participants as (
 conversation_participants_agg as (
     select
         conversation_key,
-        listagg(participant_email, ' | ') within group (order by salesforce_user_id) as participant_email_list,
+        listagg(email, ' | ') within group (order by salesforce_user_id) as participant_email_list,
         listagg(salesforce_user_id, ' | ') within group (order by salesforce_user_id) as salesforce_user_id_list,
         listagg(
             case
-                when (not is_deeler or participant_email is null)
+                when (not is_deeler or email is null)
                     then
-                        coalesce(participant_email, '')
+                        coalesce(email, '')
                         || ' (Management level: ' || coalesce(management_level_enriched, 'Unknown')
                         || ' / Poc level: ' || coalesce(poc_level::string, 'Unknown') || ')'
             end, ' | '
@@ -177,13 +167,13 @@ conversation_participants_agg as (
             case
                 when is_deeler
                     then
-                        coalesce(participant_email, '')
+                        coalesce(email, '')
                         || ' (Participant Type: ' || participant_type || ')'
                         || ' (SF ID: ' || salesforce_user_id || ')'
             end, ' | '
         ) within group (order by salesforce_user_id) as internal_participants,
         count(distinct unique_participant_id) as number_of_attendees,
-        count(distinct case when is_deeler then participant_email end) as number_of_deel_attendees
+        count(distinct case when is_deeler then email end) as number_of_deel_attendees
     from distinct_conversation_participants
     group by 1
 ),
