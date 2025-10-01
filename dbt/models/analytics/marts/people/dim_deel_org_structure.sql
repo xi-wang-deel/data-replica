@@ -3,9 +3,9 @@
 {{
   config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_PEOPLE_ANALYTICS_DB'),
-    schema = 'employees',
-    tags = ['people']
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'data_internal',
+    tags = ['daily']
     )
 }}
 
