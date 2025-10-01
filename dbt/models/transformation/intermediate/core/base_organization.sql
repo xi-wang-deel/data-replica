@@ -209,11 +209,11 @@ poc_assigned as ( -- officially set POCs
         pocs.organization_id,
         profile.first_name as poc_first_name,
         profile.last_name as poc_last_name,
-        profile.email as poc_email,
+        coalesce(profile.email, pocs.poc_email) as poc_email,
         profile.phone_number as poc_phone_number,
         profile.profile_id as poc_profile_id
     from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs
-        inner join {{ ref('stg_deel_public__profile') }} as profile
+        left join {{ ref('stg_deel_public__profile') }} as profile
             on pocs.profile_id = profile.profile_id
     -- for organizations that have multiple PoCs, we only want the first one
     qualify row_number() over (partition by organization_id order by pocs.profile_id asc) = 1 -- noqa
@@ -227,7 +227,7 @@ poc_list as ( -- officially set POCs, list of all company POCs
             order by profile.first_name || ' ' || profile.last_name
         ) as poc_full_names_list
     from {{ ref('stg_deel_public__organization_main_pocs') }} as pocs
-        inner join {{ ref('stg_deel_public__profile') }} as profile
+        left join {{ ref('stg_deel_public__profile') }} as profile
             on pocs.profile_id = profile.profile_id
     group by 1
 ),
@@ -590,7 +590,7 @@ credit_contol_tags as (
     select
         entities.organization_id,
         listagg(distinct tags.tag_label, ', ') within group (order by tags.tag_label) as credit_control_tags_list,
-        min(coalesce(simplified_tags.simplified_status, 'Unknown')) as simplified_credit_control_tag,
+        min(coalesce(simplified_tags.simplified_status, 'Unknown')) as simplified_credit_control_tag
     from {{ ref('stg_deel_credit_control__credit_control_tags') }} as tags
         left join {{ ref('stg_deel_credit_control__entity_credit_control_tags') }} as entities
             on tags.tag_id = entities.tag_id
