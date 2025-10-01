@@ -17,7 +17,8 @@ with base_ticket_tag_history as (
         ta.created_at as updated,
         ta.author_id as user_id,
         ta.flow_published_at as flow_published_at,
-        array_contains(tg.value::variant, taev.value:value::array) as tagged
+        array_contains(tg.value::variant, taev.value:value::array) as tagged,
+        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'tag', 'updated']) }} as unique_key
     from {{ source('zendesk_support_stream', 'ticket_audits') }} as ta,
         lateral flatten(input => ta.events) as taev,
         lateral flatten(input => taev.value:previous_value::array) as tg
@@ -46,7 +47,7 @@ final as (
         -- IDs
         t.ticket_id,
         t.user_id,
-        {{ dbt_utils.generate_surrogate_key(['t.ticket_id', 't.tag', 't.updated']) }} as unique_key,
+        t.unique_key,
 
         -- Strings
         t.tag,

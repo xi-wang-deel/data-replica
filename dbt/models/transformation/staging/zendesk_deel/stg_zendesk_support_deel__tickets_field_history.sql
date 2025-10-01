@@ -17,7 +17,8 @@ with ticket_field_history_base as (
         tae.value:field_name::varchar as field_name,
         tae.value:value::varchar as value,
         ta.created_at as updated,
-        ta.flow_published_at
+        ta.flow_published_at,
+        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'field_name', 'updated']) }} as unique_key
     from {{ source('zendesk_support_stream', 'ticket_audits') }} as ta,
         lateral flatten(input => ta.events) as tae
     where
@@ -37,7 +38,7 @@ final as (
         -- IDs
         tc.ticket_id,
         tc.user_id,
-        {{ dbt_utils.generate_surrogate_key(['tc.ticket_id', 'tc.field_name', 'tc.updated']) }} as unique_key,
+        tc.unique_key,
         -- Strings
         tc.field_name,
         tc.value,

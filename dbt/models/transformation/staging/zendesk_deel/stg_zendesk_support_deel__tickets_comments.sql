@@ -63,7 +63,13 @@ final as (
     from ticket_comments_base as tc
 
     {% if is_incremental() %}
-        where tc.created_at >= (select max(created_at) from {{ this }})  -- noqa
+        {% set max_created_query %}
+                    select max(created) from {{ this }}
+        {% endset %}
+        {% set max_created = run_query(max_created_query) %}
+        {% if max_created and max_created[0][0] %}
+            where tc.created_at >= '{{ max_created[0][0] }}'
+        {% endif %}
     {% endif %}
 )
 
