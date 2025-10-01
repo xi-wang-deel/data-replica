@@ -57,6 +57,21 @@ view: dim_signup_and_onboarding_contracts {
     description: "Boolean for the record being migrated from the previous onboarding db"
   }
 
+  dimension_group: invitation_sent_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.invitation_sent_at ;;
+    description: "Timestamp when the worker received an invitation email to onboard"
+  }
+
   dimension_group: onboarding_completed_at {
     type: time
     timeframes: [
@@ -542,6 +557,18 @@ view: dim_signup_and_onboarding_contracts {
     type: number
     sql: ${TABLE}.minutes_in_onboarding ;;
     description: "minutes to complete checklist"
+  }
+
+  dimension: invitation_to_signup_minutes {
+    type: number
+    sql: ${TABLE}.invitation_to_signup_minutes ;;
+    description: "Time in minutes from when the invitation email was sent to when the worker signed up to Deel"
+  }
+
+  dimension: invitation_to_onboarding_completed_minutes {
+    type: number
+    sql: ${TABLE}.invitation_to_onboarding_completed_minutes ;;
+    description: "Time in minutes from when the invitation email was sent to when the onboarding process was completed"
   }
 
 #}

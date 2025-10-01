@@ -30,6 +30,16 @@ with entity_data as (
     where lower(entity.type) = 'contract'
 ),
 
+contract_milestones as (
+    select
+        contract_oid,
+        invitation_date as invitation_sent_at
+    from {{ ref('int_contracts') }}
+    where
+        invitation_date <= current_date
+        and status not in ('cancelled', 'rejected', 'user_cancelled')
+),
+
 base_steps as (
     select
         product.product_slug as checklist_type,
@@ -113,12 +123,52 @@ pivot_steps as (
         contract_oid, contract_created_at, profile_type
 ),
 
-pre_final as (
+-- Get contracts with invitations that don't have onboarding data
+invitation_only_contracts as (
+    select
+        contract_milestones.contract_oid,
+        entity_data.profile_type,
+        entity_data.entity_id,
+        contract_milestones.invitation_sent_at
+    from contract_milestones
+        left join entity_data
+            on contract_milestones.contract_oid = entity_data.contract_oid
+        left join pivot_steps
+            on contract_milestones.contract_oid = pivot_steps.contract_oid
+    where
+        pivot_steps.contract_oid is null  -- Only contracts without onboarding data
+),
+
+-- Combine existing contracts with onboarding data + new invitation-only contracts
+all_contracts as (
     select
         pivot_steps.contract_oid,
         pivot_steps.profile_type,
         pivot_steps.contract_created_at,
         pivot_steps.is_migrated,
+        contract_milestones.invitation_sent_at
+    from pivot_steps
+        left join contract_milestones
+            on pivot_steps.contract_oid = contract_milestones.contract_oid
+
+    union all
+
+    select
+        invitation_only_contracts.contract_oid,
+        invitation_only_contracts.profile_type,
+        null as contract_created_at,
+        null as is_migrated,
+        invitation_only_contracts.invitation_sent_at
+    from invitation_only_contracts
+),
+
+pre_final as (
+    select
+        all_contracts.contract_oid,
+        all_contracts.profile_type,
+        all_contracts.contract_created_at,
+        all_contracts.is_migrated,
+        all_contracts.invitation_sent_at,
         {% for checklist_type in checklist_types %}
             pivot_checklist_completions.{{ checklist_type }}_completed_at,
         {% endfor %}
@@ -132,9 +182,11 @@ pre_final as (
             pivot_steps.is_{{ step }}_step_completed
         {% if not loop.last %}, {% endif %}
         {% endfor %}
-    from pivot_steps
+    from all_contracts
+        left join pivot_steps
+            on all_contracts.contract_oid = pivot_steps.contract_oid
         left join pivot_checklist_completions
-            on pivot_steps.contract_oid = pivot_checklist_completions.contract_oid
+            on all_contracts.contract_oid = pivot_checklist_completions.contract_oid
 ),
 
 final as (
@@ -143,6 +195,7 @@ final as (
         profile_type,
         contract_created_at,
         is_migrated,
+        invitation_sent_at,
         coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at) as onboarding_completed_at,
         contractor_onboarding_completed_at,
         hris_direct_employee_onboarding_completed_at,
@@ -185,7 +238,27 @@ final as (
         is_contractor_complete_custom_fields_step_completed,
         is_contractor_complete_your_background_check_step_completed,
         is_contractor_onboarding_todos_step_completed,
-        datediff(minute, contract_created_at, coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at)) as minutes_in_onboarding
+        case
+            when contract_created_at is not null
+                then
+                    datediff(minute, contract_created_at, coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at))
+        end as minutes_in_onboarding,
+        case
+            when contractor_sign_up_to_deel_step_at < invitation_sent_at then null
+            else datediff(
+                minute,
+                invitation_sent_at,
+                contractor_sign_up_to_deel_step_at
+            )
+        end as invitation_to_signup_minutes, -- exclude cases where signup happened before invitation
+        case
+            when coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at) < invitation_sent_at then null
+            else datediff(
+                minute,
+                invitation_sent_at,
+                coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at)
+            )
+        end as invitation_to_onboarding_completed_minutes -- exclude cases where onboarding happened before invitation
     from pre_final
 )
 

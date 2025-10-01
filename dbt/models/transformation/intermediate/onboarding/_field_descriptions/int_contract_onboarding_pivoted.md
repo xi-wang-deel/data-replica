@@ -68,6 +68,22 @@ Profile type of the record
 Timestamp of contract creation
 {% enddocs %}
 
+{% docs int_contract_onboarding_pivoted__invitation_sent_at %}
+Timestamp when the worker received an invitation email to onboard
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__invitation_to_signup_minutes %}
+Time in minutes from when the invitation email was sent to when the worker signed up to Deel
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__invitation_to_onboarding_completed_minutes %}
+Time in minutes from when the invitation email was sent to when the onboarding process was completed
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__onboarding_completed_at %}
+Timestamp when the onboarding process was completed (either contractor or HRIS direct employee onboarding)
+{% enddocs %}
+
 {% docs int_contract_onboarding_pivoted__contractor_complete_custom_fields_step_at %}
 timestamp of step completion
 {% enddocs %}

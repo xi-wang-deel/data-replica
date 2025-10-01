@@ -80,6 +80,18 @@ models:
         description: |
           {{ doc("int_contract_onboarding_pivoted__contract_created_at") }}
 
+      - name: invitation_sent_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_sent_at") }}
+
+      - name: invitation_to_signup_minutes
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_to_signup_minutes") }}
+
+      - name: invitation_to_onboarding_completed_minutes
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_to_onboarding_completed_minutes") }}
+
       - name: contractor_complete_custom_fields_step_at
         description: |
           {{ doc("int_contract_onboarding_pivoted__contractor_complete_custom_fields_step_at") }}
@@ -195,3 +207,35 @@ models:
       - name: is_contractor_onboarding_todos_step_completed
         description: |
           {{ doc("int_contract_onboarding_pivoted__is_contractor_onboarding_todos_step_completed") }}
+
+      - name: invitation_sent_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_sent_at") }}
+
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__onboarding_completed_at") }}
+
+      - name: invitation_to_signup_minutes
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_to_signup_minutes") }}
+
+      - name: invitation_to_onboarding_completed_minutes
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_to_onboarding_completed_minutes") }}
+
+      - name: invitation_sent_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_sent_at") }}
+
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__onboarding_completed_at") }}
+
+      - name: invitation_to_signup_minutes
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_to_signup_minutes") }}
+
+      - name: invitation_to_onboarding_completed_minutes
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__invitation_to_onboarding_completed_minutes") }}
