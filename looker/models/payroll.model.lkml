@@ -3439,3 +3439,9 @@ explore: fact_usp_omitted_payroll_cycles {
     }
 
 }
+
+explore: derived_prm_wfm {
+  from: derived_prm_wfm
+  label: "PRM WFM Contracts per PRM per Month"
+  group_label: "PRM WFM"   # optional; replace view_label
+}
