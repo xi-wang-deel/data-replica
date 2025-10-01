@@ -12,7 +12,7 @@ use schema raw.api;
 create temporary table {{ temp_table }} (data variant);
 begin transaction;
 {% for day in days %}
-        delete from {{ table_ }} where metadata_filename like '%{{ day }}%';
+    delete from {{ table_ }} where metadata_filename like '%{{ day }}%';
     copy into {{ table_ }} (
         evaluation_id,
         ticket_id,
@@ -37,6 +37,7 @@ begin transaction;
         duration_seconds,
         sampling_rule_name,
         completed_evaluation_status,
+        help_desk,
         run_id,
         run_timestamp,
         metadata_file_last_modified,
@@ -69,6 +70,7 @@ begin transaction;
             $21 as duration_seconds,
             $22 as sampling_rule_name,
             $23 as completed_evaluation_status,
+            $24 as help_desk,
             '{{ run_id }}' as run_id,
             current_timestamp as run_timestamp,
             metadata$file_last_modified as metadata_file_last_modified,
@@ -77,7 +79,7 @@ begin transaction;
         from
             @{{ stage_ }} (pattern => '.*evaluations.*{{ day }}.*.csv')
     )
-        force = true;
+    force = true;
     insert into {{ temp_table }}
     select object_construct_keep_null(*)
     from table(result_scan(last_query_id()));

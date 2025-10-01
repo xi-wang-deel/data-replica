@@ -73,6 +73,7 @@ create table if not exists {{ evaluations_table }}
     duration_seconds varchar,
     sampling_rule_name varchar,
     completed_evaluation_status varchar,
+    help_desk varchar,
     run_id varchar,
     run_timestamp timestamp_ltz default current_timestamp,
     metadata_file_last_modified timestamp_ltz,
