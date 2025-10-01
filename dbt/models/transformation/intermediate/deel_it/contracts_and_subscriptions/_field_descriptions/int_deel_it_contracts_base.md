@@ -36,26 +36,10 @@ Name of the organization that owns this contract.
 Current operational status of the organization. Values: 'active' (operating normally), 'inactive' (temporarily disabled), 'suspended' (administrative hold), 'archived' (permanently closed), 'trial' (trial period), 'archived_trial' (trial that was archived). Affects contract validity and billing.
 {% enddocs %}
 
-{% docs int_deel_it_contracts_base__user_id %}
-User identifier assigned to the main item of this contract. Links to user details and assignments.
+{% docs int_deel_it_contracts_base__current_user_id %}
+Unique identifier for the current user assigned to the main item of this contract.
 {% enddocs %}
 
-{% docs int_deel_it_contracts_base__variant_id %}
-Product variant identifier associated with the main item. Links to product details (name, brand, category).
-{% enddocs %}
-
-{% docs int_deel_it_contracts_base__product_name %}
-Name of the product variant associated with this contract's main item.
-{% enddocs %}
-
-{% docs int_deel_it_contracts_base__product_brand %}
-Brand of the product variant associated with this contract's main item.
-{% enddocs %}
-
-{% docs int_deel_it_contracts_base__product_category %}
-Primary category of the product variant associated with this contract's main item.
-{% enddocs %}
-
-{% docs int_deel_it_contracts_base__parent_product_category %}
-Parent category of the product variant associated with this contract's main item. Provides higher-level categorization.
+{% docs int_deel_it_contracts_base__deel_organization_id %}
+Deel organization ID mapped from Hofy organization ID for cross-system integration.
 {% enddocs %}

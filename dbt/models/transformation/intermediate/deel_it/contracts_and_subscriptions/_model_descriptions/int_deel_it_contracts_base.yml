@@ -6,7 +6,7 @@ models:
       group: deel_it
     description: |
       Base contract model that consolidates common contract logic across all contract types.
-      This model eliminates code duplication by providing shared contract, organization, item, and variant data.
+      This model provides shared contract, organization, and item data without variant information.
       Used as a foundation for rental, management, and purchase contract models.
     columns:
       - name: contract_id
@@ -62,26 +62,10 @@ models:
         description: |
           {{ doc("int_deel_it_contracts_base__organization_status") }}
 
-      - name: user_id
+      - name: current_user_id
         description: |
-          {{ doc("int_deel_it_contracts_base__user_id") }}
+          {{ doc("int_deel_it_contracts_base__current_user_id") }}
 
-      - name: variant_id
+      - name: deel_organization_id
         description: |
-          {{ doc("int_deel_it_contracts_base__variant_id") }}
-
-      - name: product_name
-        description: |
-          {{ doc("int_deel_it_contracts_base__product_name") }}
-
-      - name: product_brand
-        description: |
-          {{ doc("int_deel_it_contracts_base__product_brand") }}
-
-      - name: product_category
-        description: |
-          {{ doc("int_deel_it_contracts_base__product_category") }}
-
-      - name: parent_product_category
-        description: |
-          {{ doc("int_deel_it_contracts_base__parent_product_category") }}
+          {{ doc("int_deel_it_contracts_base__deel_organization_id") }}

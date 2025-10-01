@@ -1,0 +1,183 @@
+version: 2
+
+models:
+  - name: int_deel_it_purchase_contracts_products
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that consolidates IT equipment purchase contracts with their associated products
+      and addon details. This model provides a comprehensive view of purchase contracts including equipment
+      acquisitions, warranty extensions, and related purchase addons.
+      Each row represents a unique combination of purchase contract and addon.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__organization_id") }}
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__deel_organization_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__contract_type") }}
+
+      - name: main_item_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__main_item_id") }}
+
+      - name: rental_term
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__rental_term") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__created_date") }}
+
+      - name: current_user_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__current_user_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__organization_name") }}
+
+      - name: organization_status
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__organization_status") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_id") }}
+
+      - name: purchase_contract_organization_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_organization_id") }}
+
+      - name: purchase_contract_variant_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_variant_id") }}
+
+      - name: purchase_contract_billing_entity_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_billing_entity_id") }}
+
+      - name: purchase_contract_hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_hofy_subsidiary_id") }}
+
+      - name: purchase_contract_status
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_status") }}
+
+      - name: purchase_contract_pending_on
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_pending_on") }}
+
+      - name: purchase_contract_purchased_on
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_purchased_on") }}
+
+      - name: purchase_contract_cancelled_on
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_cancelled_on") }}
+
+      - name: purchase_contract_created_at
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_created_at") }}
+
+      - name: purchase_contract_product_name
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_product_name") }}
+
+      - name: purchase_contract_product_brand
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_product_brand") }}
+
+      - name: purchase_contract_product_category
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_product_category") }}
+
+      - name: purchase_contract_parent_product_category
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_parent_product_category") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__contract_addon_id") }}
+
+      - name: addon_id
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_id") }}
+
+      - name: addon_type
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_type") }}
+
+      - name: addon_items
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_items") }}
+
+      - name: addon_name
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_name") }}
+
+      - name: is_premium
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__is_premium") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__payment_schema") }}
+
+      - name: duration
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__duration") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__price_currency") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__unit_price_amount") }}
+
+      - name: unit_price_currency
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__unit_price_currency") }}
+
+      - name: addon_active_at
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_active_at") }}
+
+      - name: addon_end_at
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_end_at") }}
+
+      - name: addon_master_name
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_master_name") }}
+
+      - name: addon_master_is_premium
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__addon_master_is_premium") }}
