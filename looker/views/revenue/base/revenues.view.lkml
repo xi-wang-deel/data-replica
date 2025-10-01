@@ -187,6 +187,14 @@ view: revenues {
     sql: ${TABLE}."REVENUE_IN_USD" ;;
   }
 
+  dimension: saas_revenue_usd {
+    type: number
+    hidden: yes
+    sql:
+      case when ${TABLE}."NEW_REVENUE_TYPE" = 'SaaS Subscription' then ${TABLE}."REVENUE_IN_USD" end
+    ;;
+  }
+
   dimension: revenue_local_currency {
     type: number
     hidden: yes
