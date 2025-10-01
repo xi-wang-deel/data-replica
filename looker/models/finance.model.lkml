@@ -307,6 +307,18 @@ explore: contractor_balances_daily {
   }
 }
 
+explore: client_balances_daily {
+  label: "Client Balances Daily"
+  view_label: "» Client Balances Daily"
+  join: organization {
+    from: dim_organization
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${client_balances_daily.organization_id} = ${organization.id} ;;
+  }
+}
+
 explore: fintech_payout_payslip {
   description: "Fact table for historical deposits/refunds"
 }
