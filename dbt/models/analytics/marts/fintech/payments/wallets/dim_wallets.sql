@@ -15,32 +15,35 @@ with final as (
         -- Primary Key
 
         -- IDs
-        wallet_id,
-        account_id,
-        provider_account_id,
-        provider_account_id_old,
+        w.wallet_id,
+        w.account_id,
+        w.provider_account_id,
+        w.provider_account_id_old,
 
         -- Strings
-        purpose,
-        currency,
+        w.purpose,
+        w.currency,
 
         -- Numerics
-        total_balance,
-        available_balance,
+        w.total_balance,
+        w.available_balance,
         -- Booleans
-        balance_enabled,
+        w.balance_enabled,
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        _fivetran_synced
+        w.updated_at,
+        w.created_at,
+        w._fivetran_synced
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ ref('stg_deel_wallets__wallets') }}
+    from {{ ref('stg_deel_wallets__wallets') }} as w
+        left join {{ ref('stg_deel_wallets__provider_accounts') }} as pa
+            on w.wallet_id = pa.wallet_id
+    where pa.provider != 'alviere'
 )
 
 select *
