@@ -1,5 +1,9 @@
 # cs_onboarding
 
+{% docs cs_onboarding__gp_journey %}
+Journey type for GP success plans, depending on Opportunity Owner Segment, OBM Expected First Pay Cycle Quantity, Deel Entity Type, Success Plan Location, Count Parallel Runs and Days Created to Target GLD - defaults to null for non-GP success plans.
+{% enddocs %}
+
 {% docs cs_onboarding__current_notes_plain_text %}
 Current values for notes plain text.
 {% enddocs %}

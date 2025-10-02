@@ -211,6 +211,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__monday_com_board") }}
 
+      - name: deel_entity_type
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__deel_entity_type") }}
+
       - name: initial_mrr_sales
         description: |
           {{ doc("stg_gainsight_deel__success_plan__initial_mrr_sales") }}
@@ -230,6 +234,14 @@ models:
       - name: days_onboarding_closure
         description: |
           {{ doc("stg_gainsight_deel__success_plan__days_onboarding_closure") }}
+
+      - name: days_created_to_target_gld
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_created_to_target_gld") }}
+
+      - name: days_active_to_target_gld
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__days_active_to_target_gld") }}
 
       - name: expected_total_mass_termination_contracts
         description: |

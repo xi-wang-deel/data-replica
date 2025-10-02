@@ -200,6 +200,10 @@ Onboarding status for the employees included in the success plan.
 Link to Monday board.
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__deel_entity_type %}
+Type of entity associated with the success plan.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__initial_mrr_sales %}
 Initial MRR defined in Gainsight.
 {% enddocs %}
@@ -213,11 +217,19 @@ Number of days between Created Date and Active Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__target_gld_delta %}
-Number of days between the OF Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding.
+Number of days between the OF Expected Go-Live Date and Target Go-Live Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__days_onboarding_closure %}
-Number of days between Active Date and Closed Date for a CS Success Plan Onboarding.
+Number of days between Active Date and Closed Date.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__days_created_to_target_gld %}
+Number of days between Created Date and Target Go-Live Date.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__days_active_to_target_gld %}
+Number of days between Active Date and Target Go-Live Date.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__expected_total_mass_termination_contracts %}

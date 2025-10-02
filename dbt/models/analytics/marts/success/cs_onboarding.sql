@@ -11,9 +11,54 @@
 
 with
 
-success_plan as (
+success_plan_enhanced as (
     select
         *,
+
+        case
+            when
+                primary_product_code != 'gp'
+                then null
+            /* Express - DLP (was Express) + net-new entity contains "New" */
+            when 
+                opportunity_owner_segment = 'SMB'
+                and obm_expected_first_pay_cycle_quantity < 20
+                and deel_entity_type in ('New - EOR/IC Transfer', 'New - New Employees')
+                and success_plan_location in ('Angola', 'Bahrain', 'Benin', 'Botswana', 'Brazil', 'Burkina Faso',
+                'Burundi', 'Cameroon', 'Canada', 'Chad', 'Congo', 'Congo, Democratic Republic', 'Côte d''Ivoire', 'Egypt',
+                'Equatorial Guinea', 'Eritrea', 'Eswatini', 'Ethiopia', 'Gabon', 'Gambia', 'Ghana', 'Guinea', 'Kenya',
+                'Lesotho', 'Liberia', 'Madagascar', 'Malawi', 'Malaysia', 'Mali', 'Mauritania', 'Mauritius', 'Morocco',
+                'Mozambique', 'Namibia', 'Niger', 'Nigeria', 'Oman', 'Qatar', 'Rwanda', 'Saudi Arabia', 'Senegal',
+                'Sierra Leone', 'Singapore', 'South Africa', 'Tanzania', 'Togo', 'Tunisia', 'Uganda',
+                'United Arab Emirates', 'United States', 'Zambia', 'Zimbabwe')
+                then 'Express - DLP'
+            /* Express - Standard (days_to_gl ≤ 35) */
+            when
+                opportunity_owner_segment in ('SMB', 'MM')
+                and obm_expected_first_pay_cycle_quantity < 30
+                and count_parallel_runs = 0
+                and success_plan_location in ('Australia', 'Austria', 'Belgium', 'Canada', 'China', 'Colombia', 'France',
+                'Germany', 'Hong Kong', 'India', 'Indonesia', 'Ireland', 'Italy', 'Japan', 'Kenya', 'Malaysia', 'Mexico',
+                'Netherlands', 'New Zealand', 'Norway', 'Philippines', 'Poland', 'Singapore', 'South Africa',
+                'South Korea', 'Spain', 'Sweden', 'Switzerland', 'Taiwan', 'Thailand', 'United Arab Emirates',
+                'United Kingdom')
+                and days_created_to_target_gld <= 35
+                then 'Express - Standard'
+            /* 360 - Standard (days_to_gl > 35) */
+            when
+                opportunity_owner_segment in ('SMB', 'MM')
+                and obm_expected_first_pay_cycle_quantity < 30
+                and count_parallel_runs = 0
+                and success_plan_location in ('Australia', 'Austria', 'Belgium', 'Canada', 'China', 'Colombia', 'France',
+                'Germany', 'Hong Kong', 'India', 'Indonesia', 'Ireland', 'Italy', 'Japan', 'Kenya', 'Malaysia', 'Mexico',
+                'Netherlands', 'New Zealand', 'Norway', 'Philippines', 'Poland', 'Singapore', 'South Africa',
+                'South Korea', 'Spain', 'Sweden', 'Switzerland', 'Taiwan', 'Thailand', 'United Arab Emirates',
+                'United Kingdom')
+                and days_created_to_target_gld > 35
+                then '360 - Standard'
+            /* Fallback */
+            else '360 - High'
+        end as gp_journey,
 
         iff(
             success_plan_type in ('Core', 'IC', 'EOR', 'COR', 'GP', 'Embedded Payroll', 'Managed USP', 'PEO'),
@@ -103,7 +148,7 @@ sp_attribution_window as (
             )
         ) as attribution_window_end_other
 
-    from success_plan
+    from success_plan_enhanced
 ),
 
 fact_revenues as (
@@ -489,10 +534,13 @@ final as (
         spt.pim_first_payroll_status,
         spt.onboarding_internal_handover_status,
         spt.employees_onboarding_status,
+        spt.monday_com_board,
+        spt.deel_entity_type,
+        spt.opportunity_owner_segment,
+        spt.gp_journey,
         gat.current_notes_plain_text,
         gat.current_onboarding_delay_reason,
         gat.current_onboarding_timeline_update_type,
-        spt.monday_com_board,
 
         -- Numbers
         spt.initial_mrr_sales,
@@ -502,6 +550,8 @@ final as (
         spt.days_obm_assigned_to_in_progress,
         spt.target_gld_delta,
         spt.days_onboarding_closure,
+        spt.days_created_to_target_gld,
+        spt.days_active_to_target_gld,
         spt.complexity_index,
         spt.count_parallel_runs,
         spt.sales_expected_first_pay_cycle_quantity,

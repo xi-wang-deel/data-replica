@@ -69,6 +69,7 @@ with final as (
         onboarding_internal_handover_status_gc as onboarding_internal_handover_status,
         obtain_employee_register_gc as employees_onboarding_status,
         monday_com_board_gc as monday_com_board,
+        deel_entity_type_gc as deel_entity_type,
 
         -- Numbers
         expected_mrr_gc as initial_mrr_sales,
@@ -88,6 +89,16 @@ with final as (
                 then null
             else datediff(day, active_date::date, closed_date::date)
         end as days_onboarding_closure,
+        case
+            when target_go_live_date_gc::date <= created_date::date
+                then null
+            else datediff(day, created_date::date, target_go_live_date_gc::date)
+        end as days_created_to_target_gld,
+        case
+            when target_go_live_date_gc::date <= active_date::date
+                then null
+            else datediff(day, active_date::date, target_go_live_date_gc::date)
+        end as days_active_to_target_gld,
         expected_total_mass_termination_contracts_gc as expected_total_mass_termination_contracts,
         closed_won_objective_count as objective_closed_won,
         open_objective_count as objective_open,

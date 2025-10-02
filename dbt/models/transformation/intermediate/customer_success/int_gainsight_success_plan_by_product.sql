@@ -71,7 +71,7 @@ core_sps_stg2 as (
 core_sps_stg3 as (
     select
         sp.*,
-        css.primary_product_code,
+        coalesce(css.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         css.obm_expected_first_pay_cycle_quantity * css.price as obm_expected_first_pay_cycle_mrr
 
     from
@@ -228,6 +228,8 @@ final as (
         onboarding_internal_handover_status,
         employees_onboarding_status,
         monday_com_board,
+        deel_entity_type,
+        opportunity_owner_segment,
         
         -- Numbers
         initial_mrr_sales,
@@ -237,6 +239,8 @@ final as (
         days_obm_assigned_to_in_progress,
         target_gld_delta,
         days_onboarding_closure,
+        days_created_to_target_gld,
+        days_active_to_target_gld,
         objective_closed_won,
         objective_open,
         objective_closed_lost,

@@ -36,6 +36,10 @@ Email of the Payroll Implementation Manager manager.
 Name of the Payroll Implementation Manager manager.
 {% enddocs %}
 
+{% docs int_gainsight_success_plan__opportunity_owner_segment %}
+Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified 'no_business_unit_attributed' will be used.
+{% enddocs %}
+
 {% docs int_gainsight_success_plan__hours_system_sync %}
 Hours between Onboarding Project Onboarding Assignment Timestamp and Success Plan Created At.
 {% enddocs %}

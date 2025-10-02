@@ -62,7 +62,8 @@ gs_company as (
 sf_account as (
     select
         account_id,
-        is_high_potential_account
+        is_high_potential_account,
+        account_company_size_segment
     from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
@@ -117,6 +118,14 @@ onboarding_project as (
         onboarding_assignment_timestamp
 
     from {{ ref('stg_salesforce_deel__onboarding_project') }}
+),
+
+opportunities as (
+    select
+        opportunity_id,
+        opportunity_owner_segment
+
+    from {{ ref('int_salesforce_opportunities') }}
 ),
 
 final as (
@@ -190,6 +199,13 @@ final as (
         success_plan.onboarding_internal_handover_status,
         success_plan.employees_onboarding_status,
         success_plan.monday_com_board,
+        success_plan.deel_entity_type,
+        iff(
+            o.opportunity_owner_segment is null
+            or o.opportunity_owner_segment = 'no_segment_attributed',
+            sf_account.account_company_size_segment,
+            o.opportunity_owner_segment
+        ) as opportunity_owner_segment,
 
         -- Numeric --
         success_plan.initial_mrr_sales,
@@ -198,6 +214,8 @@ final as (
         success_plan.days_obm_assigned_to_in_progress,
         success_plan.target_gld_delta,
         success_plan.days_onboarding_closure,
+        success_plan.days_created_to_target_gld,
+        success_plan.days_active_to_target_gld,
         success_plan.expected_total_mass_termination_contracts,
         success_plan.objective_closed_won,
         success_plan.objective_open,
@@ -242,7 +260,11 @@ final as (
         success_plan.active_date,
         success_plan.due_date,
         -- we began tracking these events at a given point, use a coalesce to backfill with closed_date
-        iff(is_cancelled = true, coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date), null) as cancelled_date,
+        iff(
+            is_cancelled = true,
+            coalesce(ocm.onboarding_cancelled_activity_date, success_plan.closed_date),
+            null
+        ) as cancelled_date,
         success_plan.closed_date,
         success_plan.target_first_payment_date,
         success_plan.of_expected_go_live_date,
@@ -293,6 +315,8 @@ final as (
             on pim.gs_manager_id = pim_manager.gs_user_id
         left join onboarding_project as op
             on success_plan.onboarding_project_id = op.onboarding_project_id
+        left join opportunities as o
+            on success_plan.sf_opportunity_id = o.opportunity_id
 )
 
 select *
