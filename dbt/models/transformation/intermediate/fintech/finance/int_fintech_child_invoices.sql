@@ -359,7 +359,8 @@ base_hourly_report as ( /* invoice amount detail using invoice hourly report. Th
             'accident_and_disability',
             'health_and_safety_training_cost',
             'health_benefit_plan_cost'
-        ), false) as is_eor_health_allowance
+        ), false) as is_eor_health_allowance,
+        coalesce(ihr.type in ('vat'), false) as is_vat
 
     from int_hourly_report as ihr
         left join int_finance_contracts as fc
@@ -427,7 +428,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_eor_bonus = false
                 and is_eor_allowance = false
                 and is_eor_extra_month = false
-                and is_eor_health_allowance = false,
+                and is_eor_health_allowance = false
+                and is_vat = false,
                 total,
                 0
             )
@@ -452,7 +454,8 @@ base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the h
                 and is_eor_bonus = false
                 and is_eor_allowance = false
                 and is_eor_extra_month = false
-                and is_eor_health_allowance = false,
+                and is_eor_health_allowance = false
+                and is_vat = false,
                 total_usd,
                 0
             )
@@ -671,7 +674,7 @@ child_invoices as ( /* select child invoices */
 
         /*calculated fields: numerics (using invoices, line items and hourly report)*/
         case
-            when i.type in ('EOR_MANAGEMENT_FEE') then li.eor_vat_amount_lc
+            when i.type in ('EOR_MANAGEMENT_FEE', 'PAYMENT') then li.eor_vat_amount_lc
             when i.type in ('GLOBAL_PAYROLL_FEES') then li.gp_vat_tax_lc
             when i.type in ('DEEL_IT_SERVICE') then li.deel_it_vat_lc
             else 0
