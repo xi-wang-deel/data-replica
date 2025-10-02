@@ -549,12 +549,13 @@ events_with_unique_key as (
         *,
         case
             when array_contains(event_category::variant, {{ movement_event_categories }}) = true
-                then -- for movement events we need to check the ending value as this is the escalated TO field. The escalated from field may be the same
+                then -- for movement events we need to check the ending value as this is the escalated TO field. The escalated from field may be the same, as may the escalated to field as multiple tickets can be linked to a Jira issue
                     {{ dbt_utils.generate_surrogate_key(
                         [
                             'merged.ticket_id',
                             'merged.event_category',
                             'merged.event_started_at',
+                            'merged.event_starting_value_raw',
                             'merged.event_ending_value_raw'
                         ])
                     }}
