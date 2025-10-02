@@ -61,7 +61,8 @@ hourly_reports as (
     where
         type in ('health_and_safety_training_cost', 'non_statutory_employer_cost')
         and miscellaneous_fee > 0
-        and description ilike '%Safety Training%'
+        --adding manual invoices to avoid missing revenue on H&S
+        and (description ilike '%Safety Training%' or description ilike '%Health and Safety Training%' or invoice_id in (19645490, 19645491))
 ),
 
 invoices as (

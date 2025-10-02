@@ -5,7 +5,6 @@
     tags = ['hourly', 'revenue'],
 ) }}
 
-
 with account_owners as (
     select
         partition_date,

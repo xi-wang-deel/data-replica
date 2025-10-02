@@ -135,7 +135,7 @@ final as (
         and (
             (
                 li.type in ('EOR_NON_STATUTORY_EMPLOYER_COST', 'EOR_HEALTH_AND_SAFETY_TRAINING_COST')
-                and li.description ilike '%Safety Training%'
+                and (li.description ilike '%Safety Training%' or li.description ilike '%Health and Safety Training%')
                 or li.description ilike 'Non Statutory Employer Contributions: Contribution to Jan-Aug 2025%'
             )
             or li.type not in ('EOR_NON_STATUTORY_EMPLOYER_COST', 'EOR_HEALTH_AND_SAFETY_TRAINING_COST')
