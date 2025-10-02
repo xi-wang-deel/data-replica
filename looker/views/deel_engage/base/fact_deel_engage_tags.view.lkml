@@ -1,5 +1,5 @@
 view: fact_deel_engage_tags {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.engage.fact_deel_engage_tags
    -- if prod -- analytics.engage.fact_deel_engage_tags
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_engage_tags {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'PABLO_MARTINEZ' ;;
@@ -16,6 +16,29 @@ view: fact_deel_engage_tags {
 ## Description:'';;
 
 #}
+
+############
+#---SETS---#
+############
+
+#{
+
+  set: detail {
+    fields: [
+      organization_id,
+      taggable_id,
+      competency_category_id,
+      created_by_hris_organization_user_id,
+      tag_created_at_date,
+      tag_assigned_at_date,
+      taggable_type,
+      tag_title
+    ]
+  }
+
+#}
+
+
 
 ##################
 #---DIMENSIONS---#
@@ -94,6 +117,28 @@ view: fact_deel_engage_tags {
     ]
     sql: ${TABLE}.tag_assigned_at ;;
     description: "Creation timestamp"
+  }
+
+#}
+
+##################
+#---MEASURES---#
+##################
+
+#{
+  measure: count_tag_categories {
+    type: count_distinct
+    drill_fields: [detail*]
+    sql: ${TABLE}.competency_category_id ;;
+    description: "count of tag categories"
+  }
+
+#{
+
+  measure: count_tag_orgs {
+    type: count_distinct
+    sql: ${TABLE}.organization_id ;;
+    description: "count of tag orgs"
   }
 
 #}

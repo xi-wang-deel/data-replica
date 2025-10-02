@@ -203,6 +203,14 @@ view: +fact_deel_engage_assignments {
     description: "Average assignments per Worker"
   }
 
+  measure: count_certificates {
+    type: count_distinct
+    label: "Count Certificates"
+    sql: ${issued_certificates} ;;
+    drill_fields: [detail*]
+    description: "Title of the certificate issued by completing the assignment"
+  }
+
 #}
 
 

@@ -160,38 +160,6 @@ explore: dim_deel_engage_companies {
     sql_on: ${dim_deel_engage_companies.organization_id} = ${surveys.organization_id};;
   }
 
-  join: form_submission_scopes {
-    view_label: "Survey Form Submission Scopes"
-    from: dim_deel_engage_form_submission_scopes
-    type: inner
-    relationship: one_to_many
-    sql_on: ${assignments.assignment_id} = ${form_submission_scopes.scopeable_id};;
-  }
-
-  join: form_submissions {
-    view_label: "Survey Form Submissions"
-    from: dim_deel_engage_form_submissions
-    type: inner
-    relationship: many_to_one
-    sql_on: ${form_submission_scopes.form_submission_id} = ${form_submissions.form_submission_id};;
-  }
-
-  join: answers {
-    view_label: "Survey Answers"
-    from: dim_deel_engage_answers
-    type: inner
-    relationship: many_to_many
-    sql_on: ${form_submission_scopes.form_submission_id} = ${answers.form_submission_id};;
-  }
-
-  join: questions {
-    view_label: "Survey Questions"
-    from: dim_deel_engage_questions
-    type: inner
-    relationship: many_to_one
-    sql_on: ${answers.question_id} = ${questions.question_id};;
-  }
-
   join: review_cycles {
     view_label: "Performance Review Cyles"
     from: dim_deel_engage_review_cycle_task_hierarchy
@@ -313,6 +281,25 @@ explore: dim_deel_engage_companies {
       and ${fact_success_organization_monthly.reporting_month} = to_char(date_trunc('month', dateadd(month, -1, current_date)), 'YYYY-MM')
     ;;
   }
+
+  join: fact_deel_engage_tags {
+    view_label: "Engage Tags"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:
+      ${dim_deel_engage_companies.organization_id} = ${fact_deel_engage_tags.organization_id}
+    ;;
+  }
+
+  join: dim_deel_engage_folders {
+    view_label: "Engage Folders"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:
+      ${dim_deel_engage_companies.organization_id} = ${dim_deel_engage_folders.organization_id}
+    ;;
+  }
+
 
   join: cs_onboarding {
     view_label: "CS Onboarding"
