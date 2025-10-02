@@ -13,6 +13,7 @@ include: "/looker/views/contracts/base/dim_contract_draft_quotes.view.lkml"
 include: "/looker/views/contracts/base/dim_contract_transitions.view.lkml"
 include: "/looker/views/contracts/contractors/base/dim_ai_sow_generation.view.lkml"
 include: "/looker/views/contracts/contractors/base/dim_ic_contracts.view.lkml"
+include: "/looker/views/contracts/contractors/base/fact_retention_ic_contracts_monthly.view.lkml"
 include: "/looker/views/contracts/contractors/base/ic_contract_terminations.view.lkml"
 include: "/looker/views/core/base/dim_contracts.view.lkml"
 include: "/looker/views/core/base/fact_contracts_activity.view.lkml"
@@ -165,6 +166,13 @@ explore: dim_ic_contracts {
     relationship: one_to_many
     sql_on: ${dim_ic_contracts.hris_profile_id} = ${dim_hris_profiles.hris_profile_id} ;;
   }
+  join: fact_retention_ic_contracts_monthly {
+    from: fact_retention_ic_contracts_monthly
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_ic_contracts.contract_id} = ${fact_retention_ic_contracts_monthly.contract_id} ;;
+  }
+
 }
 
 explore: ic_contract_terminations {
