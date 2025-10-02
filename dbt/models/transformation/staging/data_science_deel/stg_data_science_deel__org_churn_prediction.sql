@@ -6,6 +6,7 @@
     tags = ['ds_monthly']
 ) }}
 
+
 with final as (
     select
         -- IDs
@@ -15,15 +16,16 @@ with final as (
         -- Strings
 
         -- Numbers
-        round(churn_prediction, 2) as churn_predicted_probability,
+        round(churn_probability, 2) as churn_predicted_probability,
 
         -- Booleans
+        churn_prediction,
 
         -- dates
         analysed_month,
 
         -- Timestamps
-        saved_at::date as churn_predicted_at
+        saved_at::date as predicted_at
 
         -- Semi-structured
     from {{ source('data_science', 'org_churn_prediction') }}

@@ -78,11 +78,6 @@
   schedule_interval: "0 0 1,16 * *"
   description: "Runs the Zendesk summary project"
 
-# Monthly projects (1st day of month at 00:00 UTC)
-- name: org_churn_prediction
-  schedule_interval: "0 0 1 * *"
-  description: "Runs the org churn prediction project"
-
 - name: risks_escalations_rca
   schedule_interval: "0 0 1 * *"
   description: "Runs the risks escalations RCA project"
@@ -95,3 +90,7 @@
 - name: credit_control_analytics
   schedule_interval: "0 1 2 * *"
   description: "Runs the credit control analytics project"
+
+- name: org_churn_prediction
+  schedule_interval: "0 1 2 * *"
+  description: "Runs the org churn prediction project"

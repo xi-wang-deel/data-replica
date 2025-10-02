@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'core',
-    tags = ['hourly'],
+    tags = ['hourly']
 ) }}
 
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
@@ -303,7 +303,7 @@ org_churn_prediction as (
     select
         organization_id,
         churn_predicted_probability,
-        churn_predicted_at
+        predicted_at
     from {{ ref('stg_data_science_deel__org_churn_prediction') }}
     where
         analysed_month = date_trunc(month, current_date()) - interval '1 month'
@@ -1009,7 +1009,7 @@ final as (
         ofs.mandatory_overdue_fee_setting_created_at,
 
         -- Timestamps
-        ocp.churn_predicted_at,
+        ocp.predicted_at as churn_predicted_at,
         falpipo.first_due_date,
         falpipo.first_real_invoice_created_at,
         org.max_eor_overdue_invoice_due_at,

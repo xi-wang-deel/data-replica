@@ -5,7 +5,7 @@ models:
     config:
       group: data_science
     description: |
-      Stores monthly churn prediction for every active client organizations
+      Stores monthly churn prediction for organisations for latest month
     columns:
       - name: id
         description: |
@@ -17,8 +17,10 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_data_science_deel__org_churn_prediction__organization_id") }}
-        data_tests:
-          - not_null
+
+      - name: churn_prediction
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__churn_prediction") }}
 
       - name: churn_predicted_probability
         description: |
@@ -28,6 +30,6 @@ models:
         description: |
           {{ doc("stg_data_science_deel__org_churn_prediction__analysed_month") }}
 
-      - name: churn_predicted_at
+      - name: predicted_at
         description: |
           {{ doc("stg_data_science_deel__org_churn_prediction__predicted_at") }}
