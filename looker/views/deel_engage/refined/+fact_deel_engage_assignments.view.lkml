@@ -49,12 +49,7 @@ view: +fact_deel_engage_assignments {
       dim_organization_deel_academy.company_name,
       assignments.hris_organization_user_id,
       assignments.assignee_name,
-      assignments.assignee_email,
-      completions.completable_id,
-      completions.created_at_date,
-      completions.updated_at_date,
-      completions.user_organization_id,
-      completions.percentage
+      assignments.assignee_email
     ]
   }
 
@@ -115,23 +110,6 @@ view: +fact_deel_engage_assignments {
     description: "Count of unique Assignments"
   }
 
-  measure: count_completions {
-    type: count_distinct
-    label: "Count - Completions"
-    sql: case when ${completions.percentage} = 100 then ${assignments.assignment_id} end;;
-    drill_fields: [detail_2*]
-    description: "Count of total completions."
-  }
-
-  measure: perc_completion {
-    type: number
-    label: "% Completion"
-    sql: ${count_completions} / nullif(${total_count_of_assignments}, 0);;
-    drill_fields: [detail_2*]
-    description: "Percentage of completed assignments."
-    value_format_name: percent_0
-  }
-
   measure: count_distinct_organization_id {
     type: count_distinct
     label: "Count distinct - Organizations"
@@ -149,24 +127,6 @@ view: +fact_deel_engage_assignments {
     value_format_name: decimal_0
   }
 
-  measure: count_distinct_user_id_with_completion {
-    type: count_distinct
-    label: "Count distinct - Users with Completions"
-    sql: case when ${completions.percentage} = 100 then ${assignments.hris_organization_user_id} end;;
-    drill_fields: [detail_2*]
-    description: "Count of unique users with completed assignments."
-    value_format_name: decimal_0
-  }
-
-  measure: perc_user_id_with_completion {
-    type: number
-    label: "% Users with Completions"
-    sql: ${count_distinct_user_id_with_completion} / nullif(${count_distinct_user_id_with_assignment}, 0);;
-    drill_fields: [detail*]
-    description: "Percentage of users with completed assignments."
-    value_format_name: percent_0
-  }
-
   measure: count_distinct_user_id_assignment_id {
     type: count_distinct
     label: "Count distinct - User/Assignment Pairs"
@@ -174,24 +134,6 @@ view: +fact_deel_engage_assignments {
     drill_fields: [detail_2*]
     description: "Count of distinct pairs of user_id / assignment_id."
     value_format_name: decimal_0
-  }
-
-  measure: count_distinct_user_id_assignment_id_with_completions {
-    type: count_distinct
-    label: "Count distinct - User/Assignment Pairs with Completion"
-    sql: case when ${completions.percentage} = 100 then concat(${hris_organization_user_id}, ${assignment_id}) end);;
-    drill_fields: [detail_2*]
-    description: "Count of distinct pairs of user_id / assignment_id with completion."
-    value_format_name: decimal_0
-  }
-
-  measure: perc_user_id_assignment_id_with_completion {
-    type: number
-    label: "% User/Assignment Pairs with Completions"
-    sql: ${count_distinct_user_id_assignment_id_with_completions} / nullif(${count_distinct_user_id_assignment_id}, 0);;
-    drill_fields: [detail*]
-    description: "Percentage of user_id / assignment_id pairs with completion."
-    value_format_name: percent_0
   }
 
   measure: assignments_per_worker {
