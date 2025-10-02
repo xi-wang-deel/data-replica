@@ -347,9 +347,16 @@ Profiles are not eligible if any of the below is met:
 
 #}
 
-  dimension: active_direct_reports {
+  dimension: direct_reports_count {
     type: number
-    sql: ${TABLE}.active_direct_reports ;;
+    sql: ${TABLE}.direct_reports_count ;;
+    description: "Count of the worker's child hris_profile_ids, regardless of their contract status. This should match the Admin worker profile page."
+    group_label: "HRIS Profile info"
+  }
+
+  dimension: direct_reports_with_active_contracts_count {
+    type: number
+    sql: ${TABLE}.direct_reports_with_active_contracts_count ;;
     description: "Count of the worker's child hris_profile_ids with active contracts"
     group_label: "HRIS Profile info"
   }
