@@ -84,6 +84,10 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations__completed_evaluation_status") }}
 
+      - name: conversation_type
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__conversation_type") }}
+
       - name: run_at
         description: |
           {{ doc("stg_intryc_deel__evaluations__run_at") }}

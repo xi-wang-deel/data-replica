@@ -219,13 +219,39 @@ view: fact_ops_deelers_daily {
   }
 
   dimension: is_ooo_on_this_date {
+    label: "Is OOO on this Date?"
     group_label: "Out of Office"
     type: yesno
     sql: ${TABLE}.is_ooo_on_this_date ;;
-    description: "Boolean indicating if the worker was on PTO on this date"
+    description: "Boolean indicating if the worker was on OOO on this date"
+  }
+
+  dimension: is_ooo_start_date {
+    label: "Is OOO Start Date?"
+    group_label: "Out of Office"
+    type: yesno
+    sql: ${TABLE}.is_ooo_start_date ;;
+    description: "Boolean indicating if the worker started OOO on this date"
+  }
+
+  dimension: is_ooo_end_date {
+    label: "Is OOO End Date?"
+    group_label: "Out of Office"
+    type: yesno
+    sql: ${TABLE}.is_ooo_end_date ;;
+    description: "Boolean indicating if the worker ended OOO on this date"
+  }
+
+  dimension: is_ooo_in_between_start_and_end_date {
+    label: "Is OOO Date in Between Start & End"
+    group_label: "Out of Office"
+    type: yesno
+    sql: ${TABLE}.is_ooo_in_between_start_and_end_date ;;
+    description: "Boolean indicating if the worker OOO date falls within the PTO start & end Date"
   }
 
   dimension: ooo_duration_type {
+    label: "OOO Duration Type"
     group_label: "Out of Office"
     type: string
     sql: ${TABLE}.ooo_duration_type ;;
@@ -233,10 +259,36 @@ view: fact_ops_deelers_daily {
   }
 
   dimension: ooo_weeks_out {
+    label: "OOO Weeks Out"
     group_label: "Out of Office"
     type: number
     sql: ${TABLE}.ooo_weeks_out ;;
     description: "Number of weeks out for the PTO that was live on this date"
+  }
+
+  dimension: cumulative_ooo_days_ytd {
+    label: "YTD Cumulative OOO Days"
+    group_label: "Out of Office"
+    type: number
+    sql: ${TABLE}.cumulative_ooo_days_ytd ;;
+    description: "Days YTD on OOO for the worker"
+  }
+
+  dimension: cumulative_distinct_ooo_instances_ytd {
+    label: "YTD Distinct OOO Requests"
+    group_label: "Out of Office"
+    type: number
+    sql: ${TABLE}.cumulative_distinct_ooo_instances_ytd ;;
+    description: "Days YTD on OOO for the worker"
+  }
+
+  dimension: ooo_instance_day_index {
+    hidden: yes
+    label: "OOO Request: Running Days OOO"
+    group_label: "Out of Office"
+    type: number
+    sql: ${TABLE}.ooo_instance_day_index ;;
+    description: "Days YTD on OOO for the worker"
   }
 
 #}

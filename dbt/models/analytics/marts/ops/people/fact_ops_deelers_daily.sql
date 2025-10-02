@@ -126,10 +126,18 @@ final as (
         headcount.manager_simplified_job_title,
         headcount.role_type_obscured as role_type,
         ooo.leave_duration_category as ooo_duration_type,
-
-        -- Numerics
-        ooo.weeks_out as ooo_weeks_out,
-        headcount.monthly_role_type_count,
+        case
+            when
+                headcount.base_date = ooo.pto_start_date
+                and headcount.base_date = ooo.pto_end_date
+                then 'OOO_START_AND_END_DATE'
+            when headcount.base_date = ooo.pto_start_date
+                then 'OOO_START_DATE'
+            when headcount.base_date = ooo.pto_end_date
+                then 'OOO_END_DATE'
+            when headcount.base_date between ooo.pto_start_date and ooo.pto_end_date
+                then 'OOO_MIDDLE_DATE'
+        end as ooo_date_category,
 
         -- Dates
         headcount.base_month,
@@ -157,7 +165,48 @@ final as (
             as moved_out_of_cogs_this_month,
         boolor_agg(headcount.moved_into_cogs_this_day) over (partition by headcount.worker_id, headcount.base_month) as moved_into_cogs_this_month,
         headcount.is_active_role_type_obscured as is_active_role_type,
-        (ooo.worker_id is not null) as is_ooo_on_this_date
+        (ooo.worker_id is not null) as is_ooo_on_this_date,
+        (headcount.base_date = ooo.pto_start_date) as is_ooo_start_date,
+        (headcount.base_date = ooo.pto_end_date) as is_ooo_end_date,
+        (
+            headcount.base_date between ooo.pto_start_date and ooo.pto_end_date
+            and headcount.base_date not in (ooo.pto_start_date, ooo.pto_end_date)
+        ) as is_ooo_in_between_start_and_end_date,
+
+        -- Numerics
+        ooo.weeks_out as ooo_weeks_out,
+        headcount.monthly_role_type_count,
+        sum(--cumulative for pto_ytd (Cumulative days out in the current year)
+            case -- Use the condition that determines if the worker is OOO on this specific date
+                when (ooo.worker_id is not null)
+                    then 1
+                else 0
+            end
+        )
+            over (
+                partition by headcount.worker_id, date_trunc(year, headcount.base_date)
+                order by headcount.base_date -- The window frame should remain the same: up to and including the current row.
+                rows between unbounded preceding and current row
+            ) as cumulative_ooo_days_ytd,
+
+        sum(--  count distinct pto instances (based on pto_start_date)
+            case  -- Check if the current date is the start date of a PTO period
+                when
+                    headcount.base_date = ooo.pto_start_date -- Check that this row actually has PTO data
+                    and ooo.worker_id is not null
+                    then 1
+                else 0
+            end
+        )
+            over (
+                partition by headcount.worker_id, date_trunc(year, headcount.base_date)
+                order by headcount.base_date
+                rows unbounded preceding
+            )
+            as cumulative_distinct_ooo_instances_ytd,
+
+        datediff(day, ooo.pto_start_date, headcount.base_date) + 1 --  cumulative for current pto instance (Day number within the current PTO instance)
+            as ooo_instance_day_index
 
     from headcount_with_role_type as headcount
         left join deelers_absences as ooo

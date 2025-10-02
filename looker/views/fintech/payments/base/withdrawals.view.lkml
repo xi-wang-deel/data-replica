@@ -705,6 +705,14 @@ view: withdrawals {
     description: "Avg Time to Pay (hrs) - time between created and paid"
   }
 
+  measure: p95_time_to_pay_hours {
+  type: percentile
+  percentile: 95
+  sql: ${hours_between_created_and_paid} ;;
+  value_format: "0.0"
+  description: "P90 Time to Pay (hrs) - time between created and paid"
+}
+
   measure: pct_withdrawal_automated {
     type: number
     description: "Percentage of withdrawals that are automated"

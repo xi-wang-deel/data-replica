@@ -171,16 +171,16 @@ hrx_amendment_tasks as (
 
 payment_ops_events as (
     select
-        profile_event_id::string as task_id,
+        pe.profile_event_id::string as task_id,
         'profile_event_id' as task_id_type,
         'FinTech' as team,
         team as operational_unit,
-        type as task_type,
+        pe.type as task_type,
         null as task_subtype,
-        created_at as started_at,
-        created_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
+        pe.created_at as started_at,
+        pe.created_at as completed_at, --using this as a proxy until we configure out an actual completed timestamp
         null as assignee_id,
-        datediff(second, created_at, completed_at) as time_to_complete_calendar_seconds,
+        datediff(second, pe.created_at, completed_at) as time_to_complete_calendar_seconds,
         time_to_complete_calendar_seconds as time_to_complete_business_seconds,
         time_to_complete_calendar_seconds as processing_time_calendar_seconds,
         time_to_complete_calendar_seconds as processing_time_business_seconds,
@@ -188,9 +188,11 @@ payment_ops_events as (
         null as sla_target_at,
         false as was_ai_involved,
         false as was_fully_ai_handled
-    from {{ ref('stg_deel_public__profile_events') }}
+    from {{ ref('stg_deel_public__profile_events') }} as pe
+    left join {{ ref('fact_withdrawals') }} as fw
+        on pe.withdrawal_id = fw.withdrawal_id
     where
-        type in (
+        pe.type in (
             'invoices.payment_approved',
             'invoices.processed',
             'invoices.refunded',
@@ -199,8 +201,9 @@ payment_ops_events as (
             'withdrawals.paid',
             'payments.transaction.review_status_changed'
         )
-        and actor_type = 'AdminAgent'
-        and coalesce(actor_id, '-100') not in ('-100', '430') -- exclude system and alex@deel.com
+        and pe.actor_type = 'AdminAgent'
+        and coalesce(pe.actor_id, '-100') not in ('-100', '430') -- exclude system and alex@deel.com
+        and (fw.withdrawal_amount_usd < 25000 or fw.withdrawal_amount_usd is null) -- exclude withdrawals higher 25K
 ),
 
 gsc_expenses as (

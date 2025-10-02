@@ -65,6 +65,7 @@ final as (
         ev.sampling_rule_name,
         ev.category_name,
         ev.completed_evaluation_status,
+        ev.conversation_type,
         zdu.support_team_lead,
         zdu.pod_affiliation,
         zdu.user_age as agent_age,

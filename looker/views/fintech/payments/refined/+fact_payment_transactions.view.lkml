@@ -229,6 +229,14 @@ set: detail {
     drill_fields: [detail*]
   }
 
+  measure: p95_hours_to_first_status_change_by_agent {
+  type: percentile
+  percentile: 95
+  sql: ${hours_to_first_status_change_by_agent} ;;
+  value_format: "0.0"
+  filters: [hours_to_first_status_change_by_agent: ">=0"]
+}
+
   measure: median_hours_to_completed_by_agent {
     type: number
     sql: median(${hours_to_completed_by_agent}) ;;

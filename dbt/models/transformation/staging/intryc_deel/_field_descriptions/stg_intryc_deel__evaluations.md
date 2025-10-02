@@ -106,6 +106,10 @@ This dimension represents the final status of a completed evaluation in the Intr
 
 {% enddocs %}
 
+{% docs stg_intryc_deel__evaluations__conversation_type %}
+The type of conversation being evaluated, which is determined by the source: 'ZENDESK' for a Zendesk Ticket or 'AI' for a Deel AI conversation.
+{% enddocs %}
+
 {% docs stg_intryc_deel__evaluations__created_at %}
 Timestamp indicating when the evaluation record was created in the system. This is useful for tracking the origin of the evaluation.
 {% enddocs %}

@@ -94,6 +94,7 @@ fincrime_cases as (
     where
         custom_fincrime_ops_case_category is not null
         and custom_fincrime_ops_case_category != 'FTI'
+        and sop_team != 'FinCrime Compliance' -- exclude FinCrime Compliance Team
 ),
 
 fincrime_fti_accounts as (

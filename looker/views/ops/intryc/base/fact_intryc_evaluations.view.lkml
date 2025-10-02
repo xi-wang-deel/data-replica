@@ -167,6 +167,13 @@ view: fact_intryc_evaluations {
       - **null**: The evaluation status is unknown, incomplete, or not applicable."
   }
 
+  dimension: conversation_type {
+    group_label: "1 - Evaluation Details"
+    type: string
+    sql: ${TABLE}.conversation_type ;;
+    description: "The type of conversation being evaluated, which is determined by the source: 'ZENDESK' for a Zendesk Ticket or 'AI' for a Deel AI conversation."
+  }
+
   dimension: pod_affiliation {
     group_label: "4 - Reviewee"
     type: string

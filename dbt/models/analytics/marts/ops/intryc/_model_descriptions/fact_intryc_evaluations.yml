@@ -160,6 +160,10 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations__completed_evaluation_status") }}
 
+      - name: conversation_type
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__conversation_type") }}
+
       - name: evaluation_duration_in_seconds
         description: |
           {{ doc("stg_intryc_deel__evaluations__evaluation_duration_in_seconds") }}

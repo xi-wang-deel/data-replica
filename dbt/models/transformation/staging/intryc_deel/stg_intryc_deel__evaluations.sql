@@ -30,6 +30,7 @@ select
     sampling_rule_name,
     category_name,
     completed_evaluation_status,
+    coalesce(help_desk, 'ZENDESK') as conversation_type,
 
     -- Numerics
     scorecard_pass_rate,

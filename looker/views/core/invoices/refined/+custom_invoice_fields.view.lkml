@@ -791,6 +791,14 @@ view: custom_invoice_fields {
     description: "Avg Time to Process (hrs) - time between created and Processed"
   }
 
+  measure: p95_time_to_processed_hours {
+  type: percentile
+  percentile: 95
+  sql: ${hours_between_created_and_processed} ;;
+  value_format: "0.0"
+  description: "P90 Time to Process (hrs) - time between created and Processed"
+}
+
   measure: first_money_received_date {
     type: date
     description: "The first money received date. For the query subset records, it will take the first money received date of the records"
