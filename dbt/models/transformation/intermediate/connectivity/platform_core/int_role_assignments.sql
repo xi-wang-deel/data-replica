@@ -21,6 +21,15 @@ with roles as (
 
 ),
 
+teams as (
+
+    select
+        team_id,
+        organization_id
+    from {{ ref('stg_deel_public__teams') }}
+
+),
+
 organization_roles as (
 
     select
@@ -47,7 +56,7 @@ team_roles as (
     select
         team_profiles.role_id,
         team_profiles.profile_id,
-        roles.organization_id,
+        teams.organization_id,
         team_profiles.team_id,
         null as legal_entity_id,
         roles.role_name,
@@ -60,6 +69,8 @@ team_roles as (
     from {{ ref('stg_deel_public__team_profiles') }} as team_profiles
         inner join roles
             on team_profiles.role_id = roles.role_id
+        inner join teams
+            on team_profiles.team_id = teams.team_id
 
 ),
 
