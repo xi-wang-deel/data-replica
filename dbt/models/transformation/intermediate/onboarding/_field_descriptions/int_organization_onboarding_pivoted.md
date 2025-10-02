@@ -228,6 +228,10 @@ Step completion timestamp.
 Step completion timestamp.
 {% enddocs %}
 
+{% docs int_organization_onboarding_pivoted__hris_activation_setup_approval_policies_step_at %}
+Step completion timestamp.
+{% enddocs %}
+
 {% docs int_organization_onboarding_pivoted__deel_ats_explore_ats_step_at %}
 Step completion timestamp.
 {% enddocs %}
@@ -269,6 +273,10 @@ Step completion boolean.
 {% enddocs %}
 
 {% docs int_organization_onboarding_pivoted__is_hris_activation_setup_accounting_integrations_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_setup_approval_policies_step_completed %}
 Step completion boolean.
 {% enddocs %}
 

@@ -450,6 +450,22 @@ view: dim_signup_and_onboarding_organizations {
     group_label: "HRIS Activation"
     description: "Step completion Timestamp"
   }
+
+  dimension_group: hris_activation_setup_approval_policies_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.hris_activation_setup_approval_policies_step_at ;;
+    group_label: "HRIS Activation"
+    description: "Step completion Timestamp"
+  }
   
   dimension_group: hris_activation_add_more_people_step_at {
     type: time
@@ -683,6 +699,13 @@ view: dim_signup_and_onboarding_organizations {
   dimension: is_hris_activation_setup_accounting_integrations_step_completed {
     type: yesno
     sql: ${TABLE}.is_hris_activation_setup_accounting_integrations_step_completed ;;
+    group_label: "HRIS Activation"
+    description: "Step completion Boolean"
+  }
+
+  dimension: is_hris_activation_setup_approval_policies_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_setup_approval_policies_step_completed ;;
     group_label: "HRIS Activation"
     description: "Step completion Boolean"
   }

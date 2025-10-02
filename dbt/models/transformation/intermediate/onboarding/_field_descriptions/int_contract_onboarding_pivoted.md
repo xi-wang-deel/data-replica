@@ -199,3 +199,51 @@ Boolean for step completion
 {% docs int_contract_onboarding_pivoted__is_contractor_onboarding_todos_step_completed %}
 Boolean for step completion
 {% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__peo_employee_upload_required_compliance_documents_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__peo_employee_submit_additional_details_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__peo_employee_create_employee_account_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__peo_employee_add_bank_details_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__peo_employee_onboarding_todos_step_at %}
+timestamp of step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_peo_employee_upload_required_compliance_documents_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_peo_employee_submit_additional_details_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_peo_employee_create_employee_account_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_peo_employee_add_bank_details_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_peo_employee_onboarding_todos_step_completed %}
+Boolean for step completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__peo_employee_onboarding_completed_at %}
+timestamp of checklist completion
+{% enddocs %}
+
+{% docs int_contract_onboarding_pivoted__is_peo_employee_onboarding_completed %}
+Boolean for checklist completion
+{% enddocs %}

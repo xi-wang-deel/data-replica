@@ -196,12 +196,17 @@ final as (
         contract_created_at,
         is_migrated,
         invitation_sent_at,
-        coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at) as onboarding_completed_at,
+        coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at, peo_employee_onboarding_completed_at)
+            as onboarding_completed_at,
         contractor_onboarding_completed_at,
         hris_direct_employee_onboarding_completed_at,
-        is_contractor_onboarding_completed or is_hris_direct_employee_onboarding_completed as is_onboarding_completed,
+        peo_employee_onboarding_completed_at,
+        is_contractor_onboarding_completed
+        or is_hris_direct_employee_onboarding_completed
+        or is_peo_employee_onboarding_completed as is_onboarding_completed,
         is_contractor_onboarding_completed,
         is_hris_direct_employee_onboarding_completed,
+        is_peo_employee_onboarding_completed,
         contractor_sign_up_to_deel_step_at,
         contractor_sign_your_contract_step_at,
         contractor_verify_your_identity_step_at,
@@ -220,6 +225,11 @@ final as (
         contractor_complete_custom_fields_step_at,
         contractor_complete_your_background_check_step_at,
         contractor_onboarding_todos_step_at,
+        peo_employee_upload_required_compliance_documents_step_at,
+        peo_employee_submit_additional_details_step_at,
+        peo_employee_create_employee_account_step_at,
+        peo_employee_add_bank_details_step_at,
+        peo_employee_onboarding_todos_step_at,
         is_contractor_sign_up_to_deel_step_completed,
         is_contractor_sign_your_contract_step_completed,
         is_contractor_verify_your_identity_step_completed,
@@ -238,10 +248,21 @@ final as (
         is_contractor_complete_custom_fields_step_completed,
         is_contractor_complete_your_background_check_step_completed,
         is_contractor_onboarding_todos_step_completed,
+        is_peo_employee_upload_required_compliance_documents_step_completed,
+        is_peo_employee_submit_additional_details_step_completed,
+        is_peo_employee_create_employee_account_step_completed,
+        is_peo_employee_add_bank_details_step_completed,
+        is_peo_employee_onboarding_todos_step_completed,
         case
             when contract_created_at is not null
                 then
-                    datediff(minute, contract_created_at, coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at))
+                    datediff(
+                        minute,
+                        contract_created_at,
+                        coalesce(
+                            contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at, peo_employee_onboarding_completed_at
+                        )
+                    )
         end as minutes_in_onboarding,
         case
             when contractor_sign_up_to_deel_step_at < invitation_sent_at then null
@@ -252,11 +273,14 @@ final as (
             )
         end as invitation_to_signup_minutes, -- exclude cases where signup happened before invitation
         case
-            when coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at) < invitation_sent_at then null
+            when
+                coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at, peo_employee_onboarding_completed_at)
+                < invitation_sent_at
+                then null
             else datediff(
                 minute,
                 invitation_sent_at,
-                coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at)
+                coalesce(contractor_onboarding_completed_at, hris_direct_employee_onboarding_completed_at, peo_employee_onboarding_completed_at)
             )
         end as invitation_to_onboarding_completed_minutes -- exclude cases where onboarding happened before invitation
     from pre_final

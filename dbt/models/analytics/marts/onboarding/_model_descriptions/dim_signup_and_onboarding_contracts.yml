@@ -204,3 +204,51 @@ models:
       - name: invitation_to_onboarding_completed_minutes
         description: |
           {{ doc("dim_signup_and_onboarding_contracts__invitation_to_onboarding_completed_minutes") }}
+
+      - name: peo_employee_upload_required_compliance_documents_step_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__peo_employee_upload_required_compliance_documents_step_at") }}
+
+      - name: peo_employee_submit_additional_details_step_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__peo_employee_submit_additional_details_step_at") }}
+
+      - name: peo_employee_create_employee_account_step_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__peo_employee_create_employee_account_step_at") }}
+
+      - name: peo_employee_add_bank_details_step_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__peo_employee_add_bank_details_step_at") }}
+
+      - name: peo_employee_onboarding_todos_step_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__peo_employee_onboarding_todos_step_at") }}
+
+      - name: is_peo_employee_upload_required_compliance_documents_step_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_peo_employee_upload_required_compliance_documents_step_completed") }}
+
+      - name: is_peo_employee_submit_additional_details_step_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_peo_employee_submit_additional_details_step_completed") }}
+
+      - name: is_peo_employee_create_employee_account_step_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_peo_employee_create_employee_account_step_completed") }}
+
+      - name: is_peo_employee_add_bank_details_step_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_peo_employee_add_bank_details_step_completed") }}
+
+      - name: is_peo_employee_onboarding_todos_step_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_peo_employee_onboarding_todos_step_completed") }}
+
+      - name: peo_employee_onboarding_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__peo_employee_onboarding_completed_at") }}
+
+      - name: is_peo_employee_onboarding_completed
+        description: |
+          {{ doc("int_contract_onboarding_pivoted__is_peo_employee_onboarding_completed") }}

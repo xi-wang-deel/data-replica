@@ -84,7 +84,7 @@ view: dim_signup_and_onboarding_contracts {
       year
     ]
     sql: ${TABLE}.onboarding_completed_at ;;
-    description: ""
+    description: "Timestamp when the onboarding process was completed (either contractor, HRIS direct employee, or PEO employee onboarding)"
   }
 
   dimension_group: contractor_onboarding_completed_at {
@@ -119,6 +119,22 @@ view: dim_signup_and_onboarding_contracts {
     description: "timestamp of checklist completion"
   }
 
+  dimension_group: peo_employee_onboarding_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_employee_onboarding_completed_at ;;
+    group_label: "PEO onboarding"
+    description: "timestamp of checklist completion"
+  }
+
   dimension: is_onboarding_completed {
     type: yesno
     sql: ${TABLE}.is_onboarding_completed ;;
@@ -136,6 +152,13 @@ view: dim_signup_and_onboarding_contracts {
     type: yesno
     sql: ${TABLE}.is_hris_direct_employee_onboarding_completed ;;
     group_label: "HRIS onboarding"
+    description: "Boolean for checklist completion"
+  }
+
+  dimension: is_peo_employee_onboarding_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_employee_onboarding_completed ;;
+    group_label: "PEO onboarding"
     description: "Boolean for checklist completion"
   }
 
@@ -427,6 +450,86 @@ view: dim_signup_and_onboarding_contracts {
     description: "timestamp of step completion"
   }
 
+  dimension_group: peo_employee_upload_required_compliance_documents_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_employee_upload_required_compliance_documents_step_at ;;
+    group_label: "PEO onboarding"
+    description: "timestamp of step completion"
+  }
+
+  dimension_group: peo_employee_submit_additional_details_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_employee_submit_additional_details_step_at ;;
+    group_label: "PEO onboarding"
+    description: "timestamp of step completion"
+  }
+
+  dimension_group: peo_employee_create_employee_account_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_employee_create_employee_account_step_at ;;
+    group_label: "PEO onboarding"
+    description: "timestamp of step completion"
+  }
+
+  dimension_group: peo_employee_add_bank_details_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_employee_add_bank_details_step_at ;;
+    group_label: "PEO onboarding"
+    description: "timestamp of step completion"
+  }
+
+  dimension_group: peo_employee_onboarding_todos_step_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.peo_employee_onboarding_todos_step_at ;;
+    group_label: "PEO onboarding"
+    description: "timestamp of step completion"
+  }
+
   dimension: is_contractor_sign_up_to_deel_step_completed {
     type: yesno
     sql: ${TABLE}.is_contractor_sign_up_to_deel_step_completed ;;
@@ -550,6 +653,41 @@ view: dim_signup_and_onboarding_contracts {
     type: yesno
     sql: ${TABLE}.is_contractor_onboarding_todos_step_completed ;;
     group_label: "IC onboarding"
+    description: "Boolean for step completion"
+  }
+
+  dimension: is_peo_employee_upload_required_compliance_documents_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_employee_upload_required_compliance_documents_step_completed ;;
+    group_label: "PEO onboarding"
+    description: "Boolean for step completion"
+  }
+
+  dimension: is_peo_employee_submit_additional_details_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_employee_submit_additional_details_step_completed ;;
+    group_label: "PEO onboarding"
+    description: "Boolean for step completion"
+  }
+
+  dimension: is_peo_employee_create_employee_account_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_employee_create_employee_account_step_completed ;;
+    group_label: "PEO onboarding"
+    description: "Boolean for step completion"
+  }
+
+  dimension: is_peo_employee_add_bank_details_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_employee_add_bank_details_step_completed ;;
+    group_label: "PEO onboarding"
+    description: "Boolean for step completion"
+  }
+
+  dimension: is_peo_employee_onboarding_todos_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_peo_employee_onboarding_todos_step_completed ;;
+    group_label: "PEO onboarding"
     description: "Boolean for step completion"
   }
 
