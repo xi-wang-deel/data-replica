@@ -48,6 +48,7 @@ view: wallet_transactions {
 
   dimension: transaction_type {
     type: string
+    label: "Transaction Group"
     description: "Wallet transaction type. 'pay_in' for money coming into the wallet, 'pay_out' for money going out of the wallet, 'balance_migration' for the migration of the contractor balance into the new wallet"
     sql: ${TABLE}.transaction_type ;;
   }
@@ -86,6 +87,31 @@ view: wallet_transactions {
     type: number
     description: "Currency FX Rate in the transaction"
     sql: ${TABLE}.currency_fx_rate ;;
+  }
+
+  dimension: transaction_reference {
+    type: string
+    description: "Reference for the transaction (e.g.: invoice number)"
+    sql: ${TABLE}.transaction_reference ;;
+  }
+
+  dimension: idempotency_key {
+    type: string
+    description: "Reference for the transaction (e.g.: invoice number)"
+    sql: ${TABLE}.idempotency_key ;;
+  }
+
+  dimension: provider_reference {
+    type: string
+    description: "Reference ID provided by the payment provider"
+    sql: ${TABLE}.provider_reference ;;
+  }
+
+  dimension: tx_type {
+    type: string
+    label: "Transaction Type"
+    description: "Type of the transaction (e.g.: transfer_in, transfer_out, hold_debit, …))"
+    sql: ${TABLE}.tx_type ;;
   }
 
   dimension_group: created {

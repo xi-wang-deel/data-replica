@@ -72,6 +72,12 @@ view: dim_wallets {
     sql: ${TABLE}."PURPOSE" ;;
   }
 
+  dimension: issuer_entity {
+    type: string
+    description: "Issuer entity for the wallet"
+    sql: ${TABLE}."ISSUER_ENTITY" ;;
+  }
+
   dimension: total_balance {
     type: number
     description: "Total funds in the wallet."

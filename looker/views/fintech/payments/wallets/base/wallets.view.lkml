@@ -12,11 +12,11 @@ view: wallets {
   ## Created date: 2024-10-09
   ## Updated date: 2024-10-09
   ## Description: One row of data illustrates "account" like data. Account id, provider and so on. This can be connected to wallet transactions for more data on individual transactions
-  
+
   ############
   #---SETS---#
   ############
-  
+
   set: detail {
     fields: [
       profile_id,
