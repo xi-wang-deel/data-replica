@@ -52,6 +52,7 @@ view: client_balances_daily {
 
   dimension: general_funds_usd {
     type: number
+    group_label: " USD"
     sql: ${TABLE}.general_funds_usd ;;
     value_format_name: currency_value_format
     description: "General funds balance in USD of an organization
@@ -60,6 +61,7 @@ Includes all client balance transaction types except: EOR_FUNDING_PAY_IN, EOR_FU
 
   dimension: general_funds_lc {
     type: number
+    group_label: " LC"
     sql: ${TABLE}.general_funds_lc ;;
     value_format_name: currency_value_format
     description: "General funds balance of an organization for a specific currency
@@ -68,6 +70,7 @@ Includes all transaction types except: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT"
 
   dimension: eor_early_invoicing_funds_usd {
     type: number
+    group_label: " USD"
     sql: ${TABLE}.eor_early_invoicing_funds_usd ;;
     value_format_name: currency_value_format
     description: "EOR early invoicing funds balance in USD of an organization
@@ -76,6 +79,7 @@ Includes transaction types: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT"
 
   dimension: eor_early_invoicing_funds_lc {
     type: number
+    group_label: " LC"
     sql: ${TABLE}.eor_early_invoicing_funds_lc ;;
     value_format_name: currency_value_format
     description: "EOR early invoicing funds balance of an organization for a specific currency; Includes transaction types: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT"
@@ -83,6 +87,7 @@ Includes transaction types: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT"
 
   dimension: prepaid_billing_credits_balance_usd {
     type: number
+    group_label: " USD"
     sql: ${TABLE}.prepaid_billing_credits_balance_usd ;;
     value_format_name: currency_value_format
     description: "Prepaid billing credits balance of an organization, USD"
@@ -90,6 +95,7 @@ Includes transaction types: EOR_FUNDING_PAY_IN, EOR_FUNDING_PAY_OUT"
 
   dimension: deel_granted_credits_balance_usd {
     type: number
+    group_label: " USD"
     sql: ${TABLE}.deel_granted_credits_balance_usd ;;
     value_format_name: currency_value_format
     description: "Deel granted credits balance of an organization, USD"
