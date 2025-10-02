@@ -395,6 +395,7 @@
         select
             gd.organization_id,
             gd.total_points as golden_deel_total_points,
+            gd.is_golden_organization,
             gd.is_deel_hr_adopted,
             ad.deel_hr_first_adoption_date
         from {{ ref('int_golden_deel') }} as gd
@@ -765,6 +766,7 @@
             o.count_gp_entities_approval_milestone_overdue,
             o.count_gp_entities_payment_receipt_milestone_overdue,
             gd.golden_deel_total_points,
+            gd.is_golden_organization,
             round(nps.nps_score_last30d, 2) as nps_score_last30d,
             round(nps.nps_num_responses_last30d, 2) as nps_num_responses_last30d,
             round(csat_oc.csat_obm_score_last30d, 2) as csat_obm_score_last30d,

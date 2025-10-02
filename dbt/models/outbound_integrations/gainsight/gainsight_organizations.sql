@@ -86,6 +86,7 @@ final as (
         count_gp_entities_approval_milestone_overdue,
         count_gp_entities_payment_receipt_milestone_overdue,
         golden_deel_total_points,
+        is_golden_organization,
         nps_score_last30d,
         nps_num_responses_last30d,
         csat_obm_score_last30d,

@@ -683,3 +683,7 @@ models:
       - name: has_key_logo_admin_tag
         description: |
           {{ doc("gainsight_organizations__has_key_logo_admin_tag") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_golden_deel__is_golden_organization") }}
