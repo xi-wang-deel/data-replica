@@ -418,6 +418,38 @@ view: cs_onboarding {
     description: "Onboarding status for the employees included in the success plan."
   }
 
+  dimension: monday_com_board {
+    group_label: "SP Dimensions"
+    type: string
+    sql: ${TABLE}.monday_com_board ;;
+    description: "Link to the Monday platform"
+    link: {
+      label: "Monday"
+      url: "{{ value }}"
+    }
+  }
+
+  dimension: deel_entity_type {
+    group_label: "SP Dimensions"
+    type: string
+    sql: ${TABLE}.deel_entity_type ;;
+    description: "Type of entity associated with the success plan."
+  }
+
+  dimension: opportunity_owner_segment {
+    group_label: "SP Dimensions"
+    type: string
+    sql: ${TABLE}.opportunity_owner_segment ;;
+    description: "Segment the user is supporting, mapped to SMB / MM / ENT. In case of multiple segments specified, 'no_business_unit_attributed' will be used."
+  }
+
+  dimension: gp_journey {
+    group_label: "SP Dimensions"
+    type: string
+    sql: ${TABLE}.gp_journey ;;
+    description: "Journey type for GP success plans, depending on Opportunity Owner Segment, OBM Expected First Pay Cycle Quantity, Deel Entity Type, Success Plan Location, Count Parallel Runs and Days Created to Target GLD - defaults to null for non-GP success plans."
+  }
+
   dimension: current_notes_plain_text {
     group_label: "SP Dimensions"
     type: string
@@ -437,17 +469,6 @@ view: cs_onboarding {
     type: string
     sql: ${TABLE}.current_onboarding_timeline_update_type ;;
     description: "Type of onboarding timeline update, which can either be Delayed or Planned."
-  }
-
-  dimension: monday_com_board {
-    group_label: "SP Dimensions"
-    type: string
-    sql: ${TABLE}.monday_com_board ;;
-    description: "Link to the Monday platform"
-    link: {
-      label: "Monday"
-      url: "{{ value }}"
-    }
   }
 
   dimension: initial_mrr_sales {
@@ -482,14 +503,28 @@ view: cs_onboarding {
     group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.target_gld_delta ;;
-    description: "Number of days between the OF Expected Go-Live Date and Target Go-Live Date for a CS Success Plan Onboarding."
+    description: "Number of days between the OF Expected Go-Live Date and Target Go-Live Date."
   }
 
   dimension: days_onboarding_closure {
     group_label: "SP Dimensions"
     type: number
     sql: ${TABLE}.days_onboarding_closure ;;
-    description: "Number of days between Active Date and Closed Date for a CS Success Plan Onboarding."
+    description: "Number of days between Active Date and Closed Date."
+  }
+
+  dimension: days_created_to_target_gld {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_created_to_target_gld ;;
+    description: "Number of days between Created Date and Target Go-Live Date."
+  }
+
+  dimension: days_active_to_target_gld {
+    group_label: "SP Dimensions"
+    type: number
+    sql: ${TABLE}.days_active_to_target_gld ;;
+    description: "Number of days between Active Date and Target Go-Live Date."
   }
 
   dimension: complexity_index {

@@ -46,9 +46,61 @@ view: +rpt_onboarding_contract_attribution {
     group_label: "Contract Metrics"
     label: "Count Contracts"
     description: "Count of unique contracts."
-    sql: ${rpt_onboarding_contract_attribution.contract_id} ;;
+    sql: ${dim_contracts.contract_id} ;;
     type: count_distinct
     value_format_name: decimal_0
+  }
+
+  measure: count_contracts_with_opportunity {
+    group_label: "Contract Metrics"
+    label: "Count Contracts w/ Opportunity"
+    description: "Count of unique contracts associated with an opportunity."
+    sql:
+      count(distinct case
+        when ${rpt_onboarding_contract_attribution.attributed_opportunity_id} is not null
+          then ${dim_contracts.contract_id}
+      end)
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  measure: perc_contracts_with_opportunity {
+    group_label: "Contract Metrics"
+    label: "% Contracts w/ Opportunity"
+    description: "Percentage of contracts associated with an opportunity."
+    sql:
+      ${count_contracts_with_opportunity} / nullif(${count_contracts}, 0)
+    ;;
+    type: number
+    value_format_name: percent_0
+  }
+
+  measure: count_contracts_with_strong_attribution_opportunity {
+    group_label: "Contract Metrics"
+    label: "Count Contracts w/ Strong Attribution Opportunity"
+    description: "Count of unique contracts associated with an opportunity, where the attribution strength is 'high'."
+    sql:
+      count(distinct case
+        when
+          ${rpt_onboarding_contract_attribution.attributed_opportunity_id} is not null
+          and ${rpt_onboarding_contract_attribution.attribution_strength} = 'high'
+          then ${dim_contracts.contract_id}
+      end)
+    ;;
+    type: number
+    value_format_name: decimal_0
+  }
+
+  measure: perc_contracts_with_strong_attribution_opportunity {
+    group_label: "Contract Metrics"
+    label: "% Contracts w/ Strong Attribution Opportunity"
+    description: "Percentage of contracts associated with an opportunity, where the attribution strength is 'high'."
+    sql:
+      ${count_contracts_with_strong_attribution_opportunity} / nullif(${count_contracts}, 0)
+    ;;
+    type: number
+    value_format_name: percent_0
   }
 
   ###---OPPORTUNITY---###

@@ -108,17 +108,24 @@ explore: rpt_onboarding_contract_attribution {
   }
   join: dim_contracts {
     view_label: "1.2. Dim Contracts"
-    type: left_outer
+    type: full_outer
     relationship: one_to_one
     fields: [
+      dim_contracts.primary_product_code,
       dim_contracts.contract_id,
       dim_contracts.contract_oid,
       dim_contracts.organization_id,
+      dim_contracts.created_at_date,
+      dim_contracts.created_at_month,
+      dim_contracts.msa_created_at_time,
+      dim_contracts.activated_at_date,
       dim_contracts.activated_at_date,
       dim_contracts.start_date,
       dim_contracts.first_revenue_date,
       dim_contracts.first_payment_at_date,
       dim_contracts.end_date,
+      dim_contracts.termination_created_at_date,
+      dim_contracts.termination_end_date_date
     ]
     sql_on:
       ${rpt_onboarding_contract_attribution.contract_id} = ${dim_contracts.contract_id}
