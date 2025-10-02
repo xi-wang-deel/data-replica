@@ -136,6 +136,8 @@ final as (
         ma.assessment_status as missclassification_status,
         ma.misclassification_assessment_result,
         hp.app_experience,
+        coalesce(adr.active_direct_reports, 0) as active_direct_reports,
+        eep.onboarding_source as equity_onboarding_source,
         coalesce(adr.active_direct_reports, 0) as direct_reports_with_active_contracts_count,
         coalesce(drc.direct_reports_count, 0) as direct_reports_count,
 
@@ -173,6 +175,8 @@ final as (
         ehp.latest_contract_deactivated_at,
         ehp.activated_at,
         ehp.deactivated_at,
+        equity.enabled_at as equity_enabled_at,
+        equity.disabled_at as equity_disabled_at,
         hp.created_at,
         hp.updated_at
 
@@ -183,6 +187,8 @@ final as (
             on hp.hris_profile_id = ma.hris_profile_id
         left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as equity
             on hp.hris_profile_id = equity.hris_profile_id
+        left join {{ ref('stg_deel_public__equity_grant_profiles') }} as eep
+            on hp.hris_profile_id = eep.hris_profile_id
         left join ic_health_insurance as hie
             on hp.hris_profile_id = hie.hris_profile_id
         left join manually_approved_equity_grants as maeg

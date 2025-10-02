@@ -194,3 +194,15 @@ models:
       - name: is_department_filled
         description: |
           {{ doc('int_hris_profiles__is_department_filled') }}
+
+      - name: equity_enabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: equity_disabled_at
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_profiles__enabled_at") }}
+
+      - name: equity_onboarding_source
+        description: |
+          {{ doc("deel_public_equity_grant_profiles__onboarding_source") }}

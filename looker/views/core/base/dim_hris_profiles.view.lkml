@@ -169,6 +169,13 @@ view: dim_hris_profiles {
     group_label: "Misclassification info"
   }
 
+  dimension: equity_onboarding_source {
+    type: string
+    sql: ${TABLE}.equity_onboarding_source ;;
+    description: "(ADMIN_ONBOARDING, SELF_ONBOARDING, CONTRACT_CREATION_ONBOARDING)"
+    group_label: "EOR Equity info"
+  }
+
   dimension: is_hris_profile_active {
     type: yesno
     sql: ${TABLE}.is_hris_profile_active ;;
@@ -306,6 +313,36 @@ Profiles are not eligible if any of the below is met:
     sql: ${TABLE}.updated_at ;;
     description: "Timestamp when record was last updated"
     group_label: "HRIS Profile info"
+  }
+
+  dimension_group: equity_enabled_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.equity_enabled_at ;;
+    description: "Date when the profile was enabled to Equity service"
+    group_label: "EOR Equity info"
+  }
+
+  dimension_group: equity_disabled_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.equity_disabled_at ;;
+    description: "Date when the profile was disabled to Equity service"
+    group_label: "EOR Equity info"
   }
 
 #}
