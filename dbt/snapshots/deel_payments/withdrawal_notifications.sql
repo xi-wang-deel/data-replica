@@ -15,9 +15,9 @@ select
     payment_id,
     ops_review_status,
     payment_status,
-    created_at,
-    updated_at,
-    _fivetran_deleted
-from {{ source('deel_payments', 'withdrawalnotification') }}
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at,
+    "_meta/op" = 'd' as _fivetran_deleted
+from {{ source('deel_payments_stream', 'withdrawalnotification') }}
 
 {% endsnapshot %}

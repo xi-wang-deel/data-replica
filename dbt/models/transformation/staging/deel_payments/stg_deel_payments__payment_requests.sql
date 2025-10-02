@@ -28,7 +28,7 @@ with final as (
         payer,
         data['purposeCode']::string as purpose_code,
         -- Numerics
-        amount,
+        ROUND(amount, 2) as amount,
         -- Booleans
         coalesce(payout_type ilike '%offcycle%', false) as is_payroll_offcycle,
         is_aggregated,
@@ -43,20 +43,20 @@ with final as (
         -- Dates
 
         -- Timestamps
-        due_date,
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_synced,
+        due_date::timestamp_ntz as due_date,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
+        deleted_at::timestamp_ntz as deleted_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        clearing_file_s3_key,
-        data,
-        last_credit_control_criteria_check
+        parse_json(clearing_file_s3_key) as clearing_file_s3_key,
+        parse_json(data) as data,
+        parse_json(last_credit_control_criteria_check) as last_credit_control_criteria_check,
 
-    from {{ source('deel_payments', 'payment_requests') }}
+    from {{ source('deel_payments_stream', 'payment_requests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

@@ -29,12 +29,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at
 
         -- Semi-structured data
-    from {{ source('deel_payments', 'provider_settings') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_payments_stream', 'provider_settings') }}
+    where "_meta/op" != 'd'
 )
 
 select *

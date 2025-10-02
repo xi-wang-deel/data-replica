@@ -28,12 +28,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        validated_at,
+        validated_at::timestamp_ntz as validated_at,
 
         -- Semi-structured data
-        data
-    from {{ source('deel_payments', 'method_validations') }}
-    where _fivetran_deleted = false
+        parse_json(data) as data,
+    from {{ source('deel_payments_stream', 'method_validations') }}
+    where "_meta/op" != 'd'
 )
 
 select * from final
