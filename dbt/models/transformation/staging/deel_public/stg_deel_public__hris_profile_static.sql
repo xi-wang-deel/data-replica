@@ -23,6 +23,7 @@ with final as (
         currency,
         contract_coverage,
         worker_entity_type,
+        direct_reports_count,
 
         has_contract_on_probation,
         worker_termination_last_date_of_work::date as worker_termination_last_date_of_work,

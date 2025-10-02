@@ -132,9 +132,13 @@ models:
         description: |
           {{ doc("int_hris_profiles__has_approved_master_equity_grant") }}
 
-      - name: active_direct_reports
+      - name: direct_reports_with_active_contracts_count
         description: |
-          {{ doc("int_hris_profiles__active_direct_reports") }}
+          {{ doc("int_hris_profiles__direct_reports_with_active_contracts_count") }}
+
+      - name: direct_reports_count
+        description: |
+          {{ doc("int_hris_profiles__direct_reports_count") }}
 
       - name: has_active_direct_reports
         description: |

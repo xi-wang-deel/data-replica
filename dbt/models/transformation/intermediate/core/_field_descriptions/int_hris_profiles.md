@@ -73,8 +73,12 @@ True if the worker has master equity grants manually approved by deel team. This
 do not need Deel approval to be added.
 {% enddocs %}
 
-{% docs int_hris_profiles__active_direct_reports %}
+{% docs int_hris_profiles__direct_reports_with_active_contracts_count %}
 Count of the worker's child hris_profile_ids with active contracts. Derived from hris_relationships table.
+{% enddocs %}
+
+{% docs int_hris_profiles__direct_reports_count %}
+Count of the worker's child hris_profile_ids, regardless of their contract status. This should match the Admin worker profile page.
 {% enddocs %}
 
 {% docs int_hris_profiles__has_active_direct_reports %}
@@ -83,6 +87,10 @@ True if the worker has any child hris_profile_id with active contracts (active_d
 
 {% docs int_hris_profiles__has_active_manager %}
 True if the worker has any parent hris_profile_id with active contracts (active_direct_reports > 0)
+{% enddocs %}
+
+{% docs int_hris_profiles__has_direct_reports %}
+True if the worker has any child hris_profile_id, regardless of their contract status. This is determined by checking if the direct_reports_count for the worker is greater than 0.
 {% enddocs %}
 
 {% docs int_hris_profiles__is_department_filled %}
