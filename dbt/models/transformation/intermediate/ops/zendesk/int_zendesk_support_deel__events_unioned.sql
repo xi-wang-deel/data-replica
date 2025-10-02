@@ -193,11 +193,11 @@ initial_field_events as ( -- this CTE creates events to track how long it took f
 
         -- Strings
         'initial_state' as event_category,
-        null as event_starting_name,
+        'null_' || history.event_category as event_starting_name,
         history.event_category as event_ending_name,
-        null as event_starting_value_name,
+        'null_' || history.event_category as event_starting_value_name,
         history.event_starting_value_name as event_ending_value_name,
-        null as event_starting_value_raw,
+        'null_' || history.event_category as event_starting_value_raw,
         history.event_starting_value_raw as event_ending_value_raw,
         null as author_name,
         null as author_role,
@@ -284,6 +284,9 @@ time_on_ticket_events as (
     where
         field_name in ('Time spent last update (sec)')
         and field_value_raw != ''
+    -- due to some weird situations with this field and how it has to be calculated, occasionally (4 instances) the same ticket has two events starting at the same time
+    -- this qualify reduces this to one per starting timestamp, taking the longest event
+    qualify row_number() over (partition by ticket_id, event_started_at order by event_ended_at desc) = 1
 ),
 
 /*
@@ -462,7 +465,8 @@ agent_chat_events as (
 
     where chat.ticket_id is not null
 
-    qualify row_number() over (partition by chat.chat_id order by field_history.field_updated_at desc) = 1
+    qualify
+        row_number() over (partition by chat.chat_id order by field_history.field_updated_at desc) = 1 -- get the last user and group before the chat
 ),
 
 deel_ai_chat_events as (
@@ -537,21 +541,33 @@ merged_events as (
     union all
     select *
     from agent_chat_events
+    qualify row_number() over (partition by ticket_id, event_started_at order by event_ended_at desc) = 1 -- clean the data by deduplicating chats that happen on the same ticket at the same time (3 instances)
 ),
 
 events_with_unique_key as (
     select
         *,
-        {{ dbt_utils.generate_surrogate_key(
-            [
-                'merged.ticket_id',
-                'merged.event_category',
-                'merged.event_started_at',
-                'merged.event_starting_name',
-                'merged.event_ending_value_raw',
-                'merged.event_ended_at'
-            ])
-        }} as event_history_unique_id
+        case
+            when array_contains(event_category::variant, {{ movement_event_categories }}) = true
+                then -- for movement events we need to check the ending value as this is the escalated TO field. The escalated from field may be the same
+                    {{ dbt_utils.generate_surrogate_key(
+                        [
+                            'merged.ticket_id',
+                            'merged.event_category',
+                            'merged.event_started_at',
+                            'merged.event_ending_value_raw'
+                        ])
+                    }}
+            else -- for non movement events we can just check the starting name and started at timestamp
+                {{ dbt_utils.generate_surrogate_key(
+                        [
+                            'merged.ticket_id',
+                            'merged.event_category',
+                            'merged.event_started_at',
+                            'merged.event_starting_name'
+                        ])
+                }}
+            end as event_history_unique_id
     from merged_events as merged
 ),
 

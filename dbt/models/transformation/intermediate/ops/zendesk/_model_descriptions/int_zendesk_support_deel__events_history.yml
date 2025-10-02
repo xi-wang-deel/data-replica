@@ -24,6 +24,12 @@ models:
         data_tests:
           - not_null
           - unique
+          - relationships:
+              to: ref('int_zendesk_support_deel__events_unioned')
+              field: event_history_unique_id
+              severity: warn
+              config:
+                 meta: {'slack_channel_id': 'C09FXMSEWG1'}
 
       - name: ticket_id
         description: |
