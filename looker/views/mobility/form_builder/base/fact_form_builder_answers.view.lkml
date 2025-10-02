@@ -1,3 +1,8 @@
+access_grant: can_access_pii_data {
+  user_attribute: can_access_pii_data
+  allowed_values: [ "yes" ]
+}
+
 view: fact_form_builder_answers {
   sql_table_name:
    -- if dev -- dev_analytics.deel_form_builder.fact_form_builder_answers
@@ -51,6 +56,7 @@ dimension: answer_type {
 dimension: answer {
   type: string
   sql: ${TABLE}.answer ;;
+  required_access_grants: [can_access_pii_data]
   description: "Combined answer from all the possible fields"
 }
 

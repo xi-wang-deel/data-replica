@@ -265,11 +265,11 @@ final as (
                     )
         end as minutes_in_onboarding,
         case
-            when contractor_sign_up_to_deel_step_at < invitation_sent_at then null
+            when contract_created_at < invitation_sent_at then null
             else datediff(
                 minute,
                 invitation_sent_at,
-                contractor_sign_up_to_deel_step_at
+                contract_created_at
             )
         end as invitation_to_signup_minutes, -- exclude cases where signup happened before invitation
         case

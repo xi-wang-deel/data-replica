@@ -57,7 +57,7 @@ base_data as (
         new_onboarding_framework_events.is_dismissible,
         new_onboarding_framework_events.checklist_type,
         new_onboarding_framework_events.is_migrated,
-        least(con.created_at, sd.contract_created_at) as contract_created_at
+        sd.contract_created_at
     from new_onboarding_framework_events
         left join {{ ref('stg_deel_public__contract') }} as con
             on new_onboarding_framework_events.contract_oid = con.contract_oid

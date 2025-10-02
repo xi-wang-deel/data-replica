@@ -9,10 +9,12 @@ view: +fact_mobility_cases {
   set: detail {
     fields: [case_id,
       contract_oid,
+      case_id_with_link,
       created_at_date,
       closed_at_date,
       is_onboarding,
       has_new_case,
+      organization_id,
       updated_by_id]
   }
 
