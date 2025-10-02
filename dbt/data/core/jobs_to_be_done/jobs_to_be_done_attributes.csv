@@ -15,3 +15,14 @@ Submit KYC Information,Verification - Start Verification,Verification - Finish V
 Submit KYC Re-Verification,Verification - Retry Resubmission,Verification - Finish Veriff Verification,,,,,60,Fintech,Fintech Client Experience
 Set up Withdrawal Method,Page View,Withdrawal Methods - Add Method,page_url,"[""https://app.deel.com/withdrawal-methods""]",,,60,Fintech,Fintech Contractor Experience
 Withdraw balance,Withdrawals - Withdraw,Withdrawals - Confirm Withdrawal,,,,,60,Fintech,Fintech Contractor Experience
+Re-distribute prepaid billing credits betwen products/entities,Prepaid Billing - Distribute Credits,Prepaid Billing - Confirm Distribution,,,,,60,Fintech,Pricing
+Billing Invoices,Billing - Filter Table,Billing - Download Invoice,,,,,60,Fintech,Invoicing
+Viewing and Exporting Reports,Billing - View as Report,Custom Reports - Download report,,,report_name,"[""Invoice summary""]",60,Fintech,Invoicing
+Expense Card (Client) - Funding ,Expense Cards - Top Up,Client payment flow - Confirm Payment,,,,,60,Fintech,Fintech Employee Experience
+Expense Card (Client) - Grant Access & Issue Card,Expense Cards - Issue,Expense Cards - Confirm Issuing,,,,,60,Fintech,Fintech Employee Experience
+Expense Card (Worker) - Request Card,Expense Cards - Request Card,Expense Cards - Confirm Request,,,,,60,Fintech,Fintech Employee Experience
+Edit Payments - Salary Distribution,Payment Settings - Edit Payment Settings,Payment Settings - Save Payment Settings,,,,,60,Fintech,Fintech Employee Experience
+Add Bank Account,Payment Settings - Add New Bank Account,Payment Settings - Finish adding bank account,,,,,60,Fintech,Fintech Employee Experience
+Requesting Deel Advance,Deel Advance - Input Amount Changed,Deel Advance - Request Submitted,,,,,60,Fintech,Fintech Contractor Experience
+Add Refund Method,Refunds - Add New,Refunds - Confirm Bank Account,,,,,60,Fintech,Fintech Client Experience
+Add Refund Method,Refunds - Add New,Refunds - Confirm General Funds,,,,,60,Fintech,Fintech Client Experience
