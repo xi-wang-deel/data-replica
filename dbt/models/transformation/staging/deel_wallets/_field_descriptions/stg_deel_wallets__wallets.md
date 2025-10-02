@@ -47,3 +47,7 @@ Available funds in the wallet excluding locked funds
 {% docs stg_deel_wallets__wallets__provider_account_id_old %}
 Link to the backing provider
 {% enddocs %}
+
+{% docs stg_deel_wallets__wallets__issuer_entity %}
+Issuer entity for the wallet
+{% enddocs %}

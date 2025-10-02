@@ -61,4 +61,19 @@ models:
       - name: metadata
         description: |
           {{ doc("stg_deel_wallets__transactions__metadata") }}
+
+      - name: transaction_reference
+        description: |
+          {{ doc("stg_deel_wallets__transactions__transaction_reference") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_wallets__transactions__idempotency_key") }}
+
+      - name: provider_reference
+        description: |
+          {{ doc("stg_deel_wallets__transactions__provider_reference") }}
       
+      - name: tx_type
+        description: |
+          {{ doc("stg_deel_wallets__transactions__tx_type") }}

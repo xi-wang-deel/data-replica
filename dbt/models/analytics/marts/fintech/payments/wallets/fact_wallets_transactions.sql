@@ -29,6 +29,10 @@ new_transactions as (
         null as profile_id,
         null as contract_id,
         t.transaction_type,
+        t.transaction_reference,
+        t.idempotency_key,
+        t.provider_reference,
+        t.tx_type,
         -- Strings
         t.currency,
         t.state as status,
@@ -68,6 +72,10 @@ old_transactions as (
         contract_id,
         -- Strings
         transaction_type,
+        null as transaction_reference,
+        null as idempotency_key,
+        null as provider_reference,
+        null as tx_type,
         currency,
         status,
         -- Numerics

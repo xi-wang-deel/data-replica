@@ -23,7 +23,7 @@ with final as (
         -- Strings
         w.purpose,
         w.currency,
-
+        w.issuer_entity,
         -- Numerics
         w.total_balance,
         w.available_balance,

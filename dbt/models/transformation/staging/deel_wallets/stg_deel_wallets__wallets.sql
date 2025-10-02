@@ -21,6 +21,7 @@ with final as (
         -- Strings
         purpose,
         currency,
+        issuer_entity,
 
         -- Numerics
         total_balance::number as total_balance,

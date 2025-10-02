@@ -51,3 +51,19 @@ Time when this transaction was updated
 {% docs stg_deel_wallets__transactions__metadata %}
 Additional Metadata. Depends on the type and operation
 {% enddocs %}
+
+{% docs stg_deel_wallets__transactions__transaction_reference %}
+Reference for the transaction (e.g.: invoice number)
+{% enddocs %}
+
+{% docs stg_deel_wallets__transactions__idempotency_key %}
+Unique identifier for the transaction
+{% enddocs %}
+
+{% docs stg_deel_wallets__transactions__provider_reference %}
+Reference ID provided by the payment provider
+{% enddocs %}
+
+{% docs stg_deel_wallets__transactions__tx_type %}
+Type of the transaction (e.g.: transfer_in, transfer_out, hold_debit, …)
+{% enddocs %}

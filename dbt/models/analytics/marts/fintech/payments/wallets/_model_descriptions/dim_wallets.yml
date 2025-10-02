@@ -57,3 +57,7 @@ models:
       - name: provider_account_id_old
         description: |
           {{ doc("stg_deel_wallets__wallets__provider_account_id_old") }}
+
+      - name: issuer_entity
+        description: |
+          {{ doc("stg_deel_wallets__wallets__issuer_entity") }}

@@ -17,8 +17,12 @@ with final as (
         operation_id,
         wallet_id,
         transaction_group_id,
+        transaction_reference,
+        idempotency_key,
+        provider_reference,
 
         -- Strings
+        tx_type,
         transaction_type,
         operation_key,
         state,
