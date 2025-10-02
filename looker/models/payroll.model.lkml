@@ -3501,3 +3501,20 @@ explore: derived_prm_wfm {
   group_label: "PRM WFM"   # optional; replace view_label
 
 }
+
+explore: fact_provider_change_log_mapped {
+  view_label: "» Provider Change Log Data"
+  label: "Provider Change Log Data"
+
+  join: dim_legal_entity {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_provider_change_log_mapped.deel_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
+
+explore: fact_deel_local_payroll_cycles {
+  view_label: "» Deel Local Payroll Cycles"
+  label: "Deel Local Payroll Cycles"
+
+}
