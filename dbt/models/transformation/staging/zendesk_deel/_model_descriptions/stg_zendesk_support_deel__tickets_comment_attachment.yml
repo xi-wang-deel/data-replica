@@ -75,7 +75,3 @@ models:
     description: |
       {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__fivetran_synced") }}
 
-  - name: synced_at
-    description: |
-      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__synced_at") }}
-

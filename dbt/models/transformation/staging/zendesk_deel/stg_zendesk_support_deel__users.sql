@@ -32,20 +32,20 @@ zd_users as (
         u.external_id,
         u.locale_id,
         u.organization_id,
-        nullif(u."user_fields/slack_id", '#N/A') as slack_user_id,
+        nullif(u.custom_slack_id, '#N/A') as slack_user_id,
 
         -- Strings
         u.name,
         u.alias,
-        null as authenticity_token,
+        u.authenticity_token,
         u.details,
         u.email,
         replace(replace(u.email, '+zendesk', ''), '-zendesk', '') as standarized_deel_email,
         u.locale,
         u.notes,
         u.phone,
-        u."photo/url" as remote_photo_url,
-        iff(u.role = 'agent' or u."user_fields/agent_support_team" is not null, 'agent', u.role) as role,
+        u.remote_photo_url,
+        iff(u.role = 'agent' or u.custom_agent_support_team is not null, 'agent', u.role) as role,
         u.signature,
         u.ticket_restriction,
         u.time_zone,
@@ -55,15 +55,15 @@ zd_users as (
             else initcap(concat(split_part(u.iana_time_zone, '/', 1)))
         end as iana_time_zone,
         u.url,
-        concat(initcap(concat(split_part(u."user_fields/agent_support_team", '_', 1), ' Support Team'))) as support_team_lead,
-        replace(split_part(u."user_fields/pod_affiliation", '_agent', 1), '_', ' ') as pod_affiliation,
+        concat(initcap(concat(split_part(u.custom_agent_support_team, '_', 1), ' Support Team'))) as support_team_lead,
+        replace(split_part(u.custom_pod_affiliation, '_agent', 1), '_', ' ') as pod_affiliation,
 
         -- Numerics
         datediff('month', u.created_at, current_date()) as user_age,
 
         -- Booleans
         u.active as is_active,
-        false as is_chat_only,
+        u.chat_only as is_chat_only,
         u.suspended as is_suspended,
         u.moderator as is_moderator,
         u.only_private_comments as has_only_private_comments,
@@ -83,7 +83,7 @@ zd_users as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support_stream', 'users') }} as u -- to be replaced by snapshots when live in prod. Wont use active macro only, cause we need to keep records of deleted agents
+    from {{ source('zendesk_support', 'user') }} as u -- to be replaced by snapshots when live in prod. Wont use active macro only, cause we need to keep records of deleted agents
 ),
 
 system_user as ( -- CTE to create system user with -1 as the ID

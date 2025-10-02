@@ -12,7 +12,7 @@ with final as (
         -- IDs
         id as organization_id,
         external_id,
-        flow_document:group_id::number as group_id,
+        group_id,
 
         -- Strings
         details,
@@ -34,7 +34,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support_stream', 'organizations') }}
+    from {{ source('zendesk_support', 'organization') }}
 )
 
 select *

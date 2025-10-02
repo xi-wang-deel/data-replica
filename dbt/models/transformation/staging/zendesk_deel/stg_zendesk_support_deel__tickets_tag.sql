@@ -6,15 +6,7 @@
     tags = ['zendesk_support']
 ) }}
 
-with base_ticket_tags as (
-    select distinct
-        t.id as ticket_id,
-        tg.value::varchar as tag
-    from {{ source('zendesk_support_stream', 'tickets') }} as t,
-        lateral flatten(input => t.tags) as tg
-),
-
-final as (
+with final as (
     select
 
         -- IDs
@@ -34,7 +26,7 @@ final as (
 
         -- Semi-structured data
 
-    from base_ticket_tags
+    from {{ source('zendesk_support', 'ticket_tag') }}
 )
 
 select *

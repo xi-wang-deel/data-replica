@@ -15,7 +15,7 @@ with final as (
         -- Strings
         g.name,
         g.url,
-        iff(g.deleted = true, 'deleted', 'active') as group_status,
+        iff(g._fivetran_deleted = true, 'deleted', 'active') as group_status,
         gc.ops_department,
         gc.group_category,
         gc.group_subcategory,
@@ -42,7 +42,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support_stream', 'groups') }} as g
+    from {{ source('zendesk_support', 'group') }} as g
         left join {{ ref('zendesk_manual_mappings__groups_snapshot') }} as gc
             on g.id = gc.group_id
     where gc.dbt_valid_to is null

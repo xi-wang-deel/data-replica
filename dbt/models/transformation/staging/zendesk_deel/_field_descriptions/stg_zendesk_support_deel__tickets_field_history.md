@@ -39,7 +39,3 @@ Timestamp for the moment the update happened
 {% docs stg_zendesk_support_deel__tickets_field_history___fivetran_synced %}
 Timestamp for the moment the fivetran sync happened
 {% enddocs %}
-
-{% docs stg_zendesk_support_deel__tickets_field_history__synced_at %}
-Timestamp for the moment the sync happened
-{% enddocs %}

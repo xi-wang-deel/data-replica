@@ -27,8 +27,3 @@ models:
   - name: type
     description: |
       {{ doc("stg_zendesk_support_deel__tickets_custom_fields__type") }}
-      
-    # Timestamps
-  - name: updated
-    description: |
-      {{ doc("stg_zendesk_support_deel__tickets_custom_fields__updated") }}

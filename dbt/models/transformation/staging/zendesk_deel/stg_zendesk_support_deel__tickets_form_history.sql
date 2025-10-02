@@ -31,7 +31,7 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support_stream', 'ticket_forms') }} as t
+    from {{ source('zendesk_support', 'ticket_form_history') }} as t
 )
 
 select *

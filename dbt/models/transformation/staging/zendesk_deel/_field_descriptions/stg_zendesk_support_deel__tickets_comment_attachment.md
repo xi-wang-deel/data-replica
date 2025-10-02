@@ -65,7 +65,3 @@ Indicates whether a manual override was applied to allow access to flagged files
 {% docs stg_zendesk_support_deel__tickets_comment_attachment__fivetran_synced %}
 Timestamp of the last Fivetran sync for this record.
 {% enddocs %}
-
-{% docs stg_zendesk_support_deel__tickets_comment_attachment__synced_at %}
-Timestamp of the last sync for this record.
-{% enddocs %}

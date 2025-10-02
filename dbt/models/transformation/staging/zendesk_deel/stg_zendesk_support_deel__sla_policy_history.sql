@@ -25,13 +25,11 @@ with final as (
 
         -- Timestamps
         updated_at::timestamp_tz as updated_at,
-        created_at::timestamp_tz as created_at,
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
-        policy_metrics
 
-    from {{ source('zendesk_support_stream', 'sla_policies') }}
-    qualify row_number() over (partition by sla_policy_id, updated_at order by flow_published_at desc) = 1 -- Filter out duplicated transactions or when updated date is not updated
+    from {{ source('zendesk_support', 'sla_policy_history') }}
 )
 
 select *

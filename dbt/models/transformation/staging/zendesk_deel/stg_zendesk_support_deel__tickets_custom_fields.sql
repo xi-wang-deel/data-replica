@@ -14,7 +14,7 @@ with final as (
 
         -- Strings
         title,
-        type,
+        type
 
         -- Numerics
 
@@ -23,11 +23,10 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at::timestamp_tz as updated
 
         -- Semi-structured data
 
-    from {{ source('zendesk_support_stream', 'ticket_fields') }}
+    from {{ source('zendesk_support', 'ticket_custom_field') }}
 )
 
 select *
