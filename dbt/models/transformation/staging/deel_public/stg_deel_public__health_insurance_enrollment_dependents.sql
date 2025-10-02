@@ -24,7 +24,7 @@ with final as (
         relationship,
 
         -- Numerics
-        try_to_number(price_when_subscribed::varchar) as price_when_subscribed,
+        try_to_numeric(price_when_subscribed::varchar, 38, 2) as price_when_subscribed,
 
         -- Dates
         next_invoicing_date,

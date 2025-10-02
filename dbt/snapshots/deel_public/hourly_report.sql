@@ -31,10 +31,10 @@ with final as (
         description,
         status,
 
-        try_to_number(bonus::varchar) as bonus,
-        amount,
-        try_to_number(total::varchar) as total,
-        try_to_number(revenue::varchar) as revenue,
+        try_to_numeric(bonus::varchar, 38, 2) as bonus,
+        try_to_numeric(amount::varchar, 38, 2) as amount,
+        try_to_numeric(total::varchar, 38, 2) as total,
+        try_to_numeric(revenue::varchar, 38, 2) as revenue,
         currency,
 
         filename,

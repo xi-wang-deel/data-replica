@@ -35,11 +35,11 @@ with final as (
         delete_reason,
 
         -- Numerics
-        try_to_number(bonus::varchar) as bonus_amount,
-        amount as amount,
-        try_to_number(total::varchar) as total,
-        try_to_number(revenue::varchar) as revenue,
-        try_to_number(deel_commission::varchar) as deel_commission,
+        try_to_numeric(bonus::varchar, 38, 2) as bonus_amount,
+        try_to_numeric(amount::varchar, 38, 2) as amount,
+        try_to_numeric(total::varchar, 38, 2) as total,
+        try_to_numeric(revenue::varchar, 38, 2) as revenue,
+        try_to_numeric(deel_commission::varchar, 38, 2) as deel_commission,
 
         -- Booleans
         confirmed as is_confirmed,
