@@ -111,15 +111,14 @@ explore: rpt_onboarding_contract_attribution {
     type: left_outer
     relationship: one_to_one
     fields: [
-      ALL_FIELDS*,
-      -dim_contracts.name,
-      -dim_contracts.national_register_number,
-      -dim_contracts.worker_name,
-      -dim_contracts.worker_first_name,
-      -dim_contracts.worker_last_name,
-      -dim_contracts.worker_email,
-      -dim_contracts.invited_worker_email,
-      -dim_contracts.worker_signature
+      dim_contracts.contract_id,
+      dim_contracts.contract_oid,
+      dim_contracts.organization_id,
+      dim_contracts.activated_at_date,
+      dim_contracts.start_date,
+      dim_contracts.first_revenue_date,
+      dim_contracts.first_payment_at_date,
+      dim_contracts.end_date,
     ]
     sql_on:
       ${rpt_onboarding_contract_attribution.contract_id} = ${dim_contracts.contract_id}
