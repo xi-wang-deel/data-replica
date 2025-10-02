@@ -2543,4 +2543,81 @@ for the last three months from the last paid invoice. The field is pulled from i
     sql: ${TABLE}.is_dfs_contract ;;
   }
 
+  dimension: internal_benefit_broker_region {
+    type: string
+    group_label: "Benefits"
+    sql:
+    CASE
+      -- North America
+      WHEN ${TABLE}.contract_country IN (
+        'CA', 'US', 'MX', 'CR', 'GT', 'DO', 'HN', 'SV', 'PR', 'PA', 'NI', 'JM',
+        'BZ', 'CU', 'HT', 'BB', 'BS', 'TT'
+      )
+      THEN 'North America'
+
+      -- South America
+      WHEN ${TABLE}.contract_country IN (
+      'BR', 'CO', 'AR', 'CL', 'PE', 'EC', 'UY', 'PY', 'BO', 'VE', 'GY', 'SR'
+      )
+      THEN 'South America'
+
+      -- Europe
+      WHEN ${TABLE}.contract_country IN (
+      'GB', 'ES', 'DE', 'NL', 'FR', 'IT', 'PT', 'IE', 'PL', 'CH', 'SE', 'AT',
+      'DK', 'BG', 'RO', 'GR', 'BE', 'FI', 'RS', 'HU', 'NO', 'HR', 'CZ', 'RU',
+      'LT', 'TR', 'CY', 'EE', 'LU', 'MT', 'SK', 'MK', 'UA', 'IS', 'BY', 'AL',
+      'XK', 'BA', 'SI', 'MD', 'ME', 'LV', 'AD', 'LI', 'MC', 'SM', 'VA'
+      )
+      THEN 'Europe'
+
+      -- Asia
+      WHEN ${TABLE}.contract_country IN (
+      'IN', 'PH', 'AE', 'CN', 'JP', 'MY', 'VN', 'SG', 'TW', 'HK', 'IL', 'KR',
+      'ID', 'TH', 'PK', 'GE', 'LK', 'AM', 'KZ', 'BD', 'JO', 'QA', 'NP', 'KH',
+      'UZ', 'BH', 'AZ', 'OM', 'MN', 'SA', 'IQ', 'IR', 'KW', 'LB', 'AF', 'MM',
+      'KG', 'KP'
+      )
+      THEN 'Asia'
+
+      -- Africa
+      WHEN ${TABLE}.contract_country IN (
+      'ZA', 'EG', 'KE', 'MA', 'NG', 'TN', 'GH', 'MU', 'UG', 'CI', 'SN', 'ET',
+      'RW', 'CM', 'ZM', 'NA', 'MG', 'DZ', 'AO', 'CD', 'LY', 'MZ', 'SD', 'TZ',
+      'ZW'
+      )
+      THEN 'Africa'
+
+      -- Oceania
+      WHEN ${TABLE}.contract_country IN ('AU', 'NZ', 'PG', 'FJ', 'WS', 'SB', 'VU')
+      THEN 'Oceania'
+
+      -- Fallback for any other values
+      ELSE 'Other'
+      END ;;
+  }
+
+  dimension: internal_benefit_broker_name {
+    type: string
+    group_label: "Benefits"
+    sql:
+    CASE
+      -- Carlos
+      WHEN ${internal_benefit_broker_region} IN ('Africa','Europe')
+
+      THEN  'Carlos/Lauren'
+
+      --Christine
+      WHEN ${internal_benefit_broker_region} IN ('South America','North America')
+
+      THEN  'Christine/Victoria'
+      --Carol
+      WHEN ${internal_benefit_broker_region} IN ('Asia','Oceania')
+
+      THEN  'Carol/Maria'
+
+      -- Fallback for any other values
+      ELSE 'Other'
+      END ;;
+  }
+
   }

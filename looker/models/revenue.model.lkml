@@ -144,7 +144,7 @@ explore: revenues {
   join: dim_eor_contracts {
     from: dim_eor_contracts
     fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status,
-              dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue, dim_eor_contracts.eor_type, dim_eor_contracts.benefit_broker_region, dim_eor_contracts.benefit_broker_name]
+              dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue, dim_eor_contracts.eor_type]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${dim_eor_contracts.contract_id} ;;
@@ -207,7 +207,7 @@ explore: revenues {
 
   join: contracts {
     from: dim_contracts
-    fields: [contracts.status, contracts.is_shielded, contracts.ic_is_premium_active, contracts.contract_type, contracts.admin_dash_link, contracts.worker_profile_id, contracts.job_title_group, contracts.has_immigration_revenue]
+    fields: [contracts.status, contracts.is_shielded, contracts.ic_is_premium_active, contracts.contract_type, contracts.admin_dash_link, contracts.worker_profile_id, contracts.job_title_group, contracts.has_immigration_revenue,  contracts.internal_benefit_broker_region, contracts.internal_benefit_broker_name]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;
