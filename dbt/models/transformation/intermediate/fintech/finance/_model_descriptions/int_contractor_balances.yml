@@ -176,6 +176,10 @@ models:
         description: |
           {{ doc("int_contractor_balances__is_nium_card_fee") }}
 
+      - name: is_withdrawal_status_not_paid_or_cancelled
+        description: |
+          {{ doc("int_contractor_balances__is_withdrawal_status_not_paid_or_cancelled") }}
+
       - name: currently_active_contract_oids
         description: |
           {{ doc("int_contractor_balances_cumulative__currently_active_contract_oids") }}

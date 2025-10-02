@@ -81,10 +81,12 @@ int_client_balance_transactions_netting as ( /* these are pay-in and pay-out tra
 int_fee_balance_transactions as (
     select
         fee_balance_transaction_id,
+        type,
         amount
     from {{ ref('int_fee_balance_transactions') }}
     where
-        type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT', 'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT')
+        type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT', 'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT',
+                 'PREPAID_BILLING_FUNDING')
 ),
 
 conversion as (
@@ -143,13 +145,14 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when cb.type = 'MANUAL_ADJUSTMENT' and cb.item_id = -110 and io.client_balance_transaction_id is not null
                 then 'INTER_ORG_GB_TRANSFER'
             when cb.type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT') and cb_funding.client_balance_transaction_id is not null
-                then 'EORB_TO_GB_TRANSFER'
+                then 'EORB_GB_TRANSFER'
             when cb.adjusted_type = 'MANUAL_ADJUSTMENT' and fbt.fee_balance_transaction_id is not null
-                then 'DBC_FUNDING_TO_GB_TRANSFER'
+                then 'DBC_FUNDING_GB_TRANSFER'
             when
-                cb.adjusted_type = 'MANUAL_ADJUSTMENT' and itt.direction = 'INCOMING'
-                and itr.reconciliation_id is not null and itr.deel_platform_type is null
-                then 'OTHER_TMS_INCOMING'
+                cb.adjusted_type = 'MANUAL_ADJUSTMENT'
+                and ((itt.direction = 'INCOMING' and cb.amount > 0) or (itt.direction = 'OUTGOING' and cb.amount < 0))
+                and itr.reconciliation_id is not null and itr.deel_platform_type is null and itr.return_id is null
+                then 'EXPLAINED_TMS_TRANSACTION'
             else cb.adjusted_type
         end as adjusted_type,
         cb.amount,
@@ -178,7 +181,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cs.invoice_id is not null as is_credit_note,
         coalesce(tr.count_adjusted_type > 1, false) as is_netting_payment,
         fbt.fee_balance_transaction_id is not null as is_fee_balance_transaction,
-        itt.reconciliation_id is not null and itr.reconciliation_id is not null as is_paired_with_other_tms,
+        itt.reconciliation_id is not null and itr.reconciliation_id is not null as is_paired_with_explained_tms,
         io.client_balance_transaction_id is not null as is_paired_with_inter_org_cbt,
         cb_funding.client_balance_transaction_id is not null as is_paired_with_funding_cbt,
         ci.amount as child_invoice_amount_lc,
@@ -189,8 +192,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         tr.transactions_netting_amount_diff_lc,
         tr.transactions_netting_amount_diff_usd,
         fbt.amount as fee_balance_transaction_amount,
-        itt.amount as other_tms_amount_lc,
-        itt.usd_amount as other_tms_amount_usd,
+        itt.amount as explained_tms_amount_lc,
+        itt.usd_amount as explained_tms_amount_usd,
         coalesce(cb_funding.amount, io.amount) as cbt_reconciliation_amount_lc,
         coalesce(cb_funding.amount_usd, io.amount_usd) as cbt_reconciliation_amount_usd,
         case
@@ -202,7 +205,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.currency = cs.currency and is_credit_note as is_credit_note_currency_consistent,
         cb.currency = tr.currency and is_netting_payment as is_cbt_netting_currency_consistent,
         cb.currency = 'USD' and is_fee_balance_transaction as is_fee_bt_currency_consistent,
-        cb.currency = itt.currency and is_paired_with_other_tms as is_other_tms_currency_consistent,
+        cb.currency = itt.currency and is_paired_with_explained_tms as is_explained_tms_currency_consistent,
         cb.currency = io.currency and is_paired_with_inter_org_cbt as is_inter_org_cbt_currency_consistent,
         cb.currency = cb_funding.currency and is_paired_with_funding_cbt as is_funding_cbt_currency_consistent
     from int_client_balance_transactions_cumulative as cb
@@ -246,6 +249,10 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             on
                 cb.adjusted_item_id = fbt.fee_balance_transaction_id
                 and cb.adjusted_type in ('MANUAL_ADJUSTMENT')
+                and
+                    ((cb.amount > 0 and fbt.type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT',
+                                                    'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT'))
+                    or (cb.amount < 0 and fbt.type = 'PREPAID_BILLING_FUNDING'))
 
         left join int_client_balance_transactions_cumulative as cb_funding
             on
@@ -300,12 +307,12 @@ client_balance_transactions_final as (
         or is_credit_note
         or is_netting_payment
         or is_fee_balance_transaction
-        or is_paired_with_other_tms
+        or is_paired_with_explained_tms
         or adjusted_type in ('REFUND_OFF_PLATFORM_DEPOSIT', 'REFUND_OFF_PLATFORM_TAX_CN') as is_paired_outside,
         case
-            when adjusted_type = 'DBC_FUNDING_TO_GB_TRANSFER' then 'dbc_balance'
+            when adjusted_type = 'DBC_FUNDING_GB_TRANSFER' then 'dbc_balance'
             when adjusted_type in ('REFUND_OFF_PLATFORM_DEPOSIT', 'REFUND_OFF_PLATFORM_TAX_CN') then 'not_applicable'
-            when adjusted_type in ('EORB_TO_GB_TRANSFER', 'INTER_ORG_GB_TRANSFER') and is_paired_outside = false
+            when adjusted_type in ('EORB_GB_TRANSFER', 'INTER_ORG_GB_TRANSFER') and is_paired_outside = false
                 then 'client_balance_transactions_reconciliation'
             when adjusted_type in ('BALANCE_TRANSFER') then 'payments_transaction_allocations'
             when adjusted_type in ('EOR_FUNDING_PAY_OUT_REFUND') then 'dim_credit_notes'
@@ -314,7 +321,7 @@ client_balance_transactions_final as (
             when adjusted_type in ('REFUND', 'DEPOSIT_REFUND', 'MANUAL_ADJUSTMENT') then 'fintech_margin_refund_payin'
             when adjusted_type in ('EOR_FUNDING_PAY_IN', 'ONE_OFF_FUNDING', 'EOR_FUNDING_TO_GB_TRANSFER') then 'fintech_child_invoices'
             when adjusted_type in ('EOR_FUNDING_PAY_IN_NETTING', 'EOR_FUNDING_PAY_OUT_NETTING') then 'client_balance_netting'
-            when adjusted_type in ('OTHER_TMS_INCOMING') then 'fact_treasury_transactions'
+            when adjusted_type in ('EXPLAINED_TMS_TRANSACTION') then 'fact_treasury_transactions'
         end as join_type,
         is_paired_outside
         or is_paired_with_funding_cbt
@@ -325,7 +332,7 @@ client_balance_transactions_final as (
         or is_credit_note_currency_consistent
         or is_cbt_netting_currency_consistent
         or is_fee_bt_currency_consistent
-        or is_other_tms_currency_consistent
+        or is_explained_tms_currency_consistent
         or is_funding_cbt_currency_consistent
         or is_inter_org_cbt_currency_consistent as is_currency_consistent,
 
@@ -342,7 +349,7 @@ client_balance_transactions_final as (
             when join_type = 'client_balance_netting' then transactions_netting_amount_diff_lc
             when join_type = 'dbc_balance' then abs(amount + fee_balance_transaction_amount * conversion_rate)
             when join_type = 'client_balance_transactions_reconciliation' then abs(amount + cbt_reconciliation_amount_lc)
-            when join_type = 'fact_treasury_transactions' then abs(amount) - abs(other_tms_amount_lc)
+            when join_type = 'fact_treasury_transactions' then abs(amount) - abs(explained_tms_amount_lc)
         end as amount_diff_lc,
         case
             when is_currency_consistent then round(amount_diff_lc / conversion_rate, 2)
@@ -356,7 +363,7 @@ client_balance_transactions_final as (
             when join_type = 'client_balance_netting' then transactions_netting_amount_diff_usd
             when join_type = 'dbc_balance' then abs(amount_usd + fee_balance_transaction_amount)
             when join_type = 'client_balance_transactions_reconciliation' then abs(amount_usd + cbt_reconciliation_amount_usd)
-            when join_type = 'fact_treasury_transactions' then abs(amount_usd) - abs(other_tms_amount_usd)
+            when join_type = 'fact_treasury_transactions' then abs(amount_usd) - abs(explained_tms_amount_usd)
         end as amount_diff_usd,
         coalesce(abs(amount_diff_usd) < 1, false) as is_amount_consistent_usd
     from client_balance_transactions_enriched

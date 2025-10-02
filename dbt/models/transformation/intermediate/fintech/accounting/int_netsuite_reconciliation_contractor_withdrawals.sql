@@ -213,6 +213,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         ns.ns_transaction_date,
@@ -230,7 +231,7 @@ payout_withdrawals as (  /* source: payout_withdrawals -  contractor withdrawals
         left join netsuite_by_reconciliation as ns
             on b.tms_reconciliation_id = ns.ns_reconciliation_id
     where
-        b.transaction_subtype in ('pay_out withdrawal', 'pay_out unretrievable withdrawal')
+        b.transaction_subtype in ('pay_out withdrawal', 'pay_out unretrievable withdrawal', 'pay_out withdrawal not_paid_or_cancelled')
 ),
 
 payout_client_refund as ( /* source: payout_client_refund - refunds joined with netsuite by internal_org_id repayment */
@@ -280,6 +281,7 @@ payout_client_refund as ( /* source: payout_client_refund - refunds joined with 
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         ns.ns_transaction_date,
@@ -348,6 +350,7 @@ early_payout_revenue as ( /* source: early_payout_revenues -  */
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         ns.ns_transaction_date,
@@ -414,6 +417,7 @@ deel_advance_payout_and_fee as ( /* source: deel_advance_payout_and_fee -  */
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         ns.ns_transaction_date,
@@ -476,6 +480,7 @@ payout_null_subtype as ( /* source: payout_null_subtype  */
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         null as ns_transaction_date,
@@ -539,6 +544,7 @@ lc_pair_advance_out as ( /* source: lc_pair_advance_out  */
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         null as ns_transaction_date,
@@ -601,6 +607,7 @@ pay_out_manual_deduction_from_contractor as (
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         null as ns_transaction_date,
@@ -663,6 +670,7 @@ pay_out_alviere_migration as (
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         null as ns_transaction_date,
@@ -728,6 +736,7 @@ pay_out_nium_card_fee as (
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         ns.ns_transaction_date,
@@ -825,6 +834,7 @@ payout_transaction_not_implemented as (
         null as is_netsuite_only_with_existing_reconciliation,
         null as is_netsuite_only_with_failed_withdrawal,
         b.is_subledger_transaction,
+        b.is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         null as ns_transaction_date,
@@ -906,6 +916,7 @@ transaction_netsuite_only as (
         iff(r.reconciliation_id is not null, true, false) as is_netsuite_only_with_existing_reconciliation,
         iff(w.status in ('cancelled', 'failed'), true, false) as is_netsuite_only_with_failed_withdrawal,
         null as is_subledger_transaction,
+        null as is_withdrawal_status_not_paid_or_cancelled,
 
         -- Dates
         ns.transaction_date as ns_transaction_date,
@@ -1009,6 +1020,7 @@ final as ( /* final table */
                 then
                     case
                         when is_subledger_transaction = true then 'Case 01.99: Not TMS Reconciled | is_subledger = TRUE'
+                        when is_withdrawal_status_not_paid_or_cancelled = true then 'Case 01.02: Not TMS Reconciled | not paid or cancelled'
                         else 'Case 01.00: Not TMS Reconciled'
                     end
             when source = 'payout_withdrawals' and is_withdrawal_with_many_reconciliations = true then 'Case 01: Withdrawal with many reconciliation'

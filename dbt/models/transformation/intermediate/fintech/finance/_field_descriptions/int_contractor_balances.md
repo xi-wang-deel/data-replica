@@ -64,6 +64,10 @@ boolean to check if transaction is related to Alviere migration.
 boolean to check if transaction is a nium card fee recovery payout
 {% enddocs %}
 
+{% docs int_contractor_balances__is_withdrawal_status_not_paid_or_cancelled %}
+boolean to check if withdrawal's status is not one of: 'paid', 'cancelled'
+{% enddocs %}
+
 {% docs int_contractor_balances__accounting_transaction_at %}
 Timestamp of the accounting transaction.
 For 'pay_out withdrawal' and 'payin_funding_transaction', this is the TMS date; for all other cases, it is the paid date.

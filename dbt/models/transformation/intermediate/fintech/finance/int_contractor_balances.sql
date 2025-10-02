@@ -291,6 +291,9 @@ final as (
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -218 then 'payout client refund'
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -201
+                and cb.withdrawal_purpose = 'contractor_payment' and cb.withdrawal_status not in ('paid', 'cancelled')
+                then 'pay_out withdrawal not_paid_or_cancelled'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -205 then 'pay_out alviere migration'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -216 then 'pay_out manual deduction from contractor'
@@ -346,6 +349,7 @@ final as (
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
         iff(transaction_subtype ilike '%alviere%', true, false) as is_alviere,
         iff(transaction_subtype = 'pay_out nium card fee recovery', true, false) as is_nium_card_fee,
+        iff(transaction_subtype = 'pay_out withdrawal not_paid_or_cancelled', true, false) as is_withdrawal_status_not_paid_or_cancelled,
         coalesce(
             (is_alviere and amp.cnt_payins > 0 and amp.cnt_payouts > 0)
             or is_payout_client_refund
@@ -364,7 +368,6 @@ final as (
             when is_deel_advance then abs(ba.advance_amount_diff) < 3 -- the amount comparison is less restrict for advances
             else abs(amount_diff) < 1
         end as is_amount_consistent,
-
         -- Dates
 
         -- Timestamps

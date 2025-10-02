@@ -45,6 +45,7 @@ with final as (
         is_contractor_blocked,
         is_trading_company,
         is_deel_internal,
+        is_withdrawal_status_not_paid_or_cancelled,
         has_currently_active_contract,
         currently_active_contract_oids, -- String field, but logically belongs here
         is_deel_shield,
