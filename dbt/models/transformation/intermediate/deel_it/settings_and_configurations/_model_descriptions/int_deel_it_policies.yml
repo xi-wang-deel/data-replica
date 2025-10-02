@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: int_deel_it_policies
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides IT policy information at user grain. Each row represents one user
+      with their assigned IT policy details, hardware policy configuration, and organizational context.
+      This model enables analysis of policy adoption, user-level policy configurations, and organizational
+      policy distribution patterns.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      # IDs
+      - name: user_id
+        description: |
+          {{ doc("int_deel_it_policies__user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_policies__organization_id") }}
+
+      - name: it_policy_id
+        description: |
+          {{ doc("int_deel_it_policies__it_policy_id") }}
+
+      - name: hardware_policy_id
+        description: |
+          {{ doc("int_deel_it_policies__hardware_policy_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_deel_it_policies__product_id") }}
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("int_deel_it_policies__deel_organization_id") }}
+
+      # Strings
+      - name: policy_name
+        description: |
+          {{ doc("int_deel_it_policies__policy_name") }}
+
+      - name: policy_note
+        description: |
+          {{ doc("int_deel_it_policies__policy_note") }}
+
+      - name: policy_color
+        description: |
+          {{ doc("int_deel_it_policies__policy_color") }}
+
+      - name: hardware_policy_name
+        description: |
+          {{ doc("int_deel_it_policies__hardware_policy_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_policies__organization_name") }}
+
+      - name: organization_type
+        description: |
+          {{ doc("int_deel_it_policies__organization_type") }}
+
+      - name: organization_status
+        description: |
+          {{ doc("int_deel_it_policies__organization_status") }}
+
+      - name: over_budget_action
+        description: |
+          {{ doc("int_deel_it_policies__over_budget_action") }}
+
+      - name: within_budget_action
+        description: |
+          {{ doc("int_deel_it_policies__within_budget_action") }}
+
+      # Numerics
+      - name: allowance_amount
+        description: |
+          {{ doc("int_deel_it_policies__allowance_amount") }}
+
+      - name: allowance_products_count
+        description: |
+          {{ doc("int_deel_it_policies__allowance_products_count") }}
+
+      # Booleans
+      - name: is_default_policy
+        description: |
+          {{ doc("int_deel_it_policies__is_default_policy") }}
+
+      - name: auto_approve_first_laptop
+        description: |
+          {{ doc("int_deel_it_policies__auto_approve_first_laptop") }}
+
+      - name: team_member_create_order_enabled
+        description: |
+          {{ doc("int_deel_it_policies__team_member_create_order_enabled") }}
+
+      - name: override_company_default_contract_settings
+        description: |
+          {{ doc("int_deel_it_policies__override_company_default_contract_settings") }}
+
+      # Timestamps
+      - name: policy_updated_at
+        description: |
+          {{ doc("int_deel_it_policies__policy_updated_at") }}

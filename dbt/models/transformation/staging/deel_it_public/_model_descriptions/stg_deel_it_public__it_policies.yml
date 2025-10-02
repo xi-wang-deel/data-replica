@@ -36,4 +36,8 @@ models:
       
       - name: hardware_policy_id
         description: |
-          {{ doc("stg_deel_it_public__it_policies__hardware_policy_id") }} 
+          {{ doc("stg_deel_it_public__it_policies__hardware_policy_id") }}
+
+      - name: snowflake_record_merged_at
+        description: |
+          {{ doc("stg_deel_it_public__it_policies__snowflake_record_merged_at") }} 
