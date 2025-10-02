@@ -71,6 +71,24 @@ class ZendeskApiOperator(BaseOperator):
             )
             return copy_query
 
+        elif self.dataset == "zd_support_custom_objects_ai_level_0":
+            copy_query = self._get_custom_object_records(
+                custom_object="ai_level_0_custom_object",
+                dataset="zd_support_custom_objects_ai_level_0",
+                date=self.date,
+                **context
+            )
+            return copy_query
+
+        elif self.dataset == "zd_support_custom_objects_root_cause_domain":
+            copy_query = self._get_custom_object_records(
+                custom_object="root_cause_domain",
+                dataset="zd_support_custom_objects_root_cause_domain",
+                date=self.date,
+                **context
+            )
+            return copy_query
+
         else:
             raise ValueError(f'The dataset provided "{self.dataset}" is invalid')
 

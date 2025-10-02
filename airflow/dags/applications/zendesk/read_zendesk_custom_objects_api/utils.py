@@ -19,7 +19,9 @@ def table_configs():
         "extracted_date": "DATE",
     }
 
-    root_cause_profile_visibility_delta_cols = {
+    shared_delta_cols = {
+        # These columns are common in all custom object records.
+        # If an endpoint does not share these columns, a new delta_table_cols dict should be created.
         "id": "VARCHAR",
         "url": "VARCHAR",
         "name": "VARCHAR",
@@ -35,7 +37,7 @@ def table_configs():
     }
 
     root_cause_records_main_cols = {**root_cause_records_delta_cols, **airflow_audit_cols}
-    root_cause_profile_visibility_main_cols = {**root_cause_profile_visibility_delta_cols, **airflow_audit_cols}
+    shared_main_cols = {**shared_delta_cols, **airflow_audit_cols}
 
     table_configs = [
         {
@@ -47,12 +49,28 @@ def table_configs():
         },
         {
             "table_name": "zd_support_root_cause_profile_visibility",
-            "delta_table_cols": root_cause_profile_visibility_delta_cols,
-            "main_table_cols": root_cause_profile_visibility_main_cols,
+            "delta_table_cols": shared_delta_cols,
+            "main_table_cols": shared_main_cols,
             "delta_merge_strategy": "merge",
             "unique_keys": ["id"],
             "update_ts_column": "updated_at",
-        }
+        },
+        {
+            "table_name": "zd_support_custom_objects_ai_level_0",
+            "delta_table_cols": shared_delta_cols,
+            "main_table_cols": shared_main_cols,
+            "delta_merge_strategy": "merge",
+            "unique_keys": ["id", "extracted_date"],
+            "update_ts_column": "updated_at",
+        },
+        {
+            "table_name": "zd_support_custom_objects_root_cause_domain",
+            "delta_table_cols": shared_delta_cols,
+            "main_table_cols": shared_main_cols,
+            "delta_merge_strategy": "merge",
+            "unique_keys": ["id", "extracted_date"],
+            "update_ts_column": "updated_at",
+        },
     ]
 
     return table_configs
