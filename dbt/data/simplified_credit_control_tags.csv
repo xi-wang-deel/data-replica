@@ -25,3 +25,4 @@ tag_rank,tag_label,simplified_status
 24,GP_PAYOUTS_BLOCKED,j. In active collections
 25,High risk collections enabled,j. In active collections
 26,INCREASING_EOR_SPENDING_BLOCKED,j. In active collections
+27,SMS reminders disabled,j. In active collections
