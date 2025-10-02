@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: fact_ta_requisitions
+    config:
+      group: people
+    description: |
+      Staging table for Ashby requisitions data from Google Sheets ingestion. Contains requisition information including headcount types and time-to-fill metrics.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - headcount_type
+            - time_to_fill
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: headcount_type
+        description: |
+          {{ doc('fact_ta_requisitions__headcount_type') }}
+
+      - name: time_to_fill
+        description: |
+          {{ doc('fact_ta_requisitions__time_to_fill') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('fact_ta_requisitions__inserted_at') }}

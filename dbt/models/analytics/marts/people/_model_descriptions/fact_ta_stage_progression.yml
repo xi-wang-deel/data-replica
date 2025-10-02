@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fact_ta_stage_progression
+    config:
+      group: people
+    description: |
+      Staging table for Ashby stage progression data from Google Sheets ingestion. Contains interview process information including stages, timing, and progression metrics.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - interview_plan
+            - segments
+            - stage
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: interview_plan
+        description: |
+          {{ doc('fact_ta_stage_progression__interview_plan') }}
+
+      - name: median_days_in_process
+        description: |
+          {{ doc('fact_ta_stage_progression__median_days_in_process') }}
+
+      - name: segments
+        description: |
+          {{ doc('fact_ta_stage_progression__segments') }}
+
+      - name: stage
+        description: |
+          {{ doc('fact_ta_stage_progression__stage') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('fact_ta_stage_progression__inserted_at') }}

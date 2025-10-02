@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: fact_ta_interview_scorecards
+    config:
+      group: people
+    description: |
+      Fact table for Talent Acquisition interview scorecards data from Google Sheets ingestion. Contains feedback forms, interviewer participation details, and interview outcomes for job candidates.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - feedback_form_title
+            - outcome
+            - outcome_with_archive_reason
+            - overall_recommendation
+            - submitted_at
+            - interviewer
+            - interviewers_job_title
+            - candidates_name
+            - job
+            - interviews_scheduled_in_stage_group
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: feedback_form_title
+        description: |
+          {{ doc('fact_ta_interview_scorecards__feedback_form_title') }}
+
+      - name: outcome
+        description: |
+          {{ doc('fact_ta_interview_scorecards__outcome') }}
+
+      - name: outcome_with_archive_reason
+        description: |
+          {{ doc('fact_ta_interview_scorecards__outcome_with_archive_reason') }}
+
+      - name: overall_recommendation
+        description: |
+          {{ doc('fact_ta_interview_scorecards__overall_recommendation') }}
+
+      - name: submitted_at
+        description: |
+          {{ doc('fact_ta_interview_scorecards__submitted_at') }}
+
+      - name: has_completed_feedback
+        description: |
+          {{ doc('fact_ta_interview_scorecards__has_completed_feedback') }}
+
+      - name: interviewer
+        description: |
+          {{ doc('fact_ta_interview_scorecards__interviewer') }}
+
+      - name: interviewers_job_title
+        description: |
+          {{ doc('fact_ta_interview_scorecards__interviewers_job_title') }}
+
+      - name: candidates_name
+        description: |
+          {{ doc('fact_ta_interview_scorecards__candidates_name') }}
+
+      - name: job
+        description: |
+          {{ doc('fact_ta_interview_scorecards__job') }}
+
+      - name: interviews_scheduled_in_stage_group
+        description: |
+          {{ doc('fact_ta_interview_scorecards__interviews_scheduled_in_stage_group') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('fact_ta_interview_scorecards__inserted_at') }}

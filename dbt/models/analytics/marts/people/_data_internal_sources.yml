@@ -5,3 +5,12 @@ sources:
     database: people_analytics_raw
     tables:
       - name: ashby_general_openings
+      - name: ashby_applications
+      - name: ashby_interviews
+      - name: ashby_jobs
+      - name: volume
+      - name: ashby_openings
+      - name: ashby_stage_progression
+      - name: ashby_pipeline
+      - name: ashby_requisitions
+

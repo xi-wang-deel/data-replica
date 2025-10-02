@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_ta_volume
+    config:
+      group: people
+    description: |
+      Staging table for Ashby volume data from Google Sheets ingestion. Contains volume metrics including counts and monthly data for recruiting activities.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - month
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: count
+        description: |
+          {{ doc('dim_ta_volume__count') }}
+
+      - name: month
+        description: |
+          {{ doc('dim_ta_volume__month') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('dim_ta_volume__inserted_at') }}
