@@ -102,11 +102,11 @@ opportunities_enriched as (
         total_closed_won_opportunities / total_opportunities * 100 as per_closed_won_opportunities,
         to_char(round(per_closed_won_opportunities, 1), 'FM999.0') || '%' as per_closed_won_opportunities_formatted,
         case
-            when per_closed_won_opportunities < 15
+            when per_closed_won_opportunities < 25
                 then
-                    to_char(round(15 - per_closed_won_opportunities, 1), 'FM999.0') || '% gap to target'
+                    to_char(round(25 - per_closed_won_opportunities, 1), 'FM999.0') || '% gap to target'
             else
-                '+' || to_char(round(per_closed_won_opportunities - 15, 1), 'FM999.0') || '% above target'
+                '+' || to_char(round(per_closed_won_opportunities - 25, 1), 'FM999.0') || '% above target'
         end as gap_to_target
     from opportunities
 )
@@ -135,7 +135,7 @@ select
         '\n\n',
         '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_apac_closed_won_opportunities as text), '0'),
         '\n\n',
-        '*Overall progress toward our 15% Closed Won goal by EOQ*:',
+        '*Overall progress toward our 25% Closed Won goal by EOQ*:',
         '\n\n',
         '`Closed Won since the beginning of the quarter:` ', coalesce(cast(total_closed_won_opportunities as text), '0'),
         '\n\n',
