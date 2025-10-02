@@ -68,6 +68,8 @@ select
     net_tms_cashout_usd,
     fintech_margin,
     fintech_margin_usd,
+    fx_impact_payment_diff_currency_2prc_lc,
+    fx_impact_payment_diff_currency_2prc_usd,
     fintech_cost_reconciliation,
     fintech_cost_reconciliation_usd,
     credit_note_amount_diff_lc,

@@ -240,6 +240,14 @@ models:
         description: |
           {{ doc("int_fintech_refund_payin__fintech_margin_usd") }}
 
+      - name: fx_impact_payment_diff_currency_2prc_lc
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_lc") }}
+
+      - name: fx_impact_payment_diff_currency_2prc_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_usd") }}
+
       - name: fintech_cost_reconciliation
         description: |
           {{ doc("int_fintech_refund_payin__fintech_cost_reconciliation") }}

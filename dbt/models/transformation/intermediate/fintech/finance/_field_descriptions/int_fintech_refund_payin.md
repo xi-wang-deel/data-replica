@@ -190,3 +190,11 @@ boolean to check if invoice organization_id is from deel (organization_id in (52
 {% docs int_fintech_refund_payin__client_balance_currency %}
 The currency code of the client's balance associated with the refund pay-in transaction.
 {% enddocs %}
+
+{% docs int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_lc %}
+Represents the FX impact on payments with different currencies, calculated at a 2% rate in local currency.
+{% enddocs %}
+
+{% docs int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_usd %}
+Represents the FX impact on payments with different currencies, calculated at a 2% rate in USD.
+{% enddocs %}

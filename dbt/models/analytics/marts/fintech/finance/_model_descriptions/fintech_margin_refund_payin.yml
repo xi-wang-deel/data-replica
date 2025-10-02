@@ -302,4 +302,13 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("int_fintech_refund_payin___fivetran_synced") }}          
+          {{ doc("int_fintech_refund_payin___fivetran_synced") }}
+      
+      - name: fx_impact_payment_diff_currency_2prc_lc
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_lc") }}
+
+      - name: fx_impact_payment_diff_currency_2prc_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_usd") }}
+      
