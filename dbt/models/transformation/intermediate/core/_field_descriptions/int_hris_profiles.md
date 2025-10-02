@@ -89,11 +89,6 @@ True if the worker has any child hris_profile_id with active contracts (active_d
 True if the worker has any parent hris_profile_id with active contracts (active_direct_reports > 0)
 {% enddocs %}
 
-{% docs int_hris_profiles__has_direct_reports %}
-True if the worker has any child hris_profile_id, regardless of their contract status. This is determined by checking if the direct_reports_count for the worker is greater than 0.
-{% enddocs %}
-
 {% docs int_hris_profiles__is_department_filled %}
 True if the worker has any department field filled.
 {% enddocs %}
-

@@ -163,10 +163,6 @@ models:
         description: |
           {{ doc("int_hris_profiles__has_active_direct_reports") }}
 
-      - name: has_direct_reports
-        description: |
-          {{ doc("int_hris_profiles__has_direct_reports") }}
-
       - name: external_id
         description: |
           {{ doc("deel_public_hris_profiles__external_id") }}

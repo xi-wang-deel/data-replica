@@ -77,23 +77,8 @@ active_direct_reports as (
     group by all
 ),
 
-direct_reports_count as (
+hris_profile_static as (
     select * from {{ ref('stg_deel_public__hris_profile_static') }}
-),
-
-active_managers as (
-    select
-        child_profile.hris_profile_id,
-        count(distinct parent_profile.hris_profile_id) as active_managers
-    from enriched_hris_profiles as parent_profile
-        inner join {{ ref('int_deel_hr__hris_relationships') }} as rel
-            on parent_profile.hris_profile_id = rel.parent_hris_profile_id
-        inner join enriched_hris_profiles as child_profile
-            on rel.child_hris_profile_id = child_profile.hris_profile_id
-    where
-        rel.is_default
-        and parent_profile.total_active_contracts > 0
-    group by all
 ),
 
 department as (
@@ -136,10 +121,9 @@ final as (
         ma.assessment_status as missclassification_status,
         ma.misclassification_assessment_result,
         hp.app_experience,
-        coalesce(adr.active_direct_reports, 0) as active_direct_reports,
         eep.onboarding_source as equity_onboarding_source,
         coalesce(adr.active_direct_reports, 0) as direct_reports_with_active_contracts_count,
-        coalesce(drc.direct_reports_count, 0) as direct_reports_count,
+        coalesce(hps.direct_reports_count, 0) as direct_reports_count,
 
         -- Booleans
         iff(ehp.total_active_contracts > 0, true, false) as is_hris_profile_active,
@@ -162,9 +146,8 @@ final as (
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
         iff(hp.app_experience = 'LIGHTWEIGHT', true, false) as is_app_experience_lightweight,
         hie.has_ic_health_insurance,
-        iff(coalesce(adr.active_direct_reports, 0) > 0, true, false) as has_active_direct_reports,
-        iff(coalesce(drc.direct_reports_count, 0) > 0, true, false) as has_direct_reports,
-        iff(coalesce(am.active_managers, 0) > 0, true, false) as has_active_manager,
+        iff(coalesce(hps.direct_reports_count, 0) > 0, true, false) as has_active_direct_reports,
+        iff(hps.direct_manager_id is not null, true, false) as has_active_manager,
         d.is_department_filled,
 
         -- Dates
@@ -195,12 +178,10 @@ final as (
             on hp.hris_profile_id = maeg.hris_profile_id
         left join active_direct_reports as adr
             on hp.hris_profile_id = adr.hris_profile_id
-        left join active_managers as am
-            on hp.hris_profile_id = am.hris_profile_id
         left join department as d
             on hp.hris_profile_id = d.hris_profile_id
-        left join direct_reports_count as drc
-            on hp.hris_profile_id = drc.hris_profile_id
+        left join hris_profile_static as hps
+            on hp.hris_profile_id = hps.hris_profile_id
 )
 
 select *

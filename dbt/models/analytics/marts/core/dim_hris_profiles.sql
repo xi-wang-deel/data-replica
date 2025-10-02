@@ -34,7 +34,6 @@ with final as (
         missclassification_status,
         misclassification_assessment_result,
         app_experience,
-        active_direct_reports,
         equity_onboarding_source,
         direct_reports_count,
         direct_reports_with_active_contracts_count,
