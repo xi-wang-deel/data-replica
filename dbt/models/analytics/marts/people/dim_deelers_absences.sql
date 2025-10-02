@@ -27,6 +27,7 @@ with base_absences as (
         toff.pto_end_date,
         toff.time_off_id,
         datediff('day', toff.pto_start_date, toff.pto_end_date) + 1 as days_out,
+        toff.amount as pto_amount,
         round(days_out / 7, 1) as weeks_out,
         round(days_out / 30, 1) as months_out
     from {{ ref('im_time_off') }} as toff
@@ -59,18 +60,20 @@ business_days as (
         ba.days_out,
         ba.weeks_out,
         ba.months_out,
+        ba.pto_amount,
         count(
             case
-                -- Israel/Egypt: Sunday(1) - Thursday(5)
+                -- Israel/Egypt: Sunday(0) - Thursday(4)
                 when
                     ba.residence_country in ('Israel', 'Egypt')
-                    and sd.day_of_week_num between 1 and 5 then 1
-                -- Standard: Monday(2) - Friday(6)
+                    and sd.day_of_week_num between 0 and 4 then 1
+                -- Standard: Monday(1) - Friday(5)
                 when
                     ba.residence_country not in ('Israel', 'Egypt')
-                    and sd.day_of_week_num between 2 and 6 then 1
+                    and sd.day_of_week_num between 1 and 5 then 1
             end
-        ) as business_days_out,
+        ) as business_days_out_calculated,
+        iff(business_days_out_calculated - ba.pto_amount = 0.5, ba.pto_amount, business_days_out_calculated) as business_days_out,
         case
             when business_days_out <= 5 then 'short'
             when business_days_out <= 20 then 'medium'
