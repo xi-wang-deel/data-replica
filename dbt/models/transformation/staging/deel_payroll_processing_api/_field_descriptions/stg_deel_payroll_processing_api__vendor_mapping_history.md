@@ -29,5 +29,9 @@ Vendor mapping history record creation date
 {% enddocs %}
 
 {% docs stg_deel_payroll_processing_api__vendor_mapping_history__vendor_entity %}
-""
+The entity name in the vendor system
+{% enddocs %}
+
+{% docs stg_deel_payroll_processing_api__vendor_mapping_history__vendor_id %}
+The ID of the entity in the vendor system. For the home_table BACKEND_LEGAL_ENTITY, it is the provider legal entity ID
 {% enddocs %}

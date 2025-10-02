@@ -44,3 +44,7 @@ models:
       - name: vendor_entity
         description: |
           {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_entity") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_id") }}

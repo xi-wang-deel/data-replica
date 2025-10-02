@@ -11,6 +11,7 @@ with final as (
         -- IDs
         id as vendor_mapping_history_id,
         history['homeId']::string as home_id,
+        history['vendorId']::string as vendor_id,
 
         -- Strings
         operation,

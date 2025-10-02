@@ -13,6 +13,7 @@ sources:
       - name: history_log_records
       - name: payslip_package_retrieval_tasks
       - name: sync_errors
+      - name: provider_change_logs
 
   - name: deel_payroll_data_sync_hub
     database: RAW
