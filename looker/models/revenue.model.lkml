@@ -144,7 +144,7 @@ explore: revenues {
   join: dim_eor_contracts {
     from: dim_eor_contracts
     fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status,
-              dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue, dim_eor_contracts.eor_type]
+              dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue, dim_eor_contracts.eor_type, dim_eor_contracts.benefit_broker_region, dim_eor_contracts.benefit_broker_name]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${dim_eor_contracts.contract_id} ;;
@@ -269,7 +269,7 @@ explore: revenues {
     view_label: "Immigration Revenue Breakdown"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id} 
+    sql_on: ${revenues.invoice_id} = ${dim_mobility_revenue_breakdown.invoice_id}
       and ${revenues.revenue_stream_id} = ${dim_mobility_revenue_breakdown.revenue_stream_id};;
   }
 
