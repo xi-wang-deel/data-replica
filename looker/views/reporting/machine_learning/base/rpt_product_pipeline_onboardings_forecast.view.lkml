@@ -119,6 +119,13 @@ view: rpt_product_pipeline_onboardings_forecast {
     sql: ${TABLE}.adjusted_quantity ;;
   }
 
+  dimension: expected_mrr {
+    group_label: "Product Pipeline"
+    description: "expected monthly recurrent revenue"
+    type: number
+    sql: ${TABLE}.expected_mrr ;;
+  }
+
   dimension: is_new_entity {
     group_label: "Product Pipeline"
     description: "Boolean of whether or not onboarding project is for a new entity"
@@ -161,6 +168,9 @@ view: rpt_product_pipeline_onboardings_forecast {
     description: "Tier of the region, defined by Payroll Ops team"
   }
 
+
+
+
 #}
 
 ##################
@@ -179,6 +189,12 @@ view: rpt_product_pipeline_onboardings_forecast {
     description: "Sum of number of gp active contracts"
     type: sum
     sql: ${num_gp_active_contracts} ;;
+  }
+
+  measure: sum_expected_mrr {
+    description: "Sum of expected MRR"
+    type: sum
+    sql: ${expected_mrr} ;;
   }
 
   measure: count_new_entity {

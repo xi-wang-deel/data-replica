@@ -491,6 +491,14 @@ view: rpt_product_pipeline_sales_forecast {
     description: ""
   }
 
+  dimension: expected_mrr {
+    group_label: "Dynamic Forecast Quantities"
+    type: number
+    value_format_name: usd
+    sql: ${TABLE}.expected_mrr ;;
+    description: ""
+  }
+
   dimension_group: parameterised_adjusted_estimated_start {
     group_label: "Parameterised Forecast"
     type: time
@@ -656,6 +664,12 @@ view: rpt_product_pipeline_sales_forecast {
     group_label: "Forecast Quantities"
     type: sum
     sql: ${parameterised_adjusted_entity_quantity} ;;
+  }
+
+  measure: sum_expected_mrr {
+    group_label: "Forecast Quantities"
+    type: sum
+    sql: ${expected_mrr} ;;
   }
 
 #}
