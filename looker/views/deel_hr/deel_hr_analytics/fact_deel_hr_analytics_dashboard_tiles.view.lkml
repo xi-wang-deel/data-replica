@@ -1,5 +1,5 @@
 view: fact_deel_hr_analytics_dashboard_tiles {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_analytics.deel_hr.fact_deel_hr_analytics_dashboard_tiles
    -- if prod -- analytics.deel_hr.fact_deel_hr_analytics_dashboard_tiles
    ;;
@@ -7,7 +7,7 @@ view: fact_deel_hr_analytics_dashboard_tiles {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'FLORIS_EEKEN' ;;
@@ -20,7 +20,7 @@ view: fact_deel_hr_analytics_dashboard_tiles {
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
@@ -100,5 +100,8 @@ view: fact_deel_hr_analytics_dashboard_tiles {
   }
 
 #}
+  measure: count {
+    type: count
+  }
 
 }

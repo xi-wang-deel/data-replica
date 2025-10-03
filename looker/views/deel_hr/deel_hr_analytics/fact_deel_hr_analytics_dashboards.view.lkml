@@ -112,5 +112,8 @@ view: fact_deel_hr_analytics_dashboards {
   }
 
 #}
+  measure: count {
+    type: count
+  }
 
 }

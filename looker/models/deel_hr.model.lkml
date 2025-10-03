@@ -648,6 +648,15 @@ explore: deel_hr {
     sql_on: ${fact_organization_product_monthly.organization_id} = ${deel_hr.organization_id} ;;
   }
 
+    join: fact_deel_hr_analytics_custom_tiles {
+
+    view_label: "Analytics 2.0 - Tiles"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_deel_hr_analytics_custom_tiles.organization_id} = ${deel_hr.organization_id} ;;
+  }
+
+
 
   ######## 3. VIEWS JOINED AT HRIS PROFILE LEVEL
   join: dim_hris_profile_demographics {
@@ -858,6 +867,23 @@ explore: deel_hr {
             and ${metrics_deelhr__bu_product_org_daily.time_tracking_api_base_url} = ${fact_api_requests.api_base_url} ;;
   }
 
+  # Analytics 2.0
+  join: fact_deel_hr_analytics_dashboard_tiles {
+
+    view_label: "Analytics 2.0 - Dashboard Tiles"
+    type: left_outer
+    relationship: one_to_many
+    fields: []
+    sql_on: ${fact_deel_hr_analytics_dashboard_tiles.tile_id} = ${fact_deel_hr_analytics_custom_tiles.custom_tile_id} ;;
+  }
+
+  join: fact_deel_hr_analytics_dashboards {
+
+    view_label: "Analytics 2.0 - Dashboards"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_deel_hr_analytics_dashboard_tiles.dashboard_id} = ${fact_deel_hr_analytics_dashboards.dashboard_id} ;;
+  }
 }
 
 

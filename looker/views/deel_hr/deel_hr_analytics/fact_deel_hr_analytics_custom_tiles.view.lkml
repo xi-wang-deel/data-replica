@@ -118,5 +118,7 @@ view: fact_deel_hr_analytics_custom_tiles {
   }
 
 #}
-
+  measure: count {
+    type: count
+  }
 }
