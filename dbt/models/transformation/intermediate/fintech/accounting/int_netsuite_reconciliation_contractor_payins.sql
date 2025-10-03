@@ -228,7 +228,7 @@ contractor_balances_funding_transaction as (
     from load_contractor_balances as b
         left join {{ ref('int_reconciliation_funding_transaction') }} as ft
             on b.transaction_id = ft.transaction_id
-    where b.transaction_subtype = 'pay_in funding transaction'
+    where b.transaction_subtype in ('pay_in funding transaction', 'pay_in deel card refund')
 ),
 
 payin_invoice as (
@@ -535,7 +535,10 @@ payin_funding_transaction as (
         ns.ns_account_number,
 
         -- Strings
-        'payin_funding_transaction' as source,
+        case
+            when b.transaction_subtype = 'pay_in deel card refund' then 'pay_in_deel_card_refund'
+            else 'payin_funding_transaction'
+        end as source,
         b.transaction_currency,
         b.contract_contractor_type,
         coalesce(nsa.ns_currency, ns.ns_currency) as ns_currency,
@@ -1157,7 +1160,7 @@ final as (
         ns_currency,
         ns_created_by_email,
         case
-            when source = 'payin_funding_transaction' and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
+            when source in ('payin_funding_transaction', 'pay_in_deel_card_refund') and is_tms_reconciled = false then 'Case 01: Not TMS Reconciled'
             when ns_journal_entry_id is null
                 then
                     case

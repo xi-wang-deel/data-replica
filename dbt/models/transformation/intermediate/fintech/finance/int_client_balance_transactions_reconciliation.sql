@@ -291,6 +291,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             on
                 cb.item_id = itr.reconciliation_id
                 and cb.adjusted_type = 'MANUAL_ADJUSTMENT'
+                and itr.type = 'Third Party'
                 and itr.deel_platform_type is null
                 and itr.return_id is null
 

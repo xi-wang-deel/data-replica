@@ -23,6 +23,7 @@ int_transactions as (-- fact_transaction
         advance_id,
         item_id,
         repayment_id,
+        deel_card_tx_id as card_transaction_id,
         transaction_type,
         currency,
         amount,
@@ -53,6 +54,7 @@ int_deel_advances as (
 contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
     select
         transaction_id,
+        withdrawal_id,
         initial_withdrawal_amount,
         initial_withdrawal_amount_usd,
         provider_cross_border_revenue,
@@ -139,6 +141,11 @@ base_contractors_balance as (
             replace(replace(ft.item_id, 'cross_border_refund_swift_', ''), 'cross_border_refund_', ''),
             null
         ) as cross_border_refund_transaction_id,
+        iff(
+            ft.item_id ilike 'refund_cross_border_payment%',
+            replace(ft.item_id, 'refund_cross_border_payment', ''),
+            null
+        ) as refund_cross_border_transaction_id,
         w.withdrawal_id,
 
         -- Strings
@@ -190,7 +197,9 @@ base_contractors_balance as (
         coalesce(ft.advance_id is not null or ft.repayment_id is not null, false) as is_deel_advance,
         cb.has_currently_active_contract,
         cb.currently_active_contract_oids, -- String field, but logically belongs here
-        substr(ft.item_id, 0, 19) = 'cross_border_refund' and ft.contract_id = -216 and cb.transaction_type = 'pay_in' as is_cross_border_refund,
+        cb.transaction_type = 'pay_in' and (substr(ft.item_id, 0, 19) = 'cross_border_refund' or ft.item_id ilike 'refund_cross_border_payment%')
+        and ft.contract_id in (-216, -218) as is_cross_border_refund,
+        ft.card_transaction_id is not null as is_card_transaction,
         -- Timestamps
         cb.created_at,
         cb.paid_at,
@@ -291,16 +300,18 @@ final as (
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -218 then 'payout client refund'
-            when cb.transaction_type = 'pay_out' and cb.contract_id = -201
+            when
+                cb.transaction_type = 'pay_out' and cb.contract_id = -201
                 and cb.withdrawal_purpose = 'contractor_payment' and cb.withdrawal_status not in ('paid', 'cancelled')
                 then 'pay_out withdrawal not_paid_or_cancelled'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -205 then 'pay_out alviere migration'
             when cb.transaction_type = 'pay_out' and cb.contract_id = -216 then 'pay_out manual deduction from contractor'
             when cb.transaction_type = 'pay_out' and cb.withdrawal_purpose = 'card_fee_recovery' and cb.withdrawal_status = 'paid'
-                                                                           then 'pay_out nium card fee recovery'
+                then 'pay_out nium card fee recovery'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
-            when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231) then 'pay_in funding transaction'
+            when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231)
+                then case when cb.is_card_transaction then 'pay_in deel card refund' else 'pay_in funding transaction' end
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
             when cb.transaction_type = 'pay_in' and cb.is_cross_border_refund then 'pay_in cross border refund'
             when cb.transaction_type = 'pay_in' and cb.contract_id = -216 then 'pay_in refund to contractor'
@@ -326,7 +337,8 @@ final as (
             when r.deel_platform_id is not null then cb.amount_usd - (r.usd_amount + r.fee) --funding_transaction
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
             when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
-            when cb.is_cross_border_refund then cb.amount_local_currency - cwb.provider_cross_border_revenue -- cross border refund
+            when cb.is_cross_border_refund
+                then cb.amount_local_currency - coalesce(cwb.provider_cross_border_revenue, cww.provider_cross_border_revenue) -- cross border refund
             when transaction_subtype ilike '%alviere%' then amp.amt_check -- alviere migration; total unmatched amount per profile
             when transaction_subtype = 'pay_out nium card fee recovery' then cb.amount_usd + cb.withdrawal_settlement_amount
         end as amount_diff,
@@ -345,7 +357,7 @@ final as (
         coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
         coalesce(cb.invoice_id is not null, false) as is_invoice,
         coalesce(ba.advance_type_id is not null, false) as is_deel_advance,
-        coalesce(cb.is_cross_border_refund and cwb.transaction_id is not null, false) as is_payin_contractor_refund,
+        coalesce(cb.is_cross_border_refund and coalesce(cwb.transaction_id, cww.transaction_id) is not null, false) as is_payin_contractor_refund,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
         iff(transaction_subtype ilike '%alviere%', true, false) as is_alviere,
         iff(transaction_subtype = 'pay_out nium card fee recovery', true, false) as is_nium_card_fee,
@@ -389,8 +401,12 @@ final as (
                 and cb.transaction_type = 'pay_out'
         left join contractor_withdrawals_fintech_margin as cwb
             on
-                cb.cross_border_refund_transaction_id = cwb.transaction_id
-                and cb.transaction_type = 'pay_in'
+                cb.transaction_type = 'pay_in'
+                and cb.cross_border_refund_transaction_id = cwb.transaction_id
+        left join contractor_withdrawals_fintech_margin as cww
+            on
+                cb.transaction_type = 'pay_in'
+                and cb.refund_cross_border_transaction_id = cww.withdrawal_id
         left join treasury_reconciliation as r
             on
                 cb.transaction_type = 'pay_in'
