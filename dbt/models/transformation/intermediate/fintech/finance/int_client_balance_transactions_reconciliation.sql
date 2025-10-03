@@ -85,8 +85,10 @@ int_fee_balance_transactions as (
         amount
     from {{ ref('int_fee_balance_transactions') }}
     where
-        type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT', 'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT',
-                 'PREPAID_BILLING_FUNDING')
+        type in (
+            'PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT', 'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT',
+            'PREPAID_BILLING_FUNDING'
+        )
 ),
 
 conversion as (
@@ -144,7 +146,9 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             when cb.type = 'MANUAL_ADJUSTMENT' and cb.item_id = -102 then 'REFUND_OFF_PLATFORM_TAX_CN'
             when cb.type = 'MANUAL_ADJUSTMENT' and cb.item_id = -110 and io.client_balance_transaction_id is not null
                 then 'INTER_ORG_GB_TRANSFER'
-            when cb.type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT') and cb_funding.client_balance_transaction_id is not null
+            when
+                cb.type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT')
+                and (cb_funding.client_balance_transaction_id is not null or cb_funding_reverse.client_balance_transaction_id is not null)
                 then 'EORB_GB_TRANSFER'
             when cb.adjusted_type = 'MANUAL_ADJUSTMENT' and fbt.fee_balance_transaction_id is not null
                 then 'DBC_FUNDING_GB_TRANSFER'
@@ -183,7 +187,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         fbt.fee_balance_transaction_id is not null as is_fee_balance_transaction,
         itt.reconciliation_id is not null and itr.reconciliation_id is not null as is_paired_with_explained_tms,
         io.client_balance_transaction_id is not null as is_paired_with_inter_org_cbt,
-        cb_funding.client_balance_transaction_id is not null as is_paired_with_funding_cbt,
+        cb_funding.client_balance_transaction_id is not null
+        or cb_funding_reverse.client_balance_transaction_id is not null as is_paired_with_funding_cbt,
         ci.amount as child_invoice_amount_lc,
         ci.amount_usd as child_invoice_amount_usd,
         w.amount_diff as tms_withdrawal_amount_diff,
@@ -194,8 +199,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         fbt.amount as fee_balance_transaction_amount,
         itt.amount as explained_tms_amount_lc,
         itt.usd_amount as explained_tms_amount_usd,
-        coalesce(cb_funding.amount, io.amount) as cbt_reconciliation_amount_lc,
-        coalesce(cb_funding.amount_usd, io.amount_usd) as cbt_reconciliation_amount_usd,
+        coalesce(cb_funding.amount, cb_funding_reverse.amount, io.amount) as cbt_reconciliation_amount_lc,
+        coalesce(cb_funding.amount_usd, cb_funding_reverse.amount_usd, io.amount_usd) as cbt_reconciliation_amount_usd,
         case
             when cb.adjusted_item_id = -100 then false
             else count(*) over (partition by cb.adjusted_type, cb.adjusted_item_id) > 1
@@ -207,7 +212,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cb.currency = 'USD' and is_fee_balance_transaction as is_fee_bt_currency_consistent,
         cb.currency = itt.currency and is_paired_with_explained_tms as is_explained_tms_currency_consistent,
         cb.currency = io.currency and is_paired_with_inter_org_cbt as is_inter_org_cbt_currency_consistent,
-        cb.currency = cb_funding.currency and is_paired_with_funding_cbt as is_funding_cbt_currency_consistent
+        cb.currency = coalesce(cb_funding.currency, cb_funding_reverse.currency) and is_paired_with_funding_cbt as is_funding_cbt_currency_consistent
     from int_client_balance_transactions_cumulative as cb
         left join int_invoice_payments_allocation as pa
             on
@@ -250,20 +255,31 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
                 cb.adjusted_item_id = fbt.fee_balance_transaction_id
                 and cb.adjusted_type in ('MANUAL_ADJUSTMENT')
                 and
-                    ((cb.amount > 0 and fbt.type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT',
-                                                    'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT'))
-                    or (cb.amount < 0 and fbt.type = 'PREPAID_BILLING_FUNDING'))
+                ((cb.amount > 0 and fbt.type in (
+                    'PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT',
+                    'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT'
+                ))
+                or (cb.amount < 0 and fbt.type = 'PREPAID_BILLING_FUNDING'))
 
         left join int_client_balance_transactions_cumulative as cb_funding
             on
-                abs(cb.client_balance_transaction_id - cb_funding.client_balance_transaction_id) = 1
-                and cb.adjusted_type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT')
-                and cb_funding.adjusted_type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT')
-                and cb.adjusted_type <> cb_funding.adjusted_type
+                cb.client_balance_transaction_id - cb_funding.client_balance_transaction_id = 1
+                and cb.adjusted_type = 'MANUAL_ADJUSTMENT'
+                and cb_funding.adjusted_type = 'EOR_FUNDING_PAY_OUT'
                 and cb.item_id = cb_funding.item_id
                 and cb.item_id = -103
                 and cb.organization_id = cb_funding.organization_id
                 and cb.created_at::date = cb_funding.created_at::date
+
+        left join int_client_balance_transactions_cumulative as cb_funding_reverse
+            on
+                cb_funding_reverse.client_balance_transaction_id - cb.client_balance_transaction_id = 1
+                and cb_funding_reverse.adjusted_type = 'MANUAL_ADJUSTMENT'
+                and cb.adjusted_type = 'EOR_FUNDING_PAY_OUT'
+                and cb.item_id = cb_funding_reverse.item_id
+                and cb.item_id = -103
+                and cb.organization_id = cb_funding_reverse.organization_id
+                and cb.created_at::date = cb_funding_reverse.created_at::date
 
         left join int_treasury_transactions as itt
             on
