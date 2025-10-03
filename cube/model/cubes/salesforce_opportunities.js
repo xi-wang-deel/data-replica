@@ -17,21 +17,7 @@ cube('SalesforceOpportunities', {
       type: 'string',
       description: 'Cohort of the opportunity'
     },
-    opportunityOwnerIdOpportunityCreation: {
-      sql: '"OPPORTUNITY_OWNER_ID_OPPORTUNITY_CREATION"',
-      type: 'string',
-      description: 'User ID of the owner of the opportunity at the time it was created'
-    },
-    opportunityMainContactIdOpportunityCreation: {
-      sql: '"OPPORTUNITY_MAIN_CONTACT_ID_OPPORTUNITY_CREATION"',
-      type: 'string',
-      description: 'User ID of the main contact at the time of opportunity creation'
-    },
-    opportunitySdrOwnerIdOpportunityCreation: {
-      sql: '"OPPORTUNITY_SDR_OWNER_ID_OPPORTUNITY_CREATION"',
-      type: 'string',
-      description: 'User ID of the SDR Owner at the time of opportunity creation'
-    },
+
     opportunityId: {
       sql: '"OPPORTUNITY_ID"',
       type: 'string',
