@@ -28,6 +28,17 @@ entities_with_payroll as (
     from {{ ref('int_payroll_events') }}
 ),
 
+entity_admin_tags as (
+    select
+        d.date,
+        pat.legal_entity_id,
+        nullif(listagg(pat.tag_name, ' - ') within group (order by pat.tag_name asc), '') as list_entity_tag_name
+    from dim_date as d
+        inner join {{ ref('product_admin_tags') }} as pat
+            on d.date >= pat.tag_assigned_at::date
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -39,6 +50,7 @@ final as (
         -- Strings
         ewp.payroll_event_type,
         ewp.experience_type,
+        eat.list_entity_tag_name,
 
         -- Numerics
         -- Booleans
@@ -55,6 +67,10 @@ final as (
         inner join entities_with_payroll as ewp
             on
                 dim_date.date between ewp.cycle_start_date and ewp.cycle_end_date
+        left join entity_admin_tags as eat
+            on
+                ewp.payroll_legal_entity_id = eat.legal_entity_id
+                and dim_date.date = eat.date
 )
 
 select *

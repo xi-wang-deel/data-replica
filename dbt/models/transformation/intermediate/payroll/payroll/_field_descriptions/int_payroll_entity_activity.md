@@ -39,3 +39,7 @@ Indicates the type of payroll event
 {% docs int_payroll_entity_activity__unique_key %}
 Concat of date and payroll legal entity id
 {% enddocs %}
+
+{% docs int_payroll_entity_activity__list_entity_tag_name %}
+List of admin entity tags. The first value of entity tag is the date when the tag was created for that entity
+{% enddocs %}

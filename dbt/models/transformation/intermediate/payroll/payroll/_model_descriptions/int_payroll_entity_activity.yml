@@ -52,3 +52,7 @@ models:
       - name: payroll_event_type
         description: |
           {{ doc("int_payroll_entity_activity__payroll_event_type") }}
+
+      - name: list_entity_tag_name
+        description: |
+          {{ doc("int_payroll_entity_activity__list_entity_tag_name") }}

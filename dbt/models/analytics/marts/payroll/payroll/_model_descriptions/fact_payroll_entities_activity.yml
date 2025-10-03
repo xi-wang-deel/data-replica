@@ -11,7 +11,47 @@ models:
     columns:
       - name: unique_key
         description: |
-          Primary key. Concatenation of payroll_event_id and calendar date
+          {{ doc("int_payroll_entity_activity__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_payroll_entity_activity__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_entity_activity__payroll_legal_entity_id") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("int_payroll_entity_activity__payroll_organization_id") }}
+
+      - name: date
+        description: |
+          {{ doc("int_payroll_entity_activity__date") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("int_payroll_entity_activity__experience_type") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("int_payroll_entity_activity__has_embedded_payroll_enabled") }}
+
+      - name: is_parallel_payroll
+        description: |
+          {{ doc("int_payroll_entity_activity__is_parallel_payroll") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("int_payroll_entity_activity__is_soft_gp_enabled") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_payroll_entity_activity__payroll_event_type") }}
+
+      - name: list_entity_tag_name
+        description: |
+          {{ doc("int_payroll_entity_activity__list_entity_tag_name") }}

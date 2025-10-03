@@ -13,11 +13,13 @@ with final as (
         -- IDs
         unique_key,
         payroll_legal_entity_id,
+        payroll_organization_id,
         payroll_event_id,
 
         -- Strings
         payroll_event_type,
         experience_type,
+        list_entity_tag_name,
 
         -- Numerics
         -- Booleans
