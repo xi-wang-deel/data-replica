@@ -139,6 +139,39 @@ tasks_matched as (
     where wb.due_at is not null  -- Only include tasks with valid due dates for accurate analysis
 ),
 
+-- Step 4: Find previous scheduled agents for tasks due within 1 hour of schedule start
+-- This identifies which agent was scheduled in the previous shift for tasks that are due
+-- very close to the start of a new shift (within 1 hour)
+previous_agent_mapping as (
+    select
+        t.task_id,
+        t.due_at,
+        t.source_type,
+        -- Find the most recent schedule that ended before this task's due time
+        -- but within 1 hour of the task due time
+        prev_ssm.gsc_workbench_schedule_id as previous_gsc_workbench_schedule_id,
+        prev_ssm.agent_name as previous_agent_name,
+        prev_ssm.agent_email as previous_agent_email,
+        prev_ssm.schedule_name as previous_schedule_name,
+        prev_ssm.schedule_end_timestamp_utc as previous_schedule_end_timestamp_utc,
+        -- Calculate time difference between task due and previous schedule end
+        datediff('minute', prev_ssm.schedule_end_timestamp_utc, t.due_at) as minutes_since_previous_schedule_end
+    from tasks_matched as t
+        -- Find previous schedules that ended before this task's due time
+        left join schedule_source_mapping as prev_ssm
+            on lower(prev_ssm.workbench_source_type) = lower(t.source_type)
+            and prev_ssm.schedule_end_timestamp_utc < t.due_at
+            and t.due_at >= prev_ssm.source_type_valid_from
+            and t.due_at <= prev_ssm.source_type_valid_to
+        -- Only consider schedules that ended within 1 hour of the task due time
+        where prev_ssm.schedule_end_timestamp_utc >= dateadd('hour', -1, t.due_at)
+    -- Get the most recent previous schedule (closest to task due time)
+    qualify row_number() over (
+        partition by t.task_id 
+        order by prev_ssm.schedule_end_timestamp_utc desc
+    ) = 1
+),
+
 agent_enriched as (
     select
         t.*,
@@ -155,6 +188,46 @@ agent_enriched as (
             on lower(t.agent_email) = lower(e.work_email)
 ),
 
+-- Step 5: Enrich with previous agent details and new dimensions
+tasks_with_previous_agents as (
+    select
+        ae.*,
+        -- Previous agent details (only for tasks due within 1 hour of schedule start)
+        case 
+            when pam.task_id is not null then pam.previous_agent_name
+            else 'Not Scheduled'
+        end as previous_agent_name,
+        case 
+            when pam.task_id is not null then pam.previous_agent_email
+            else 'not_scheduled'
+        end as previous_agent_email,
+        case 
+            when pam.task_id is not null then pam.previous_schedule_name
+            else null
+        end as previous_schedule_name,
+        pam.previous_gsc_workbench_schedule_id,
+        pam.previous_schedule_end_timestamp_utc,
+        pam.minutes_since_previous_schedule_end,
+        
+        -- Time difference between task due date and schedule start (in minutes)
+        case 
+            when ae.schedule_start_timestamp_utc is not null 
+            then datediff('minute', ae.schedule_start_timestamp_utc, ae.due_at)
+            else null
+        end as minutes_from_schedule_start_to_due,
+        
+        -- Boolean flag: task due within 1 hour of schedule start
+        case 
+            when ae.schedule_start_timestamp_utc is not null 
+            then datediff('minute', ae.schedule_start_timestamp_utc, ae.due_at) <= 60
+            else false
+        end as is_due_within_hour_of_schedule_start
+        
+    from agent_enriched as ae
+        left join previous_agent_mapping as pam
+            on ae.task_id = pam.task_id
+),
+
 final as (
     select
         -- Primary Key
@@ -162,6 +235,7 @@ final as (
 
         -- IDs
         gsc_workbench_schedule_id,
+        previous_gsc_workbench_schedule_id,
         task_id,
         task_configuration_id,
         assignee_user_id,
@@ -173,7 +247,10 @@ final as (
         -- Strings
         agent_name,
         agent_email,
+        previous_agent_name,
+        previous_agent_email,
         schedule_name,
+        previous_schedule_name,
         manager_preferred_name as agent_manager_name,
         manager_work_email as agent_manager_email,
         department as agent_department,
@@ -194,12 +271,15 @@ final as (
         high_priority,
         sla_time_seconds,
         sla_time_seconds_historic,
+        minutes_from_schedule_start_to_due,
+        minutes_since_previous_schedule_end,
 
         -- Booleans
         is_breached_sla,
         is_close_to_breach_sla,
         is_reopened,
         has_schedule_config,
+        is_due_within_hour_of_schedule_start,
 
         -- Dates
         schedule_start_date,
@@ -208,6 +288,7 @@ final as (
         -- Timestamps
         schedule_start_timestamp_utc,
         schedule_end_timestamp_utc,
+        previous_schedule_end_timestamp_utc,
         created_at as task_created_at,
         due_at as task_due_at,
         completed_at as task_completed_at,
@@ -223,7 +304,7 @@ final as (
 
         -- Other
 
-    from agent_enriched
+    from tasks_with_previous_agents
 )
 
 select *
