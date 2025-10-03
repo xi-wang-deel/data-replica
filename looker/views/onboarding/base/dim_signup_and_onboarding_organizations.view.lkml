@@ -709,6 +709,30 @@ view: dim_signup_and_onboarding_organizations {
     group_label: "HRIS Activation"
     description: "Step completion Boolean"
   }
+
+  dimension_group: hris_activation_upload_logo_step_at {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.hris_activation_upload_logo_step_at ;;
+    group_label: "HRIS Activation"
+  }
+
+  dimension_group: hris_activation_send_invites_step_at {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.hris_activation_send_invites_step_at ;;
+    group_label: "HRIS Activation"
+  }
+
+  dimension: is_hris_activation_upload_logo_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_upload_logo_step_completed ;;
+  }
+
+  dimension: is_hris_activation_send_invites_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_send_invites_step_completed ;;
+  }
   
   dimension: is_deel_ats_explore_ats_step_completed {
     type: yesno

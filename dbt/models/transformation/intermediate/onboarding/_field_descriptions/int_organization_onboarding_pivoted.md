@@ -280,6 +280,22 @@ Step completion boolean.
 Step completion boolean.
 {% enddocs %}
 
+{% docs int_organization_onboarding_pivoted__hris_activation_upload_logo_step_at %}
+Timestamp when the organization completed the HRIS activation upload logo step.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__hris_activation_send_invites_step_at %}
+Timestamp when the organization completed the HRIS activation send invites step.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_upload_logo_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_send_invites_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
 {% docs int_organization_onboarding_pivoted__is_deel_ats_explore_ats_step_completed %}
 Step completion boolean.
 {% enddocs %}
