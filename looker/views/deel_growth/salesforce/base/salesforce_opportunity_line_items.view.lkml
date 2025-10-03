@@ -342,6 +342,7 @@ view: salesforce_opportunity_line_items {
 
   dimension: line_item_list_price_dimension {
     label: "$ List Price Dimension"
+    type: number
     sql: ${TABLE}.line_item_list_price ;;
     description: "Price the product is listed at (list_price_cpq_c in Salesforce)"
     value_format_name: usd
