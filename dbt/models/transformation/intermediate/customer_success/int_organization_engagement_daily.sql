@@ -27,14 +27,19 @@ with retention_organization_spine as ( -- Defines the same spine as the retentio
 order_forms as (
     select
         dd.date as reporting_date,
-        oo.organization_id,
-        max(oo.order_form_end_date) as latest_order_form_end_date,
+        coalesce(iof.organization_id, a.organization_id) as organization_id,
+        max(iof.order_form_end_date) as latest_order_form_end_date,
         true as has_order_form
-    from {{ ref('int_order_forms') }} as oo
+    from
+        {{ ref('int_order_forms') }} as iof
         left join {{ ref('int_date') }} as dd
             on
-                oo.order_form_start_date <= dd.date
-                and oo.order_form_end_date >= dd.date
+                iof.order_form_start_date <= dd.date
+                and iof.order_form_end_date >= dd.date
+        left join {{ ref('stg_salesforce_deel__accounts') }} as a
+            on
+                iof.account_id = a.account_id
+
     group by 1, 2
 ),
 
@@ -173,7 +178,7 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
     select
         dc.*,
         ac.last_executive_engagement_activity_date,
-        last_executive_engagement_activity_date is not null as has_exec_engagement,
+        ac.last_executive_engagement_activity_date is not null as has_exec_engagement,
         -- csm owner
         coalesce(co.account_csm_id, co_fallback.account_csm_id) as account_csm_id,
         coalesce(co.account_csm_name, co_fallback.account_csm_name) as account_csm_name,
@@ -190,7 +195,7 @@ daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS act
         datediff('day', ac.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
         datediff('day', ac.last_low_engagement_activity_date, dc.reporting_date) as days_since_last_low_engagement_activity,
         datediff('day', ac.last_high_engagement_activity_date, dc.reporting_date) as days_since_last_high_engagement_activity,
-        datediff('day', last_executive_engagement_activity_date, dc.reporting_date) as days_since_last_exec_activity,
+        datediff('day', ac.last_executive_engagement_activity_date, dc.reporting_date) as days_since_last_exec_activity,
         ac.last_activity_date is null as had_no_activity,
         (
             ac.last_high_engagement_activity_date is not null
