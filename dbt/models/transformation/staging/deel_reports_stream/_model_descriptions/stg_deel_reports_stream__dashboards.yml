@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_reports_stream__dashboards
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_reports_stream.dashboards source for downstream data modeling.
+    columns:
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__dashboard_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__organization_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__profile_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__name") }}
+      
+      - name: color
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__color") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__meta_op") }}
+      
+      - name: icon
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__icon") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__flow_document") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__updated_at") }}
+      

@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_deel_reports_stream__custom_tiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_reports_stream.custom_tiles source for downstream data modeling.
+    columns:
+      - name: custom_tile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__custom_tile_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__organization_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__description") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__meta_op") }}
+      
+      - name: content
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__content") }}
+      
+      - name: active_type
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__active_type") }}
+      
+      - name: data_model
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__data_model") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__name") }}
+      
+      - name: is_favorite
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__is_favorite") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles___record_merged_at") }}
+      
+      - name: filters
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__filters") }}
+      
+      - name: chart_meta
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__chart_meta") }}
+      
+      - name: table_meta
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__table_meta") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__flow_published_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__updated_at") }}
+      

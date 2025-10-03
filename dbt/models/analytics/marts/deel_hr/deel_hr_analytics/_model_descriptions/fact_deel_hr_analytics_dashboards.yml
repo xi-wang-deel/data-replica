@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fact_deel_hr_analytics_dashboards
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is exposing the raw dashboards staging file for analytics purposes.
+    columns:
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__dashboard_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__organization_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__profile_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__name") }}
+      
+      - name: color
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__color") }}
+      
+      - name: icon
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__icon") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboards__updated_at") }}
+      

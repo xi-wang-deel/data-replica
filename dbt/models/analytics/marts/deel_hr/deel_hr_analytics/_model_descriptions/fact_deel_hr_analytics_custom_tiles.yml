@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: fact_deel_hr_analytics_custom_tiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is exposing the raw custom_tiles staging file for analytics purposes.
+    columns:
+      - name: custom_tile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__custom_tile_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__organization_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__description") }}
+      
+      - name: active_type
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__active_type") }}
+      
+      - name: data_model
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__data_model") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__name") }}
+      
+      - name: is_favorite
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__is_favorite") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__created_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_reports_stream__custom_tiles__updated_at") }}

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_reports_stream
+    database: raw
+    tables:
+      - name: custom_tiles
+      - name: dashboard_tiles
+      - name: dashboards
