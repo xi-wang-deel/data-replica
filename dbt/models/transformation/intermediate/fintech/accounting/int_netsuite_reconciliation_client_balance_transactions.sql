@@ -65,6 +65,28 @@ load_client_balance_transactions_reconciliation as (
         or ct.type is null
 ),
 
+child_invoices_items_from_client_balance as (
+    select distinct item_id
+    from load_client_balance_transactions_reconciliation
+    where
+        join_type = 'fintech_child_invoices'
+),
+
+load_netsuite_enriched as (
+    select
+        ns.* exclude (invoice_id),
+        ci.item_id is not null as is_cb_child_invoice,
+        case
+        /*if the transaction_line_invoice_id exists using the fintech_child_invoice, the join should be on child_invoice */
+            when is_cb_child_invoice then ns.transaction_line_invoice_id::number(38, 0)
+            else ns.invoice_id
+        end as invoice_id
+
+    from load_netsuite as ns
+        left join child_invoices_items_from_client_balance as ci
+            on try_to_number(ns.transaction_line_invoice_id) = ci.item_id
+),
+
 int_treasury_reconciliations as (
     select
         itr.reconciliation_id,
@@ -145,6 +167,7 @@ netsuite_client_balance__invoice_id as (
     select
         invoice_id as ns_invoice_id,
         is_credit,
+        is_cb_child_invoice,
         array_agg(distinct external_id_prefix)[0]::string as ns_external_id_prefix,
         array_agg(distinct journal_entry_id) as ns_journal_entry_id_array,
         array_agg(distinct reconciliation_id) as ns_reconciliation_id_array,
@@ -160,7 +183,7 @@ netsuite_client_balance__invoice_id as (
         max(is_ns_automated_creation) as ns_is_ns_automated_creation,
         array_agg(distinct created_by_email) as ns_created_by_email_array
 
-    from load_netsuite
+    from load_netsuite_enriched
     group by all
 ),
 
@@ -182,7 +205,7 @@ netsuite_client_balance__external_id as (
         max(is_ns_automated_creation) as ns_is_ns_automated_creation,
         array_agg(created_by_email) as ns_created_by_email_array
 
-    from load_netsuite
+    from load_netsuite_enriched
     group by all
 ),
 
@@ -204,7 +227,7 @@ netsuite_client_balance__reconciliation_id as (
         array_agg(distinct posting_date::date) as ns_posting_date_array,
         max(is_ns_automated_creation) as ns_is_ns_automated_creation,
         array_agg(created_by_email) as ns_created_by_email_array
-    from load_netsuite
+    from load_netsuite_enriched
     group by all
 ),
 
@@ -220,7 +243,7 @@ joined_netsuite_platform__item_id as (
         -- Strings
         'both' as source,
         ns.ns_external_id_prefix,
-        'invoice_id' as join_type,
+        iff(ns.is_cb_child_invoice, 'child_invoice_id', 'invoice_id') as join_type,
         -- Numerics
         p.amount_usd,
         p.amount_lc,
@@ -436,7 +459,7 @@ netsuite_client_balance__parent_invoice_id as ( -- aggregate per invoice, exclud
         max(is_ns_automated_creation) as ns_is_ns_automated_creation,
         array_agg(distinct created_by_email) as ns_created_by_email_array
 
-    from load_netsuite as ns
+    from load_netsuite_enriched as ns
     where
         not exists ( /* not allow double join of the same client_balance_transaction_id */
             select 1
@@ -607,7 +630,7 @@ netsuite_only as (
         to_array(created_by_email) as ns_created_by_email_array,
         to_array(ns.transaction_memo) as ns_memo_array
 
-    from load_netsuite as ns
+    from load_netsuite_enriched as ns
     where
         not exists (
             select 1
@@ -628,6 +651,7 @@ union_all_platform_netsuite as (
 union_all_platform_netsuite_enriched as ( /* with the final union all, enrich the data to create the match case*/
     select
         pn.*,
+        pn.diff_usd / pn.amount_usd as platform_diff_ratio_usd,
         iff(coalesce(pn.amount_lc, pn.ns_amount_lc) > 0, 'credit', 'debit') as transaction_type,
         cb.type as client_balance_type,
         date_trunc(quarter, array_min(pn.ns_posting_date_array)::date)
@@ -739,7 +763,13 @@ final as (
                             has_many_client_transactions and abs(diff_usd) > 100000
                             then '02.04.03 match with issues: amount not matching | many client_transaction_ids big diff'
                         when has_many_client_transactions then '02.04.04 match with issues: amount not matching | many client_transaction_ids'
-                        else '02.01 match with issues: amount not matching'
+                        when
+                            abs(amount_usd) < 5 or abs(platform_diff_ratio_usd) < 0.05
+                            then '02.01.01 match with issues: amount not matching - small diff < 5% OR <5'
+                        when
+                            abs(amount_usd) > 50 and abs(platform_diff_ratio_usd) > 0.5
+                            then '02.01.02 match with issues: amount not matching - big diff >50% AND > 50$'
+                        else '02.01.03 match with issues: amount not matching - other diff'
                     end
             else '99: other'
         end as match_case_subtype,
