@@ -3525,3 +3525,14 @@ explore: fact_deel_local_payroll_cycles {
   label: "Deel Local Payroll Cycles"
 
 }
+
+explore: fact_entity_employee_sync {
+  view_label: "» Entity Employee Sync"
+  label: "Entity Employee Sync"
+
+  join: dim_legal_entity {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_entity_employee_sync.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+}
