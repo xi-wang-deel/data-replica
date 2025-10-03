@@ -56,6 +56,7 @@ hubspot_events_with_account_users as (
         event_asset,
         products_of_interest as event_products_of_interest,
         event_at::timestamp_tz as event_at,
+        created_at::timestamp_tz as event_list_uploaded_at,
         event_date,
         last_modified_at
     from hubspot_events
@@ -80,6 +81,7 @@ amplitude_events_with_account_users as (
         event_asset,
         event_products_of_interest,
         event_at::timestamp_tz as event_at,
+        null as event_list_uploaded_at,
         event_date,
         last_modified_at
     from amplitude_events
@@ -104,6 +106,7 @@ braze_events_with_account_users as (
         event_asset,
         event_products_of_interest,
         event_at::timestamp_tz as event_at,
+        null as event_list_uploaded_at,
         event_date,
         last_modified_at
     from braze_events

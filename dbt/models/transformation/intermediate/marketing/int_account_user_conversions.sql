@@ -319,6 +319,7 @@ final as (
 
         -- Timestamps
         me.marketing_qualified_at,
+        me.event_list_uploaded_at,
         aa.first_sales_activity_at,
         aa.first_demo_booked_at,
         aa.first_demo_occurred_at,

@@ -10,6 +10,7 @@
     tags = ['daily']
 ) }}
 
+-- sqlfluff: disable=LT02
 with salesforce_contacts as (
     select
         *,
@@ -18,10 +19,12 @@ with salesforce_contacts as (
             'vendor_phone_number', 'vendor_seniority', 'vendor_city', 'marketing_engaged_at::date']) }} as unique_key
     from {{ ref('stg_salesforce_deel__contacts') }}
 ),
+-- sqlfluff: enable=LT02
 
 enrichment_contacts as (
     select *
     from {{ ref('int_account_user_enriched') }}
+    where contact_id is not null
     -- In cases with multiple leads on the same contact, arbitrarily keep the last row
     qualify row_number() over (partition by contact_id order by account_user_created_at desc, lead_created_at desc) = 1
 ),

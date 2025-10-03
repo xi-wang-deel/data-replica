@@ -32,6 +32,7 @@ marketing_qualified_historical as (
     select
         au.account_user_id,
         cb.sales_ready_at as marketing_qualified_at,
+        null as event_list_uploaded_at,
         cb.mql_reason as marketing_qualified_reason,
         cb.mql_reason_details as event_category,
         null as event_host,
@@ -53,6 +54,7 @@ marketing_qualified_historical as (
     select
         au.account_user_id,
         lb.sales_ready_at as marketing_qualified_at,
+        null as event_list_uploaded_at,
         lb.mql_reason as marketing_qualified_reason,
         lb.mql_reason_details as event_category,
         null as event_host,
@@ -113,6 +115,7 @@ with_previous_events as (
         current_event.event_lifecycle_status,
         current_event.event_score,
         current_event.event_at as marketing_qualified_at,
+        current_event.event_list_uploaded_at,
         current_event.marketing_qualified_reason,
         current_event.marketing_qualified_reason_group,
         sum(coalesce(previous_events.event_score, 0)) as prev_events_score,
@@ -135,6 +138,7 @@ marketing_qualified_current as (
     select
         account_user_id,
         marketing_qualified_at,
+        event_list_uploaded_at,
         -- if the last event doesn't have a direct associated marketing_qualified_reason, fallback to the qualifying events attributes
         {% for attribute in attributes %}  -- noqa
             iff(marketing_qualified_reason is null, qualifying_{{ attribute }}, {{ attribute }}) as {{ attribute }},  -- noqa

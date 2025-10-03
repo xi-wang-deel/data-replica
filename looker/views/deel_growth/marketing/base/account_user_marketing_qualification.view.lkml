@@ -177,6 +177,25 @@ view: account_user_marketing_qualification {
     description: "The timestamp of when the account user stamped with the property assigned."
   }
 
+  dimension_group: event_list_uploaded {
+    view_label: "Pipeline Timing"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      day_of_week,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.event_list_uploaded_at ;;
+    label: "Event List Uploaded"
+    description: "For events: the timestamp when the event attendee list was uploaded to Hubspot"
+  }
+
   dimension_group: first_sales_activity {
     view_label: "Pipeline Timing"
     type: time
@@ -890,28 +909,83 @@ view: account_user_marketing_qualification {
 
   # Duration
 
+  dimension: hours_marketing_qualified_first_activity {
+    type: number
+    hidden: yes
+    sql: datediff(hours, coalesce(${event_list_uploaded_raw}, ${marketing_qualified_raw}), ${first_sales_activity_raw}) ;;
+  }
+
+  dimension: hours_marketing_qualified_processed {
+    type: number
+    hidden: yes
+    sql: datediff(hours, coalesce(${event_list_uploaded_raw}, ${marketing_qualified_raw}), coalesce(${first_sales_activity_raw}, ${rejected_raw})) ;;
+  }
+
+  dimension: hours_to_accepted_tiers {
+    type: tier
+    tiers: [24, 72, 168, 720]
+    sql: ${hours_marketing_qualified_first_activity} ;;
+  }
+
   measure: avg_hours_marketing_qualified_first_activity {
     group_label: "Durations"
     type: average
     label: "Avg # Hours MQL > SAL"
-    sql: datediff(hours, ${marketing_qualified_raw}, ${first_sales_activity_raw}) ;;
-    value_format_name: decimal_1
+    sql: ${hours_marketing_qualified_first_activity} ;;
+    value_format_name: decimal_0
   }
 
   measure: avg_hours_marketing_qualified_demo_booked {
     group_label: "Durations"
     type: average
     label: "Avg # Hours MQL > Demo Booked"
-    sql: datediff(hours, ${marketing_qualified_raw}, ${first_demo_booked_raw}) ;;
+    sql: datediff(hours, coalesce(${event_list_uploaded_raw}, ${marketing_qualified_raw}), ${first_demo_booked_raw}) ;;
+    value_format_name: decimal_0
+  }
+  measure: avg_days_marketing_qualified_sqo {
+    group_label: "Durations"
+    type: average
+    label: "Avg # Days MQL > SQO"
+    sql: datediff(days, coalesce(${event_list_uploaded_raw}, ${marketing_qualified_raw}), ${sales_qualified_date}) ;;
     value_format_name: decimal_1
   }
 
-  measure: avg_hours_marketing_qualified_sqo {
+  measure: num_accepted_24h {
     group_label: "Durations"
-    type: average
-    label: "Avg # Hours MQL > SQO"
-    sql: datediff(hours, ${marketing_qualified_raw}, ${sales_qualified_date}) ;;
-    value_format_name: decimal_1
+    label: "# SAL < 24h"
+    type: count_distinct
+    filters: [
+      marketing_qualified_date: "-NULL",
+      hours_marketing_qualified_first_activity: "<24"
+    ]
+    sql: ${account_user_id} ;;
+  }
+
+  measure: num_processed_24h {
+    group_label: "Durations"
+    label: "# Processed < 24h"
+    type: count_distinct
+    filters: [
+      marketing_qualified_date: "-NULL",
+      hours_marketing_qualified_processed: "<24"
+    ]
+    sql: ${account_user_id} ;;
+  }
+
+  measure: perc_accepted_24h {
+    group_label: "Durations"
+    label: "% Accepted < 24h"
+    type: number
+    sql: ${num_accepted_24h} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
+  }
+
+  measure: perc_processed_24h {
+    group_label: "Durations"
+    label: "% Processed < 24h"
+    type: number
+    sql: ${num_processed_24h} / nullif(${num_marketing_qualified}, 0) ;;
+    value_format_name: percent_1
   }
 
   #}

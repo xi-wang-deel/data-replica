@@ -76,6 +76,7 @@ events_unioned as (
         event_asset,
         event_products_of_interest,
         event_at,
+        event_list_uploaded_at,
         event_date
     from account_user_events
 
@@ -100,6 +101,7 @@ events_unioned as (
         event_category as event_asset,
         event_products_of_interest,
         event_at,
+        null as event_list_uploaded_at,
         event_date
     from account_product_signals
 ),
@@ -206,7 +208,8 @@ final as (
         event_score,
 
         -- Timestamps
-        event_at
+        event_at,
+        event_list_uploaded_at
 
     from events_scored
     where event_score > 0
