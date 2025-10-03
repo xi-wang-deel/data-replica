@@ -1,4 +1,6 @@
 product_item_name,category,type,data_team_ownership,is_recommendable,is_golden_deel_feature,is_revenue_generating,recommendation_ownership,adoption_threshold_definition, product_definition
+deel_it_custom_policies,deel_it,feature,Data IT Analytics,TRUE,TRUE,FALSE,csm,adopted: ≥2 custom policies; no_adoption: 0-1 custom policies,Deel IT custom policies adoption tracking
+deel_it_worker_access,deel_it,feature,Data IT Analytics,TRUE,TRUE,FALSE,csm,adopted: ≥2 worker access policies; no_adoption: 0-1 worker access policies,Deel IT worker access policy adoption tracking
 api_requests,connectivity,integration,Connectivity Data Team,TRUE,TRUE,FALSE,csm,,
 client_payment_billing_credits,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,,
 client_w_pull_payment_method,fintech,feature,Data Payments Analytics,FALSE,FALSE,FALSE,,,

@@ -63,6 +63,7 @@
 'deel_hr_workflows_adoption',
 'deel_hr_workflows_engagement',
 'deel_it',
+'deel_it_configurations',
 'deel_hr_plugins',
 'deel_hr_de_contract_edits',
 'documents_engagement',
