@@ -79,7 +79,7 @@ custom_policies_adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        'custom_policies_adoption' as metric_name,
+        'deel_it_custom_policies_adoption' as metric_name,
         custom_policies_joined.custom_policies_count as metric_value,
         case
             when custom_policies_joined.custom_policies_count >= 2 then 'adopted'
@@ -99,7 +99,7 @@ worker_access_adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category,
-        'worker_access_policy_adoption' as metric_name,
+        'deel_it_worker_access_policy_adoption' as metric_name,
         worker_access_joined.worker_access_policies_count as metric_value,
         case
             when worker_access_joined.worker_access_policies_count >= 2 then 'adopted'
