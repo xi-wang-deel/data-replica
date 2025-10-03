@@ -264,6 +264,7 @@ final as (
         ce.payroll_legal_entity_id is not null as has_cycle_last_complete_day,
         g2n.client_legal_entity_id is not null as has_g2n_cycle_last_complete_day,
         le.is_fx_config_enabled,
+        neec.country_code is not null as is_entity_country_deel_local_enabled,
 
         -- Dates
         flpc.first_cycle_start_date,
@@ -307,6 +308,8 @@ final as (
             on pe.payroll_legal_entity_id = ops.legal_entity_id
         left join product_admin_entity_tags as paet
             on pe.payroll_legal_entity_id = paet.legal_entity_id
+        left join {{ ref('stg_google_sheets_deel__native_engine_enabled_countries') }} as neec
+            on le.country_code = neec.country_code
 )
 
 select *

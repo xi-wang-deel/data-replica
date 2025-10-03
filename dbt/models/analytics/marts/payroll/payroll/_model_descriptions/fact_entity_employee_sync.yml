@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fact_entity_employee_sync
+    config:
+      group: payroll
+    description:  |
+
+      Fact model with logic to retrieve entities with employee sync (EE) integration with vendors
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__integration_parameter_values__legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__country_code") }}
+
+      - name: employee_sync_mode
+        description: |
+          {{ doc("int_entity_employee_sync__employee_sync_mode") }}
+
+      - name: employee_sync_mode_default_value
+        description: |
+          {{ doc("int_entity_employee_sync__employee_sync_mode_default_value") }}
+
+      - name: employee_sync_type
+        description: |
+          {{ doc("int_entity_employee_sync__employee_sync_type") }}
+
+      - name: employee_sync_type_default_value
+        description: |
+          {{ doc("int_entity_employee_sync__employee_sync_type_default_value") }}
+
+      - name: employee_sync_mode_created_at
+        description: |
+          {{ doc("int_entity_employee_sync__employee_sync_mode_created_at") }}
+
+      - name: employee_sync_type_created_at
+        description: |
+          {{ doc("int_entity_employee_sync__employee_sync_type_created_at") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__vendor") }}          
+

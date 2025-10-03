@@ -163,3 +163,8 @@ The list of emails for CSM values in PAM
 {% docs dim_payroll_entities_v2__list_peo_csm_email %}
 The list of emails for PEO CSM values in PAM
 {% enddocs %}
+
+{% docs dim_payroll_entities_v2__is_entity_country_deel_local_enabled %}
+TRUE for entities with country with Deel Local enabled. To identify the cycle with DL enabled, check the cycle model.
+Values hard-coded from the SOT https://docs.google.com/spreadsheets/d/1ybHwOoa_0VMuxKTj_s4Xqf8NexIPlRiRmG7b030-x8Y/edit?gid=1255899078#gid=1255899078
+{% enddocs %}
