@@ -882,6 +882,21 @@ explore: payment_statements {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
+  join: dim_payments_method {
+    from: dim_payments_method
+    relationship: many_to_one
+    view_label: "Bank Details"
+    fields: [dim_payments_method.address_country]
+    sql_on: ${payment_statements.payment_method_id} = ${dim_payments_method.payment_method_id} ;;
+  }
+
+  join: dim_country {
+    from: dim_country
+    relationship: many_to_one
+    view_label: "Bank Details"
+    fields: [dim_country.currency_code]
+    sql_on: ${dim_payments_method.address_country} = ${dim_country.alpha_2} ;;
+  }
 
 }
 
