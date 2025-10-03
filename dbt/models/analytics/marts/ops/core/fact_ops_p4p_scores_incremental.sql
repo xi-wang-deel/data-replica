@@ -6,6 +6,8 @@
         transient = false,
         unique_key=['snapshot_key'],
         database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+        full_refresh = var('force_full_refresh_p4p_scores', false),
+        on_schema_change = 'append_new_columns',
         schema = 'ops',
         tags = ['daily']
     )
@@ -18,6 +20,10 @@ The scores will be appended to the incremental table with the following criteria
 - For the rest of the days, we append only the current month
 
 This way we generate fresh data every day, and allow for all the monthly KPIs to be completed and final by day 6 of the following month.
+
+Note: the model config is set to never perform a full refresh, so data is never lost.
+In the case a full refresh is needed, pass the following flag to the command line --vars '{force_full_refresh_p4p_scores: true}'
+
 */
 
 with ops_p4p_scores as (

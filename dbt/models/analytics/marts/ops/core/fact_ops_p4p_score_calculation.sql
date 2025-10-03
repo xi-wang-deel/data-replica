@@ -159,7 +159,10 @@ metrics_config as (
                     when k.kpi_assignment_type = 'Manager Email' then array_contains(m.manager_email::variant, split(k.kpi_assignment_id, ','))
                 end
                 -- Exclude provided emails from the KPI assignment group
-                and not array_contains(m.employee_email::variant, split(k.kpi_assignment_exclude_email, ','))
+                and (
+                    k.kpi_assignment_exclude_email is null
+                    or not array_contains(m.employee_email::variant, split(k.kpi_assignment_exclude_email, ','))
+                )
 ),
 
 -- Calculate percentile values based on metrics_config
