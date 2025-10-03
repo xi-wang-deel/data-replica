@@ -1,4 +1,4 @@
--- V1.1.1__DR-28484_add_deel_it_equipment_pdh_feature.sql
+-- V10.1.1__DR-28484_add_deel_it_equipment_pdh_feature.sql
 merge into raw.data_team.manual_product_feature_ssot as target
     using (
         select UUID_STRING() as feature_uuid, 'deel_it_equipment' as product_item_name
