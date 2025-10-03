@@ -185,7 +185,8 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cs.invoice_id is not null as is_credit_note,
         coalesce(tr.count_adjusted_type > 1, false) as is_netting_payment,
         fbt.fee_balance_transaction_id is not null as is_fee_balance_transaction,
-        itt.reconciliation_id is not null and itr.reconciliation_id is not null as is_paired_with_explained_tms,
+        itr.reconciliation_id is not null
+        and ((itt.direction = 'INCOMING' and cb.amount > 0) or (itt.direction = 'OUTGOING' and cb.amount < 0)) as is_paired_with_explained_tms,
         io.client_balance_transaction_id is not null as is_paired_with_inter_org_cbt,
         cb_funding.client_balance_transaction_id is not null
         or cb_funding_reverse.client_balance_transaction_id is not null as is_paired_with_funding_cbt,
@@ -285,13 +286,13 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
             on
                 cb.item_id = itt.reconciliation_id
                 and cb.adjusted_type = 'MANUAL_ADJUSTMENT'
-                and itt.direction = 'INCOMING'
 
         left join int_treasury_reconciliations as itr
             on
                 cb.item_id = itr.reconciliation_id
                 and cb.adjusted_type = 'MANUAL_ADJUSTMENT'
                 and itr.deel_platform_type is null
+                and itr.return_id is null
 
         left join int_client_balance_transactions_cumulative as io
             on
