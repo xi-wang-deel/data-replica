@@ -57,16 +57,8 @@ models:
     description: |
       {{ doc("stg_jira_deel__sprint___fivetran_synced") }}
 
-  - name: _record_synced_at
-    description: |
-      {{ doc("stg_jira_deel__sprint___record_synced_at") }}
-
   - name: _fivetran_deleted
     description: |
       {{ doc("stg_jira_deel__sprint___fivetran_deleted") }}
-
-  - name: _record_deleted
-    description: |
-      {{ doc("stg_jira_deel__sprint___record_deleted") }}
 
     # Semi-structured data

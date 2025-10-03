@@ -53,15 +53,7 @@ Sprint completed timestamp. (DATE)
 Fivetran synced timestamp. (VARCHAR)
 {% enddocs %}
 
-{% docs stg_jira_deel__sprint___record_synced_at %}
-Fivetran synced timestamp. (VARCHAR)
-{% enddocs %}
-
 {% docs stg_jira_deel__sprint___fivetran_deleted %}
-Fivetran deleted timestamp. (VARCHAR)
-{% enddocs %}
-
-{% docs stg_jira_deel__sprint___record_deleted %}
 Fivetran deleted timestamp. (VARCHAR)
 {% enddocs %}
 

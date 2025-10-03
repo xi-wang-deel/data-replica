@@ -9,10 +9,10 @@
 }}
 
 with final as (
-    select distinct -- Remove the duplicated records caused by milisecond on flow_published_at
+    select
         -- IDs
         id as sprint_id,
-        originboardid as board_id,
+        board_id,
 
         -- Strings
         name,
@@ -24,20 +24,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        startdate as start_date,
-        enddate as end_date,
-        completedate as complete_date,
-        date_trunc('second', flow_published_at) as _fivetran_synced,
-        date_trunc('second', flow_published_at) as _record_synced_at,
-        "_meta/op" = 'd' as _fivetran_deleted,
-        "_meta/op" = 'd' as _record_deleted
+        start_date,
+        end_date,
+        complete_date,
+        _fivetran_synced,
+        _fivetran_deleted
 
         -- Semi-structured data
 
 
     from
-        {{ source('jira_stream', 'sprints') }}
-    where "_meta/op" != 'd'
+        {{ source('jira', 'sprint') }}
 )
 
 select *
