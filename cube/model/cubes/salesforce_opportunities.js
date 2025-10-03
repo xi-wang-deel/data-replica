@@ -6,10 +6,6 @@ cube('SalesforceOpportunities', {
       sql: `${SalesforceOpportunities.opportunityOwnerId} = ${SalesforceUsers.userId}`,
       relationship: 'many_to_one'
     }
-    /* PeerGroup: {
-       sql: `${SalesforceOpportunities.opportunityCohort} = ${PeerGroup.peer_opportunityCohort}`,
-       relationship: 'hasMany',
-     }*/
   },
   dimensions: {
     opportunityCohort: {
@@ -277,8 +273,8 @@ cube('SalesforceOpportunities', {
       type: 'number',
       description: 'Number of GP (Global Payroll) employees'
     },
-    shdQuantity: {
-      sql: '"SHD_QUANTITY"',
+    corQuantity: {
+      sql: '"COR_QUANTITY"',
       type: 'number',
       description: 'Number of SHD employees'
     },
@@ -402,11 +398,7 @@ cube('SalesforceOpportunities', {
       type: 'boolean',
       description: 'The quote was approved automatically (DealHub comment contains the string "automatically approved")'
     },
-    hasSyncingQuote: {
-      sql: '"HAS_SYNCING_QUOTE"',
-      type: 'boolean',
-      description: 'Matches the value of is_syncing in Salesforce.Quote for the relevant quote'
-    },
+  
     firstDemoDate: {
       sql: '"FIRST_DEMO_DATE"',
       type: 'time',
@@ -519,11 +511,6 @@ cube('SalesforceOpportunities', {
     opportunityOwnerSubSegment: {
       sql: '"OPPORTUNITY_OWNER_SUB_SEGMENT"',
       type: 'string'
-    },
-    qualifyingSourceCategoryGtm: {
-      sql: '"QUALIFYING_SOURCE_CATEGORY_GTM"',
-      type: 'string',
-      description: 'Identifies the primary source category qualifying the opportunity, such as Marketing Influenced or Partner Influenced.'
     },
     lateRenewalDdExceptionDays: {
       sql: '"LATE_RENEWAL_DD_EXCEPTION_DAYS"',
