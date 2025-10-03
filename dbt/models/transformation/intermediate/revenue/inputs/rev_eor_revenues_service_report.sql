@@ -30,11 +30,12 @@ with platform_fees as (
     select
         service_report_id,
         fee_type,
-        amount
+        sum(amount) as amount
     from {{ ref('stg_deel_public__platform_fees') }}
     where
         fee_type in ('EOR_MONTHLY_FEE', 'MOBILITY_FEE')
         and service_report_id is not null
+    group by all
 ),
 
 invoice_billing as (
