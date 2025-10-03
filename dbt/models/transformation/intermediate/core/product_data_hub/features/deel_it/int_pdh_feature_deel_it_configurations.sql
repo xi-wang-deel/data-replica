@@ -22,12 +22,13 @@ with spine as (
 -- Custom policies data (non-default policies)
 custom_policies_data as (
     select
-        organization_id,
+        deel_organization_id as organization_id,
         policy_updated_at::date as reporting_date,
         count(distinct it_policy_id) as custom_policies_count
     from {{ ref('int_deel_it_policies') }}
-    where 
-        is_default_policy = false
+    where
+        organization_status = 'active'
+        and is_default_policy = false
         and policy_updated_at is not null
         and organization_id is not null
     group by 1, 2
@@ -36,12 +37,13 @@ custom_policies_data as (
 -- Worker access policies data (team member create order enabled)
 worker_access_policies_data as (
     select
-        organization_id,
+        deel_organization_id as organization_id,
         policy_updated_at::date as reporting_date,
         count(distinct it_policy_id) as worker_access_policies_count
     from {{ ref('int_deel_it_policies') }}
     where 
-        team_member_create_order_enabled = true
+        organization_status = 'active'
+        and team_member_create_order_enabled = true
         and policy_updated_at is not null
         and organization_id is not null
     group by 1, 2
@@ -82,7 +84,7 @@ custom_policies_adoption_metric as (
         'deel_it_custom_policies_adoption' as metric_name,
         custom_policies_joined.custom_policies_count as metric_value,
         case
-            when custom_policies_joined.custom_policies_count >= 2 then 'adopted'
+            when custom_policies_joined.custom_policies_count > 1 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
@@ -102,7 +104,7 @@ worker_access_adoption_metric as (
         'deel_it_worker_access_policy_adoption' as metric_name,
         worker_access_joined.worker_access_policies_count as metric_value,
         case
-            when worker_access_joined.worker_access_policies_count >= 2 then 'adopted'
+            when worker_access_joined.worker_access_policies_count > 1 then 'adopted'
             else 'no_adoption'
         end as feature_metric_status,
         coalesce(feature_metric_status = 'adopted', false) as is_observed
