@@ -260,7 +260,7 @@ country_tax_rate as (
 bonuses_per_contract as (
     select
         contract_oid,
-        avg(gross_pay_payout_currency - base_salary_payout_currency) as median_bonus
+        median(gross_pay_payout_currency - base_salary_payout_currency) as median_bonus
     from payroll_processing_adj
     where gross_pay_payout_currency > 0
     group by all
