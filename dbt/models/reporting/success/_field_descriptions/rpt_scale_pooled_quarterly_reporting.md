@@ -50,12 +50,40 @@ Volume of Customer Success Qualified Leads (CSQLs) generated for the organizatio
 Rolling volume of emails sent to the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month.
 {% enddocs %}
 
+{% docs rpt_scale_pooled_quarterly_reporting__count_emails_sent_3m_rolling %}
+Rolling volume of emails sent to the organization over the last 3 months (including the Reporting Month).
+{% enddocs %}
+
 {% docs rpt_scale_pooled_quarterly_reporting__count_emails_opened_in_quarter_rolling %}
 Rolling volume of emails opened by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month.
 {% enddocs %}
 
+{% docs rpt_scale_pooled_quarterly_reporting__count_emails_opened_3m_rolling %}
+Rolling volume of emails opened by the organization over the last 3 months (including the Reporting Month).
+{% enddocs %}
+
 {% docs rpt_scale_pooled_quarterly_reporting__count_emails_clicked_in_quarter_rolling %}
 Rolling volume of emails clicked by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_emails_clicked_3m_rolling %}
+Rolling volume of emails clicked by the organization over the last 3 months (including the Reporting Month).
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_norah_tickets_in_quarter_rolling %}
+Rolling volume of Zendesk tickets deflected by the AI (Norah) since the beginning of the Reporting Quarter until (and including) the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_norah_tickets_3m_rolling %}
+Rolling volume of Zendesk tickets deflected by the AI (Norah) over the last 3 months (including the Reporting Month).
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_ai_conversations_in_quarter_rolling %}
+Rolling volume of conversations with Deel AI since the beginning of the Reporting Quarter until (and including) the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__count_ai_conversations_3m_rolling %}
+Rolling volume of conversations with Deel AI over the last 3 months (including the Reporting Month).
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__was_scale_pooled_eolq %}
@@ -100,6 +128,10 @@ Flag indicating if the organization has a churn main reason (only possible if Ha
 
 {% docs rpt_scale_pooled_quarterly_reporting__has_digital_engagement_in_quarter_rolling %}
 Flag indicating if the organization has had digital engagement since the beginning of the Reporting Quarter until (and including) the Reporting Month.
+{% enddocs %}
+
+{% docs rpt_scale_pooled_quarterly_reporting__has_digital_engagement_3m_rolling %}
+Flag indicating if the organization has had digital engagement over the last 3 months (including the Reporting Month).
 {% enddocs %}
 
 {% docs rpt_scale_pooled_quarterly_reporting__locking_date %}

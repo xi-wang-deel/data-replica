@@ -35,24 +35,66 @@ fact_success_organization_monthly_enriched as (
             over (partition by organization_id order by reporting_month asc) as was_active_6_months_before,
         count_csqls_generated,
         sum(count_csqls_generated) over (partition by organization_id, locking_month) as count_csqls_generated_in_quarter,
+
         count_emails_sent,
         sum(count_emails_sent) over (
             partition by organization_id, locking_month
             order by reporting_month asc
             rows between unbounded preceding and current row
         ) as count_emails_sent_in_quarter_rolling,
+        sum(count_emails_sent) over (
+            partition by organization_id
+            order by reporting_month asc
+            rows between 2 preceding and current row
+        ) as count_emails_sent_3m_rolling,
+
         count_emails_opened,
         sum(count_emails_opened) over (
             partition by organization_id, locking_month
             order by reporting_month asc
             rows between unbounded preceding and current row
         ) as count_emails_opened_in_quarter_rolling,
+        sum(count_emails_opened) over (
+            partition by organization_id
+            order by reporting_month asc
+            rows between 2 preceding and current row
+        ) as count_emails_opened_3m_rolling,
+
         count_emails_clicked,
         sum(count_emails_clicked) over (
             partition by organization_id, locking_month
             order by reporting_month asc
             rows between unbounded preceding and current row
-        ) as count_emails_clicked_in_quarter_rolling
+        ) as count_emails_clicked_in_quarter_rolling,
+        sum(count_emails_clicked) over (
+            partition by organization_id
+            order by reporting_month asc
+            rows between 2 preceding and current row
+        ) as count_emails_clicked_3m_rolling,
+
+        count_norah_tickets,
+        sum(count_norah_tickets) over (
+            partition by organization_id, locking_month
+            order by reporting_month asc
+            rows between unbounded preceding and current row
+        ) as count_norah_tickets_in_quarter_rolling,
+        sum(count_norah_tickets) over (
+            partition by organization_id
+            order by reporting_month asc
+            rows between 2 preceding and current row
+        ) as count_norah_tickets_3m_rolling,
+
+        count_ai_conversations,
+        sum(count_ai_conversations) over (
+            partition by organization_id, locking_month
+            order by reporting_month asc
+            rows between unbounded preceding and current row
+        ) as count_ai_conversations_in_quarter_rolling,
+        sum(count_ai_conversations) over (
+            partition by organization_id
+            order by reporting_month asc
+            rows between 2 preceding and current row
+        ) as count_ai_conversations_3m_rolling,
 
     from {{ ref('fact_success_organization_monthly') }}
 ),
@@ -189,15 +231,34 @@ scale_pooled_metrics as (
         fsome.count_csqls_generated_in_quarter,
         fsome.count_emails_sent,
         fsome.count_emails_sent_in_quarter_rolling,
+        fsome.count_emails_sent_3m_rolling,
         fsome.count_emails_opened,
         fsome.count_emails_opened_in_quarter_rolling,
+        fsome.count_emails_opened_3m_rolling,
         fsome.count_emails_clicked,
         fsome.count_emails_clicked_in_quarter_rolling,
+        fsome.count_emails_clicked_3m_rolling,
+        fsome.count_norah_tickets,
+        fsome.count_norah_tickets_in_quarter_rolling,
+        fsome.count_norah_tickets_3m_rolling,
+        fsome.count_ai_conversations,
+        fsome.count_ai_conversations_in_quarter_rolling,
+        fsome.count_ai_conversations_3m_rolling,
+        
         coalesce(
             fsome.count_emails_opened_in_quarter_rolling > 0
-            or fsome.count_emails_clicked_in_quarter_rolling > 0,
+            or fsome.count_emails_clicked_in_quarter_rolling > 0
+            or fsome.count_norah_tickets_in_quarter_rolling > 0
+            or fsome.count_ai_conversations_in_quarter_rolling > 0,
             false
-        ) as has_digital_engagement_in_quarter_rolling
+        ) as has_digital_engagement_in_quarter_rolling,
+        coalesce(
+            fsome.count_emails_opened_3m_rolling > 0
+            or fsome.count_emails_clicked_3m_rolling > 0
+            or fsome.count_norah_tickets_3m_rolling > 0
+            or fsome.count_ai_conversations_3m_rolling > 0,
+            false
+        ) as has_digital_engagement_3m_rolling
 
     from
         fact_success_organization_monthly_enriched as fsome
@@ -243,10 +304,19 @@ final as (
         count_csqls_generated_in_quarter,
         count_emails_sent,
         count_emails_sent_in_quarter_rolling,
+        count_emails_sent_3m_rolling,
         count_emails_opened,
         count_emails_opened_in_quarter_rolling,
+        count_emails_opened_3m_rolling,
         count_emails_clicked,
         count_emails_clicked_in_quarter_rolling,
+        count_emails_clicked_3m_rolling,
+        count_norah_tickets,
+        count_norah_tickets_in_quarter_rolling,
+        count_norah_tickets_3m_rolling,
+        count_ai_conversations,
+        count_ai_conversations_in_quarter_rolling,
+        count_ai_conversations_3m_rolling,
 
         -- Booleans
         was_scale_pooled_eolq,
@@ -260,6 +330,7 @@ final as (
         is_new_client_in_scale,
         has_churn_main_reason,
         has_digital_engagement_in_quarter_rolling,
+        has_digital_engagement_3m_rolling,
 
         -- Dates
         locking_date,

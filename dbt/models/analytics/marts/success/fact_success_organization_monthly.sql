@@ -340,6 +340,40 @@ emails_clicked as (
     group by all
 ),
 
+norah_tickets as (
+    select
+        date_trunc(month, zt.created_at::date) as ticket_creation_month,
+        zt.organization_id,
+        count(distinct zt.ticket_id) as count_norah_tickets
+
+    from
+        {{ ref('int_zendesk_support_deel__tickets') }} as zt
+        inner join {{ ref('int_zendesk_support_deel__users') }} as zu
+            on zt.assignee_id = zu.user_id
+
+    where
+        zt.status in ('closed', 'solved', 'pending')
+        and zu.name = 'Norah Quill'
+
+    group by all
+),
+
+ai_conversations as (
+    select
+        date_trunc(month, ac.conversation_initiated_at::date) as conversation_initiation_month,
+        ac.organization_id,
+        count(distinct ac.conversation_id) as count_ai_conversations
+
+    from
+        {{ ref('int_deel_ai_conversation_messages') }} as ac
+        left join {{ ref('int_deel_ai_chat_support_conversation_statuses') }} cs
+            on ac.conversation_pk_id = cs.conversation_pk_id
+
+    where cs.chat_support_conversation_status = 'resolved'
+
+    group by all
+),
+
 /**********************************************************************
 **                         CALCULATION CTEs                          **
 **********************************************************************/
@@ -664,7 +698,9 @@ final as (
         cg.count_csqls_generated,
         es.count_emails_sent,
         eo.count_emails_opened,
-        ec.count_emails_clicked
+        ec.count_emails_clicked,
+        nt.count_norah_tickets,
+        ac.count_ai_conversations
 
     from
         irome_lagged as iromel
@@ -701,6 +737,14 @@ final as (
             on
                 iromel.organization_id = ec.organization_id
                 and iromel.reporting_month = ec.reporting_month
+        left join norah_tickets as nt
+            on
+                iromel.organization_id = nt.organization_id
+                and iromel.reporting_month = nt.ticket_creation_month
+        left join ai_conversations as ac
+            on
+                iromel.organization_id = ac.organization_id
+                and iromel.reporting_month = ac.conversation_initiation_month
 )
 
 select *

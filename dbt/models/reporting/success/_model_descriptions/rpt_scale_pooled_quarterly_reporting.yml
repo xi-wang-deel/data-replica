@@ -84,6 +84,10 @@ models:
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_sent_in_quarter_rolling") }}
 
+      - name: count_emails_sent_3m_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_sent_3m_rolling") }}
+
       - name: count_emails_opened
         description: |
           {{ doc("fact_success_organization_monthly__count_emails_opened") }}
@@ -92,6 +96,10 @@ models:
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_opened_in_quarter_rolling") }}
 
+      - name: count_emails_opened_3m_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_opened_3m_rolling") }}
+
       - name: count_emails_clicked
         description: |
           {{ doc("fact_success_organization_monthly__count_emails_clicked") }}
@@ -99,6 +107,34 @@ models:
       - name: count_emails_clicked_in_quarter_rolling
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_clicked_in_quarter_rolling") }}
+
+      - name: count_emails_clicked_3m_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_emails_clicked_3m_rolling") }}
+
+      - name: count_norah_tickets
+        description: |
+          {{ doc("fact_success_organization_monthly__count_norah_tickets") }}
+
+      - name: count_norah_tickets_in_quarter_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_norah_tickets_in_quarter_rolling") }}
+
+      - name: count_norah_tickets_3m_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_norah_tickets_3m_rolling") }}
+
+      - name: count_ai_conversations
+        description: |
+          {{ doc("fact_success_organization_monthly__count_ai_conversations") }}
+
+      - name: count_ai_conversations_in_quarter_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_ai_conversations_in_quarter_rolling") }}
+
+      - name: count_ai_conversations_3m_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__count_ai_conversations_3m_rolling") }}
 
       - name: was_scale_pooled_eolq
         description: |
@@ -143,6 +179,10 @@ models:
       - name: has_digital_engagement_in_quarter_rolling
         description: |
           {{ doc("rpt_scale_pooled_quarterly_reporting__has_digital_engagement_in_quarter_rolling") }}
+
+      - name: has_digital_engagement_3m_rolling
+        description: |
+          {{ doc("rpt_scale_pooled_quarterly_reporting__has_digital_engagement_3m_rolling") }}
 
       - name: locking_date
         description: |

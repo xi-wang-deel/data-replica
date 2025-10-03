@@ -287,3 +287,11 @@ Volume of emails opened by the organization in the Reporting Month.
 {% docs fact_success_organization_monthly__count_emails_clicked %}
 Volume of emails clicked by the organization in the Reporting Month.
 {% enddocs %}
+
+{% docs fact_success_organization_monthly__count_norah_tickets %}
+Volume of Zendesk tickets deflected by the AI (Norah) in the Reporting Month.
+{% enddocs %}
+
+{% docs fact_success_organization_monthly__count_ai_conversations %}
+Volume of conversations with Deel AI in the Reporting Month.
+{% enddocs %}

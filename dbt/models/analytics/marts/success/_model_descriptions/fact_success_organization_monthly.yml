@@ -590,6 +590,10 @@ models:
         description: |
           {{ doc("fact_success_organization_monthly__count_emails_opened") }}
 
-      - name: count_emails_clicked
+      - name: count_norah_tickets
         description: |
-          {{ doc("fact_success_organization_monthly__count_emails_clicked") }}
+          {{ doc("fact_success_organization_monthly__count_norah_tickets") }}
+
+      - name: count_ai_conversations
+        description: |
+          {{ doc("fact_success_organization_monthly__count_ai_conversations") }}
