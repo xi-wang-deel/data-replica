@@ -310,6 +310,13 @@ view: dim_payroll_entities {
     description: "The timestamp of when categories mapping was updated for the last time"
   }
 
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}.experience_type ;;
+    description: "The entity's experience type"
+  }
+
+
 
 
 #}

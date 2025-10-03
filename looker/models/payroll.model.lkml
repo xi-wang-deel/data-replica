@@ -3500,6 +3500,13 @@ explore: derived_prm_wfm {
   label: "PRM WFM Contracts per PRM per Month"
   group_label: "PRM WFM"   # optional; replace view_label
 
+  join: dim_payroll_entities_v2 {
+    type: left_outer
+    view_label: "Payroll Entities"
+    relationship: many_to_one
+    sql_on: ${derived_prm_wfm.payroll_legal_entity_id} = ${dim_payroll_entities_v2.payroll_legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_provider_change_log_mapped {

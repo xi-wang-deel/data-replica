@@ -6,6 +6,7 @@
           ea.assigned_email,
           ea.assigned_user_id,
           ea.assigned_full_name,
+          ea.assigned_role,
           ea.entity_assignment_type,
           pp.payroll_event_id,
           pp.payroll_legal_entity_id,
@@ -22,6 +23,8 @@
           and pc.cycle_action_state = 'COMPLETE'
           and pc.cycle_start_date >= '2024-10-01'
           and pc.first_payslip_published_at is not null
+          and ea.assigned_role in ('PRM', 'GP PRM', 'EOR PRM')
+
       ),
       agg as (
         select
@@ -39,7 +42,8 @@
           payroll_legal_entity_id,
           assigned_user_id,
           assigned_email,
-          assigned_full_name
+          assigned_full_name,
+          assigned_role
         from base
       )
       select
@@ -48,6 +52,7 @@
         p.assigned_user_id,
         p.assigned_email,
         p.assigned_full_name,
+        p.assigned_role,
         a.count_prm,
         a.count_contracts,
         a.contracts_per_prm
@@ -102,6 +107,11 @@ dimension: prm_entity_month_key {
   dimension: assigned_full_name {
     type: string
     sql: ${TABLE}."ASSIGNED_FULL_NAME" ;;
+  }
+
+  dimension: assigned_role {
+      type: string
+      sql: ${TABLE}."ASSIGNED_ROLE" ;;
   }
 ##################
 #----MEASURES----#
