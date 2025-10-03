@@ -780,7 +780,11 @@ cube('SalesforceOpportunities', {
       },
       filters: [{
         sql: `${stageName} IN ('Closed Lost', 'Closed Won', 'Evaluation', 'Mutual Agreement', 'Onboarding', 'Sales Qualified', 'Proposal \ Negotiation')`
-      }]
+      }],
+      drillMembers:[
+        opportunityId,
+        salesQualifiedDate
+      ]
     },
     sqoWonRate: {
       sql: `CASE WHEN ${sqos} = 0 THEN NULL ELSE ${wonOpps} / ${sqos} END`,
