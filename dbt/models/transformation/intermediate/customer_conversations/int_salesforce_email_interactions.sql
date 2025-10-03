@@ -52,7 +52,7 @@ unique_emails as (
 
     select
         t.*,
-        split(regexp_substr(f.value::string, '[a-za-z0-9._%+-]+@[a-za-z0-9.-]+\.[a-za-z]{2,}'), ' ')[0]::string as email_address_extract
+        regexp_substr(f.value::string, '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}') as email_address_extract
     from tasks as t,
         lateral flatten(
             input => array_distinct(

@@ -6,16 +6,9 @@ models:
       group: eor
     description:  |
 
-      Table containing mappings of emails to their respective profile ID's. A single email can be linked to multiple profile ID's.
+      Table containing mappings of emails to their respective profile ID's.
 
     columns:
-
-      - name: unique_key
-        description: |
-          {{ doc("int_email_profile_mapping__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
 
       - name: profile_id
         description: |
@@ -24,6 +17,9 @@ models:
       - name: email
         description: |
           {{ doc("int_email_profile_mapping__email") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: created_at
         description: |

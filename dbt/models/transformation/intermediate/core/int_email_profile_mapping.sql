@@ -6,22 +6,7 @@
     tags = ['daily']
 ) }}
 
-with sf_prospects as (
-
-    select
-        a.deel_client_profile_id,
-        s.prospect_email,
-        to_timestamp_ntz(a.account_user_created_at) as created_at
-    from {{ ref('int_salesforce_prospects') }} as s
-        left join {{ ref('int_account_users') }} as a
-            on s.account_id = a.account_id
-    where
-        a.deel_client_profile_id is not null
-        and s.prospect_email is not null
-
-),
-
-email_ref as (
+with email_ref as (
 
     select
         p.profile_id,
@@ -48,48 +33,45 @@ email_profile_union as (
     select
         profile_id,
         email,
-        created_at
+        created_at,
+        0 as source_order
     from email_ref
     where email is not null
     union all
     select
         profile_id,
         hp_email as email,
-        created_at
+        created_at,
+        1 as source_order
     from email_ref
     where hp_email is not null
     union all
     select
         profile_id,
         work_email as email,
-        created_at
+        created_at,
+        2 as source_order
     from email_ref
     where work_email is not null
     union all
     select
         profile_id,
         account_user_email as email,
-        created_at
+        created_at,
+        3 as source_order
     from email_ref
     where account_user_email is not null
-    union all
-    select
-        deel_client_profile_id as profile_id,
-        prospect_email as email,
-        created_at
-    from sf_prospects
 
 ),
 
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['profile_id', 'email']) }} as unique_key,
         profile_id,
         email,
-        min(created_at) as created_at
+        created_at
     from email_profile_union
-    group by all
+    qualify row_number() over (partition by email order by source_order asc, created_at desc) = 1
 
 )
 
