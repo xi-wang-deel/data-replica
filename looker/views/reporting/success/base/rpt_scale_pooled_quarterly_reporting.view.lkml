@@ -137,6 +137,14 @@ view: rpt_scale_pooled_quarterly_reporting {
     value_format_name: decimal_0
   }
 
+  dimension: count_emails_sent_3m_rolling_ {
+    label: "Count Emails Sent (3M Rolling)"
+    type: number
+    sql: ${TABLE}.count_emails_sent_3m_rolling ;;
+    description: "Rolling volume of emails sent to the organization over the last 3 months (including the Reporting Month)."
+    value_format_name: decimal_0
+  }
+
   dimension: count_emails_opened_ {
     label: "Count Emails Opened"
     type: number
@@ -153,6 +161,14 @@ view: rpt_scale_pooled_quarterly_reporting {
     value_format_name: decimal_0
   }
 
+  dimension: count_emails_opened_3m_rolling_ {
+    label: "Count Emails Opened (3M Rolling)"
+    type: number
+    sql: ${TABLE}.count_emails_opened_3m_rolling ;;
+    description: "Rolling volume of emails opened by the organization over the last 3 months (including the Reporting Month)."
+    value_format_name: decimal_0
+  }
+
   dimension: count_emails_clicked_ {
     label: "Count Emails Clicked"
     type: number
@@ -166,6 +182,62 @@ view: rpt_scale_pooled_quarterly_reporting {
     type: number
     sql: ${TABLE}.count_emails_clicked_in_quarter_rolling ;;
     description: "Rolling volume of emails clicked by the organization since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_emails_clicked_3m_rolling_ {
+    label: "Count Emails Clicked (3M Rolling)"
+    type: number
+    sql: ${TABLE}.count_emails_clicked_3m_rolling ;;
+    description: "Rolling volume of emails clicked by the organization over the last 3 months (including the Reporting Month)."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_norah_tickets_ {
+    label: "Count Norah Tickets"
+    type: number
+    sql: ${TABLE}.count_norah_tickets ;;
+    description: "Volume of Zendesk tickets deflected by the AI (Norah) in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_norah_tickets_in_quarter_rolling_ {
+    label: "Count Norah Tickets in Quarter (Rolling)"
+    type: number
+    sql: ${TABLE}.count_norah_tickets_in_quarter_rolling ;;
+    description: "Rolling volume of Zendesk tickets deflected by the AI (Norah) since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_norah_tickets_3m_rolling_ {
+    label: "Count Norah Tickets (3M Rolling)"
+    type: number
+    sql: ${TABLE}.count_norah_tickets_3m_rolling ;;
+    description: "Rolling volume of Zendesk tickets deflected by the AI (Norah) over the last 3 months (including the Reporting Month)."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_ai_conversations_ {
+    label: "Count AI Conversations"
+    type: number
+    sql: ${TABLE}.count_ai_conversations ;;
+    description: "Volume of conversations with Deel AI in the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_ai_conversations_in_quarter_rolling_ {
+    label: "Count AI Conversations in Quarter (Rolling)"
+    type: number
+    sql: ${TABLE}.count_ai_conversations_in_quarter_rolling ;;
+    description: "Rolling volume of conversations with Deel AI since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+    value_format_name: decimal_0
+  }
+
+  dimension: count_ai_conversations_3m_rolling_ {
+    label: "Count AI Conversations (3M Rolling)"
+    type: number
+    sql: ${TABLE}.count_ai_conversations_3m_rolling ;;
+    description: "Rolling volume of conversations with Deel AI over the last 3 months (including the Reporting Month)."
     value_format_name: decimal_0
   }
 
@@ -244,6 +316,13 @@ view: rpt_scale_pooled_quarterly_reporting {
     type: yesno
     sql: ${TABLE}.has_digital_engagement_in_quarter_rolling ;;
     description: "Flag indicating if the organization has had digital engagement since the beginning of the Reporting Quarter until (and including) the Reporting Month."
+  }
+
+  dimension: has_digital_engagement_3m_rolling {
+    label: "Has Digital Engagement (3M Rolling)"
+    type: yesno
+    sql: ${TABLE}.has_digital_engagement_3m_rolling ;;
+    description: "Flag indicating if the organization has had digital engagement over the last 3 months (including the Reporting Month)."
   }
 
   dimension_group: locking {

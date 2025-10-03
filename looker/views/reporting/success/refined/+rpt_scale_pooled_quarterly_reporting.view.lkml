@@ -34,7 +34,14 @@ view: +rpt_scale_pooled_quarterly_reporting {
       rpt_scale_pooled_quarterly_reporting.churn_main_reason_current,
       rpt_scale_pooled_quarterly_reporting.count_emails_sent_in_quarter_rolling,
       rpt_scale_pooled_quarterly_reporting.count_emails_opened_in_quarter_rolling,
-      rpt_scale_pooled_quarterly_reporting.count_emails_clicked_in_quarter_rolling
+      rpt_scale_pooled_quarterly_reporting.count_emails_clicked_in_quarter_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_norah_tickets_in_quarter_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_ai_conversations_in_quarter_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_emails_sent_3m_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_emails_opened_3m_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_emails_clicked_3m_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_norah_tickets_3m_rolling,
+      rpt_scale_pooled_quarterly_reporting.count_ai_conversations_3m_rolling
     ]
   }
 
@@ -144,6 +151,27 @@ view: +rpt_scale_pooled_quarterly_reporting {
     label: "% Organizations W/ Digital Engagement In Quarter (Rolling)"
     description: "% of organizations with Digital Engagement in the Reporting Quarter."
     sql: ${count_organizations_with_digital_engagement_in_quarter_rolling} / nullif(${count_organizations}, 0) ;;
+    type: number
+    value_format_name: percent_0
+    drill_fields: [drill_set_1*]
+  }
+
+  measure: count_organizations_with_digital_engagement_3m_rolling {
+    group_label: "Scale CS Metrics"
+    label: "Count Organizations W/ Digital Engagement (3M Rolling)"
+    description: "Rolling count of unique organizations with Digital Engagement over the last 3 months."
+    sql: ${organization_id} ;;
+    filters: [has_digital_engagement_3m_rolling: "Yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+    drill_fields: [drill_set_1*]
+  }
+
+  measure: perc_organizations_with_digital_engagement_3m_rolling {
+    group_label: "Scale CS Metrics"
+    label: "% Organizations W/ Digital Engagement (3M Rolling)"
+    description: "% of organizations with Digital Engagement in the Reporting Quarter."
+    sql: ${count_organizations_with_digital_engagement_3m_rolling} / nullif(${count_organizations}, 0) ;;
     type: number
     value_format_name: percent_0
     drill_fields: [drill_set_1*]
