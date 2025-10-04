@@ -40,7 +40,9 @@ final as (
         fe.email_domain,
         fe.email_sent_at,
         fe.email_delivered_at,
-        fe.email_opened_at
+        fe.email_opened_at,
+        fe.email_clicked_at,
+        fe.email_bounced_at
 
     from {{ ref('fact_emails') }} as fe
         inner join ids
