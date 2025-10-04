@@ -56,6 +56,14 @@ def main():
         return github_hook.extract_github_commits()
 
     @task
+    def extract_github_pull_requests():
+        github_hook: GitHubIngestionHook = get_github_ingestion_hook(
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
+        )
+
+        return github_hook.extract_github_pull_requests()
+
+    @task
     def load_github_repositories(snowflake_copy_pattern: str):
         github_hook: GitHubIngestionHook = get_github_ingestion_hook(
             github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
@@ -95,19 +103,48 @@ def main():
         )
 
     @task
+    def load_github_pull_requests(snowflake_copy_pattern: str):
+        github_hook: GitHubIngestionHook = get_github_ingestion_hook(
+            github_credentials_secret="GITHUB_INGESTION_APP_CREDENTIALS"
+        )
+
+        return github_hook.load_snowflake_data(
+            snowflake_target_table="pull_requests",
+            snowflake_copy_pattern=snowflake_copy_pattern,
+            primary_keys=["ID"],
+            order_keys=["updatedAt"]
+        )
+
+    @task
     def end():
         logging.info("Finishing GitHub Data Ingestion")
 
     _extract_github_repositories = extract_github_repositories()
     _extract_github_branches = extract_github_branches()
     _extract_github_commits = extract_github_commits()
+    _extract_github_pull_requests = extract_github_pull_requests()
 
     _load_github_repositories = load_github_repositories(_extract_github_repositories)
     _load_github_branches = load_github_branches(_extract_github_branches)
     _load_github_commits = load_github_commits(_extract_github_commits)
+    _load_github_pull_requests = load_github_pull_requests(_extract_github_pull_requests)
 
-    start() >> [_extract_github_repositories, _extract_github_branches, _extract_github_commits]
-    [_load_github_repositories, _load_github_branches, _load_github_commits] >> end()
+    _extract_tasks = [
+        _extract_github_repositories,
+        _extract_github_branches,
+        _extract_github_commits,
+        _extract_github_pull_requests
+    ]
+
+    _load_tasks = [
+        _load_github_repositories,
+        _load_github_branches,
+        _load_github_commits,
+        _load_github_pull_requests
+    ]
+
+    start() >> _extract_tasks
+    _load_tasks >> end()
 
 
 main()

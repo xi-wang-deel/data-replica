@@ -337,6 +337,42 @@ class GitHubIngestionHook(BaseHook):
                 f"Error when getting branches ingestion paramters caused by {ex}."
             )
 
+    def __get_pull_requests_ingestion_parameters(self):
+        """
+        This function returns the pull requests data ingestion
+        parameters based on Snowflake existing data.
+
+        Returns:
+            Generator: A generator containing GitHub pull requests
+                data ingestion parameters
+        """
+
+        try:
+
+            snowflake_query: str = f"""
+                select
+                    r.name as repository_name,
+                    max(coalesce(p.updatedat, '2025-01-01 00:00:00'::timestamp_tz)) as reference_timestamp
+                from {self.snowflake_target_database}.{self.snowflake_target_schema}.repositories r
+                left join {self.snowflake_target_database}.{self.snowflake_target_schema}.pull_requests p
+                    on r.name = p.repository_name
+                where r.name not in ('Production_SFDC', 'background-check')
+                group by 1
+                order by repository_name asc
+            """
+
+            yield from execute_lazy_query(
+                snowflake_query=snowflake_query,
+                snowflake_role=self.snowflake_role,
+                snowflake_warehouse=self.snowflake_warehouse,
+                environment=self.snowflake_environment
+            )
+
+        except Exception as ex:
+            raise RuntimeError(
+                f"Error when getting branches ingestion paramters caused by {ex}."
+            )
+
     def __send_data_to_S3(self, data: list[dict], s3_prefix: str, file_name: str) -> str:
         """
         This function loads GitHub staging data to S3 and returns the full path of the stored object.
@@ -718,6 +754,180 @@ class GitHubIngestionHook(BaseHook):
         except Exception as ex:
             raise RuntimeError(
                 f"There was an error during GitHub commits extraction. Deails: {ex}."
+            )
+
+    def extract_github_pull_requests(self, page_size: int = 30):
+        """
+        This function extracts the GitHub pull requests data and
+        stores it to the Stores it to the S3 staging area.
+
+        Args:
+            page_size (int): GitHub GraphQL query page size.
+                Default: 30.
+
+        Returns:
+            str: A string containing the Snowflake Copy Path.
+        """
+
+        def load_github_pull_requests(
+            repository: dict,
+            cursor_iterations: int = 0,
+            has_more_pages: bool = True,
+            cursor: str = ""
+        ):
+            """
+            This function handles pull requests data extraction and storage
+            to from GitHub to Snowflake.
+
+            Args:
+                branch (dict): A dicionary containing the GitHub repository reference
+                    parameters data.
+                cursor_iterations (int): An integer value that shows the
+                    query cursor iteractions count.
+                has_more_pages (bool): A boolean flag that indicates if the
+                    cursor has remaining pages to be iterated. Default: True.
+                cursor (str): Current iteration target cursor. Default: "".
+
+            Returns:
+                bool: A boolean flag which is true when the operation is successfully
+                    executed.
+            """
+
+            repository_name: str = repository.get('REPOSITORY_NAME')
+            reference_start_date: datetime = repository.get('REFERENCE_TIMESTAMP')
+
+            self.log.info(
+                f"Querying GitHub commits for repository {repository_name} reference start date {reference_start_date} "
+                f"from {reference_start_date}. Cursor: {cursor}."
+            )
+
+            response: dict = self.github_graphql_hook.get_github_pull_requests(
+                repository=repository_name,
+                page_size=page_size,
+                cursor=cursor
+            )
+
+            if not response:
+                self.log.warning(
+                    "Empty response got from API caller. When querying pull requests for repository "
+                    f"{repository_name} from {reference_start_date}. Cursor: {cursor}"
+                )
+                return False
+
+            if not response.get("data", {}).get("repository", {}).get("pullRequests", None):
+                self.log.warning(
+                    f"There is no data to process in the current round. Repository: {repository_name} "
+                    f"Reference Start Date: {reference_start_date} Cursor: {cursor}"
+                )
+                return True
+
+            has_more_pages = (
+                response.get("data", {})
+                .get("repository", {})
+                .get("pullRequests", {})
+                .get("pageInfo", {})
+                .get("hasNextPage", False)
+            )
+
+            cursor = (
+                response.get("data", {})
+                .get("repository", {})
+                .get("pullRequests", {})
+                .get("pageInfo", {})
+                .get("endCursor", "")
+            )
+
+            response_data: list[dict] = (
+                response.get("data", {})
+                .get("repository", {})
+                .get("pullRequests", {})
+                .get("nodes", [])
+            )
+
+            older_records = filter(
+                lambda record:  datetime.fromisoformat(record['updatedAt'].replace('Z', '+00:00')) < reference_start_date, response_data  # noqa: E501
+            )
+
+            if len(response_data) > 0:
+                self.log.info(
+                    f"Found {len(response_data)} pull requests for this query round. "
+                    f"Repository: {repository_name}. Reference Start Date: {reference_start_date}. "
+                    f"Cursor: {cursor}."
+                )
+
+                response_data = list(
+                    map(
+                        lambda record: {
+                            "repository_name": repository_name,
+                            "repository_owner": self.organization,
+                            **record
+                        },
+                        response_data
+                    )
+                )
+
+                normalized_reference_timestamp: str = (
+                    str(reference_start_date.timestamp()).replace(".", "_")
+                )
+
+                file_path: str = self.__send_data_to_S3(
+                    data=response_data,
+                    s3_prefix=f"pull_requests/owner={self.organization}/repository={repository_name}/from={normalized_reference_timestamp}",  # noqa: E501
+                    file_name=f"github_pull_requests_{repository_name}_{cursor_iterations}.json"
+                )
+
+                self.log.info(
+                    f"Repository Pull Requests data was successfully uploaded to S3 file {file_path}."
+                    f" Cursor: {cursor}"
+                )
+
+            if next(older_records, None):
+                self.log.info(
+                    f"Limit data ingestion reached for repository {repository_name}, "
+                    f"and Reference Start date: {reference_start_date} moving to the next repository."
+                )
+                has_more_pages = False
+
+            if has_more_pages:
+                return load_github_pull_requests(
+                    repository=repository,
+                    cursor_iterations=cursor_iterations+1,
+                    has_more_pages=has_more_pages,
+                    cursor=cursor
+                )
+
+            return True
+
+        try:
+
+            errors: list[str] = []
+            pull_requests_ingestion_parameters = self.__get_pull_requests_ingestion_parameters()
+
+            for repositories in pull_requests_ingestion_parameters:
+
+                with ThreadPoolExecutor(max_workers=10, thread_name_prefix="commit-ingestion") as worker:
+
+                    tasks = [
+                        worker.submit(load_github_pull_requests, repository=repository)
+                        for repository in repositories
+                    ]
+
+                    self.log.info(f"{len(tasks)} Tasks added for Execution")
+
+            for completed_task in as_completed(tasks):
+                if completed_task.exception():
+                    errors.append(
+                        f"Error when writing pull requests data to S3. Details: {completed_task.exception()}"
+                    )
+
+            if len(errors) > 0:
+                raise RuntimeError("\n".join(errors))
+
+            return f'.*./github/pull_requests/owner={self.organization}/.*./from=.*./.*.json.*.'  # noqa: E501
+
+        except Exception as ex:
+            raise RuntimeError(
+                f"There was an error during GitHub Pull Requests extraction. Details: {ex}."
             )
 
     def load_snowflake_data(

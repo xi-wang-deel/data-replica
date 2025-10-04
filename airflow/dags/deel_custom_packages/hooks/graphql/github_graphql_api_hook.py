@@ -353,6 +353,7 @@ class GitHubGraphQLApiHook(BaseApiHook):
         Returns:
             str: A string containing the github commits GraphQL query.
         """
+
         self.log.info(f"Building GraphQL query to get repositories from the organization {self.organization}.")
 
         query: str = """
@@ -399,6 +400,110 @@ class GitHubGraphQLApiHook(BaseApiHook):
 
         return query.strip().format(
             organization=self.organization,
+            page_size=page_size,
+            cursor=cursor
+        )
+
+    def __build_github_pull_requests_query(self, repository: str, page_size: int, cursor: str = ""):
+        """
+        This function builds the GitHub GraphQL query to retrieve GitHub pull requests
+        information from the API.
+
+        Args:
+            repository (str): GitHub repository name.
+            page_size (int): GitHub query page size.
+            cursor (str): The next cursor position to be queried.
+
+        Returns:
+            str: A string containing the github commits GraphQL query.
+        """
+
+        self.log.info(
+            f"Building GraphQL query to get pull requests from the repository {self.organization}/{repository}."
+        )
+
+        query: str = """
+            query {{
+                repository(owner: "{organization}", name: "{repository}") {{
+                    pullRequests(
+                        first: {page_size},
+                        after: "{cursor}",
+                        orderBy: {{
+                            field: UPDATED_AT,
+                            direction: DESC
+                        }}
+                    ) {{
+                        totalCount
+                        pageInfo {{
+                            hasNextPage
+                            endCursor
+                        }}
+                        nodes {{
+                            id
+                            number
+                            title
+                            body
+                            state
+                            isDraft
+                            createdAt
+                            updatedAt
+                            closedAt
+                            mergedAt
+                            url
+
+                            author {{
+                                login
+                            }}
+
+                            additions
+                            deletions
+                            changedFiles
+
+                            headRefName
+                            headRefOid
+                            baseRefName
+                            baseRefOid
+
+                            closingIssuesReferences(first: 100) {{
+                                nodes {{
+                                    number
+                                    title
+                                    state
+                                }}
+                            }}
+
+                            reviews(first: 100) {{
+                                nodes {{
+                                    author {{
+                                        login
+                                        ... on User {{
+                                            id
+                                            email
+                                        }}
+                                    }}
+                                    state
+                                    createdAt
+                                }}
+                            }}
+
+                            mergeable
+                            merged
+                            mergedBy {{
+                                login
+                            }}
+                            mergeCommit {{
+                                oid
+                                message
+                            }}
+                        }}
+                    }}
+                }}
+            }}
+        """
+
+        return query.strip().format(
+            organization=self.organization,
+            repository=repository,
             page_size=page_size,
             cursor=cursor
         )
@@ -479,6 +584,36 @@ class GitHubGraphQLApiHook(BaseApiHook):
                 repository=repository,
                 branch=branch,
                 start_date=start_date.isoformat(),
+                page_size=page_size,
+                cursor=cursor
+            )
+
+            return self.__execute_query(query)
+        except Exception as ex:
+            raise ex
+
+    def get_github_pull_requests(
+        self,
+        repository: str,
+        page_size: int = 30,
+        cursor: str = None
+    ):
+        """
+        This function retrieves a list of GitHub pull requests
+        associated to the provided repository.
+
+        Args:
+            repository (str): The target GitHub repository name.
+            page_size (int): GitHub GraphQL query page size.
+            cursor (str): The next cursor position to be queried.
+
+        Returns:
+            dict: A dictionary containing the graphql query response.
+        """
+
+        try:
+            query = self.__build_github_pull_requests_query(
+                repository=repository,
                 page_size=page_size,
                 cursor=cursor
             )
