@@ -20,7 +20,7 @@ with alert_base as (
     where
         database_name = 'CUSTOMER_ANALYTICS_REPORTING'
         and (name ilike 'FACT%' or name ilike 'DIM%')
-        and name != 'FACT_WORKER_CHANGE_LOGS_SOURCE'
+        and name not in ('FACT_WORKER_CHANGE_LOGS_SOURCE', 'FACT_WORKER_CONTRACT_DAILY_SOURCE')
         and freshness_seconds > (target_lag_sec + 1200)
 )
 
