@@ -137,7 +137,7 @@ cube('SalesforceOpportunityLineItems', {
       description: 'Product level information about what part of the customer\'s lifecycle the line item represents.',
     },
 
-    opportunityTypeGtm: {
+    opportunityLineItemTypeGtm: {
       sql: '"OPPORTUNITY_TYPE_GTM"',
       type: 'string',
       title: 'Opportunity Type GTM',
@@ -172,7 +172,7 @@ cube('SalesforceOpportunityLineItems', {
       description: 'The list price per unit before discounts',
     },
 
-    expectedMrr: {
+    lineItemExpectedMrr: {
       sql: '"EXPECTED_MRR"',
       type: 'number',
       title: 'Expected MRR',
@@ -300,7 +300,7 @@ cube('SalesforceOpportunityLineItems', {
     },
 
     crossSellArr: {
-      sql: `${expectedMrr} * 12`,
+      sql: `${lineItemExpectedMrr} * 12`,
       type: 'sum',
       title: 'Cross Sell ARR',
       meta: {
@@ -309,7 +309,7 @@ cube('SalesforceOpportunityLineItems', {
       },
       description: '$ Cross Sell ARR',
       filters: [{
-        sql: `${opportunityTypeGtm} = 'cross_sell'`,
+        sql: `${opportunityLineItemTypeGtm} = 'cross_sell'`,
       }],
     },
   },
