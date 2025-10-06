@@ -10,7 +10,7 @@ with final as (
     select
         -- IDs
         id as g2n_report_id,
-        payroll_event_id,
+        null::number as payroll_event_id,
         client_legal_entity_id,
         payroll_event_external_id,
         icp_country_id,
@@ -41,16 +41,16 @@ with final as (
         updated_at as g2n_updated_at,
 
         -- Semi-structured data
-        report_data_old,
-        validations_old,
-        errors_old,
-        report_data,
-        validations,
-        errors
+        null::variant as report_data_old,
+        null::variant as validations_old,
+        null::variant as errors_old,
+        null::variant as report_data,
+        null::variant as validations,
+        null::variant as errors
 
-    from {{ source('deel_public', 'g2n_report') }}
+    from {{ source('deel_public_stream', 'g2n_report') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('client_legal_entity_id') }}
 )
 

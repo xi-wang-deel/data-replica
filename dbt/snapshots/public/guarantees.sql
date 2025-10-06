@@ -17,13 +17,13 @@ select
     eligible as eligible,
     plan as plan,
     assessment as assessment,
-    plannoticeperiod as plan_notice_period,
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at,
-    _fivetran_synced,
-    _fivetran_deleted
+    plannoticeperiod::timestamp_tz as plan_notice_period,
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
+    deletedat::timestamp_tz as deleted_at,
+    _record_merged_at::timestamp_tz as _fivetran_synced,
+    "_meta/op" = 'd' as _fivetran_deleted
 from
-     {{ source('deel_public','guarantees') }}
+     {{ source('deel_public_stream','guarantees') }}
 
 {% endsnapshot %}

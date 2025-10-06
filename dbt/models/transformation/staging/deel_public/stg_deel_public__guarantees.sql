@@ -13,10 +13,12 @@ with final as (
         id as guarantees_id,
         contractid as contract_id,
         policyid as policy_id,
-        case when answers[0]['contractor-agreement-reflecting-contractor-relation'] = 'Yes'
-                  and answers[1]['work-characteristic'] = 'None of the above'
-                  and answers[2]['decisions-freedom'] = 'Yes'
-                  and answers[3]['essential-work'] = 'No'
+        case
+            when
+                answers[0]['contractor-agreement-reflecting-contractor-relation'] = 'Yes'
+                and answers[1]['work-characteristic'] = 'None of the above'
+                and answers[2]['decisions-freedom'] = 'Yes'
+                and answers[3]['essential-work'] = 'No'
                 then 'First 4 Questions Passed'
             else 'First 4 Questions Rejected'
         end as questionnaire_status,
@@ -33,15 +35,15 @@ with final as (
         eligible as eligible,
         plan::text as plan,
         assessment as assessment,
-        plannoticeperiod as plan_notice_period,
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        _fivetran_synced,
-        _fivetran_deleted
-    from {{ source('deel_public','guarantees') }}
+        plannoticeperiod::timestamp_tz as plan_notice_period,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        "_meta/op" = 'd' as _fivetran_deleted
+    from {{ source('deel_public_stream','guarantees') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

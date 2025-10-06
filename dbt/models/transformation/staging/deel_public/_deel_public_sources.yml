@@ -27,9 +27,6 @@ sources:
       - name: equities
       - name: expense_requests
       - name: finalpayments
-      - name: guarantees
-      - name: g2n_report
-      - name: g2n_report_items
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
@@ -157,6 +154,7 @@ sources:
       - name: equity_enabled_organizations
       - name: scopes
       - name: gp_one_off_invoices
+      - name: misclassification_signals
       - name: worker_misclassification_assessments
       - name: platform_fees
       - name: prm_mappings
@@ -171,16 +169,12 @@ sources:
       - name: emailpreferences
       - name: emailtemplategroups
       - name: push_notification_tokens
-      - name: g2n_report_validations
       - name: equity_organization_agreements
       - name: equity_organization_agreements_hris_profiles
       - name: daily_digest_email_settings
-      - name: g2n_report_items_variance_reasons
       - name: fee_balance_transactions
-      - name: g2n_report_items_variances
-      - name: g2n_report_items_variance_explanations
       - name: engage_billings
-      - name: g2n_report_items_variance_automated_explanations
+      - name: roles
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
       - name: organization_audit_events
@@ -193,6 +187,7 @@ sources:
       - name: employees_files
       - name: organization_slack_settings
       - name: gp_invoice_inputs
+      - name: my_sales_snowflake_audits
       - name: organization_role_settings
       - name: etl_data_rows
       - name: etl_jobs
@@ -228,7 +223,6 @@ sources:
       - name: verification_letter_organization_settings
       - name: paymentadjustment
       - name: partner_portal_organizations
-      - name: g2n_report_mapping_snapshots
       - name: payment_provider_webhooks
       - name: worker_document_requirement_locations
       - name: document_tags
@@ -263,3 +257,7 @@ sources:
       - name: eor_health_providers
       - name: eorcontractaddons
       - name: mobile_mfa_login_sessions
+      - name: g2n_report_items_variance_explanations
+      - name: g2n_report_items_variance_reasons
+      - name: g2n_report_items_variances
+      - name: g2n_report_items_variance_automated_explanations

@@ -54,15 +54,15 @@ with final as (
         cycle_end_date,
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
         payroll_change_reasons
 
-    from {{ source('deel_public', 'gp_invoice_inputs') }}
+    from {{ source('deel_public_stream', 'gp_invoice_inputs') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

@@ -24,14 +24,14 @@ with final as (
         -- Timestamps
         created_at::timestamp_ntz as created_at,
         updated_at::timestamp_ntz as updated_at,
-        _fivetran_synced::timestamp_ntz as fivetran_synced_at,
+        _record_merged_at::timestamp_ntz as fivetran_synced_at,
 
         -- Semi-structured data
         data
 
-    from {{ source('deel_public', 'g2n_report_items') }}
+    from {{ source('deel_public_stream', 'g2n_report_items') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 
