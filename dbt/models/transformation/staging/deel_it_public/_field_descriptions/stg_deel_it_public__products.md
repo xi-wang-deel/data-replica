@@ -54,4 +54,8 @@ TBD
 
 {% docs stg_deel_it_public__products__is_refurbished %}
 TBD
+{% enddocs %}
+
+{% docs stg_deel_it_public__products__is_marketplace %}
+Boolean indicating if the product is available on the marketplace
 {% enddocs %} 

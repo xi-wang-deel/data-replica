@@ -42,7 +42,8 @@ variants as (
         product_name,
         product_brand,
         product_category,
-        parent_product_category
+        parent_product_category,
+        is_marketplace
     from {{ ref('int_deel_it_variants') }}
 ),
 
@@ -75,6 +76,7 @@ final as (
         pc.purchase_contract_created_at,
 
         -- Product information (from variants)
+        v.is_marketplace as purchase_contract_is_marketplace,
         v.product_name as purchase_contract_product_name,
         v.product_brand as purchase_contract_product_brand,
         v.product_category as purchase_contract_product_category,

@@ -118,6 +118,10 @@ models:
         description: |
           {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_parent_product_category") }}
 
+      - name: purchase_contract_is_marketplace
+        description: |
+          {{ doc("int_deel_it_purchase_contracts_products__purchase_contract_is_marketplace") }}
+
       - name: contract_addon_id
         description: |
           {{ doc("int_deel_it_purchase_contracts_products__contract_addon_id") }}

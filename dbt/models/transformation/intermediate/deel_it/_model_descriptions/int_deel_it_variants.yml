@@ -218,6 +218,10 @@ models:
         description: |
           {{ doc("int_deel_it_variants__is_commercial_catalogue") }}
 
+      - name: is_devices
+        description: |
+          {{ doc("int_deel_it_variants__is_devices") }}
+
       - name: is_refurbished
         description: |
           {{ doc("int_deel_it_variants__is_refurbished") }}
@@ -232,4 +236,8 @@ models:
 
       - name: variant_price_rrp_eur
         description: |
-          {{ doc("int_deel_it_variants__variant_price_rrp_eur") }} 
+          {{ doc("int_deel_it_variants__variant_price_rrp_eur") }}
+
+      - name: is_marketplace
+        description: |
+          {{ doc("int_deel_it_variants__is_marketplace") }} 

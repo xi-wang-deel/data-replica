@@ -116,6 +116,10 @@ TBD
 TBD
 {% enddocs %}
 
+{% docs int_deel_it_variants__is_devices %}
+Boolean flag indicating whether the variant belongs to the devices category
+{% enddocs %}
+
 {% docs int_deel_it_variants__price_6_months_amount %}
 TBD
 {% enddocs %}
@@ -222,4 +226,8 @@ TBD
 
 {% docs int_deel_it_variants__variant_price_rrp_eur %}
 TBD
+{% enddocs %}
+
+{% docs int_deel_it_variants__is_marketplace %}
+Boolean indicating if the product variant is available on the marketplace
 {% enddocs %} 

@@ -51,4 +51,7 @@ models:
         description: '{{ doc("stg_deel_it_public__products__internal_in_organization_id") }}'
 
       - name: is_refurbished
-        description: '{{ doc("stg_deel_it_public__products__is_refurbished") }}' 
+        description: '{{ doc("stg_deel_it_public__products__is_refurbished") }}'
+
+      - name: is_marketplace
+        description: '{{ doc("stg_deel_it_public__products__is_marketplace") }}' 

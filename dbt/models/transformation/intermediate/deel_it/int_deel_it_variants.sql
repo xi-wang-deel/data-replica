@@ -42,7 +42,8 @@ products as (
         category as product_category,
         tier as product_tier,
         is_active as product_is_active,
-        is_refurbished
+        is_refurbished,
+        is_marketplace
     from {{ ref('stg_deel_it_public__products') }}
 
 ),
@@ -200,7 +201,8 @@ variants as (
             ),
             false
         ) as is_commercial_catalogue,
-        products.is_refurbished
+        products.is_refurbished,
+        products.is_marketplace
     from
         raw_variants
         inner join products

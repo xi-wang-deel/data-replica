@@ -104,6 +104,10 @@ Category of the product associated with the purchase contract
 Parent category of the product associated with the purchase contract
 {% enddocs %}
 
+{% docs int_deel_it_purchase_contracts_products__purchase_contract_is_marketplace %}
+Boolean indicating if the product associated with the purchase contract is available on the marketplace
+{% enddocs %}
+
 {% docs int_deel_it_purchase_contracts_products__contract_addon_id %}
 Unique identifier for the contract addon
 {% enddocs %}
