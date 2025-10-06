@@ -235,6 +235,7 @@ int_payment_statements_joined as (/* Joined base invoices */
         case
             when i.organization_id in (5230, 72564, 3536) then 'deel_internal'
             when pg.organization_id is not null then 'pay_group'
+            when i.organization_id = -999 then 'test_org'
             else 'deel_external'
         end as deel_organization_type,
         ci.sum_child_invoice_amount_usd,
