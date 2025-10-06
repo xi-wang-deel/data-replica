@@ -599,3 +599,9 @@
   named_range: volume
   schedule: DAYS_01
   owner: people
+
+- table_name: hc_planning_group
+  sheet_url: https://docs.google.com/spreadsheets/d/1K9wQDcgy3Yr37F-WMGTyBy-SN-lqY31_8abU21JbLGk/edit?gid=0#gid=0
+  named_range: hc_planning_group
+  schedule: HOURS_06
+  owner: people
