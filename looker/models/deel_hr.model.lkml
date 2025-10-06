@@ -881,7 +881,7 @@ explore: deel_hr {
 
     view_label: "Analytics 2.0 - Dashboards"
     type: left_outer
-    relationship: one_to_many
+    relationship: many_to_one
     sql_on: ${fact_deel_hr_analytics_dashboard_tiles.dashboard_id} = ${fact_deel_hr_analytics_dashboards.dashboard_id} ;;
   }
 }
