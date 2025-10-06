@@ -44,7 +44,7 @@ workflows_created_edited as (
 
 valid_workflow_events as (
     -- exclude_non_triggered_workflows
-    select
+    select distinct
         workflows_created_edited.organization_id,
         workflows_created_edited.event_date,
         workflows_created_edited.hris_workflow_id
