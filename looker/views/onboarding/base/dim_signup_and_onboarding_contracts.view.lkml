@@ -370,21 +370,6 @@ view: dim_signup_and_onboarding_contracts {
     description: "timestamp of step completion"
   }
 
-  dimension_group: hris_direct_employee_identity_verification_step_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.hris_direct_employee_identity_verification_step_at ;;
-    group_label: "HRIS onboarding"
-    description: "timestamp of step completion"
-  }
 
   dimension_group: hris_direct_employee_sign_your_agreement_step_at {
     type: time
@@ -628,12 +613,6 @@ view: dim_signup_and_onboarding_contracts {
     description: "Boolean for step completion"
   }
 
-  dimension: is_hris_direct_employee_identity_verification_step_completed {
-    type: yesno
-    sql: ${TABLE}.is_hris_direct_employee_identity_verification_step_completed ;;
-    group_label: "HRIS onboarding"
-    description: "Boolean for step completion"
-  }
 
   dimension: is_contractor_complete_custom_fields_step_completed {
     type: yesno

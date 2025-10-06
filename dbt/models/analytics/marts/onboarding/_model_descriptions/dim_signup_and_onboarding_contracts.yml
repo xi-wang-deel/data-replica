@@ -153,9 +153,6 @@ models:
         description: |
           {{ doc("int_contract_onboarding_pivoted__hris_direct_employee_complete_custom_fields_step_at") }}
 
-      - name: hris_direct_employee_identity_verification_step_at
-        description: |
-          {{ doc("int_contract_onboarding_pivoted__hris_direct_employee_identity_verification_step_at") }}
 
       - name: hris_direct_employee_sign_your_agreement_step_at
         description: |
@@ -189,9 +186,6 @@ models:
         description: |
           {{ doc("int_contract_onboarding_pivoted__is_hris_direct_employee_sign_your_agreement_step_completed") }}
 
-      - name: is_hris_direct_employee_identity_verification_step_completed
-        description: |
-          {{ doc("int_contract_onboarding_pivoted__is_hris_direct_employee_identity_verification_step_completed") }}
 
       - name: is_contractor_onboarding_todos_step_completed
         description: |

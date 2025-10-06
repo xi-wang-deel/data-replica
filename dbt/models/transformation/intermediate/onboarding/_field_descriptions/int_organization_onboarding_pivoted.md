@@ -296,6 +296,14 @@ Step completion boolean.
 Step completion boolean.
 {% enddocs %}
 
+{% docs int_organization_onboarding_pivoted__hris_activation_add_direct_employees_step_at %}
+Timestamp when the organization completed the HRIS activation add direct employees step.
+{% enddocs %}
+
+{% docs int_organization_onboarding_pivoted__is_hris_activation_add_direct_employees_step_completed %}
+Step completion boolean.
+{% enddocs %}
+
 {% docs int_organization_onboarding_pivoted__is_deel_ats_explore_ats_step_completed %}
 Step completion boolean.
 {% enddocs %}

@@ -733,6 +733,18 @@ view: dim_signup_and_onboarding_organizations {
     type: yesno
     sql: ${TABLE}.is_hris_activation_send_invites_step_completed ;;
   }
+
+  dimension_group: hris_activation_add_direct_employees_step_at {
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.hris_activation_add_direct_employees_step_at ;;
+    group_label: "HRIS Activation"
+  }
+
+  dimension: is_hris_activation_add_direct_employees_step_completed {
+    type: yesno
+    sql: ${TABLE}.is_hris_activation_add_direct_employees_step_completed ;;
+  }
   
   dimension: is_deel_ats_explore_ats_step_completed {
     type: yesno

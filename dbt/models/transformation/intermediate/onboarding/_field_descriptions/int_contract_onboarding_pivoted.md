@@ -156,9 +156,6 @@ timestamp of step completion
 timestamp of step completion
 {% enddocs %}
 
-{% docs int_contract_onboarding_pivoted__hris_direct_employee_identity_verification_step_at %}
-timestamp of step completion
-{% enddocs %}
 
 {% docs int_contract_onboarding_pivoted__hris_direct_employee_sign_your_agreement_step_at %}
 timestamp of step completion
@@ -192,9 +189,6 @@ Boolean for step completion
 Boolean for step completion
 {% enddocs %}
 
-{% docs int_contract_onboarding_pivoted__is_hris_direct_employee_identity_verification_step_completed %}
-Boolean for step completion
-{% enddocs %}
 
 {% docs int_contract_onboarding_pivoted__is_contractor_onboarding_todos_step_completed %}
 Boolean for step completion
