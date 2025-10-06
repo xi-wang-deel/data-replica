@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['hourly']
+    tags = ['hourly','test-tag']
   )
 }}
 
@@ -30,13 +30,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'employee_tax_document_packages') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'employee_tax_document_packages') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -18,16 +18,16 @@ with final as (
         profile_id,
 
         --timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
-        _fivetran_deleted,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         --semi structured data
         metadata
 
-    from {{ source('deel_public', 'employee_document_data') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'employee_document_data') }}
+    where "_meta/op" != 'd'
 )
 
 select *

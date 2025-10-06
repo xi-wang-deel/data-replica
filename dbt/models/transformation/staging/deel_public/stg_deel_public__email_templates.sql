@@ -11,8 +11,8 @@
 with email_templates as (
 
     select *
-    from {{ source('deel_public', 'emailtemplates') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'emailtemplates') }}
+    where "_meta/op" != 'd'
 
 ),
 
@@ -34,18 +34,18 @@ final as (
         email_templates.id as email_template_id,
         email_templates.notification_group_id,
         email_templates.owner_id,
-        email_templates.emailtemplategroupid as email_template_group_id, -- DEPRECATED
+        -- email_templates.emailtemplategroupid as email_template_group_id, -- DEPRECATED
 
         -- strings
         email_templates.key as template_name,
         email_templates.description,
         nullif(email_templates.subject, '') as email_subject,
-        email_templates.audience,
+        {{ fivetran_estuary_variant_mapping('email_templates.audience') }} as audience,
         nullif(email_templates.audience_details, '') as audience_details,
-        lower(email_templates.owner_team) as owner_team,
+        lower(email_templates.owner_team_old) as owner_team,
         lower(email_templates.criticality) as criticality,
         nullif(trim(email_templates.event_name), 'Not Available') as event_name_cleaned,
-        email_templates.delete_reason,
+        null as delete_reason,  -- DEPRECATED
         iff(email_templates.is_disabled = true, 'disabled', 'enabled') as template_status,
         audience_extracted.audiences,
 
@@ -53,14 +53,14 @@ final as (
         email_templates.is_disabled as is_template_disabled,
         email_templates.event_name is not null as is_actionable,
         email_templates.is_mandatory,
-        email_templates.is_data_validation_enabled,
+        email_templates.is_data_validation_enabled_old as is_data_validation_enabled,
         email_templates.has_sensitive_information,
         coalesce(email_templates.is_high_priority, false) as has_high_priority,
 
         -- timestamps
-        email_templates.createdat as created_at,
-        email_templates.updatedat as updated_at,
-        email_templates.deletedat as deleted_at
+        email_templates.createdat::timestamp_tz as created_at,
+        email_templates.updatedat::timestamp_tz as updated_at,
+        null as deleted_at
     from email_templates
         left join audience_extracted
             on email_templates.id = audience_extracted.id

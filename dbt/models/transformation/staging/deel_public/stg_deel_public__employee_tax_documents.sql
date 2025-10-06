@@ -33,16 +33,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        published_at,
-        rejected_at,
-        created_at,
-        updated_at
+        published_at::timestamp_tz as published_at,
+        rejected_at::timestamp_tz as rejected_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'employee_tax_documents') }}
+    from {{ source('deel_public_stream', 'employee_tax_documents') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
         and {{ filter_out_test_contract_oid('contract_oid') }}
 )

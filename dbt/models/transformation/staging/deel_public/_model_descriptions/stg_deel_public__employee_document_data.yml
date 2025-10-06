@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__employee_document_data
+    config:
+      group: eor
     description: |
       Data Owner: Charlie Verrell, EOR Data Team
 

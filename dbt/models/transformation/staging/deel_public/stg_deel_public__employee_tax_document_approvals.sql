@@ -24,12 +24,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at as approved_at
+        created_at::timestamp_tz as approved_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'employee_tax_document_approvals') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'employee_tax_document_approvals') }}
+    where "_meta/op" != 'd'
 )
 
 select *

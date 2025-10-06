@@ -12,7 +12,7 @@ with final as (
     select
         --ids
         id as employee_onboarding_step_id,
-        global_payroll_details_id,
+        null as global_payroll_details_id,
         contract_id,
         eor_contract_id,
 
@@ -25,19 +25,19 @@ with final as (
         required_for_employee_sign as is_required_for_employee_sign,
 
         --timestamps
-        created_at,
-        updated_at,
-        deleted_at,
-        started_at,
-        ended_at,
-        deadline,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        started_at::timestamp_tz as started_at,
+        ended_at::timestamp_tz as ended_at,
+        deadline::timestamp_tz as deadline,
 
         --semi structured data
-        context
+        parse_json(context) as context
 
-    from {{ source('deel_public', 'employee_onboarding_steps') }}
+    from {{ source('deel_public_stream', 'employee_onboarding_steps') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

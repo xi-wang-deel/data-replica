@@ -22,16 +22,16 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
 
         -- Semi-structured data
-        payload
+        parse_json(payload) as payload
 
-    from {{ source('deel_public', 'employeebankinfo') }}
+    from {{ source('deel_public_stream', 'employeebankinfo') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

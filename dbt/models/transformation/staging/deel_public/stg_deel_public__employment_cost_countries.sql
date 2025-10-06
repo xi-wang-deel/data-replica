@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_public',
-    tags = ['daily']
+    tags = ['daily','test-tag']
   )
 }}
 
@@ -21,14 +21,14 @@ with final as (
         is_published,
 
         --timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         --semi structured data
-        additional_data
+        parse_json(additional_data) as additional_data
 
-    from {{ source('deel_public', 'employment_cost_countries') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'employment_cost_countries') }}
+    where "_meta/op" != 'd'
 )
 
 select *

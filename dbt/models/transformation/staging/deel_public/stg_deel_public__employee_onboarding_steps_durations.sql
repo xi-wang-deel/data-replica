@@ -28,17 +28,17 @@ with final as (
         disable_tax_info_review,
 
         --timestamps
-        updated_at,
-        created_at,
-        deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
         --semi structured data
 
-    from {{ source('deel_public', 'employee_onboarding_steps_durations') }}
+    from {{ source('deel_public_stream', 'employee_onboarding_steps_durations') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

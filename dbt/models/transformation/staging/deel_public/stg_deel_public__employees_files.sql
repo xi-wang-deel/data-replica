@@ -23,12 +23,13 @@ with final as (
 
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced as fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        flow_published_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_public', 'employees_files') }}
-    where _fivetran_deleted = false and deleted_at is null
+    from {{ source('deel_public_stream', 'employees_files') }}
+    where "_meta/op" != 'd' 
+    and deleted_at is null
 )
 
 select *

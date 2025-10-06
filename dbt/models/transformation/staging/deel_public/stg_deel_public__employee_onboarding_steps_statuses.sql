@@ -20,13 +20,13 @@ with final as (
         lower(status) as status,
 
         --timestamps
-        created_at,
-        updated_at,
-        reverted_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        reverted_at::timestamp_tz as reverted_at
 
-    from {{ source('deel_public', 'employee_onboarding_steps_statuses') }}
+    from {{ source('deel_public_stream', 'employee_onboarding_steps_statuses') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

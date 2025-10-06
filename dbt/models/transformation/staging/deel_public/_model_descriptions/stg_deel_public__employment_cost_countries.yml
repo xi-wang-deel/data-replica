@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__employment_cost_countries
+    config:
+      group: eor
     description: |
       Data Owner: Charlie Verrell
 
