@@ -1,6 +1,5 @@
-import time
-
 from airflow.decorators import dag, task
+from airflow.exceptions import AirflowSkipException
 from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
 from dag_owners.owners import get_owner
@@ -22,9 +21,10 @@ from deel_custom_packages.utils.snowflake_utils import (
 )
 from deel_custom_packages.utils.json_utils import CustomDataTypeEncoder
 import ast
-import os
-import yaml
 import json
+import os
+import time
+import yaml
 
 
 DAG_PREFIX = "z_alert"
@@ -37,6 +37,7 @@ ROLE = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 current_dir = os.path.dirname(os.path.abspath(__file__))
 abs_config_path = os.path.join(current_dir, "slack_alerts_config.yaml")
 current_dag_id = get_parsing_context().dag_id
+alert_types_expecting_results = ("send_if_true")
 
 
 with open(abs_config_path, "r") as file:
@@ -171,33 +172,36 @@ for alert in alert_configs:
             """
             ti = context["ti"]
             query_results = ti.xcom_pull(task_ids="run_query")
+            if not query_results and alert_type not in alert_types_expecting_results:
+                log.info(f"Query produced no results for alert_type '{alert_type}'. Skipping downstream tasks.")
+                raise AirflowSkipException("No query results found, skipping downstream tasks")
+
             slack = SlackMessages()
             if alert_type == "send_query_results":
                 import pandas as pd
 
                 file_name = f"{file_name}.csv"
                 results = pd.DataFrame(query_results)
-                if not results.empty:
-                    if tagged_users:
-                        tagged_users_column = tagged_users.upper()
-                        log.info("Preparing to tag users")
-                        users = results[tagged_users_column].unique().tolist()
-                        results = results.drop(tagged_users_column, axis=1)
-                        formatted_users = ", ".join(
-                            f"{SlackFormatter.format_slack_id(user)}" for user in users
-                        )
-                        comment += f"\n cc {formatted_users}"
+                if tagged_users:
+                    tagged_users_column = tagged_users.upper()
+                    log.info("Preparing to tag users")
+                    users = results[tagged_users_column].unique().tolist()
+                    results = results.drop(tagged_users_column, axis=1)
+                    formatted_users = ", ".join(
+                        f"{SlackFormatter.format_slack_id(user)}" for user in users
+                    )
+                    comment += f"\n cc {formatted_users}"
 
-                    results.to_csv(file_name, index=False)
-                    slack.send_file(
-                        file_path=file_name, message=comment, channel=channel
-                    )
-                else:
-                    log.info(
-                        "Query produced no results. Exiting without sending alert."
-                    )
+                results.to_csv(file_name, index=False)
+                slack.send_file(
+                    file_path=file_name, message=comment, channel=channel
+                )
 
             elif alert_type == "send_if_true":
+                if not query_results:
+                    log.info(f"Query produced no results for alert_type '{alert_type}'. Skipping downstream tasks.")
+                    raise ValueError("Query returned no results. We expect a boolean result for this alert type.")
+
                 results = list(query_results[0].values())[0]
                 if results is True:
                     log.info(context.get("dag"))
@@ -213,19 +217,15 @@ for alert in alert_configs:
                         This needs to be the case for alert_type = send_if_true.
                         """
                     )
+
             elif alert_type == "query_output_to_message":
-                if query_results:
-                    results = [list(d.values())[0] for d in query_results]
-                    results = [
-                        r for r in results if r is not None
-                    ]  # remove None values to avoid slack API errors
-                    for result in results:
-                        slack.send_message(
-                            message=result, channel=channel, context=context
-                        )
-                else:
-                    log.info(
-                        "Query produced no results. Exiting without sending alert."
+                results = [list(d.values())[0] for d in query_results]
+                results = [
+                    r for r in results if r is not None
+                ]  # remove None values to avoid slack API errors
+                for result in results:
+                    slack.send_message(
+                        message=result, channel=channel, context=context
                     )
 
             elif alert_type in ("send_query_results_loop", "send_query_results_dm"):
@@ -233,47 +233,46 @@ for alert in alert_configs:
 
                 file_name = f"{file_name}.csv"
                 results = pd.DataFrame(query_results)
-                if not results.empty:
-                    tagged_users_column = tagged_users.upper()
-                    users = results[tagged_users_column].dropna().unique().tolist()
-                    for user in users:
-                        if tagged_users_col_type == "string":
-                            message = (
-                                f"{SlackFormatter.format_slack_id(user)} \n" + comment
-                            )
-                            channel = (
-                                user
-                                if alert_type == "send_query_results_dm"
-                                else channel
-                            )
-                        elif tagged_users_col_type == "array":
-                            u_lst = ast.literal_eval(user)
-                            message = (
-                                f"{','.join([SlackFormatter.format_slack_id(u) for u in u_lst])} \n"
-                                + comment
-                            )
-                            channel = (
-                                ",".join(u_lst)
-                                if alert_type == "send_query_results_dm"
-                                else channel
-                            )
-
-                        else:
-                            raise ValueError(
-                                f"unknown tagged_users_col_type {tagged_users_col_type}"
-                            )
-
-                        user_results = results[results[tagged_users_column] == user]
-                        user_results = user_results.drop(tagged_users_column, axis=1)
-                        user_results.to_csv(file_name, index=False)
-                        slack.send_file(
-                            file_path=file_name, message=message, channel=channel
+                tagged_users_column = tagged_users.upper()
+                users = results[tagged_users_column].dropna().unique().tolist()
+                for user in users:
+                    if tagged_users_col_type == "string":
+                        message = (
+                            f"{SlackFormatter.format_slack_id(user)} \n" + comment
+                        )
+                        channel = (
+                            user
+                            if alert_type == "send_query_results_dm"
+                            else channel
+                        )
+                    elif tagged_users_col_type == "array":
+                        u_lst = ast.literal_eval(user)
+                        message = (
+                            f"{','.join([SlackFormatter.format_slack_id(u) for u in u_lst])} \n"
+                            + comment
+                        )
+                        channel = (
+                            ",".join(u_lst)
+                            if alert_type == "send_query_results_dm"
+                            else channel
                         )
 
-                        log.info(
-                            "The message was sent successfully. Waiting 5 seconds before sending to the next user."
+                    else:
+                        raise ValueError(
+                            f"unknown tagged_users_col_type {tagged_users_col_type}"
                         )
-                        time.sleep(5)
+
+                    user_results = results[results[tagged_users_column] == user]
+                    user_results = user_results.drop(tagged_users_column, axis=1)
+                    user_results.to_csv(file_name, index=False)
+                    slack.send_file(
+                        file_path=file_name, message=message, channel=channel
+                    )
+
+                    log.info(
+                        "The message was sent successfully. Waiting 5 seconds before sending to the next user."
+                    )
+                    time.sleep(5)
             else:
                 raise ValueError("Slack alert type unknown")
 
