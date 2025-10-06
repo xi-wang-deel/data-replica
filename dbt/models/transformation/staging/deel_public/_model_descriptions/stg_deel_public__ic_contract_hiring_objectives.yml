@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__ic_contract_hiring_objectives
+    config:
+      group: contractors
     description: |
       Data Owner: Jonny Drodge, Contractors team
 

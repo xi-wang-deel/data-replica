@@ -20,13 +20,13 @@ with final as (
         status,
 
         -- Timestamps
-        due_at,
-        completed_at,
-        created_at,
-        updated_at
+        due_at::timestamp_tz as due_at,
+        completed_at::timestamp_tz as completed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'implementation_tasks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'implementation_tasks') }}
+    where "_meta/op" != 'd'
 )
 
 select *

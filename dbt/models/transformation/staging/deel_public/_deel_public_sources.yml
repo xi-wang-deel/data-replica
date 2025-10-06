@@ -30,7 +30,6 @@ sources:
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
-      - name: ic_contract_hiring_objectives
       - name: hris_assignments
       - name: invoice
       - name: invoicepaymentcycles
@@ -93,8 +92,6 @@ sources:
       - name: employee_onboarding_steps_durations
       - name: servicereports
       - name: product_review_topics
-      - name: integration_survey_answers
-      - name: integration_survey_answer_items
       - name: hris_profiles
       - name: worker_document_files
       - name: files
@@ -183,7 +180,6 @@ sources:
       - name: organization_audit_events
       - name: organization_main_pocs
       - name: pricing_ic_contract
-      - name: ic_organization_settings
       - name: admin_profile_entities
       - name: invoice_line_item
       - name: contract_premium_event
@@ -209,10 +205,6 @@ sources:
       - name: skills
       - name: skill_groups
       - name: skill_options
-      - name: implementation_monday_boards
-      - name: implementation_monday_tasks
-      - name: implementation_tasks
-      - name: implementation_steps
       - name: shield_taxes
       - name: shield_au_taxes
       - name: scope_generations
@@ -251,11 +243,9 @@ sources:
       - name: parent_child_organizations
       - name: products
       - name: product_subscriptions
-      - name: ic_hourly_report_details
       - name: dfsworkplace_arrangements
       - name: dfsworkplace_arrangements_settings
       - name: plugin_seat_usages
-      - name: icp_countries
       - name: eor_sow_qes
       - name: eortaxdata
       - name: payrollhourlyreport

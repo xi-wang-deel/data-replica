@@ -30,12 +30,12 @@ with final as (
         enable_payg_due_date_reminder as has_enabled_payg_due_date_reminder,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
 
-    from {{ source('deel_public', 'ic_organization_settings') }}
-    where not _fivetran_deleted and deleted_at is null
+    from {{ source('deel_public_stream', 'ic_organization_settings') }}
+    where "_meta/op" != 'd' and deleted_at is null
 )
 
 select *

@@ -25,12 +25,12 @@ with final as (
         data:items_count::float as items_count,
 
         -- Timestamps
-        updated_at,
-        created_at,
-        last_sync_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        last_sync_at::timestamp_tz as last_sync_at
 
-    from {{ source('deel_public', 'implementation_monday_boards') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'implementation_monday_boards') }}
+    where "_meta/op" != 'd'
 )
 
 select *

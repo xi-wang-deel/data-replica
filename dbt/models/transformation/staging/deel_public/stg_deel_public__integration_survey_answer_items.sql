@@ -15,12 +15,12 @@ with final as (
         category_value,
         selected_option_value,
         selected_option_free_text,
-        created_at,
+        created_at::timestamp_tz as created_at,
         null as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'integration_survey_answer_items') }}
-    where _fivetran_deleted = false
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'integration_survey_answer_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

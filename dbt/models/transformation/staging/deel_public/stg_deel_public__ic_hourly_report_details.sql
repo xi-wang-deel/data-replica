@@ -26,9 +26,9 @@ with final as (
         created_at,
         updated_at
 
-    from {{ source('deel_public', 'ic_hourly_report_details') }}
+    from {{ source('deel_public_stream', 'ic_hourly_report_details') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

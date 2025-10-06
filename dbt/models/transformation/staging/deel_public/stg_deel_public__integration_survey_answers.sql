@@ -14,13 +14,13 @@ with final as (
         answered_by_id,
         organization_id,
         skipped,
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
         null as deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'integration_survey_answers') }}
-    where _fivetran_deleted = false
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'integration_survey_answers') }}
+    where "_meta/op" != 'd'
 )
 
 select *

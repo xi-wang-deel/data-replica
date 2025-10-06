@@ -21,20 +21,20 @@ with final as (
         status,
         description,
         owner,
-        "GROUP" as task_phase,
+        "group" as task_phase,
 
         --Booleans
         is_visible,
 
         -- Timestamps
-        due_at,
-        completed_at,
-        last_sync_at,
-        created_at,
-        updated_at
+        due_at::timestamp_tz as due_at,
+        completed_at::timestamp_tz as completed_at,
+        last_sync_at::timestamp_tz as last_sync_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'implementation_monday_tasks') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'implementation_monday_tasks') }}
+    where "_meta/op" != 'd'
 )
 
 select *

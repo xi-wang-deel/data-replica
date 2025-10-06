@@ -27,9 +27,9 @@ with final as (
         updated_at
 
 
-    from {{ source('deel_public', 'icp_countries') }}
+    from {{ source('deel_public_stream', 'icp_countries') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 
