@@ -117,5 +117,17 @@ view: fact_deel_hr_analytics_custom_tiles {
     description: "The timestamp when the custom tile was last updated."
   }
 
+  dimension: total_views {
+    type: number
+    sql: ${TABLE}.total_views ;;
+    description: "Number of times the report was viewed in the last 365 days."
+  }
+
+  dimension: total_unique_viewers {
+    type: number
+    sql: ${TABLE}.total_unique_viewers ;;
+    description: "Number of distinct profiles that have viewed the report in the last 365 days."
+  }
+
 #}
 }

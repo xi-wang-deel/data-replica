@@ -72,6 +72,13 @@ view: +fact_deel_hr_analytics_dashboards {
     description: "Count distinct of the profiles that created at least 1 dashboard."
   }
 
+  measure: sum_dashboard_views {
+    type: sum
+    sql: ${total_views} ;;
+    drill_fields: [detail*]
+    description: "Total number of times the dashboard was viewed in the last 365 days."
+  }
+
 #}
 
 

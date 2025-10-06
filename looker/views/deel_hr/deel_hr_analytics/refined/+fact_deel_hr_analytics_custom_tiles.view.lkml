@@ -90,8 +90,16 @@ view: +fact_deel_hr_analytics_custom_tiles {
   measure: data_models_list {
     type: list
     list_field: data_model
-    label: "List of the unique Data Models present in the selected custom tiles."
+    description: "List of the unique Data Models present in the selected custom tiles."
   }
+
+  measure: sum_custom_report_views {
+    type: sum
+    sql: ${total_views} ;;
+    drill_fields: [detail*]
+    description: "Total number of times the report was viewed in the last 365 days."
+  }
+
 #}
 
 

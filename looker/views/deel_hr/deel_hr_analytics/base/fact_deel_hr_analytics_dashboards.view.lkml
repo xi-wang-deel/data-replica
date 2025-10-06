@@ -111,6 +111,17 @@ view: fact_deel_hr_analytics_dashboards {
     description: "The timestamp when the dashboard was last updated."
   }
 
+  dimension: total_views {
+    type: number
+    sql: ${TABLE}.total_views ;;
+    description: "Number of times the dashboard was viewed in the last 365 days."
+  }
+
+  dimension: total_unique_viewers {
+    type: number
+    sql: ${TABLE}.total_unique_viewers ;;
+    description: "Number of distinct profiles that have viewed the dashboard in the last 365 days."
+  }
 #}
 
 }

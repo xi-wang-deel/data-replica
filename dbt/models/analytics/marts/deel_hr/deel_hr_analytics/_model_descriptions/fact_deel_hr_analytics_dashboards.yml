@@ -49,4 +49,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_reports_stream__dashboards__updated_at") }}
-      
+
+      - name: total_views
+        description: |
+          {{ doc("int_deel_hr_analytics_dashboards__total_views") }}
+
+      - name: total_unique_viewers
+        description: |
+          {{ doc("int_deel_hr_analytics_dashboards__total_unique_viewers") }}
