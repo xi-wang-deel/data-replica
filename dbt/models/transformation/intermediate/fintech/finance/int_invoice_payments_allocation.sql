@@ -333,7 +333,7 @@ base_ipt_unioned_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
 
                 /*this join should only occur if the joins above do not return results*/
                 and bt_2024.transaction_payments_transaction_id is null
-                and bt_p.transaction_payments_transaction_id is null
+                and bt_p.deel_platform_id is null
                 and bt_ip.payments_transaction_id is null
         left join base_tms as bt_cb
             on
