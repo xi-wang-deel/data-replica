@@ -27,12 +27,12 @@ with final as (
         -- Timestamps
         createdat as created_at,
         updatedat as updated_at,
-        _fivetran_deleted,
-        _fivetran_synced
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
     from
-        {{ source('deel_public', 'depositaccruals') }}
+        {{ source('deel_public_stream', 'depositaccruals') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

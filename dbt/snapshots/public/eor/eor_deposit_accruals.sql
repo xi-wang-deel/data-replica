@@ -9,7 +9,7 @@
   )
 }}
 
-select 
+select
     id as deposit_accrual_id,
     eorcontractid as eor_contract_id,
     totalmonths as total_months,
@@ -18,11 +18,11 @@ select
     total,
     reference,
     type,
-    createdat as created_at,
-    updatedat as updated_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'depositaccruals') }} 
+    {{ source('deel_public_stream', 'depositaccruals') }} 
 
 {% endsnapshot %}

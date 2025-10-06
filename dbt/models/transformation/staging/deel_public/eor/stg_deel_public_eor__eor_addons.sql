@@ -31,19 +31,19 @@ with final as (
 
         -- Dates
         -- Timestamps
-        contractorsignedat as deel_signed_at,
-        createdat as created_at,
-        deletedat as deleted_at,
-        signedat as fully_signed_at,
-        effectivedate as effective_date,
-        clientsignedat as client_signed_at,
-        updatedat as updated_at
+        contractorsignedat::timestamp_tz as deel_signed_at,
+        createdat::timestamp_tz as created_at,
+        deletedat::timestamp_tz as deleted_at,
+        signedat::timestamp_tz as fully_signed_at,
+        effectivedate::timestamp_tz as effective_date,
+        clientsignedat::timestamp_tz as client_signed_at,
+        updatedat::timestamp_tz as updated_at
 
         -- Variants
         -- Custom
 
-    from {{ source('deel_public', 'eoraddons') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eoraddons') }}
+    where "_meta/op" != 'd'
 )
 
 select *

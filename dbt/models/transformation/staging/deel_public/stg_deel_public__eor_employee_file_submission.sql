@@ -22,18 +22,18 @@ with final as (
         update_notes,
 
         -- Timestamps
-        created_at,
-        approved_at,
-        rejected_at,
-        archived_at,
-        _fivetran_deleted,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        approved_at::timestamp_tz as approved_at,
+        rejected_at::timestamp_tz as rejected_at,
+        archived_at::timestamp_tz as archived_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
         filenames
 
-    from {{ source('deel_public', 'eor_employee_file_submission') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eor_employee_file_submission') }}
+    where "_meta/op" != 'd'
 )
 
 select *

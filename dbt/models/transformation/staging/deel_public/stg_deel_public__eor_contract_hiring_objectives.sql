@@ -18,8 +18,8 @@ with final as (
         hiring_objective,
         extra_info as hiring_objective_details
 
-    from {{ source('deel_public', 'eor_contract_hiring_objectives') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eor_contract_hiring_objectives') }}
+    where "_meta/op" != 'd'
 )
 
 select *

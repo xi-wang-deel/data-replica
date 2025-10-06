@@ -21,19 +21,19 @@ with final as (
 
         -- Booleans
         is_off_cycle,
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        work_cycle_start,
-        work_cycle_end,
-        created_at,
-        updated_at,
-        _fivetran_synced
+        work_cycle_start::timestamp_tz as work_cycle_start,
+        work_cycle_end::timestamp_tz as work_cycle_end,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
-    from {{ source('deel_public', 'payroll_reports') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'payroll_reports') }}
+    where "_meta/op" != 'd'
 )
 
 select *

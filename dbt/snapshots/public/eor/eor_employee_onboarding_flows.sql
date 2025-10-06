@@ -18,12 +18,12 @@ select
     ea_additional_details_data,
     state_machine_instance,
     xstate_template_id,
-    created_at,
-    updated_at,
-    deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at,
+    deleted_at::timestamp_tz as deleted_at,
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'eor_employee_onboarding_flows') }}
+    {{ source('deel_public_stream', 'eor_employee_onboarding_flows') }}
 
 {% endsnapshot %}

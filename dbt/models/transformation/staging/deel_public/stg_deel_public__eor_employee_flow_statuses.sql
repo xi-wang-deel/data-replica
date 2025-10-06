@@ -13,8 +13,8 @@ with final as (
         eor_employee_onboarding_flow_id,
         eor_employee_onboarding_status_id,
         {{ dbt_utils.generate_surrogate_key(['eor_employee_onboarding_flow_id', 'eor_employee_onboarding_status_id']) }} as unique_key
-    from {{ source('deel_public', 'eor_employee_flow_statuses') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eor_employee_flow_statuses') }}
+    where "_meta/op" != 'd'
 )
 
 select *

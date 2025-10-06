@@ -16,7 +16,7 @@ with contract_snapshot as (
         c.contract_type,
         c.contract_type_main,
         cs.client_legal_entity_id,
-        cs.dbt_valid_from as effective_from,
+        cs.dbt_valid_from::timestamp_tz as effective_from,
         iff(c.contract_type_main = 'ic' and shield_contracts.contract_id is not null, true, false) as is_ic_shield_contract
     from {{ ref('contract_snapshot') }} as cs
         inner join {{ ref('stg_deel_public__contract') }} as c

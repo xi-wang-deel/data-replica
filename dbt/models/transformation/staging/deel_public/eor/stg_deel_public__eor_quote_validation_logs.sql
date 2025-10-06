@@ -27,17 +27,17 @@ with final as (
 
         -- Booleans
         is_validation_passed,
-        _fivetran_deleted as is_expired,
+        "_meta/op" = 'd' as is_expired,
 
         -- Timestamps
-        expires_at,
-        created_at,
-        updated_at,
+        expires_at::timestamp_tz as expires_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured Data
-        logs
+        parse_json(logs) as logs
 
-    from {{ source('deel_public', 'eor_quote_validation_logs') }}
+    from {{ source('deel_public_stream', 'eor_quote_validation_logs') }}
 
 )
 

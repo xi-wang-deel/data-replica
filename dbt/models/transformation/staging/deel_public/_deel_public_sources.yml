@@ -13,27 +13,10 @@ sources:
       - name: compliance_documents_rejection_logs
       - name: compliance_docs_validation_logs
       - name: deposits
-      - name: depositaccruals
       - name: document_signatures
       - name: draft_contracts
       - name: draft_quotes
       - name: entity_work_locations
-      - name: eorcontracts
-      - name: eors
-      - name: eorsow
-      - name: eor_sow_amendment_items
-      - name: eor_sow_amendment_logs
-      - name: eortaxdata
-      - name: eor_health_providers
-      - name: eor_contract_benefits
-      - name: eor_contract_deposit_refund_reports
-      - name: eor_contract_job_scope_update_overview
-      - name: eor_deposit_refunds
-      - name: eor_employee_file_submission
-      - name: eor_final_invoice_reports
-      - name: eor_incorrect_quote_validation_reports
-      - name: eor_quote_validation_logs
-      - name: eor_time_offs
       - name: employee_document_data
       - name: employee_onboarding_steps
       - name: employee_onboarding_steps_statuses
@@ -61,16 +44,13 @@ sources:
       - name: legal_entity_setting
       - name: mass_edit_request_snapshots
       - name: ndas
-      - name: off_cycles
       - name: organizations
-      - name: organization_eor_deposit_rules
       - name: organization_payment_terms
       - name: organizationcustomdomains
       - name: organizationprofiles
       - name: organization_region_hrxes
       - name: payment_child_invoices
       - name: payment_cycle
-      - name: payrollhourlyreport
       - name: payrolls
       - name: payroll_packages
       - name: payslipapprovals
@@ -101,14 +81,9 @@ sources:
       - name: referral_invitations
       - name: paymentmethods
       - name: productreviews
-      - name: eor_country_data
       - name: countryemployerworkitems
       - name: entity_tags
-      - name: eor_employee_onboarding_flows
-      - name: eor_employee_onboarding_flow_notes
-      - name: eor_employee_onboarding_statuses
-      - name: eor_employee_flow_statuses
-      - name: eor_employee_post_onboardings
+      - name: tags
       - name: legalentityadditionaldata
       - name: legalentityadditionaldataprofiles
       - name: shieldsows
@@ -122,20 +97,14 @@ sources:
       - name: wework_accesses
       - name: integration_survey_answers
       - name: integration_survey_answer_items
-      - name: eor_final_payments
-      - name: icps
       - name: hris_profiles
       - name: worker_document_files
       - name: files
       - name: worker_document_requirements
       - name: benefits
-      - name: eor_employee_onboarding_state_logs
+      - name: contract_action_events
       - name: invites
-      - name: payroll_report_rows
-      - name: payroll_reports
       - name: share_authorizations
-      - name: eoraddons
-      - name: eorcontractaddons
       - name: shield_deposit_refunds
       - name: shielded_contract_refund_methods
       - name: employment_cost_countries
@@ -154,10 +123,6 @@ sources:
       - name: document_templates
       - name: ba_benefit_provider_plans
       - name: ba_benefit_providers
-      - name: i9_sections_1
-      - name: i9_sections_2
-      - name: i9_representative_invitations
-      - name: i9_documents
       - name: ba_contract_benefit_offerings
       - name: prepaid_billing_client_contracts
       - name: prepaid_billing_order_cost
@@ -167,7 +132,6 @@ sources:
       - name: ba_open_enrollments
       - name: sequencingbooks
       - name: profile_favorite_data_reports
-      - name: eor_sow_qes
       - name: ba_benefit_provider_plan_contribution_rules
       - name: equipments
       - name: equipmenttocontracts
@@ -177,7 +141,6 @@ sources:
       - name: payroll_support_requests
       - name: payroll_support_request_messages
       - name: organization_secure_vault_files
-      - name: eor_quote_rejections
       - name: emailtemplates
       - name: invoicing_service_invoices
       - name: legal_entity_document_submissions
@@ -201,7 +164,6 @@ sources:
       - name: worker_misclassification_assessments
       - name: platform_fees
       - name: prm_mappings
-      - name: eor_contract_hiring_objectives
       - name: equipment_events
       - name: equipment_usages
       - name: equipment_usages_to_contracts
@@ -316,3 +278,8 @@ sources:
       - name: dfsworkplace_arrangements_settings
       - name: plugin_seat_usages
       - name: icp_countries
+      - name: eor_sow_qes
+      - name: eortaxdata
+      - name: payrollhourlyreport
+      - name: eor_health_providers
+      - name: eorcontractaddons

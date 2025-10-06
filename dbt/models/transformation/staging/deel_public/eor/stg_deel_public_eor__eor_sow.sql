@@ -46,17 +46,17 @@ with final as (
         job_code,
 
         -- Numerics
-        employercost as employer_cost,
-        managementfee as management_fee,
-        healthbenefit as health_benefit,
-        variablecompensation as annual_variable_compensation,
+        try_to_number(employercost::varchar) as employer_cost,
+        null::number as management_fee,
+        try_to_number(healthbenefit::varchar) as health_benefit,
+        null::number as annual_variable_compensation,
         holidays,
         probationperiod as probation_period,
-        managementfeeusd as management_fee_usd,
-        salary,
+        null::number as management_fee_usd,
+        try_to_number(salary::varchar) as salary,
         sick_leave_days,
-        eor_management_fee,
-        eor_management_fee_usd,
+        null::number as eor_management_fee,
+        try_to_number(eor_management_fee_usd::varchar) as eor_management_fee_usd,
         notice_period_after_probation,
         notice_period_during_probation,
         work_hours_per_week,
@@ -66,32 +66,32 @@ with final as (
         is_created_by_admin,
 
         -- Dates
-        startdate as start_date,
-        latestart as late_start_date,
-        effectivedate as effective_date,
-        enddate as end_date,
-        seniority_date,
+        startdate::timestamp_tz as start_date,
+        latestart::timestamp_tz as late_start_date,
+        effectivedate::timestamp_tz as effective_date,
+        enddate::timestamp_tz as end_date,
+        seniority_date::timestamp_tz as seniority_date,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        deletedat as deleted_at,
-        senttoclientat as sent_to_client_at,
-        senttoemployeeat as sent_to_employee_at,
-        eorclientsignedat as eor_client_signed_at,
-        eoremployeesignedat as eor_employee_signed_at,
-        clientsignedat as client_signed_at,
-        employeesignedat as employee_signed_at,
-        job_categorisation_validated_by_ai_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        deletedat::timestamp_tz as deleted_at,
+        senttoclientat::timestamp_tz as sent_to_client_at,
+        senttoemployeeat::timestamp_tz as sent_to_employee_at,
+        eorclientsignedat::timestamp_tz as eor_client_signed_at,
+        eoremployeesignedat::timestamp_tz as eor_employee_signed_at,
+        clientsignedat::timestamp_tz as client_signed_at,
+        employeesignedat::timestamp_tz as employee_signed_at,
+        job_categorisation_validated_by_ai_at::timestamp_tz as job_categorisation_validated_by_ai_at,
 
         -- Variants
         amendeditems::string as amended_items,
         workschedule::string as work_schedule,
         amendeditemsforlegalreview::string as amended_items_for_legal_review
 
-    from {{ source('deel_public', 'eorsow') }}
+    from {{ source('deel_public_stream', 'eorsow') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 )
 

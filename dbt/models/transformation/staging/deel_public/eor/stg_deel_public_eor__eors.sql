@@ -23,7 +23,7 @@ with final as (
         -- Strings
         internal_name,
         country,
-        managementcommission as original_eor_management_commission,
+        try_to_number(managementcommission::varchar) as original_eor_management_commission,
         quotecurrency as quote_currency,
         firstpayrolllock as first_payroll_lock,
         secondpayrolllock as second_payroll_lock,
@@ -33,7 +33,7 @@ with final as (
         sample_ea_file_name,
         healthinsurance_old as health_insurance_status,
         paydaytype as pay_day_type,
-        one_off_payment_buffer,
+        null::number as one_off_payment_buffer,
 
         -- Numerics
         odp_payroll_processing_sla,
@@ -43,7 +43,7 @@ with final as (
         -- Booleans
         isdeel as is_deel,
         enabled as is_enabled,
-        healthinsurance as has_health_insurance,
+        null::varchar as has_health_insurance,
         workvisa as has_work_visa,
         depositaccrualenabled as is_deposit_accrual_enabled,
         isaffiliate as is_affiliate,
@@ -59,13 +59,13 @@ with final as (
         payday as pay_day,
 
         -- Timestamps
-        auto_quote_validation_enabled_at,
+        auto_quote_validation_enabled_at::timestamp_tz as auto_quote_validation_enabled_at,
 
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'eors') }}
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'eors') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

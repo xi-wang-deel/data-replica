@@ -28,10 +28,10 @@ with final as (
         is_auto_quote_validation_passed,
 
         -- Timestamps
-        updated_at
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'eor_contract_job_scope_update_overview') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eor_contract_job_scope_update_overview') }}
+    where "_meta/op" != 'd'
 )
 
 select *

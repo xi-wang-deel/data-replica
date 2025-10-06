@@ -26,10 +26,10 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
-    from {{ source('deel_public','eor_sow_amendment_items') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream','eor_sow_amendment_items') }}
+    where "_meta/op" != 'd'
 )
 
 select *

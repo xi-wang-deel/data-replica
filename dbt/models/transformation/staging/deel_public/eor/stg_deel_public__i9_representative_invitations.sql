@@ -10,28 +10,28 @@
 with final as (
     select
     -- IDs
-    id as representative_invitation_id,
-    contract_id,
+        id as representative_invitation_id,
+        contract_id,
 
-    -- Strings
-    name,
-    email,
-    code,
+        -- Strings
+        name,
+        email,
+        code,
 
-    -- Numerics
+        -- Numerics
 
-    -- Booleans
-    _fivetran_deleted,
+        -- Booleans
+        "_meta/op" = 'd' as _fivetran_deleted,
 
-    -- Dates
-    -- Timestamps
-    created_at,
-    updated_at
+        -- Dates
+        -- Timestamps
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
     -- Semi-structured data
 
-    from {{ source('deel_public', 'i9_representative_invitations') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'i9_representative_invitations') }}
+    where "_meta/op" != 'd'
 )
 
 select *

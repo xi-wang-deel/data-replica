@@ -40,8 +40,8 @@ select
     -- Dates
 
     -- Timestamps
-    created_at,
-    updated_at
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at
 
-from {{ source('deel_public','eor_employee_post_onboardings') }}
-where _fivetran_deleted = false
+from {{ source('deel_public_stream','eor_employee_post_onboardings') }}
+where "_meta/op" != 'd'

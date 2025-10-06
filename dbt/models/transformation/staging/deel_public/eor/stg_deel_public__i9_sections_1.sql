@@ -52,18 +52,18 @@ with final as (
         dob,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        approved_at,
-        rejected_at,
-        authorized_to_work_until,
-        _fivetran_deleted,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        approved_at::timestamp_tz as approved_at,
+        rejected_at::timestamp_tz as rejected_at,
+        authorized_to_work_until::timestamp_tz as authorized_to_work_until,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
 
     -- Semi-structured data
 
-    from {{ source('deel_public', 'i9_sections_1') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'i9_sections_1') }}
+    where "_meta/op" != 'd'
 )
 
 select *

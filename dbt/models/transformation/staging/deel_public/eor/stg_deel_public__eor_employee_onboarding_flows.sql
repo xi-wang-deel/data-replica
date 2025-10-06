@@ -12,21 +12,21 @@ with final as (
     select
         id as onboarding_id,
         eor_contract_id,
-        work_eligibility_data,
-        ea_signing_data,
-        payroll_compliance_data,
-        ea_additional_details_data,
-        ea_auto_sendout_details,
-        state_machine_instance,
+        parse_json(work_eligibility_data) as work_eligibility_data,
+        parse_json(ea_signing_data) as ea_signing_data,
+        parse_json(payroll_compliance_data) as payroll_compliance_data,
+        parse_json(ea_additional_details_data) as ea_additional_details_data,
+        parse_json(ea_auto_sendout_details) as ea_auto_sendout_details,
+        parse_json(state_machine_instance) as state_machine_instance,
         xstate_template_id,
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'eor_employee_onboarding_flows') }}
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'eor_employee_onboarding_flows') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

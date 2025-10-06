@@ -28,11 +28,11 @@ select
     employeenationality as employee_nationality,
     lower(replace(employmenttype, '-', ' ')) as employment_type,
     effectivedate as effective_date,
-    employercost as employer_cost,
-    managementfee as management_fee,
-    healthbenefit as health_benefit,
+    try_to_number(employercost::varchar) as employer_cost,
+    null::number as management_fee,
+    try_to_number(healthbenefit::varchar) as health_benefit,
     variable,
-    variablecompensation as annual_variable_compensation,
+    null::number as annual_variable_compensation,
     organizationtype as organization_type,
     holidays,
     holidaystype as holidays_type,
@@ -40,9 +40,9 @@ select
     probationperiod as probation_period,
     scope,
     enddate as end_date,
-    managementfeeusd as management_fee_usd,
+    null::number as management_fee_usd,
     amendeditems as amended_items,
-    salary,
+    try_to_number(salary::varchar) as salary,
     senttoclientat as sent_to_client_at,
     senttoemployeeat as sent_to_employee_at,
     initial,
@@ -58,8 +58,8 @@ select
     sick_leave_days,
     seniorityid as seniority_id,
     amendment_type,
-    eor_management_fee,
-    eor_management_fee_usd,
+    null::number as eor_management_fee,
+    try_to_number(eor_management_fee_usd::varchar) as eor_management_fee_usd,
     actioned_by,
     requested_by,
     notice_period_after_probation,
@@ -69,12 +69,12 @@ select
     is_created_by_admin,
     document_type,
     timeofftype as time_off_type,
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
+    deletedat::timestamp_tz as deleted_at,
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'eorsow') }}
+    {{ source('deel_public_stream', 'eorsow') }}
 
 {% endsnapshot %}

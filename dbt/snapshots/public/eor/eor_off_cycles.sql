@@ -16,13 +16,13 @@ select
     type,
     status,
     invoice_type,
-    due,
-    created_at,
-    updated_at,
-    deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    due::timestamp_tz as due,
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at,
+    deleted_at::timestamp_tz as deleted_at,
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'off_cycles') }}
+    {{ source('deel_public_stream', 'off_cycles') }}
 
 {% endsnapshot %}

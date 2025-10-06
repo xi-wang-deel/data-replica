@@ -23,17 +23,17 @@ with final as (
         invoice_type,
 
         -- Dates
-        payroll_start,
-        payroll_end,
-        cycle_start,
-        cycle_end,
+        payroll_start::timestamp_tz as payroll_start,
+        payroll_end::timestamp_tz as payroll_end,
+        cycle_start::timestamp_tz as cycle_start,
+        cycle_end::timestamp_tz as cycle_end,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'eor_final_payments') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eor_final_payments') }}
+    where "_meta/op" != 'd'
 )
 
 

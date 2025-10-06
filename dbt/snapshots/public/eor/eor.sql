@@ -19,10 +19,10 @@ select
     legalentityid as legal_entity_id,
     billinglegalentityid as billing_legal_entity_id,
     country,
-    managementcommission as original_eor_management_commission,
+    try_to_number(managementcommission::varchar) as original_eor_management_commission,
     isdeel as is_deel,
     enabled as is_enabled,
-    healthinsurance as has_health_insurance,
+    null::varchar as has_health_insurance,
     paymentdueday as payment_due_day,
     workvisa as has_work_visa,
     depositaccrualenabled as is_deposit_accrual_enabled,
@@ -40,9 +40,9 @@ select
     signatory_position,
     sample_ea_file_name,
     healthinsurance_old as health_insurance_status,
-    _fivetran_deleted,
-    _fivetran_synced
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'eors') }}
+    {{ source('deel_public_stream', 'eors') }}
 
 {% endsnapshot %}

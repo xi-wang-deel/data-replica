@@ -71,11 +71,11 @@ invoice_data as (
 union_health_insurance_amount_realized as (
     select
         ec.contract_id,
-        date_trunc(month, ec.dbt_valid_from) as date_month,
+        date_trunc(month, ec.dbt_valid_from::timestamp_tz) as date_month,
         max(ec.health_insurance_amount_realized) as premium_paid,
         max(ec.employee_selected_health_plan_id) as employee_selected_health_plan_id
     from {{ ref('eor_contract_snapshot') }} as ec
-    where ec.dbt_valid_from < '2023-01-01'
+    where ec.dbt_valid_from::timestamp_tz < '2023-01-01'
     group by 1, 2
 
     union all

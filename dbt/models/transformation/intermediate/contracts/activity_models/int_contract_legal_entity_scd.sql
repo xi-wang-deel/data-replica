@@ -15,8 +15,10 @@ with eor_contract_snapshot as (
         c.contract_type_main,
         eor.legal_entity_id as contract_owning_legal_entity_id,
         eor.country as contract_owning_legal_entity_country,
-        eorcs.dbt_valid_from as effective_from,
-        lag(eor.legal_entity_id) over (partition by eorcs.contract_id order by eorcs.dbt_valid_from asc) as lag_contract_owning_legal_entity_id
+        eorcs.dbt_valid_from::timestamp_tz as effective_from,
+        lag(eor.legal_entity_id)
+            over (partition by eorcs.contract_id order by eorcs.dbt_valid_from::timestamp_tz asc)
+            as lag_contract_owning_legal_entity_id
     from {{ ref('eor_contract_snapshot') }} as eorcs
         inner join {{ ref('stg_deel_public_eor__eors') }} as eor
             on eorcs.eor_id = eor.eor_id
@@ -37,8 +39,10 @@ non_eor_contract_snapshot as (
         c.contract_type_main,
         cs.client_legal_entity_id as contract_owning_legal_entity_id,
         null as contract_owning_legal_entity_country, -- Adding null field to do union all below. Adding country in final cte for IC SHIELD
-        cs.dbt_valid_from as effective_from,
-        lag(cs.client_legal_entity_id) over (partition by cs.contract_id order by cs.dbt_valid_from asc) as lag_contract_owning_legal_entity_id
+        cs.dbt_valid_from::timestamp_tz as effective_from,
+        lag(cs.client_legal_entity_id)
+            over (partition by cs.contract_id order by cs.dbt_valid_from::timestamp_tz asc)
+            as lag_contract_owning_legal_entity_id
     from {{ ref('contract_snapshot') }} as cs
         inner join {{ ref('stg_deel_public__contract') }} as c
             on cs.contract_id = c.contract_id

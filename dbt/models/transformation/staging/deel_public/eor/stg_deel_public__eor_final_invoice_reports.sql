@@ -25,15 +25,15 @@ with final as (
         item_reason,
 
         -- Numerics
-        amount,
+        try_to_number(amount::varchar) as amount,
 
         -- Timestamps
-        created_at,
-        deleted_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        deleted_at::timestamp_tz as deleted_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'eor_final_invoice_reports') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'eor_final_invoice_reports') }}
+    where "_meta/op" != 'd'
 )
 
 select *

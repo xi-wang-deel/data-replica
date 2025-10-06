@@ -27,15 +27,15 @@ with final as (
         is_eor_odp_termination,
         -- Dates
         -- Timestamps
-        due,
-        created_at,
-        updated_at,
-        deleted_at,
-        _fivetran_deleted,
-        _fivetran_synced
-    from {{ source('deel_public', 'off_cycles') }}
+        due::timestamp_tz as due,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        deleted_at::timestamp_tz as deleted_at,
+        "_meta/op" = 'd' as _fivetran_deleted,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'off_cycles') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 
