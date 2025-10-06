@@ -31,6 +31,10 @@
   schedule_interval: "0 3 * * *"
   description: "Runs the AI satisfaction project"
 
+- name: customer_intelligence_hub
+  schedule_interval: "0 3 * * *"
+  description: "Runs the Customer Intelligence Hub project (summaries and sentiments)"
+
 - name: deel_ai_sop_gaps
   schedule_interval: "30 * * * *"
   description: "Runs the Deel AI SOP gaps project"
