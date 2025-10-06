@@ -22,7 +22,7 @@ select
 
 
     -- Timestamps
-    sign_date_time
+    sign_date_time::timestamp_tz as sign_date_time
 
-from {{ source('deel_public', 'worker_document_signatures') }}
-where not _fivetran_deleted
+from {{ source('deel_public_stream', 'worker_document_signatures') }}
+where "_meta/op" != 'd'

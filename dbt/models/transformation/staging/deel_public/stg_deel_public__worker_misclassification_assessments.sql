@@ -34,16 +34,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi-structured data
         ai_server_response::text as ai_server_response,
         questionnaire_answers::text as questionnaire_answers
 
-    from {{ source('deel_public', 'worker_misclassification_assessments') }}
+    from {{ source('deel_public_stream', 'worker_misclassification_assessments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
         and {{ filter_out_test_org_id('organization_id') }}
 )

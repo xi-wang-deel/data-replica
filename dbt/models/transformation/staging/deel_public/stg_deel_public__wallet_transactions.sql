@@ -22,11 +22,11 @@ with final as (
         -- Booleans
         -- Integers
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'wallet_transactions') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'wallet_transactions') }}
+    where "_meta/op" != 'd'
 )
 
 select *

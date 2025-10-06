@@ -8,15 +8,6 @@
   )
 }}
 
-
-{{
-  config(
-    materialized = 'view',
-    schema = 'deel_public',
-    tags = ['hourly']
-  )
-}}
-
 with final as (
     select
 
@@ -28,14 +19,14 @@ with final as (
         creator_id,
 
         -- Strings
-        name,
-        description,
-        hiring_types,
+        null::varchar as name,
+        null::varchar as description,
+        {{ fivetran_estuary_variant_mapping('hiring_types') }} as hiring_types,
         action_required,
         document_type,
         submission_type,
         ip,
-        client_signature,
+        null::varchar as client_signature,
         who_should_sign_document,
         deel_template_type,
 
@@ -44,18 +35,18 @@ with final as (
 
         -- Booeleans
         is_required,
-        is_client_signature_required,
+        null::boolean as is_client_signature_required,
 
         -- Dates
 
         -- Timestamps
-        required_since,
-        disabled_at,
-        created_at,
-        updated_at
+        required_since::timestamp_tz as required_since,
+        disabled_at::timestamp_tz as disabled_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'worker_document_requirements') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'worker_document_requirements') }}
+    where "_meta/op" != 'd'
 )
 
 select *

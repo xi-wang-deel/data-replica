@@ -18,8 +18,8 @@ select
     status,
 
     -- Timestamps
-    created_at,
-    updated_at
+    created_at::timestamp_tz as created_at,
+    updated_at::timestamp_tz as updated_at
 
-from {{ source('deel_public', 'worker_document_submissions') }}
-where not _fivetran_deleted
+from {{ source('deel_public_stream', 'worker_document_submissions') }}
+where "_meta/op" != 'd'

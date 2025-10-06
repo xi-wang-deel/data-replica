@@ -15,12 +15,12 @@
 select
     id as work_statement_id,
     contractid as contract_id,
-    clientid as client_id,
+    null::number as client_id,
     delegateeid as delegatee_id,
 
-    jobtitleid as job_title_id,
-    seniorityid as seniority_id,
-    jobtitlename as job_title_name,
+    null::number as job_title_id,
+    null::number as seniority_id,
+    null::varchar as job_title_name,
 
     status,
     rate,
@@ -60,6 +60,6 @@ select
     _fivetran_deleted,
     _fivetran_synced
 from
-    {{ source('deel_public', 'workstatements') }}
+    {{ source('deel_public_stream', 'workstatements') }}
 
 {% endsnapshot %}

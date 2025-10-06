@@ -13,10 +13,10 @@ with final as (
 
         --IDs
         id as worker_document_file_id,
-        worker_document_requirement_id,
+        null::number as worker_document_requirement_id,
         file_id,
-        profile_id,
-        hris_profile_id,
+        null::number as profile_id,
+        null::number as hris_profile_id,
 
         -- Strings
 
@@ -27,11 +27,11 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        archived_at
+        created_at::timestamp_tz as created_at,
+        null::timestamp_tz as archived_at
 
-    from {{ source('deel_public', 'worker_document_files') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'worker_document_files') }}
+    where "_meta/op" != 'd'
 )
 
 select *

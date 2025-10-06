@@ -24,12 +24,12 @@ with final as (
         tnc_accepted_at is not null as has_accepted_tnc,
         -- Integers
         -- Timestamps
-        created_at,
-        tnc_accepted_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        tnc_accepted_at::timestamp_tz as tnc_accepted_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'wallets') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'wallets') }}
+    where "_meta/op" != 'd'
 )
 
 select *

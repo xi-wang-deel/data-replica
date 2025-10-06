@@ -30,9 +30,9 @@ with final as (
         wallet.has_accepted_tnc,
         -- Integers
         -- Timestamps
-        wallet.created_at,
-        wallet.tnc_accepted_at,
-        wallet.updated_at
+        wallet.created_at::timestamp_tz as created_at,
+        wallet.tnc_accepted_at::timestamp_tz as tnc_accepted_at,
+        wallet.updated_at::timestamp_tz as updated_at
 
     from {{ ref('stg_deel_public__wallets') }} as wallet
         left join {{ ref('stg_deel_fin_account_factory__accounts') }} as account

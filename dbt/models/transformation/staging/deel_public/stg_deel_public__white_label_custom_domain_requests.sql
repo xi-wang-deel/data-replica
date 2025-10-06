@@ -15,7 +15,7 @@ with final as (
         id::varchar as custom_domain_request_id,
         organization_id::varchar as organization_id,
         requested_by_profile_id::varchar as requested_by_profile_id,
-        jira_ticket_id::varchar as jira_ticket_id,
+        null::varchar as jira_ticket_id,
 
         -- Strings
         custom_domain as custom_domain_url,
@@ -24,12 +24,12 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        created_at as custom_domain_request_created_at,
-        updated_at as custom_domain_request_updated_at
+        created_at::timestamp_tz as custom_domain_request_created_at,
+        updated_at::timestamp_tz as custom_domain_request_updated_at
 
-    from {{ source('deel_public', 'white_label_custom_domain_requests') }}
+    from {{ source('deel_public_stream', 'white_label_custom_domain_requests') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_org_id('organization_id') }}
 
 )

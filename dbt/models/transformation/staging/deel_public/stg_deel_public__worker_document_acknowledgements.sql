@@ -29,10 +29,10 @@ with final as (
         -- Dates
 
         -- Timestamps
-        acknowledgement_date_time
+        acknowledgement_date_time::timestamp_tz as acknowledgement_date_time
 
-    from {{ source('deel_public', 'worker_document_acknowledgements') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'worker_document_acknowledgements') }}
+    where "_meta/op" != 'd'
 )
 
 select *

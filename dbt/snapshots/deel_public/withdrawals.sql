@@ -13,11 +13,11 @@
 select
     id,
     status,
-    created_at,
-    paid_at,
-    updated_at,
-    _fivetran_deleted
+    created_at::timestamp_ntz as created_at,
+    paid_at::timestamp_tz as paid_at,
+    updated_at::timestamp_tz as updated_at,
+    "_meta/op" = 'd' as _fivetran_deleted
 from
-    {{ source('deel_public', 'withdrawal') }}
+    {{ source('deel_public_stream', 'withdrawal') }}
 
 {% endsnapshot %}

@@ -31,13 +31,13 @@ with final as (
         -- Booleans
 
         -- Timestamps
-        reviewed_at,
-        created_at,
-        updated_at
+        reviewed_at::timestamp_tz as reviewed_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'wav_review_requests') }}
+    from {{ source('deel_public_stream', 'wav_review_requests') }}
 )
 
 select *

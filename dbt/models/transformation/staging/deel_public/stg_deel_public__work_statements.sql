@@ -13,14 +13,14 @@ with final as (
 
         -- IDs
         id as work_statement_id,
-        jobtitleid as job_title_id,
+        null::number as job_title_id,
         delegateeid as delegatee_id,
-        seniorityid as seniority_id,
+        null::number as seniority_id,
         contractid as contract_id,
         last_edited_by_profile_id,
         signed_by_client_profile_id,
         creator_profile_id,
-        clientid as client_id,
+        null::number as client_id,
         client_sign_status_changed_by_profile_id,
         contractor_sign_status_changed_by_profile_id,
         signed_by_contractor_profile_id,
@@ -37,7 +37,7 @@ with final as (
         paymentduetype as payment_due_type,
         specialclause as special_clause,
         customname as custom_name,
-        jobtitlename as job_title_name,
+        null::varchar as job_title_name,
         status,
         attachment_filename,
         contractor_signature,
@@ -74,26 +74,26 @@ with final as (
         closest_affected_pay_date,
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
-        contractorsignedat as contractor_signed_at,
-        contractor_sign_status_changed_at,
-        clientsignedat as client_signed_at,
-        attachment_updated_at,
-        signed_at,
-        last_edited_at,
-        expected_delete_as_declined_at,
-        expected_remind_to_approve_at,
-        reminded_to_approve_at,
-        to_be_applied_timestamp as to_be_applied_at,
-        deletedat as deleted_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
+        contractorsignedat::timestamp_tz as contractor_signed_at,
+        contractor_sign_status_changed_at::timestamp_tz as contractor_sign_status_changed_at,
+        clientsignedat::timestamp_tz as client_signed_at,
+        attachment_updated_at::timestamp_tz as attachment_updated_at,
+        signed_at::timestamp_tz as signed_at,
+        last_edited_at::timestamp_tz as last_edited_at,
+        expected_delete_as_declined_at::timestamp_tz as expected_delete_as_declined_at,
+        expected_remind_to_approve_at::timestamp_tz as expected_remind_to_approve_at,
+        reminded_to_approve_at::timestamp_tz as reminded_to_approve_at,
+        to_be_applied_timestamp::timestamp_tz as to_be_applied_at,
+        deletedat::timestamp_tz as deleted_at,
 
         -- Semi-structured
         amended_fields::text as amended_fields
 
-    from {{ source('deel_public', 'workstatements') }}
+    from {{ source('deel_public_stream', 'workstatements') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 )
 

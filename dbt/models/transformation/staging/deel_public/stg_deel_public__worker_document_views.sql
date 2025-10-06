@@ -28,10 +28,10 @@ with final as (
         -- Dates
 
         -- Timestamps
-        view_date_time
+        view_date_time::timestamp_tz as view_date_time
 
-    from {{ source('deel_public', 'worker_document_views') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'worker_document_views') }}
+    where "_meta/op" != 'd'
 )
 
 select *

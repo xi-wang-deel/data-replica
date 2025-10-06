@@ -88,7 +88,6 @@ sources:
       - name: employee_onboarding_steps_durations
       - name: servicereports
       - name: product_review_topics
-      - name: wework_accesses
       - name: integration_survey_answers
       - name: integration_survey_answer_items
       - name: hris_profiles
@@ -143,8 +142,6 @@ sources:
       - name: legal_entity_document_requirement_checks
       - name: legal_entity_document_submission_checks
       - name: legal_entity_document_submission_files
-      - name: worker_document_submissions
-      - name: worker_document_signatures
       - name: organization_settings
       - name: organization_products_of_interests
       - name: equity_types
@@ -218,13 +215,16 @@ sources:
       - name: organization_workforce_size_updates
       - name: variable_compensations_contracts
       - name: work_statement_payment_policies
+      - name: my_sales_arrs
+      - name: my_sales_bookings
+      - name: my_sales_booking_modifiers
+      - name: my_sales_bookings_audited_multipliers
       - name: payroll_adjustments
       - name: invoice_payroll_mappings
       - name: verification_letter_organization_settings
       - name: paymentadjustment
       - name: partner_portal_organizations
       - name: payment_provider_webhooks
-      - name: worker_document_requirement_locations
       - name: document_tags
       - name: document_templates_locations
       - name: hris_workforce_planning_activations
@@ -261,3 +261,4 @@ sources:
       - name: g2n_report_items_variance_reasons
       - name: g2n_report_items_variances
       - name: g2n_report_items_variance_automated_explanations
+      - name: worker_document_requirement_locations

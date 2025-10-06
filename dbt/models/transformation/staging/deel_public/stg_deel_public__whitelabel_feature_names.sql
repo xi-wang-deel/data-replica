@@ -22,10 +22,10 @@ with final as (
         hidden as is_hidden,
 
         -- Timestamps
-        updated_at as feature_updated_at
+        updated_at::timestamp_tz as feature_updated_at
 
-    from {{ source('deel_public', 'white_label_feature_names') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'white_label_feature_names') }}
+    where "_meta/op" != 'd'
 
 )
 

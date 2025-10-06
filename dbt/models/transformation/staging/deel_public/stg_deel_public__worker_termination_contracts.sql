@@ -24,23 +24,23 @@ with final as (
 
         -- Booleans
         cancelable,
-        _fivetran_deleted,
+        "_meta/op" = 'd' as _fivetran_deleted,
 
         -- Dates
 
         -- Timestamps
-        updated_at,
-        _fivetran_synced,
-        created_at,
-        contract_end_date,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        contract_end_date::timestamp_tz as contract_end_date,
 
         -- Semi-structured data
         external_references
 
         -- Other
 
-    from {{ source('deel_public', 'worker_termination_contracts') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'worker_termination_contracts') }}
+    where "_meta/op" != 'd'
 )
 
 select *

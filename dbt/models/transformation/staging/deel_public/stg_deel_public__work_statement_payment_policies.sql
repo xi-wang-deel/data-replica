@@ -34,12 +34,12 @@ with final as (
         pay_before_weekends as is_pay_before_weekends,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'work_statement_payment_policies') }}
+    from {{ source('deel_public_stream', 'work_statement_payment_policies') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
 )
 

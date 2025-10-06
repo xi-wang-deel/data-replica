@@ -89,8 +89,8 @@ final as (
         end as ict_card_brand,
 
         -- Numerics
-        w.settlement_amount,
-        w.revenue,
+        try_to_number(w.settlement_amount::varchar) as settlement_amount,
+        try_to_number(w.revenue::varchar) as revenue,
 
         -- Booleans
         w.skip_fees,
@@ -98,18 +98,18 @@ final as (
         -- Dates
 
         -- Timestamps
-        w.paid_at,
-        w.created_at,
-        w.updated_at,
-        w._fivetran_synced as _fivetran_synced,
+        w.paid_at::timestamp_tz as paid_at,
+        w.created_at::timestamp_ntz as created_at,
+        w.updated_at::timestamp_tz as updated_at,
+        w._record_merged_at::timestamp_tz as _fivetran_synced,
         -- Semi-structured data
         w.payload,
         w.rates
-    from {{ source('deel_public', 'withdrawal') }} as w
+    from {{ source('deel_public_stream', 'withdrawal') }} as w
         left join transactions as t
             on w.internal_tx_id = t.transaction_id
     where
-        w._fivetran_deleted = false
+        w."_meta/op" != 'd'
         and {{ filter_out_test_profile_id('t.profile_id') }}
 )
 
