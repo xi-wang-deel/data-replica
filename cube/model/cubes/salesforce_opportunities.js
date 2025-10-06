@@ -15,7 +15,7 @@ cube('SalesforceOpportunities', {
     },
 
     opportunityId: {
-      sql: '"OPPORTUNITY_ID"',
+      sql: `${SalesforceOpportunities}."OPPORTUNITY_ID"`,
       type: 'string',
       primaryKey: true,
       description: 'Identifier for an opportunity in Salesforce',
@@ -24,7 +24,7 @@ cube('SalesforceOpportunities', {
       }
     },
     opportunityOwnerId: {
-      sql: '"OPPORTUNITY_OWNER_ID"',
+      sql: `${SalesforceOpportunities}."OPPORTUNITY_OWNER_ID"`,
       type: 'string',
       description: 'The owner of the opportunity',
       meta: {
@@ -32,7 +32,7 @@ cube('SalesforceOpportunities', {
       }
     },
     opportunitySdrOwnerId: {
-      sql: '"OPPORTUNITY_SDR_OWNER_ID"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_SDR_OWNER_ID"`,
       type: 'string',
       description: 'Sales Development Representative owner ID for the opportunity',
       meta: {
@@ -40,7 +40,7 @@ cube('SalesforceOpportunities', {
       }
     },
     accountId: {
-      sql: '"ACCOUNT_ID"',
+     sql: `${SalesforceOpportunities}."ACCOUNT_ID"`,
       type: 'string',
       description: 'The Salesforce account associated with the opportunity',
       meta: {
@@ -48,12 +48,12 @@ cube('SalesforceOpportunities', {
       }
     },
     quoteNumber: {
-      sql: '"QUOTE_NUMBER"',
+     sql: `${SalesforceOpportunities}."QUOTE_NUMBER"`,
       type: 'string',
       description: 'Quote number associated with the opportunity'
     },
     quoteId: {
-      sql: '"QUOTE_ID"',
+     sql: `${SalesforceOpportunities}."QUOTE_ID"`,
       type: 'string',
       description: 'Unique identifier for the quote',
       meta: {
@@ -61,7 +61,7 @@ cube('SalesforceOpportunities', {
       }
     },
     quoteOwnerId: {
-      sql: '"QUOTE_OWNER_ID"',
+     sql: `${SalesforceOpportunities}."QUOTE_OWNER_ID"`,
       type: 'string',
       description: 'User ID of the quote\'s owner',
       meta: {
@@ -69,7 +69,7 @@ cube('SalesforceOpportunities', {
       }
     },
     globalPayrollAccountOwnerId: {
-      sql: '"GLOBAL_PAYROLL_ACCOUNT_OWNER_ID"',
+     sql: `${SalesforceOpportunities}."GLOBAL_PAYROLL_ACCOUNT_OWNER_ID"`,
       type: 'string',
       description: 'Account owner ID for Global Payroll',
       meta: {
@@ -77,7 +77,7 @@ cube('SalesforceOpportunities', {
       }
     },
     opportunityHrSolutionsConsultantId: {
-      sql: '"OPPORTUNITY_HR_SOLUTIONS_CONSULTANT_ID"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_HR_SOLUTIONS_CONSULTANT_ID"`,
       type: 'string',
       description: 'HR Solutions Consultant ID for the opportunity',
       meta: {
@@ -85,7 +85,7 @@ cube('SalesforceOpportunities', {
       }
     },
     globalPayrollSolutionEngineerUserId: {
-      sql: '"GLOBAL_PAYROLL_SOLUTION_ENGINEER_USER_ID"',
+     sql: `${SalesforceOpportunities}."GLOBAL_PAYROLL_SOLUTION_ENGINEER_USER_ID"`,
       type: 'string',
       description: 'User ID of the GP Solution Engineer for the opportunity; global_payroll_solution_engineer_user_c in Salesforce',
       meta: {
@@ -93,7 +93,7 @@ cube('SalesforceOpportunities', {
       }
     },
     peoSolutionsConsultantId: {
-      sql: '"PEO_SOLUTIONS_CONSULTANT_ID"',
+     sql: `${SalesforceOpportunities}."PEO_SOLUTIONS_CONSULTANT_ID"`,
       type: 'string',
       description: 'User ID of the PEO Solution Consultant for the opportunity; peo_solutions_consultant_c in Salesforce',
       meta: {
@@ -101,375 +101,375 @@ cube('SalesforceOpportunities', {
       }
     },
     opportunityName: {
-      sql: '"OPPORTUNITY_NAME"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_NAME"`,
       type: 'string',
       description: 'Name of the opportunity'
     },
     opportunityType: {
-      sql: '"OPPORTUNITY_TYPE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_TYPE"`,
       type: 'string',
       description: 'Type of opportunity (e.g., New Business, Renewal)'
     },
     stageName: {
-      sql: '"STAGE_NAME"',
+     sql: `${SalesforceOpportunities}."STAGE_NAME"`,
       type: 'string',
       description: 'Status of opportunity on salesforce.'
     },
     stageNameOrdered: {
-      sql: '"STAGE_NAME_ORDERED"',
+     sql: `${SalesforceOpportunities}."STAGE_NAME_ORDERED"`,
       type: 'string',
       description: 'Ordered stage name for sorting purposes'
     },
     opportunityOwnerRegion: {
-      sql: '"OPPORTUNITY_OWNER_REGION"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_OWNER_REGION"`,
       type: 'string',
       description: 'Geographic region of the opportunity owner'
     },
     opportunityOwnerSubRegion: {
-      sql: '"OPPORTUNITY_OWNER_SUB_REGION"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_OWNER_SUB_REGION"`,
       type: 'string',
       description: 'Sub-region of the opportunity owner'
     },
     opportunityOwnerSegment: {
-      sql: '"OPPORTUNITY_OWNER_SEGMENT"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_OWNER_SEGMENT"`,
       type: 'string',
       description: 'Business segment of the opportunity owner'
     },
     lostReason: {
-      sql: '"LOST_REASON"',
+     sql: `${SalesforceOpportunities}."LOST_REASON"`,
       type: 'string',
       description: 'The reason the opportunity was lost'
     },
     lostSubReason: {
-      sql: '"LOST_SUB_REASON"',
+     sql: `${SalesforceOpportunities}."LOST_SUB_REASON"`,
       type: 'string',
       description: 'More detailed reason of why the opportunity was lost'
     },
     lossDetail: {
-      sql: '"LOSS_DETAIL"',
+     sql: `${SalesforceOpportunities}."LOSS_DETAIL"`,
       type: 'string',
       description: 'Detailed information about why the opportunity was lost'
     },
     competitorDetail: {
-      sql: '"COMPETITOR_DETAIL"',
+     sql: `${SalesforceOpportunities}."COMPETITOR_DETAIL"`,
       type: 'string',
       description: 'Detailed information about the competitor'
     },
     competitor: {
-      sql: '"COMPETITOR"',
+     sql: `${SalesforceOpportunities}."COMPETITOR"`,
       type: 'string',
       description: 'Name of the competitor'
     },
     opportunityLeadSource: {
-      sql: '"OPPORTUNITY_LEAD_SOURCE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_LEAD_SOURCE"`,
       type: 'string',
       description: 'Lead source of main poc of opportunity. Used for identifying inbound vs outbound leads, with some detail'
     },
     opportunityLeadSourceCategory: {
-      sql: '"OPPORTUNITY_LEAD_SOURCE_CATEGORY"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_LEAD_SOURCE_CATEGORY"`,
       type: 'string',
       description: 'Category of the lead source'
     },
     productCodeList: {
-      sql: '"PRODUCT_CODE_LIST"',
+     sql: `${SalesforceOpportunities}."PRODUCT_CODE_LIST"`,
       type: 'string',
       description: 'Comma-separated list of product codes in the opportunity'
     },
     opportunityTypeGtm: {
-      sql: '"OPPORTUNITY_TYPE_GTM"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_TYPE_GTM"`,
       type: 'string',
       description: 'Go-to-market type of the opportunity'
     },
     qualifyingSourceType: {
-      sql: '"QUALIFYING_SOURCE_TYPE"',
+     sql: `${SalesforceOpportunities}."QUALIFYING_SOURCE_TYPE"`,
       type: 'string',
       description: 'Type of qualifying source'
     },
     qualifyingSourceCategory: {
-      sql: '"QUALIFYING_SOURCE_CATEGORY"',
+     sql: `${SalesforceOpportunities}."QUALIFYING_SOURCE_CATEGORY"`,
       type: 'string',
       description: 'Category of the qualifying source'
     },
     qualifyingHorseman: {
-      sql: '"QUALIFYING_HORSEMAN"',
+     sql: `${SalesforceOpportunities}."QUALIFYING_HORSEMAN"`,
       type: 'string',
       description: 'The qualifying horseman (AE, SDR, etc.)'
     },
     dealRoomStatus: {
-      sql: '"DEAL_ROOM_STATUS"',
+     sql: `${SalesforceOpportunities}."DEAL_ROOM_STATUS"`,
       type: 'string',
       description: 'Status of the deal room'
     },
     lossStage: {
-      sql: '"LOSS_STAGE"',
+     sql: `${SalesforceOpportunities}."LOSS_STAGE"`,
       type: 'string',
       description: 'Stage at which the opportunity was lost'
     },
     quoteStatus: {
-      sql: '"QUOTE_STATUS"',
+     sql: `${SalesforceOpportunities}."QUOTE_STATUS"`,
       type: 'string',
       description: 'Current status of the quote'
     },
     quoteAgreementTerm: {
-      sql: '"QUOTE_AGREEMENT_TERM"',
+     sql: `${SalesforceOpportunities}."QUOTE_AGREEMENT_TERM"`,
       type: 'string',
       description: 'Agreement term for the quote'
     },
     dealType: {
-      sql: '"DEAL_TYPE"',
+     sql: `${SalesforceOpportunities}."DEAL_TYPE"`,
       type: 'string',
       description: 'Type of deal'
     },
     quotePaymentFrequency: {
-      sql: '"QUOTE_PAYMENT_FREQUENCY"',
+     sql: `${SalesforceOpportunities}."QUOTE_PAYMENT_FREQUENCY"`,
       type: 'string',
       description: 'Payment frequency for the quote'
     },
     quotePaymentTerm: {
-      sql: '"QUOTE_PAYMENT_TERM"',
+     sql: `${SalesforceOpportunities}."QUOTE_PAYMENT_TERM"`,
       type: 'string',
       description: 'Payment terms for the quote'
     },
     billingTerm: {
-      sql: '"BILLING_TERM"',
+     sql: `${SalesforceOpportunities}."BILLING_TERM"`,
       type: 'string'
     },
     closedWonReason: {
-      sql: '"CLOSED_WON_REASON"',
+     sql: `${SalesforceOpportunities}."CLOSED_WON_REASON"`,
       type: 'string',
       description: 'The reason why the opportunity could won'
     },
     closedWonDetails: {
-      sql: '"CLOSED_WON_DETAILS"',
+     sql: `${SalesforceOpportunities}."CLOSED_WON_DETAILS"`,
       type: 'string',
       description: 'The other reason why we could won the opportunity'
     },
     originalOrderFormOpportunityIds: {
-      sql: '"ORIGINAL_ORDER_FORM_OPPORTUNITY_IDS"',
+     sql: `${SalesforceOpportunities}."ORIGINAL_ORDER_FORM_OPPORTUNITY_IDS"`,
       type: 'string'
     },
     numProducts: {
-      sql: '"NUM_PRODUCTS"',
+     sql: `${SalesforceOpportunities}."NUM_PRODUCTS"`,
       type: 'number',
       description: 'Number of primary products in total on all the opportunity\'s line items, excluding DHR'
     },
     eorQuantity: {
-      sql: '"EOR_QUANTITY"',
+     sql: `${SalesforceOpportunities}."EOR_QUANTITY"`,
       type: 'number',
       description: 'Number of EOR (Employer of Record) employees'
     },
     icQuantity: {
-      sql: '"IC_QUANTITY"',
+     sql: `${SalesforceOpportunities}."IC_QUANTITY"`,
       type: 'number',
       description: 'Number of IC (Independent Contractor) employees'
     },
     itQuantity: {
-      sql: '"IT_QUANTITY"',
+     sql: `${SalesforceOpportunities}."IT_QUANTITY"`,
       type: 'number',
       description: 'Number of IT employees'
     },
     gpQuantity: {
-      sql: '"GP_QUANTITY"',
+     sql: `${SalesforceOpportunities}."GP_QUANTITY"`,
       type: 'number',
       description: 'Number of GP (Global Payroll) employees'
     },
     corQuantity: {
-      sql: '"COR_QUANTITY"',
+     sql: `${SalesforceOpportunities}."COR_QUANTITY"`,
       type: 'number',
       description: 'Number of SHD employees'
     },
     dhrQuantity: {
-      sql: '"DHR_QUANTITY"',
+     sql: `${SalesforceOpportunities}."DHR_QUANTITY"`,
       type: 'number',
       description: 'Number of DHR employees'
     },
     engQuantity: {
-      sql: '"ENG_QUANTITY"',
+     sql: `${SalesforceOpportunities}."ENG_QUANTITY"`,
       type: 'number',
       description: 'Number of ENG employees'
     },
     mobQuantity: {
-      sql: '"MOB_QUANTITY"',
+     sql: `${SalesforceOpportunities}."MOB_QUANTITY"`,
       type: 'number',
       description: 'Number of MOB employees'
     },
     peoQuantity: {
-      sql: '"PEO_QUANTITY"',
+     sql: `${SalesforceOpportunities}."PEO_QUANTITY"`,
       type: 'number',
       description: 'Number of PEO employees'
     },
     uspQuantity: {
-      sql: '"USP_QUANTITY"',
+     sql: `${SalesforceOpportunities}."USP_QUANTITY"`,
       type: 'number',
       description: 'Number of USP employees'
     },
     expectedMrr: {
-      sql: '"EXPECTED_MRR"',
+     sql: `${SalesforceOpportunities}."EXPECTED_MRR"`,
       type: 'number',
       description: 'Expected Monthly Recurring Revenue'
     },
     pipelineArrGenerated: {
-      sql: '"PIPELINE_ARR_GENERATED"',
+     sql: `${SalesforceOpportunities}."PIPELINE_ARR_GENERATED"`,
       type: 'number',
       description: 'The sum of sales\' ARR forecasts for all opportunities, regardless of stage (pre-qualification excluded)'
     },
     pipelineArrOpen: {
-      sql: '"PIPELINE_ARR_OPEN"',
+     sql: `${SalesforceOpportunities}."PIPELINE_ARR_OPEN"`,
       type: 'number',
       description: 'The sum of sales\' ARR forecasts for opportunities that are not Closed'
     },
     closedWonArrForecast: {
-      sql: '"CLOSED_WON_ARR_FORECAST"',
+     sql: `${SalesforceOpportunities}."CLOSED_WON_ARR_FORECAST"`,
       type: 'number',
       description: 'ARR forecast for closed won opportunities'
     },
     closedLostArrForecast: {
-      sql: '"CLOSED_LOST_ARR_FORECAST"',
+     sql: `${SalesforceOpportunities}."CLOSED_LOST_ARR_FORECAST"`,
       type: 'number',
       description: 'ARR forecast for closed lost opportunities'
     },
     numDaysSinceLastStageChange: {
-      sql: '"NUM_DAYS_SINCE_LAST_STAGE_CHANGE"',
+     sql: `${SalesforceOpportunities}."NUM_DAYS_SINCE_LAST_STAGE_CHANGE"`,
       type: 'number',
       description: 'Number of days since the last stage change'
     },
     quoteDiscount: {
-      sql: '"QUOTE_DISCOUNT"',
+     sql: `${SalesforceOpportunities}."QUOTE_DISCOUNT"`,
       type: 'number',
       description: 'Total discount for a quote, expressed as a decimal percentage.'
     },
     tcvUsd: {
-      sql: '"TCV_USD"',
+     sql: `${SalesforceOpportunities}."TCV_USD"`,
       type: 'number',
       description: 'Total Contract Value for the quote - grand_total on the Quote object in Salesforce'
     },
     isWon: {
-      sql: '"IS_WON"',
+     sql: `${SalesforceOpportunities}."IS_WON"`,
       type: 'boolean',
       description: 'Whether the opportunity was won'
     },
     isNoShow: {
-      sql: '"IS_NO_SHOW"',
+     sql: `${SalesforceOpportunities}."IS_NO_SHOW"`,
       type: 'boolean',
       description: 'Whether the opportunity was a no-show'
     },
     orderForm: {
-      sql: '"ORDER_FORM"',
+     sql: `${SalesforceOpportunities}."ORDER_FORM"`,
       type: 'string',
       description: 'Order form associated with the opportunity'
     },
     isCreatedFromProspect: {
-      sql: '"IS_CREATED_FROM_PROSPECT"',
+     sql: `${SalesforceOpportunities}."IS_CREATED_FROM_PROSPECT"`,
       type: 'boolean',
       description: 'Whether the opportunity was created from a prospect'
     },
     isSupersedingQuote: {
-      sql: '"IS_SUPERSEDING_QUOTE"',
+     sql: `{SalesforceOpportunities}."IS_SUPERSEDING_QUOTE"`,
       type: 'boolean',
       description: 'Flags if the order form is superseding the original one for the Account'
     },
     isFromLegalPadMigration: {
-      sql: '"IS_FROM_LEGAL_PAD_MIGRATION"',
+     sql: `${SalesforceOpportunities}."IS_FROM_LEGAL_PAD_MIGRATION"`,
       type: 'boolean',
       description: 'Whether the opportunity was migrated from Legal Pad'
     },
     isCreditRolloverEnabled: {
-      sql: '"IS_CREDIT_ROLLOVER_ENABLED"',
+     sql: `${SalesforceOpportunities}."IS_CREDIT_ROLLOVER_ENABLED"`,
       type: 'boolean',
       description: 'True if the order form includes the year-over-year credit rollover term, which allows unused credits to be rolled over into next year.'
     },
     isMultiProduct: {
-      sql: '"IS_MULTI_PRODUCT"',
+     sql: `${SalesforceOpportunities}."IS_MULTI_PRODUCT"`,
       type: 'boolean',
       description: 'True if the opportunity\'s line items have more than one primary product, excluding DHR'
     },
     hasQuote: {
-      sql: '"HAS_QUOTE"',
+     sql: `${SalesforceOpportunities}."HAS_QUOTE"`,
       type: 'boolean',
       description: 'True if there is a quote connected to the opportunity, via opportunity_id'
     },
     hasApprovedQuote: {
-      sql: '"HAS_APPROVED_QUOTE"',
+     sql: `${SalesforceOpportunities}."HAS_APPROVED_QUOTE"`,
       type: 'boolean',
       description: 'Whether the opportunity has an approved quote'
     },
     hasAutoApprovedQuote: {
-      sql: '"HAS_AUTO_APPROVED_QUOTE"',
+     sql: `{SalesforceOpportunities}."HAS_AUTO_APPROVED_QUOTE"`,
       type: 'boolean',
       description: 'The quote was approved automatically (DealHub comment contains the string "automatically approved")'
     },
   
     firstDemoDate: {
-      sql: '"FIRST_DEMO_DATE"',
+     sql: `${SalesforceOpportunities}."FIRST_DEMO_DATE"`,
       type: 'time',
       description: 'The date of the first demo being held for the opportunity'
     },
     salesQualifiedDate: {
-      sql: '"SALES_QUALIFIED_DATE"',
+     sql: `${SalesforceOpportunities}."SALES_QUALIFIED_DATE"`,
       type: 'time',
       description: 'The date of when the opportunity was converted into a Sales Qualified Stage'
     },
     opportunityCloseDate: {
-      sql: '"OPPORTUNITY_CLOSE_DATE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_CLOSE_DATE"`,
       type: 'time',
       description: 'The date of when the opportunity was closed (with any outcome)'
     },
     opportunityDecidedDate: {
-      sql: '"OPPORTUNITY_DECIDED_DATE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_DECIDED_DATE"`,
       type: 'time',
       description: 'won or lost date'
     },
     opportunityWonDate: {
-      sql: '"OPPORTUNITY_WON_DATE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_WON_DATE"`,
       type: 'time',
       description: 'For order forms with deal_room_status = WON, the date that the order form was signed; for Closed Won opps without order forms, opportunity_close_date'
     },
     closedWonDate: {
-      sql: '"CLOSED_WON_DATE"',
+     sql: `${SalesforceOpportunities}."CLOSED_WON_DATE"`,
       type: 'time',
       description: 'The date an opportunity was Closed Won'
     },
     firstInvoiceDate: {
-      sql: '"FIRST_INVOICE_DATE"',
+     sql: `${SalesforceOpportunities}."FIRST_INVOICE_DATE"`,
       type: 'time'
     },
     orderFormSignedDate: {
-      sql: '"ORDER_FORM_SIGNED_DATE"',
+     sql: `${SalesforceOpportunities}."ORDER_FORM_SIGNED_DATE"`,
       type: 'time',
       description: 'Order Form signature date. Defined when DealRoom Status moves to `won`.'
     },
     preQualificationDate: {
-      sql: '"PRE_QUALIFICATION_DATE"',
+     sql: `${SalesforceOpportunities}."PRE_QUALIFICATION_DATE"`,
       type: 'time',
       description: 'The date when the opportunity was converted to Pre-Qualification Stage'
     },
     evaluationDate: {
-      sql: '"EVALUATION_DATE"',
+     sql: `${SalesforceOpportunities}."EVALUATION_DATE"`,
       type: 'time',
       description: 'The date when the opportunity was converted to Evaluation Stage'
     },
     proposalNegotiationDate: {
-      sql: '"PROPOSAL_NEGOTIATION_DATE"',
+     sql: `${SalesforceOpportunities}."PROPOSAL_NEGOTIATION_DATE"`,
       type: 'time',
       description: 'The date when the opportunity was converted to Proposal Negotiation Stage'
     },
     mutualAgreementDate: {
-      sql: '"MUTUAL_AGREEMENT_DATE"',
+     sql: `${SalesforceOpportunities}."MUTUAL_AGREEMENT_DATE"`,
       type: 'time',
       description: 'The date when the opportunity was converted to Mutual Agreement Stage'
     },
     onboardingDate: {
-      sql: '"ONBOARDING_DATE"',
+     sql: `${SalesforceOpportunities}."ONBOARDING_DATE"`,
       type: 'time',
       description: 'The date when the opportunity was converted to Onboarding Stage'
     },
     opportunityCreatedAt: {
-      sql: '"OPPORTUNITY_CREATED_AT"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_CREATED_AT"`,
       type: 'time',
       description: 'The time of when the opportunity was created'
     },
     quoteCreatedAt: {
-      sql: '"QUOTE_CREATED_AT"',
+     sql: `${SalesforceOpportunities}."QUOTE_CREATED_AT"`,
       type: 'time',
       description: 'Time when the quote was created'
     },
@@ -486,14 +486,14 @@ cube('SalesforceOpportunities', {
         },
     */
     opportunityMobilitySolutionsConsultantId: {
-      sql: '"OPPORTUNITY_MOBILITY_SOLUTIONS_CONSULTANT_ID"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_MOBILITY_SOLUTIONS_CONSULTANT_ID"`,
       type: 'string',
       meta: {
         format: 'id'
       }
     },
     relatedAssociatedOpportunityId: {
-      sql: '"RELATED_ASSOCIATED_OPPORTUNITY_ID"',
+     sql: `${SalesforceOpportunities}."RELATED_ASSOCIATED_OPPORTUNITY_ID"`,
       type: 'string',
       description: 'Opportunity ID of the original opportunity depending on the situation.',
       meta: {
@@ -501,7 +501,7 @@ cube('SalesforceOpportunities', {
       }
     },
     renewalOpportunityId: {
-      sql: '"RENEWAL_OPPORTUNITY_ID"',
+     sql: `${SalesforceOpportunities}."RENEWAL_OPPORTUNITY_ID"`,
       type: 'string',
       description: 'Opportunity ID of the Renewal Opportunity for this Opp',
       meta: {
@@ -509,94 +509,93 @@ cube('SalesforceOpportunities', {
       }
     },
     opportunityOwnerSubSegment: {
-      sql: '"OPPORTUNITY_OWNER_SUB_SEGMENT"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_OWNER_SUB_SEGMENT"`,
       type: 'string'
     },
     lateRenewalDdExceptionDays: {
-      sql: '"LATE_RENEWAL_DD_EXCEPTION_DAYS"',
+     sql: `${SalesforceOpportunities}."LATE_RENEWAL_DD_EXCEPTION_DAYS"`,
       type: 'number',
       description: 'Number of days that Deal Desk is allowing an opportunity to be renewed after its deadline.'
     },
     autoRenewalOptOutDays: {
-      sql: '"AUTO_RENEWAL_OPT_OUT_DAYS"',
+     sql: `${SalesforceOpportunities}."AUTO_RENEWAL_OPT_OUT_DAYS"`,
       type: 'number',
       description: 'Number of days of notice that the client must give to opt out of auto-renewing this contract.'
     },
     isRenewal: {
-      sql: '"IS_RENEWAL"',
+     sql: `${SalesforceOpportunities}."IS_RENEWAL"`,
       type: 'boolean',
       description: 'Opportunity Type is Sales Led Renewal or Auto-Renewal'
     },
     isSalesLedRenewal: {
-      sql: '"IS_SALES_LED_RENEWAL"',
+     sql: `${SalesforceOpportunities}."IS_SALES_LED_RENEWAL"`,
       type: 'boolean',
       description: 'Opportunity Type is Sales Led Renewal'
     },
     hasAutoRenewal: {
-      sql: '"HAS_AUTO_RENEWAL"',
+     sql: `${SalesforceOpportunities}."HAS_AUTO_RENEWAL"`,
       type: 'boolean',
       description: 'True if the order form automatically renews after the end date.'
     },
     hasOptedOutOfAutoRenewal: {
-      sql: '"HAS_OPTED_OUT_OF_AUTO_RENEWAL"',
+     sql: `${SalesforceOpportunities}."HAS_OPTED_OUT_OF_AUTO_RENEWAL"`,
       type: 'boolean',
       description: 'True if the client has opted out of auto renewing this renewal opportunity'
     },
     opportunityGoLiveDate: {
-      sql: '"OPPORTUNITY_GO_LIVE_DATE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_GO_LIVE_DATE"`,
       type: 'time'
     },
     orderFormStartDate: {
-      sql: '"ORDER_FORM_START_DATE"',
+     sql: `${SalesforceOpportunities}."ORDER_FORM_START_DATE"`,
       type: 'time'
     },
     orderFormEndDate: {
-      sql: '"ORDER_FORM_END_DATE"',
+     sql: `${SalesforceOpportunities}."ORDER_FORM_END_DATE"`,
       type: 'time'
     },
     previousAutoRenewalOptOutDate: {
-      sql: '"PREVIOUS_AUTO_RENEWAL_OPT_OUT_DATE"',
+     sql: `${SalesforceOpportunities}."PREVIOUS_AUTO_RENEWAL_OPT_OUT_DATE"`,
       type: 'time',
       description: 'For a renewal opportunity, this is auto renewal opt out date of the original opportunity.'
     },
     optedOutOfAutoRenewalDate: {
-      sql: '"OPTED_OUT_OF_AUTO_RENEWAL_DATE"',
+     sql: `${SalesforceOpportunities}."OPTED_OUT_OF_AUTO_RENEWAL_DATE"`,
       type: 'time',
       description: 'The date that the client gave notice to Deel for not auto-renewing their order form.'
     },
     quoteStartDate: {
-      sql: '"QUOTE_START_DATE"',
+     sql: `${SalesforceOpportunities}."QUOTE_START_DATE"`,
       type: 'time',
       description: 'The quote agreement\'s start date.'
     },
     quoteEndDate: {
-      sql: '"QUOTE_END_DATE"',
+     sql: `${SalesforceOpportunities}."QUOTE_END_DATE"`,
       type: 'time',
       description: 'The quote agreement\'s end date.'
     },
     orderFormDurationMonths: {
-      sql: '"ORDER_FORM_DURATION_MONTHS"',
+     sql: `${SalesforceOpportunities}."ORDER_FORM_DURATION_MONTHS"`,
       type: 'number'
     },
     isUpfrontBillingTerm: {
-      sql: '"IS_UPFRONT_BILLING_TERM"',
+     sql: `${SalesforceOpportunities}."IS_UPFRONT_BILLING_TERM"`,
       type: 'boolean'
     },
     hasDhr: {
-      sql: '"HAS_DHR"',
+     sql: `${SalesforceOpportunities}."HAS_DHR"`,
       type: 'boolean',
       description: 'True if the opportunity has a dhr product on the opportunity_line_item'
     },
     opportunityLostDate: {
-      sql: '"OPPORTUNITY_LOST_DATE"',
+     sql: `${SalesforceOpportunities}."OPPORTUNITY_LOST_DATE"`,
       type: 'time'
     }
 
-    // todo add parameter for time range selection
   },
   measures: {
     count: {
-      sql: 'opportunity_id',
+     sql: 'opportunity_id',
       type: 'count',
       title: 'Count',
       meta: {
