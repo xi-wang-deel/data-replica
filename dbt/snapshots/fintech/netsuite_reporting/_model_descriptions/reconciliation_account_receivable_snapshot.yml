@@ -28,15 +28,15 @@ snapshots:
 
       - name: has_netsuite_transaction_before_2024_01_01
         description: |
-            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before_2024_01_01") }}
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
 
       - name: netsuite_amount_2024_01_01_usd
         description: |
-            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_2024_01_01_usd") }}
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
 
       - name: netsuite_amount_2024_01_01_lc
         description: |
-            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_2024_01_01_lc") }}
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
 
       - name: netsuite_fx_reevaluation_unique_id
         description: |
@@ -224,4 +224,4 @@ snapshots:
 
       - name: credit_note_after_2024_01_01_issued_at
         description: |
-            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_2024_01_01_issued_at") }}
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}

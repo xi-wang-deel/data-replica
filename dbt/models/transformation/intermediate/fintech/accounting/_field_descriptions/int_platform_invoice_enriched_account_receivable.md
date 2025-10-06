@@ -168,6 +168,6 @@ Transaction creation time in TMS from adjusted parent invoice
 Payment timestamp from adjusted parent
 {% enddocs %}
 
-{% docs int_platform_invoice_enriched_account_receivable__credit_note_after_2024_01_01_issued_at %}
-First timestamp of the credit note issued after 2024_01_01. Applicable for all other fields credit_note_after_YYYY_MM_DD_issued_at.
+{% docs int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at %}
+First timestamp of the credit note issued after the corresponding date. Applicable for all other fields credit_note_after_YYYY_MM_DD_issued_at.
 {% enddocs %}

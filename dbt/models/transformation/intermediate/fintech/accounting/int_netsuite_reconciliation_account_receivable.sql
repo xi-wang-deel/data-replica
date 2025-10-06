@@ -160,6 +160,27 @@ final as (
         has_netsuite_transaction_before_2025_03_01,
         netsuite_amount_2025_03_01_usd,
         netsuite_amount_2025_03_01_lc,
+        has_netsuite_transaction_before_2025_04_01,
+        netsuite_amount_2025_04_01_usd,
+        netsuite_amount_2025_04_01_lc,
+        has_netsuite_transaction_before_2025_05_01,
+        netsuite_amount_2025_05_01_usd,
+        netsuite_amount_2025_05_01_lc,
+        has_netsuite_transaction_before_2025_06_01,
+        netsuite_amount_2025_06_01_usd,
+        netsuite_amount_2025_06_01_lc,
+        has_netsuite_transaction_before_2025_07_01,
+        netsuite_amount_2025_07_01_usd,
+        netsuite_amount_2025_07_01_lc,
+        has_netsuite_transaction_before_2025_08_01,
+        netsuite_amount_2025_08_01_usd,
+        netsuite_amount_2025_08_01_lc,
+        has_netsuite_transaction_before_2025_09_01,
+        netsuite_amount_2025_09_01_usd,
+        netsuite_amount_2025_09_01_lc,
+        has_netsuite_transaction_before_2025_10_01,
+        netsuite_amount_2025_10_01_usd,
+        netsuite_amount_2025_10_01_lc,
 
         -- Booleans
         is_written_off,
@@ -208,7 +229,14 @@ final as (
         credit_note_after_2024_12_01_issued_at,
         credit_note_after_2025_01_01_issued_at,
         credit_note_after_2025_02_01_issued_at,
-        credit_note_after_2025_03_01_issued_at
+        credit_note_after_2025_03_01_issued_at,
+        credit_note_after_2025_04_01_issued_at,
+        credit_note_after_2025_05_01_issued_at,
+        credit_note_after_2025_06_01_issued_at,
+        credit_note_after_2025_07_01_issued_at,
+        credit_note_after_2025_08_01_issued_at,
+        credit_note_after_2025_09_01_issued_at,
+        credit_note_after_2025_10_01_issued_at
 
         -- Semi-structured data
 

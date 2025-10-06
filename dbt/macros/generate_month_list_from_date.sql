@@ -8,7 +8,7 @@
 
     from analytics.utils.dim_date
     where date >= '2023-01-01'
-        and date <= '2025-03-01'
+        and date <= '2025-10-01'
     order by first_day_of_next_month
 {% endset %}
 
