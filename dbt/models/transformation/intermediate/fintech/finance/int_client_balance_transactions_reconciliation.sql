@@ -148,9 +148,9 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
                 then 'INTER_ORG_GB_TRANSFER'
             when
                 cb.type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT')
-                and (cb_funding.client_balance_transaction_id is not null or cb_funding_reverse.client_balance_transaction_id is not null)
+                and coalesce(cb_funding.client_balance_transaction_id, cb_funding_reverse.client_balance_transaction_id) is not null
                 then 'EORB_GB_TRANSFER'
-            when cb.adjusted_type = 'MANUAL_ADJUSTMENT' and fbt.fee_balance_transaction_id is not null
+            when cb.adjusted_type = 'MANUAL_ADJUSTMENT' and coalesce(fbta.fee_balance_transaction_id, fbtb.fee_balance_transaction_id) is not null
                 then 'DBC_FUNDING_GB_TRANSFER'
             when
                 cb.adjusted_type = 'MANUAL_ADJUSTMENT'
@@ -184,7 +184,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         fmr.invoice_id is not null as is_refund_invoice,
         cs.invoice_id is not null as is_credit_note,
         coalesce(tr.count_adjusted_type > 1, false) as is_netting_payment,
-        fbt.fee_balance_transaction_id is not null as is_fee_balance_transaction,
+        coalesce(fbta.fee_balance_transaction_id, fbtb.fee_balance_transaction_id) is not null as is_fee_balance_transaction,
         itr.reconciliation_id is not null
         and ((itt.direction = 'INCOMING' and cb.amount > 0) or (itt.direction = 'OUTGOING' and cb.amount < 0)) as is_paired_with_explained_tms,
         io.client_balance_transaction_id is not null as is_paired_with_inter_org_cbt,
@@ -197,7 +197,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         cs.amount_usd as credit_statement_amount_usd,
         tr.transactions_netting_amount_diff_lc,
         tr.transactions_netting_amount_diff_usd,
-        fbt.amount as fee_balance_transaction_amount,
+        coalesce(fbta.amount, fbtb.amount) as fee_balance_transaction_amount,
         itt.amount as explained_tms_amount_lc,
         itt.usd_amount as explained_tms_amount_usd,
         coalesce(cb_funding.amount, cb_funding_reverse.amount, io.amount) as cbt_reconciliation_amount_lc,
@@ -251,22 +251,26 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
                 cb.adjusted_item_id = tr.adjusted_item_id
                 and cb.adjusted_type in ('EOR_FUNDING_PAY_IN_NETTING', 'EOR_FUNDING_PAY_OUT_NETTING')
 
-        left join int_fee_balance_transactions as fbt
+        left join int_fee_balance_transactions as fbta
             on
-                cb.adjusted_item_id = fbt.fee_balance_transaction_id
+                cb.adjusted_item_id = fbta.fee_balance_transaction_id
                 and cb.adjusted_type in ('MANUAL_ADJUSTMENT')
-                and
-                ((cb.amount > 0 and fbt.type in (
-                    'PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT',
-                    'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT'
-                ))
-                or (cb.amount < 0 and fbt.type = 'PREPAID_BILLING_FUNDING'))
+                and cb.amount > 0
+                and fbta.type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT','DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT')
+
+        left join int_fee_balance_transactions as fbtb
+            on
+                cb.adjusted_item_id = fbtb.fee_balance_transaction_id
+                and cb.adjusted_type in ('MANUAL_ADJUSTMENT')
+                and cb.amount < 0
+                and fbtb.type = 'PREPAID_BILLING_FUNDING'
 
         left join int_client_balance_transactions_cumulative as cb_funding
             on
                 cb.client_balance_transaction_id - cb_funding.client_balance_transaction_id = 1
-                and cb.adjusted_type = 'MANUAL_ADJUSTMENT'
-                and cb_funding.adjusted_type = 'EOR_FUNDING_PAY_OUT'
+                and cb.adjusted_type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_IN')
+                and cb_funding.adjusted_type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT')
+                and cb.adjusted_type <> cb_funding.adjusted_type
                 and cb.item_id = cb_funding.item_id
                 and cb.item_id = -103
                 and cb.organization_id = cb_funding.organization_id
@@ -275,8 +279,9 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
         left join int_client_balance_transactions_cumulative as cb_funding_reverse
             on
                 cb_funding_reverse.client_balance_transaction_id - cb.client_balance_transaction_id = 1
-                and cb_funding_reverse.adjusted_type = 'MANUAL_ADJUSTMENT'
-                and cb.adjusted_type = 'EOR_FUNDING_PAY_OUT'
+                and cb_funding_reverse.adjusted_type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_IN')
+                and cb.adjusted_type in ('MANUAL_ADJUSTMENT', 'EOR_FUNDING_PAY_OUT')
+                and cb.adjusted_type <> cb_funding_reverse.adjusted_type
                 and cb.item_id = cb_funding_reverse.item_id
                 and cb.item_id = -103
                 and cb.organization_id = cb_funding_reverse.organization_id
