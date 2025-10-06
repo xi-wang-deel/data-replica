@@ -136,3 +136,8 @@ models:
         data_type: timestamp_tz
         description: |
                 {{ doc("int_jira_deel_issues__sla_starting_timer") }}
+
+      - name: organization_id
+        data_type: string
+        description: |
+          {{ doc("deel_public_organization__id") }}

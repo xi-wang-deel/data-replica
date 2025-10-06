@@ -18,6 +18,7 @@ with final as (
         assignee_id,
         source_id,
         created_by as created_by_user_id,
+        organization_id,
 
         -- Strings
         name,

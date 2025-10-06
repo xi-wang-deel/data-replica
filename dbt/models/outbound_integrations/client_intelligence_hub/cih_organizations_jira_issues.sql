@@ -101,7 +101,7 @@ workbench_org_id as (
         end as org_4,
         regexp_substr(w.custom_fields_details:"Organisation ID"::string, '\\d+') as org_5,
         split_part(replace(replace(replace(w.custom_fields_details:"Contract OID"::string, '[', ''), ']', ''), '"', ''), ',', 0) as w_contract_id,
-        cast(round(coalesce(org_1, org_2, org_3, org_4, org_5, c.organization_id), 0) as string) as orgs
+        cast(round(coalesce(w.organization_id, org_1, org_2, org_3, org_4, org_5, c.organization_id), 0) as string) as orgs
     from {{ ref('int_ops_workbench_tasks') }} as w
         left join {{ ref('int_contracts') }} as c
             on w_contract_id = c.contract_oid

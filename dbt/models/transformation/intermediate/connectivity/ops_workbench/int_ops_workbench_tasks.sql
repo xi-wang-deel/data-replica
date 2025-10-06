@@ -282,6 +282,7 @@ final as (
         tasks.created_by_user_id,
         tasks.process_step_id,
         steps.process_id,
+        tasks.organization_id,
 
         -- Strings
         'https://admin.deel.network/ops-workbench/' || tasks.task_id as admin_link,
