@@ -235,14 +235,14 @@ pre_final as (
             when not (is_allianz_contract_reconciled) and not (is_invoice_contract_reconciled)
                 then
                     case
-                        when is_invoice_allianz_reconciled then 'THANKSBEN ISSUE'
+                        when is_invoice_allianz_reconciled then 'INVOICE ISSUE' -- not THANKSBEN issue
                         else 'BOTH ISSUE'
                     end
             when is_allianz_contract_reconciled and is_invoice_contract_reconciled and is_invoice_allianz_reconciled
                 then 'OK'
             when not (is_allianz_contract_reconciled) and is_invoice_contract_reconciled
                 then 'ALLIANZ ISSUE'
-            when is_allianz_contract_reconciled and not (is_invoice_contract_reconciled)
+            when is_allianz_contract_reconciled and not (is_invoice_contract_reconciled and is_invoice_allianz_reconciled)
                 then 'INVOICE ISSUE'
             else 'UNCLASSIFIED'
         end as group_description,
