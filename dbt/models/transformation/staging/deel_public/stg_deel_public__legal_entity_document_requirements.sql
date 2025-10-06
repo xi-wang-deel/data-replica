@@ -37,17 +37,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        published_at,
-        disabled_at,
-        _fivetran_synced,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        published_at::timestamp_tz as published_at,
+        disabled_at::timestamp_tz as disabled_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
-        payroll_provider_settings
-    from {{ source('deel_public', 'legal_entity_document_requirements') }}
+        {{ fivetran_estuary_variant_mapping('payroll_provider_settings') }} as payroll_provider_settings
+    from {{ source('deel_public_stream', 'legal_entity_document_requirements') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

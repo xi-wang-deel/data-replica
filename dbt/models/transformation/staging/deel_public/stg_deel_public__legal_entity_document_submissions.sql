@@ -35,14 +35,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
-        archived_at,
-        reviewed_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        archived_at::timestamp_tz as archived_at,
+        reviewed_at::timestamp_tz as reviewed_at
         -- Semi-structured data
-    from {{ source('deel_public', 'legal_entity_document_submissions') }}
+    from {{ source('deel_public_stream', 'legal_entity_document_submissions') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

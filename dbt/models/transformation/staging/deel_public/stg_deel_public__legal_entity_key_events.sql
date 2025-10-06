@@ -31,14 +31,14 @@ with final as (
         end_date::date as event_end_date,
 
         -- Timestamps
-        created_at as event_created_at,
-        updated_at as event_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        created_at::timestamp_tz as event_created_at,
+        updated_at::timestamp_tz as event_updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at
 
         -- Semi-structured data
-    from {{ source('deel_public', 'legal_entity_key_events') }}
+    from {{ source('deel_public_stream', 'legal_entity_key_events') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 
 )

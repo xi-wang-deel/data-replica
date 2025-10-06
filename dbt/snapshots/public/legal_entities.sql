@@ -31,20 +31,20 @@ select
 
     email,
     phone,
-    debughash,
+    null::varchar as debughash,
 
     registrationaddress as registration_address,
     address,
     postaladdress as postal_address,
     payment_method,
 
-    createdat as created_at,
-    updatedat as updated_at,
-    deletedat as deleted_at,
-    _fivetran_deleted,
-    _fivetran_synced
+    createdat::timestamp_tz as created_at,
+    updatedat::timestamp_tz as updated_at,
+    deletedat::timestamp_tz as deleted_at,
+    "_meta/op" = 'd' as _fivetran_deleted,
+    _record_merged_at::timestamp_tz as _fivetran_synced
 from
-    {{ source('deel_public', 'legalentities') }}
+    {{ source('deel_public_stream', 'legalentities') }}
 
 {% endsnapshot %}
 

@@ -23,7 +23,7 @@ high_risk_industries as (
     from
         {{ ref('aml_industry_risk') }} as ris
         inner join
-            {{ source('deel_public', 'legalentities') }} as leg
+            {{ source('deel_public_stream', 'legalentities') }} as leg
             on ris.sic_code::varchar = leg.sic_number
 ),
 
@@ -97,23 +97,23 @@ active_products as (
         legal_entity_id,
         products,
         case
-            when array_contains('GP_PAYMENTS', products::array (varchar)) then 1
+            when array_contains('GP_PAYMENTS', products::array(varchar)) then 1
             else 0
         end as gp_active,
         case
-            when array_contains('EOR', products::array (varchar)) then 1
+            when array_contains('EOR', products::array(varchar)) then 1
             else 0
         end as eor_active,
         case
-            when array_contains('PEO', products::array (varchar)) then 1
+            when array_contains('PEO', products::array(varchar)) then 1
             else 0
         end as peo_active,
         case
-            when array_contains('USP', products::array (varchar)) then 1
+            when array_contains('USP', products::array(varchar)) then 1
             else 0
         end as usp_active,
         case
-            when array_contains('IC', products::array (varchar)) then 3
+            when array_contains('IC', products::array(varchar)) then 3
             else 0
         end as ic_active
     from {{ ref('stg_deel_cdd__legal_entity_onboarding_info') }}

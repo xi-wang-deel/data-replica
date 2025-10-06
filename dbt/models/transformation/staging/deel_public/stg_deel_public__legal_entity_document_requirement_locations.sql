@@ -24,12 +24,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        _fivetran_synced
+        created_at::timestamp_tz as created_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
-    from {{ source('deel_public', 'legal_entity_document_requirement_locations') }}
+    from {{ source('deel_public_stream', 'legal_entity_document_requirement_locations') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

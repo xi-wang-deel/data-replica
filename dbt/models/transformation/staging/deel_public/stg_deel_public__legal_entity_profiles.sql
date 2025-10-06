@@ -23,13 +23,13 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
-    from {{ source('deel_public', 'legal_entity_profiles') }}
+    from {{ source('deel_public_stream', 'legal_entity_profiles') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_profile_id('profile_id') }}
         and {{ filter_out_test_entity_id('legal_entity_id') }}
 )

@@ -25,11 +25,11 @@ with final as (
 
         -- Timestamps
 
-        _fivetran_synced
+        _record_merged_at::timestamp_tz as _fivetran_synced
         -- Semi-structured data
-    from {{ source('deel_public', 'legal_entity_document_submission_files') }}
+    from {{ source('deel_public_stream', 'legal_entity_document_submission_files') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

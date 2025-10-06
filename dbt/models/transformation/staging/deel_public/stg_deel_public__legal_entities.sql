@@ -68,7 +68,7 @@ with final as (
         le.registrationnumber as registration_number,
         le.sic_number,
         le.phone,
-        le.debughash,
+        null::varchar as debughash,
 
         -- Booleans
         le.isdeelshield as is_deel_shield,
@@ -84,13 +84,13 @@ with final as (
 
         -- Dates
         -- Timestamps
-        le.onboarding_completed_at,
-        le.createdat as created_at,
-        le.updatedat as updated_at,
-        le.deletedat as deleted_at,
-        le.archived_at,
-        le._fivetran_deleted,
-        le._fivetran_synced,
+        le.onboarding_completed_at::timestamp_tz as onboarding_completed_at,
+        le.createdat::timestamp_tz as created_at,
+        le.updatedat::timestamp_tz as updated_at,
+        le.deletedat::timestamp_tz as deleted_at,
+        le.archived_at::timestamp_tz as archived_at,
+        le."_meta/op" = 'd' as _fivetran_deleted,
+        le._record_merged_at::timestamp_tz as _fivetran_synced,
 
         -- Semi-structured data
         le.registrationaddress as registration_address,
@@ -109,13 +109,13 @@ with final as (
             end
         ) as product_codes
 
-    from {{ source('deel_public', 'legalentities') }} as le
+    from {{ source('deel_public_stream', 'legalentities') }} as le
         left join {{ ref('bad_entities_data') }} as be
             on le.id = be.entity_id
         left join {{ ref('sic_codes') }} as sic_codes
             on le.sic_number = sic_codes.sic_code
     where
-        le._fivetran_deleted = false
+        le."_meta/op" != 'd'
         and le.deletedat is null
         and be.entity_id is null
         and {{ filter_out_test_entity_id('le.id') }}

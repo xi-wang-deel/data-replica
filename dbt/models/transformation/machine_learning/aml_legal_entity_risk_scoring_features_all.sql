@@ -22,7 +22,7 @@ high_risk_industries as (
     from
         {{ ref('aml_industry_risk') }} as ris
         inner join
-            {{ source('deel_public', 'legalentities') }} as leg
+            {{ source('deel_public_stream', 'legalentities') }} as leg
             on ris.sic_code = try_to_number(leg.sic_number::string)
 )
 
@@ -48,4 +48,3 @@ from
         on lee.postal_address_country = regco.country_code
     left join country_risk_mapping as opco
         on lee.country_code = opco.country_code and lee.is_use_address_as_business_address = true
-

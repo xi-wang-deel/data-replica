@@ -33,4 +33,3 @@ sources:
       - name: calcom_organizations
       - name: scheduled_interviews
       - name: activities
-      
