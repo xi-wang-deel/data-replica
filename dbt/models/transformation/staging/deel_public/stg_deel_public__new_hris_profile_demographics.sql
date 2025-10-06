@@ -14,11 +14,11 @@ with final as (
         hris_profile_id,
         hris_profile_demographic_option_id,
         other_value,
-        created_at,
-        updated_at,
-        _fivetran_synced
-    from {{ source('deel_public', 'new_hris_profile_demographics') }}
-    where _fivetran_deleted = false
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced
+    from {{ source('deel_public_stream', 'new_hris_profile_demographics') }}
+    where "_meta/op" != 'd'
 )
 
 select *

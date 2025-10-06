@@ -16,19 +16,19 @@ with final as (
         organization_id,
 
         -- Strings
-        notification_format,
+        null::varchar as notification_format,
 
         -- Number
         daily_digest_hour,
 
         -- Timestamps
-        _fivetran_synced,
-        _fivetran_deleted
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        "_meta/op" = 'd' as _fivetran_deleted
 
     from
-        {{ source('deel_public', 'notification_settings') }}
+        {{ source('deel_public_stream', 'notification_settings') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

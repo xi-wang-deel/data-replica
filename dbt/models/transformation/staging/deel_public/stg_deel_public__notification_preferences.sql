@@ -26,13 +26,13 @@ with final as (
         push_disabled as is_push_disabled,
 
         -- Timestamps
-        createdat as preference_created_at,
-        updatedat as preference_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        createdat::timestamp_tz as preference_created_at,
+        updatedat::timestamp_tz as preference_updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('deel_public', 'notification_preferences') }}
+    from {{ source('deel_public_stream', 'notification_preferences') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 
 )

@@ -33,7 +33,6 @@ sources:
       - name: health_plan_groups
       - name: health_plans
       - name: health_providers
-      - name: new_hris_profile_demographics
       - name: ic_contract_hiring_objectives
       - name: hris_assignments
       - name: invoice
@@ -43,6 +42,8 @@ sources:
       - name: legalentities
       - name: legal_entity_setting
       - name: ndas
+      - name: mass_edit_request_snapshots
+      - name: off_cycles
       - name: organizations
       - name: organization_payment_terms
       - name: organizationcustomdomains
@@ -168,12 +169,7 @@ sources:
       - name: pricing_applied
       - name: pricing_breakpoint
       - name: emailpreferences
-      - name: notification_settings
       - name: emailtemplategroups
-      - name: notifications
-      - name: notification_types
-      - name: notification_preferences
-      - name: notification_groups
       - name: push_notification_tokens
       - name: g2n_report_validations
       - name: equity_organization_agreements

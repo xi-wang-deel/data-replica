@@ -17,11 +17,11 @@ with final as (
         other_value,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'new_hris_profile_demographics') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'new_hris_profile_demographics') }}
+    where "_meta/op" != 'd'
 )
 
 select *

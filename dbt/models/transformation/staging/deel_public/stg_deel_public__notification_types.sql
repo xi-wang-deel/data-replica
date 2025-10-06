@@ -20,13 +20,13 @@ with final as (
         title_template,
 
         -- Timestamps
-        _fivetran_synced,
-        _fivetran_deleted
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        "_meta/op" = 'd' as _fivetran_deleted
 
     from
-        {{ source('deel_public', 'notification_types') }}
+        {{ source('deel_public_stream', 'notification_types') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

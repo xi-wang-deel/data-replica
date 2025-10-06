@@ -26,13 +26,13 @@ with final as (
         lower(default_notification_format) = 'consolidated' as is_in_daily_digest,
 
         -- Timestamps
-        createdat as notification_group_created_at,
-        updatedat as notification_group_updated_at,
-        _fivetran_synced as fivetran_synced_at
+        createdat::timestamp_tz as notification_group_created_at,
+        updatedat::timestamp_tz as notification_group_updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at
 
-    from {{ source('deel_public', 'notification_groups') }}
+    from {{ source('deel_public_stream', 'notification_groups') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 
 )

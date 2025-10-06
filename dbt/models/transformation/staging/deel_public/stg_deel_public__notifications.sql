@@ -26,16 +26,16 @@ with final as (
         icon,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        seen_at,
-        _fivetran_synced,
-        _fivetran_deleted
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
+        seen_at::timestamp_tz as seen_at,
+        _record_merged_at::timestamp_tz as _fivetran_synced,
+        "_meta/op" = 'd' as _fivetran_deleted
 
     from
-        {{ source('deel_public', 'notifications') }}
+        {{ source('deel_public_stream', 'notifications') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

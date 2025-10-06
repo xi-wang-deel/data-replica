@@ -32,17 +32,17 @@ with final as (
         -- Dates
 
         -- Timestamps
-        client_signed_at,
-        contractor_signed_at,
-        last_reminded_to_sign_at,
-        rejected_at,
-        created_at,
-        updated_at
+        client_signed_at::timestamp_tz as client_signed_at,
+        contractor_signed_at::timestamp_tz as contractor_signed_at,
+        last_reminded_to_sign_at::timestamp_tz as last_reminded_to_sign_at,
+        rejected_at::timestamp_tz as rejected_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'ndas') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'ndas') }}
+    where "_meta/op" != 'd'
 )
 
 select *
