@@ -28,7 +28,7 @@ with final as (
         -- Dates
 
         -- Timestamps
-        
+
 
         -- Semi-structured data
         comments
@@ -39,3 +39,6 @@ with final as (
 
 select *
 from final
+
+-- pipeline_error : https://letsdeel.atlassian.net/browse/DR-29005
+qualify row_number() over (partition by entity_id order by handover_rating desc) = 1
