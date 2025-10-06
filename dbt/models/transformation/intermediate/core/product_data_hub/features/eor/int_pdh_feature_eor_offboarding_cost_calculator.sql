@@ -43,7 +43,7 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category, -- replace here metric category
-        'is_org_an_eor_cost_calculator_user' as metric_name, -- replace here metric name
+        'is_org_an_eor_offboarding_cost_calculator_user' as metric_name, -- replace here metric name
         coalesce(joined.metric_result, 0) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
             when metric_value > 0 then 'adopted'

@@ -67,7 +67,7 @@ adoption_metric as (
         pf.category as feature_category,
         pf.feature_name,
         'adoption' as metric_category, -- replace here metric category
-        'count_dates_offboarding_features_used_30d' as metric_name, -- replace here metric name
+        'count_dates_offboarding_assistant_used_30d' as metric_name, -- replace here metric name
         coalesce(joined.count_dates_offboarding_features_used_30d, 0) as metric_value, -- implement here metric value (coming from feature_specific_logic_cte)
         case
             when metric_value > 0 then 'adopted'
