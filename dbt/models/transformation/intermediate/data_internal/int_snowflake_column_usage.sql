@@ -7,7 +7,8 @@
     transient = false,
     schema = 'data_internal',
     tags = ['daily'],
-    on_schema_change = 'append_new_columns'
+    on_schema_change = 'append_new_columns',
+    snowflake_warehouse = 'TRANSFORMING_S'
 ) }}
 
 with access_history_filtered as (
@@ -48,7 +49,7 @@ tables_flattened as (
         f.value:objectName::string as full_table_name,
         f.value as column_json,
         ahf.direct_objects_accessed
-    from access_history_filtered as ahf, lateral flatten(input => direct_objects_accessed) as f
+    from access_history_filtered as ahf, lateral flatten(input => ahf.direct_objects_accessed) as f
     where not is_null_value(column_json:columns)
 ),
 
@@ -64,7 +65,7 @@ columns_flattened as (
         split(tf.full_table_name, '.')[1]::string as table_schema,
         split(tf.full_table_name, '.')[2]::string as table_name,
         f.value:columnName::string as column_name
-    from tables_flattened as tf, lateral flatten(input => column_json:columns) as f
+    from tables_flattened as tf, lateral flatten(input => tf.column_json:columns) as f
 ),
 
 user_emails as (
