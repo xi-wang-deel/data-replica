@@ -1,6 +1,6 @@
 --int_ic_revenue_landing.sql
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'revenue',
     tags = ['daily']
 )
@@ -122,9 +122,36 @@ adjusted_forecast as (
     where
         f.forecasted_revenue is not null
         and f.landing_forecast_month between dateadd('month', -3, current_date()) and current_date()
+),
+
+adjusted_forecast_without_deactivated as (
+    select
+        a.*,
+        case
+            when
+                a.realized_revenue_usd is null
+                and c.deactivated_at is not null
+                and c.deactivated_at < date_trunc('month', add_months(a.landing_forecast_month, -1))
+                then 1
+            else 0
+        end as deactivated
+    from adjusted_forecast as a
+        left join {{ ref('int_contracts') }} as c
+            on a.contract_id = c.contract_id
+),
+
+final as (
+    select
+        landing_forecast_month,
+        contract_id,
+        new_revenue_stream,
+        landing_forecast_amount_usd,
+        realized_revenue_usd
+    from adjusted_forecast_without_deactivated
+    where deactivated = 0
 )
 
 select
     *,
     {{ dbt_utils.generate_surrogate_key(['landing_forecast_month', 'contract_id', 'new_revenue_stream']) }} as unique_key
-from adjusted_forecast
+from final

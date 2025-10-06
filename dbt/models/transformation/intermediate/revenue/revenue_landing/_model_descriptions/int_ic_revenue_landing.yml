@@ -25,10 +25,6 @@ models:
         description: |
           {{ doc("int_ic_revenue_landing__new_revenue_stream") }}
 
-      - name: landing_forecasted_at
-        description: |
-          {{ doc("int_ic_revenue_landing__landing_forecasted_at") }}
-
       - name: landing_forecast_amount_usd
         description: |
           {{ doc("int_ic_revenue_landing__landing_forecast_amount_usd") }}

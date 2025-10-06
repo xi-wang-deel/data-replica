@@ -8,12 +8,6 @@ Month we are predicting revenue to land
 Contract identifier of a given revenue we are predicting 
 {% enddocs %}
 
-{% docs int_ic_revenue_landing__landing_forecasted_at %}
-Revenue landing numbers will run in a daily basis in a incremental model 
-so we can store and track the past numbers we are predicting. 
-This column stores the date this numbers was predicted 
-{% enddocs %}
-
 {% docs int_ic_revenue_landing__new_revenue_stream %}
 Revenue stream name to be forecasted
 {% enddocs %}
