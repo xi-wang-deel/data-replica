@@ -385,12 +385,8 @@ final as (
         fintech_margin,
         fintech_margin_usd,
         /* Calculates the absolute percentage difference between net payment, TMS cashout, and fees.*/
-        round(
-            abs(
-                (net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0)) / nullif(net_payment_amount_usd, 0)
-            ),
-            2
-        ) as net_payment_minus_tms_cashout_minus_fees_usd,
+        abs((net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0)) / nullif(net_payment_amount_usd, 0))
+            as net_payment_minus_tms_cashout_minus_fees_usd,
         /* Computes the net amount after subtracting TMS cashout and fees from net payment. */
         round((net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0)), 2)
             as net_payment_minus_tms_cashout_minus_fees_usd_amount,
