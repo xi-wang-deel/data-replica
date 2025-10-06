@@ -319,11 +319,11 @@ most_recent_submitted_by_entity as (
 ),
 
 last_gl_report as (
-    select 
+    select
         payroll_legal_entity_id,
         max(created_at) as last_gl_report_created_at
     from {{ ref('stg_deel_employment__global_ledger_reports') }}
-    group by payroll_legal_entity_id
+    group by all
 ),
 
 prm_handover as (
@@ -462,11 +462,11 @@ final as (
         fpce.first_parallel_payroll_submitted_at,
         fpce.first_parallel_payroll_approved_at,
         alivere.alivere_screening_submitted_at,
-        gl.last_gl_report_created_at, 
+        gl.last_gl_report_created_at,
         case
             when mrc.most_recent_approved_cycle_start_date is null then null
             when
-                --entity run at least one approved regular cycle (already onboarded) before the previous complete month 
+                --entity run at least one approved regular cycle (already onboarded) before the previous complete month
                 frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '1 months'
                 --entity has no approved cycle run in the previous complete month
                 and mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '1 months'
@@ -483,7 +483,7 @@ final as (
                 --entity run at least one approved regular cycle (already onboarded) before the previous 2 complete month
                 frce.first_regular_payroll_approved_at::date < date_trunc(month, current_date()) - interval '2 months'
                 and (
-                    -- entity deactivated 
+                    -- entity deactivated
                     not settings.is_payroll_entity_setting_active
                     --entity has no approved cycle run in the previous 2 complete month
                     or mrc.most_recent_approved_cycle_start_date < date_trunc(month, current_date()) - interval '2 months'
@@ -506,20 +506,16 @@ final as (
         mrc.most_recent_approved_cycle_start_date,
 
         fr.funding_request_g2n_feature_enabled_at,
-        case
-        when gl.last_gl_report_created_at is not null
-        and chart_accounts.number_chart_account > 0
-        and cc.count_cost_centers > 0
-        then true
-        else false
-        end as is_gl_configured_with_cost_centers,
+        coalesce(
+            gl.last_gl_report_created_at is not null
+            and chart_accounts.number_chart_account > 0
+            and cc.count_cost_centers > 0, false
+        ) as is_gl_configured_with_cost_centers,
 
-        case
-        when gl.last_gl_report_created_at is not null
-        and chart_accounts.number_chart_account > 0
-        then true
-        else false
-        end as is_gl_configured
+        coalesce(
+            gl.last_gl_report_created_at is not null
+            and chart_accounts.number_chart_account > 0, false
+        ) as is_gl_configured
 
     from gp_entity_settings as settings
         inner join entities
@@ -599,3 +595,6 @@ final as (
 
 select *
 from final
+
+--pipeline_error : https://letsdeel.atlassian.net/browse/DR-28954
+qualify row_number() over (partition by payroll_settings_id order by created_at asc) = 1
