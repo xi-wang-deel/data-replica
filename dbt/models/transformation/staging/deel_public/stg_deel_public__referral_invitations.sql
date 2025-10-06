@@ -29,8 +29,8 @@ with final as (
         'https://admin.deel.network/growth/referrals/' || referral_invitation_id as admin_link,
 
         -- Numerics
-        reward_amount as total_reward_amount,
-        earned_amount as total_earned_amount,
+        try_to_number(reward_amount::varchar) as total_reward_amount,
+        try_to_number(earned_amount::varchar) as total_earned_amount,
 
         -- Booleans
         (suspicious_existing_invitee = true or suspicious_many_eligible = true or suspicious_too_fast = true) as is_suspicious,
@@ -47,14 +47,14 @@ with final as (
         signup_date::date as signup_date,
         gift_issue_date::date as gift_issue_date,
         demo_date::date as demo_date,
-        notified_at,
-        last_notified_at,
-        created_at as referral_created_at,
-        updated_at as referral_updated_at
+        notified_at::timestamp_tz as notified_at,
+        last_notified_at::timestamp_tz as last_notified_at,
+        created_at::timestamp_tz as referral_created_at,
+        updated_at::timestamp_tz as referral_updated_at
 
-    from {{ source('deel_public', 'referral_invitations') }}
+    from {{ source('deel_public_stream', 'referral_invitations') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
         and {{ filter_out_test_profile_id('profile_id') }}
         and invitee_email not like '%deel.wtf%' -- remove test invites

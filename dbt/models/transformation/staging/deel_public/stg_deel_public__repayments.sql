@@ -24,15 +24,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        createdat as created_at,
-        updatedat as updated_at,
+        createdat::timestamp_tz as created_at,
+        updatedat::timestamp_tz as updated_at,
 
         -- Semi-structured data
         exchange_fees,
         rates as currency_rates
-    from {{ source('deel_public', 'repayments') }}
+    from {{ source('deel_public_stream', 'repayments') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deletedat is null
 )
 

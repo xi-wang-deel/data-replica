@@ -3,6 +3,8 @@ version: 2
 models:
 
   - name: stg_deel_public__ready_reports_templates
+    config:
+      group: data_platform
     description:  |
         Data Owner: Lam Dinh, Payroll
         Slack Channel ID: C05BGTUMZ9Q

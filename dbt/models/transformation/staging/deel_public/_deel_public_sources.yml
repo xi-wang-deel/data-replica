@@ -62,7 +62,6 @@ sources:
       - name: proofofaddressverifications
       - name: pro_rata_payments
       - name: provider_plans
-      - name: repayments
       - name: saasfees
       - name: salaryinsights
       - name: salesforceaccounts
@@ -78,7 +77,6 @@ sources:
       - name: withdrawal
       - name: withdraw_method
       - name: workstatements
-      - name: referral_invitations
       - name: paymentmethods
       - name: productreviews
       - name: countryemployerworkitems
@@ -92,7 +90,6 @@ sources:
       - name: cdd2checks
       - name: employee_onboarding_steps_durations
       - name: servicereports
-      - name: referral_invitation_rewards
       - name: product_review_topics
       - name: wework_accesses
       - name: integration_survey_answers
@@ -190,12 +187,10 @@ sources:
       - name: g2n_report_items_variance_explanations
       - name: engage_billings
       - name: g2n_report_items_variance_automated_explanations
-      - name: roles
       - name: legal_entity_document_unsolicited_submissions
       - name: sale_exception_requests
       - name: organization_audit_events
       - name: organization_main_pocs
-      - name: ready_reports_templates
       - name: pricing_ic_contract
       - name: ic_organization_settings
       - name: admin_profile_entities

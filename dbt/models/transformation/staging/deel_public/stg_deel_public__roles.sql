@@ -25,16 +25,16 @@ with final as (
         role_scope,
 
         -- Timestamps
-        _fivetran_synced as fivetran_synced_at,
-        created_at as role_created_at,
-        updated_at as role_updated_at,
+        _record_merged_at::timestamp_tz as fivetran_synced_at,
+        created_at::timestamp_tz as role_created_at,
+        updated_at::timestamp_tz as role_updated_at,
 
         -- Semi-structured data
         permission_sets
 
-    from {{ source('deel_public', 'roles') }}
+    from {{ source('deel_public_stream', 'roles') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and {{ filter_out_test_org_id('organization_id') }}
 )
 

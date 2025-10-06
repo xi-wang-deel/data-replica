@@ -22,15 +22,15 @@ with final as (
         lower(status) as reward_status,
 
         -- Numerics
-        reward_amount,
+        try_to_number(reward_amount::varchar) as reward_amount,
 
         -- Timestamps
-        issue_date as reward_issued_at,
-        created_at as reward_created_at,
-        updated_at as reward_updated_at
-    from {{ source('deel_public', 'referral_invitation_rewards') }}
+        issue_date::timestamp_tz as reward_issued_at,
+        created_at::timestamp_tz as reward_created_at,
+        updated_at::timestamp_tz as reward_updated_at
+    from {{ source('deel_public_stream', 'referral_invitation_rewards') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and deleted_at is null
         and {{ filter_out_test_contract_id('contract_id') }}
 )

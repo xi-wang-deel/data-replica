@@ -30,8 +30,8 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at,
 
         -- Semi structured data
         raw_data_content,
@@ -40,9 +40,9 @@ with final as (
         functions::array as functions
 
 
-    from {{ source('deel_public', 'ready_reports_templates') }}
+    from {{ source('deel_public_stream', 'ready_reports_templates') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
