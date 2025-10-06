@@ -42,7 +42,6 @@ sources:
       - name: invoicedatadumps
       - name: legalentities
       - name: legal_entity_setting
-      - name: mass_edit_request_snapshots
       - name: ndas
       - name: organizations
       - name: organization_payment_terms
@@ -157,7 +156,6 @@ sources:
       - name: equity_enabled_organizations
       - name: scopes
       - name: gp_one_off_invoices
-      - name: misclassification_signals
       - name: worker_misclassification_assessments
       - name: platform_fees
       - name: prm_mappings
@@ -199,7 +197,6 @@ sources:
       - name: employees_files
       - name: organization_slack_settings
       - name: gp_invoice_inputs
-      - name: my_sales_snowflake_audits
       - name: organization_role_settings
       - name: etl_data_rows
       - name: etl_jobs
@@ -229,15 +226,9 @@ sources:
       - name: organization_workforce_sizes
       - name: organization_workforce_size_updates
       - name: variable_compensations_contracts
-      - name: my_sales_arrs
-      - name: my_sales_bookings
-      - name: my_sales_booking_modifiers
       - name: work_statement_payment_policies
-      - name: my_sales_bookings_audited_multipliers
       - name: payroll_adjustments
       - name: invoice_payroll_mappings
-      - name: mobile_mfa_devices
-      - name: mobile_mfa_login_sessions
       - name: verification_letter_organization_settings
       - name: paymentadjustment
       - name: partner_portal_organizations
@@ -248,11 +239,8 @@ sources:
       - name: document_templates_locations
       - name: hris_workforce_planning_activations
       - name: hris_job_position_integrations
-      - name: mass_upload_history_items
       - name: equity_onboarding_trackers
       - name: white_label_custom_domain_requests
-      - name: my_sales_ops_workbench_extras
-      - name: mass_upload_histories
       - name: partner_portal_agreements
       - name: partner_portal_referrals
       - name: equity_grant_events
@@ -278,3 +266,4 @@ sources:
       - name: payrollhourlyreport
       - name: eor_health_providers
       - name: eorcontractaddons
+      - name: mobile_mfa_login_sessions

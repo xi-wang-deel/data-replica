@@ -30,9 +30,9 @@ with final as (
         meta_data,
         parse_json(meta_data) as parsed_meta_data
 
-    from {{ source('deel_public', 'my_sales_snowflake_audits') }}
+    from {{ source('deel_public_stream', 'my_sales_snowflake_audits') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
         and record_id is not null
 )
 

@@ -18,12 +18,12 @@ with final as (
         etl_job_id,
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
-    from {{ source('deel_public', 'mass_upload_histories') }}
+    from {{ source('deel_public_stream', 'mass_upload_histories') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *

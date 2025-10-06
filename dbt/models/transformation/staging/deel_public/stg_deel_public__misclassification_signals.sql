@@ -24,14 +24,14 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at
+        created_at::timestamp_tz as created_at,
+        updated_at::timestamp_tz as updated_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'misclassification_signals') }}
+    from {{ source('deel_public_stream', 'misclassification_signals') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 
 )
 

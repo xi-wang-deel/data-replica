@@ -460,7 +460,6 @@ sources:
       - name: ytd_batches
       - name: ytd_templates
       - name: mobile_mfa_devices
-      - name: mobile_mfa_login_sessions
       - name: verification_letter_organization_settings
       - name: contract_copies
       - name: paymentadjustment
@@ -512,6 +511,7 @@ sources:
       - name: equity_daily_mrr_metrics
       - name: rate_codes
       - name: contract_rate_codes
+      - name: modification_reasons
 
   - name: deel_public_stream_demo
     database: demo_raw

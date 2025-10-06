@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__misclassification_signals
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Luiza Milene, Contractor Data Team
 

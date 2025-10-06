@@ -29,15 +29,15 @@ with final as (
         -- Dates
 
         -- Timestamps
-        modified_at,
-        deleted_at
+        modified_at::timestamp_tz as modified_at,
+        deleted_at::timestamp_tz as deleted_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'modification_reasons') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'modification_reasons') }}
+    where "_meta/op" != 'd'
 )
 
 select *

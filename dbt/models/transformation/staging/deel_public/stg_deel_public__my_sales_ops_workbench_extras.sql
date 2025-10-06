@@ -23,8 +23,8 @@ with final as (
 
         meta_data
 
-    from {{ source('deel_public', 'my_sales_ops_workbench_extras') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'my_sales_ops_workbench_extras') }}
+    where "_meta/op" != 'd'
 
 )
 

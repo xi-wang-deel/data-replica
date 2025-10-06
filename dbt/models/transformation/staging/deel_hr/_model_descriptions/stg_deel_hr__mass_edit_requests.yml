@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_hr__mass_edit_requests
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: Guillermo Garcia, Deel HR Data Team
 

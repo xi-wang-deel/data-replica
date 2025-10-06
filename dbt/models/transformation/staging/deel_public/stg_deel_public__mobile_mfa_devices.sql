@@ -28,16 +28,16 @@ with final as (
         -- Dates
 
         -- Timestamps
-        updated_at,
-        created_at,
-        opted_out_at
+        updated_at::timestamp_tz as updated_at,
+        created_at::timestamp_tz as created_at,
+        opted_out_at::timestamp_tz as opted_out_at
 
         -- Semi-structured data
 
         -- Other
 
-    from {{ source('deel_public', 'mobile_mfa_devices') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'mobile_mfa_devices') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -27,12 +27,12 @@ with final as (
         -- Dates
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
         -- Semi-structured data
 
-    from {{ source('deel_public', 'mass_edit_request_snapshots') }}
-    where _fivetran_deleted = false
+    from {{ source('deel_public_stream', 'mass_edit_request_snapshots') }}
+    where "_meta/op" != 'd'
 )
 
 select *

@@ -16,11 +16,11 @@ with final as (
         hourly_report_id,
 
         -- Timestamps
-        created_at
+        created_at::timestamp_tz as created_at
 
-    from {{ source('deel_public', 'mass_upload_history_items') }}
+    from {{ source('deel_public_stream', 'mass_upload_history_items') }}
     where
-        _fivetran_deleted = false
+        "_meta/op" != 'd'
 )
 
 select *
