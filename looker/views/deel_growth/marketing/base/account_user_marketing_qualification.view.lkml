@@ -922,9 +922,12 @@ view: account_user_marketing_qualification {
   }
 
   dimension: hours_to_accepted_tiers {
-    type: tier
-    tiers: [24, 72, 168, 720]
-    sql: ${hours_marketing_qualified_first_activity} ;;
+    type: string
+    label: "Hours MQL > Accepted (Tiers)"
+    sql: case when ${hours_marketing_qualified_first_activity} <= 24 then '0-24h'
+      when ${hours_marketing_qualified_first_activity} <= 72 then '24-72h'
+      when ${hours_marketing_qualified_first_activity} is not null then '72h+'
+      else 'Not Accepted' end ;;
   }
 
   measure: avg_hours_marketing_qualified_first_activity {
