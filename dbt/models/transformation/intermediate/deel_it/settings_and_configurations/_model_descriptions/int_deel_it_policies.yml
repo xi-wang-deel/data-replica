@@ -36,10 +36,6 @@ models:
         description: |
           {{ doc("int_deel_it_policies__hardware_policy_id") }}
 
-      - name: product_id
-        description: |
-          {{ doc("int_deel_it_policies__product_id") }}
-
       - name: deel_organization_id
         description: |
           {{ doc("int_deel_it_policies__deel_organization_id") }}

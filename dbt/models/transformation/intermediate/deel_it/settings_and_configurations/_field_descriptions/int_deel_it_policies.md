@@ -16,10 +16,6 @@ Foreign key reference to the IT policy assigned to this user. Links to the it_po
 Foreign key reference to the hardware policy associated with the user's IT policy. Links to the hardware_policies table.
 {% enddocs %}
 
-{% docs int_deel_it_policies__product_id %}
-Foreign key reference to the product associated with the user's hardware policy. Links to the products table through product_hardware_policies.
-{% enddocs %}
-
 {% docs int_deel_it_policies__deel_organization_id %}
 Deel organization ID mapped from Hofy organization ID. Provides the corresponding Deel organization identifier for cross-system analysis.
 {% enddocs %}

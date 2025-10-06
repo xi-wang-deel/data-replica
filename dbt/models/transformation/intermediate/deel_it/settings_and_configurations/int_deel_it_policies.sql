@@ -53,16 +53,6 @@ it_policies as (
 
 ),
 
-product_hardware_policies as (
-
-    select
-        id as product_hardware_policy_id,
-        hardware_policy_id,
-        product_id
-    from {{ ref('stg_deel_it_public__product_hardware_policies') }}
-
-),
-
 users as (
 
     select
@@ -83,14 +73,13 @@ final as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['it_policies.it_policy_id',  'hardware_policies.hardware_policy_id' , 
-                                             'users.user_id','organizations.organization_id', 'product_hardware_policies.product_id']) }}
+                                             'users.user_id','organizations.organization_id']) }}
             as unique_key,
         -- IDs
         users.user_id,
         organizations.organization_id,
         it_policies.it_policy_id,
         hardware_policies.hardware_policy_id,
-        product_hardware_policies.product_id,
         deel_organizations.deel_organization_id,
 
         -- Strings
@@ -121,10 +110,9 @@ final as (
     from organizations
         left join hardware_policies
             on organizations.organization_id = hardware_policies.hardware_policy_organization_id
-        left join product_hardware_policies
-            on hardware_policies.hardware_policy_id = product_hardware_policies.hardware_policy_id
         left join it_policies
             on hardware_policies.hardware_policy_id = it_policies.hardware_policy_id
+            and organizations.organization_id = it_policies.policy_organization_id
         left join users
             on it_policies.it_policy_id = users.it_policy_id
         left join deel_organizations
