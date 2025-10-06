@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_utm_campaigns
+    config:
+      group: marketing
+
+    description: |
+      This is a complementary model storing UTMs from amplitude and SF campaigns which are not captured from the main dimension tables: int_paid_platform_campaigns, int_email_campaigns and Braze campaigns.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_utm_campaigns__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: alert_zendesk_audit_log_changes
+    config:
+      group: ops
+    description: |
+      Shares the latest Zendesk Changes to the A&A team & Stakeholders.
+    columns:
+      - name: created_at
+        description: |
+          {{ doc("alert_zendesk_audit_log_changes__created_at") }}
+
+      - name: actor_name
+        description: |
+          {{ doc("alert_zendesk_audit_log_changes__actor_name") }}
+
+      - name: source_type
+        description: |
+          {{ doc("alert_zendesk_audit_log_changes__source_type") }}
+
+      - name: action_label
+        description: |
+          {{ doc("alert_zendesk_audit_log_changes__action_label") }}
+
+      - name: source_label
+        description: |
+          {{ doc("alert_zendesk_audit_log_changes__source_label") }}
+
+      - name: change_description
+        description: |
+          {{ doc("alert_zendesk_audit_log_changes__change_description") }}

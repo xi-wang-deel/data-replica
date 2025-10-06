@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: int_salesforce_opportunity_qualifying_source_category
+    config:
+      group: marketing
+    description: |
+      This model determines and holds info about the qualifying source category of opportunities based on the logic defined in https://docs.google.com/spreadsheets/d/1ZYJLrw-bWM0AoZVK3jx6F1_TTetMmJPTeb_P-VsGOW4/edit?gid=1699595931#gid=1699595931
+      Mapping seed: https://docs.google.com/spreadsheets/d/17-EPFKK8ykPso4E1oHP24jMyCysKuvSlZJgvqGIPSG4/edit?gid=1648655285#gid=1648655285
+      It provides insights into the origin of opportunities and helps in analyzing the effectiveness of different efforts.
+
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
+
+      - name: horseman
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
+
+      - name: opportunity_main_poc_contact_id_at_sqo
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_main_poc_contact_id") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: marketing_qualified_date_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_date_at_sqo") }}
+
+      - name: marketing_qualified_reason_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__marketing_qualified_reason_at_sqo") }}
+
+      - name: has_sdr_meaningful_connection
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_sdr_meaningful_connection") }}
+
+      - name: has_opportunity_sdr_owner_id_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_opportunity_sdr_owner_id_at_sqo") }}
+
+      - name: has_account_csm_manager_at_sqo
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_csm_manager_at_sqo") }}
+
+      - name: has_mql_to_sqo_within_90d
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_mql_to_sqo_within_90d") }}
+
+      - name: opportunity_created_by_role_group
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_created_by_role_group") }}
+
+      - name: last_reattribution_case_created_at
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_reattribution_case_created_at") }}
+
+      - name: last_qsc_reattribution_case
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__last_qsc_reattribution_case") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__opportunity_name") }}
+
+      - name: opportunity_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_created_date") }}
+
+      - name: is_opportunity_created_before_mql
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__is_opportunity_created_before_mql") }}
+
+      - name: has_account_had_open_or_closed_won_opportunity
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__has_account_had_open_or_closed_won_opportunity") }}
+
+      - name: solution_consultant_referral_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__solution_consultant_referral_source_category") }}

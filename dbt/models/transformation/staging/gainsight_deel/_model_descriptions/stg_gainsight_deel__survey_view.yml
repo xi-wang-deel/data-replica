@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__survey_view
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.survey_view source.
+
+    columns:
+      - name: survey_id
+        description: |
+          {{ doc("stg_gainsight_deel__survey_view__survey_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: title
+        description: |
+          {{ doc("stg_gainsight_deel__survey_view__title") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_gainsight_deel__survey_view__name") }}

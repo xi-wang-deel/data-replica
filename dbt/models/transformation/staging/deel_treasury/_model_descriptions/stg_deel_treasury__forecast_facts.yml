@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__forecast_facts
+    config:
+      group: finance
+    description: |
+
+    columns:
+      - name: forecast_fact_id
+        description: |
+          {{ doc("deel_treasury__forecast_facts__forecast_fact_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__forecast_facts__financial_account_id") }}
+
+      - name: forecast_category_id
+        description: |
+          {{ doc("deel_treasury__forecast_facts__forecast_category_id") }}
+
+      - name: forecast_type
+        description: |
+          {{ doc("deel_treasury__forecast_facts__forecast_type") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_treasury__forecast_facts__amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__forecast_facts__created_at") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("deel_treasury__forecast_facts__forecast_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__forecast_facts___fivetran_synced") }}

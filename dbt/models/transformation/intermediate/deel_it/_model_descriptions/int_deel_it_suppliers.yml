@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: int_deel_it_suppliers
+    config:
+      group: deel_it
+
+    description: Intermediate model for suppliers that enriches supplier data with country information from addresses and core countries reference data.
+
+    columns:
+
+      - name: id
+        description: '{{ doc("int_deel_it_suppliers__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: supplier_name
+        description: '{{ doc("int_deel_it_suppliers__supplier_name") }}'
+
+      - name: supplier_type
+        description: '{{ doc("int_deel_it_suppliers__supplier_type") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_suppliers__created_at") }}'
+
+      - name: legal_name
+        description: '{{ doc("int_deel_it_suppliers__legal_name") }}'
+
+      - name: payment_term
+        description: '{{ doc("int_deel_it_suppliers__payment_term") }}'
+
+      - name: primary_currency
+        description: '{{ doc("int_deel_it_suppliers__primary_currency") }}'
+
+      - name: allowed_currencies
+        description: '{{ doc("int_deel_it_suppliers__allowed_currencies") }}'
+
+      - name: credit_limit_amount
+        description: '{{ doc("int_deel_it_suppliers__credit_limit_amount") }}'
+
+      - name: unlimited_credit
+        description: '{{ doc("int_deel_it_suppliers__unlimited_credit") }}'
+
+      - name: countries
+        description: '{{ doc("int_deel_it_suppliers__countries") }}'
+
+      - name: billing_address_id
+        description: '{{ doc("int_deel_it_suppliers__billing_address_id") }}'
+
+      - name: supplier_billing_country_code
+        description: '{{ doc("int_deel_it_suppliers__supplier_billing_country_code") }}'
+
+      - name: supplier_billing_country_name
+        description: '{{ doc("int_deel_it_suppliers__supplier_billing_country_name") }}' 

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_front_deel__team_inbox
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: 
+
+      OPS Owner: Andrii Osipov (andrii.osipov@deel.com)
+
+      table mapping teams and their inboxes.      
+      Front documentation link: https://dev.frontapp.com/reference/teams
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_front_deel_team_inbox__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: team_id
+        description: |
+          {{ doc("stg_front_deel_team__team_id") }}
+        data_tests:
+          - not_null
+
+      - name: inbox_id
+        description: |
+          {{ doc("stg_front_deel_inbox__inbox_id") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("stg_front_deel_inbox__fivetran_synced") }}
+
+      - name: fivetran_deleted
+        description: |
+          {{ doc("stg_front_deel_inbox__fivetran_deleted") }}

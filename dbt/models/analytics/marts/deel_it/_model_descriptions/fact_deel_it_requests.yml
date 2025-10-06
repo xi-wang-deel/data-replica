@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: fact_deel_it_requests
+    config:
+      group: deel_it
+    description:  |
+
+      Before a contract is made, users places requests which become orders when approved. Approval can be automatic (auto_approved) or manual (decision_by). Here we track the order, if it was approved (fully or partially) or rejected.
+
+    columns:
+      - name: delivery_address_id
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_address_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_requests__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_requests__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("fact_deel_it_requests__public_id") }}
+
+      - name: residence_address_id
+        description: |
+          {{ doc("fact_deel_it_requests__residence_address_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("fact_deel_it_requests__user_id") }}
+
+      - name: auto_approved
+        description: |
+          {{ doc("fact_deel_it_requests__auto_approved") }}
+
+      - name: created_by
+        description: |
+          {{ doc("fact_deel_it_requests__created_by") }}
+
+      - name: decision_by
+        description: |
+          {{ doc("fact_deel_it_requests__decision_by") }}
+
+      - name: delivery_address_country_code
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_address_country_code") }}
+
+      - name: delivery_address_country_name
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_address_country_name") }}
+
+      - name: delivery_address_is_core
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_address_is_core") }}
+
+      - name: delivery_address_region
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_address_region") }}
+
+      - name: delivery_fee_amount
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_fee_amount") }}
+
+      - name: delivery_fee_currency
+        description: |
+          {{ doc("fact_deel_it_requests__delivery_fee_currency") }}
+
+      - name: express_delivery_fee_amount
+        description: |
+          {{ doc("fact_deel_it_requests__express_delivery_fee_amount") }}
+
+      - name: express_delivery_fee_currency
+        description: |
+          {{ doc("fact_deel_it_requests__express_delivery_fee_currency") }}
+
+      - name: is_manager_order
+        description: |
+          {{ doc("fact_deel_it_requests__is_manager_order") }}
+
+      - name: note
+        description: |
+          {{ doc("fact_deel_it_requests__note") }}
+
+      - name: organization_approved_order_sequence
+        description: |
+          {{ doc("fact_deel_it_requests__organization_approved_order_sequence") }}
+
+      - name: organization_user_first_order_sequence
+        description: |
+          {{ doc("fact_deel_it_requests__organization_user_first_order_sequence") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_requests__status") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("fact_deel_it_requests__updated_by") }}
+
+      - name: user_approved_order_sequence
+        description: |
+          {{ doc("fact_deel_it_requests__user_approved_order_sequence") }}
+
+      - name: was_request_fully_approved
+        description: |
+          {{ doc("fact_deel_it_requests__was_request_fully_approved") }}
+
+      - name: was_request_fully_disapproved
+        description: |
+          {{ doc("fact_deel_it_requests__was_request_fully_disapproved") }}
+
+      - name: was_request_partially_approved
+        description: |
+          {{ doc("fact_deel_it_requests__was_request_partially_approved") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_requests__created_at") }}
+
+      - name: decision_at
+        description: |
+          {{ doc("fact_deel_it_requests__decision_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_deel_it_requests__updated_at") }}
+

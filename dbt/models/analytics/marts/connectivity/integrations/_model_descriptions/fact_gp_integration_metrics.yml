@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fact_gp_integration_metrics
+    config:
+      group: connectivity
+    description: |
+      This table returns monthly GP integration revenue and GMV metrics for each organization.
+      Note that this model includes only organizations with an active contract during the month and their associated revenue, hence, it doesn't include the entire revenue of GP.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("fact_gp_integration_metrics__revenue_usd") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("fact_gp_integration_metrics__gmv_usd") }}
+
+      - name: integration_names
+        description: |
+          {{ doc("fact_gp_integration_metrics__integration_names") }}
+
+      - name: has_gp_integration_activated
+        description: |
+          {{ doc("fact_gp_integration_metrics__has_gp_integration_activated") }}
+
+      - name: is_last_gp_integration_deactivated
+        description: |
+          {{ doc("fact_gp_integration_metrics__is_last_gp_integration_deactivated") }}
+
+      - name: first_integration_activated_at
+        description: |
+          {{ doc("fact_gp_integration_metrics__first_integration_activated_at") }}
+
+      - name: last_integration_deactivated_at
+        description: |
+          {{ doc("fact_gp_integration_metrics__last_integration_deactivated_at") }}

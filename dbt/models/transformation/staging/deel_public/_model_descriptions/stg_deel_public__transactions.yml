@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_deel_public__transactions
+    config:
+      group: payments
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+
+      Slack Channel ID: C053J8H89K2
+
+      DEV Owner: Platform Engineering      
+
+      Model Description:
+      This model is for staging the records from the deel_public.transactions source.
+      These are transactions within Deel, e.g. pay in to client balance, pay in to contractor balance, pay out to contract balance, etc.
+
+      Note, these client transactions mentioned above are internal to Deel, and so are not shown to the client. 
+      The client balance shown to the client lives in public.client_balance_transactions.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__transactions__profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__transactions__contract_id") }}
+
+      - name: advance_id
+        description: |
+          {{ doc("stg_deel_public__transactions__advance_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__transactions__item_id") }}
+
+      - name: deel_card_tx_id
+        description: |
+          {{ doc("stg_deel_public__transactions__deel_card_tx_id") }}
+
+      - name: repayment_id
+        description: |
+          {{ doc("stg_deel_public__transactions__repayment_id") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__transactions__currency") }}
+
+      - name: pending
+        description: |
+          {{ doc("stg_deel_public__transactions__pending") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__transactions__amount") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_public__transactions__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__transactions__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__transactions__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__transactions___fivetran_synced") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__transactions___public_id") }}

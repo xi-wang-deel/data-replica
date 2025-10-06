@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_public__customer_deliverable_document_types
+    config:
+      group: payroll
+    description: |
+
+      DEV Owner: GP Onboarding Flows Team
+
+      Customer deliverable document types for Payroll flows
+
+    columns:
+      - name: customer_deliverable_document_type_id
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__description") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__label") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_document_types__updated_at") }}

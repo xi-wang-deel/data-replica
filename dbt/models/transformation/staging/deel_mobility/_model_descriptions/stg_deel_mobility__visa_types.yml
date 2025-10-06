@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__visa_types
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      This model captures the different visa types that deel offers, and the requirements of those types
+      
+    columns:
+      - name: visa_type_id
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__visa_type_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__country_code") }}
+
+      - name: fee
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__fee") }}
+
+      - name: fee_currency
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__fee_currency") }}
+
+      - name: fees_json
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__fees_json") }}
+
+      - name: is_sponsored_by_deel
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__is_sponsored_by_deel") }}
+
+      - name: maximum_timeline
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__maximum_timeline") }}
+
+      - name: minimum_timeline
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__minimum_timeline") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__name") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__salary_currency") }}
+
+      - name: salary_minimum
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__salary_minimum") }}
+
+      - name: support_type
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__support_type") }}
+
+      - name: visa_requirements
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__visa_requirements") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__visa_types___fivetran_synced") }}
+

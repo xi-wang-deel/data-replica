@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_call_to_action_daily
+    config:
+      group: customer_success
+    description: |
+      This model is utilized to track gainsight calls to action activity by day. For each CTA in Gainsight, we will present a record for each day between the creation and close date.
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        data_tests:
+          - unique
+          - not_null

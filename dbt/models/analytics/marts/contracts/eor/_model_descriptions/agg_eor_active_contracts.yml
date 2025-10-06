@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: agg_eor_active_contracts
+    config:
+      group: eor
+    description:  |
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("agg_eor_active_contracts__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+
+    - name: stg_google_play__reviews
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table that contains user reviews of the App on the Google Play Store
+
+      columns:
+        - name: review_id
+          description: |
+            {{ doc("stg_google_play__reviews__review_id") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: app_version_name
+          description: |
+            {{ doc("stg_google_play__reviews__app_version_name") }}
+
+        - name: review_link
+          description: |
+            {{ doc("stg_google_play__reviews__review_link") }}
+
+        - name: review_text
+          description: |
+            {{ doc("stg_google_play__reviews__review_text") }}
+
+        - name: reviewer_language
+          description: |
+            {{ doc("stg_google_play__reviews__reviewer_language") }}
+
+        - name: star_rating
+          description: |
+            {{ doc("stg_google_play__reviews__star_rating") }}
+
+        - name: last_modified_at
+          description: |
+            {{ doc("stg_google_play__reviews__last_modified_at") }}

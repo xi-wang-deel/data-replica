@@ -1,0 +1,51 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_form_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Returns a list of ticket fields for the drop-down ticket form.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_forms/
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
+
+  - name: form_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__form_id") }}
+
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__name") }}
+
+  - name: display_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__display_name") }}
+
+    # Booleans
+  - name: is_end_user_visible
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__is_end_user_visible") }}
+
+  - name: is_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__is_active") }}
+
+    # Timestamps
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__updated_at") }}
+
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_form_history__created_at") }}

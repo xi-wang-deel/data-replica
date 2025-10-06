@@ -1,0 +1,161 @@
+version: 2
+models:
+  - name: int_sales_crediting_arr_pre_audit
+    config:
+      group: sales
+    meta:
+      impact_analysis_arguments: {
+        dimension: "crediting_month",
+        date_field: "crediting_date",
+        metrics: {
+          crediting_mrr: "sum",
+          uid: "count_distinct",
+        }
+      }
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_arr_live__uid") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: crediting_owner_id
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_category") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+
+      - name: revenue_stream_name
+        description: |
+          {{ doc("int_sales_crediting_arr_live__revenue_stream_name") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+
+      - name: crediting_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: crediting_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_role") }}
+
+      - name: crediting_owner_job_title
+        description: |
+          {{ doc("stg_salesforce_deel_users__role") }}
+
+      - name: crediting_owner_manager
+        description: |
+          {{ doc("salesforce_users__manager_name") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_status") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+
+      - name: is_admin_synced
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_admin_synced") }}
+
+      - name: is_audit_override
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_audit_override") }}
+
+      - name: audit_file_row
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__audit_file_row") }}
+
+      - name: is_credit_status_due
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_credit_status_due") }}
+
+      - name: is_credited
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_credited") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_month") }}
+
+      - name: crediting_owner_type
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_owner_type") }}
+
+      - name: core_credit_id
+        description: |
+          {{ doc("int_sales_crediting_arr_live__core_credit_id") }}
+
+      - name: crediting_arr
+        description: |
+          {{ doc("int_sales_crediting_arr_live__crediting_arr") }}
+
+      - name: is_live
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_live") }}
+
+      - name: snapshot_date
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__snapshot_date") }}
+
+      - name: id
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__id") }}
+
+      - name: data_source
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__data_source") }}
+
+      - name: current_date_crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_live__current_date_crediting_date") }}

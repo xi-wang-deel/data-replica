@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_document_requirement_locations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.worker_document_requirement_locations source for downstream data modeling.
+    columns:
+      - name: worker_document_requirement_location_id
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations__worker_document_requirement_location_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations__worker_document_requirement_id") }}
+      
+      - name: _fivetran_id
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations___fivetran_id") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations__country") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations___fivetran_synced") }}
+      
+      - name: provinces
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations__provinces") }}
+      

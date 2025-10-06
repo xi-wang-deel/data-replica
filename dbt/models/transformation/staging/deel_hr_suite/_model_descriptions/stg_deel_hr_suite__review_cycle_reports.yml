@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__review_cycle_reports
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.review_cycle_reports source for downstream data modeling.
+    columns:
+      - name: review_cycle_report_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__review_cycle_report_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: review_cycle_id
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__review_cycle_id") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports___fivetran_synced") }}
+      
+      - name: failed_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__failed_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__created_at") }}
+      
+      - name: generation_started_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__generation_started_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__updated_at") }}
+      
+      - name: generated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__generated_at") }}
+      
+      - name: requested_at
+        description: |
+          {{ doc("stg_deel_hr_suite__review_cycle_reports__requested_at") }}
+      

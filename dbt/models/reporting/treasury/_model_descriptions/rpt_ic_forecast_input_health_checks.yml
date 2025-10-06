@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: rpt_ic_forecast_input_health_checks
+    config:
+      group: finance
+    description:  |
+
+      Taking aggregated metrics from IC forecast models to surface within alerting for treasury.
+
+    columns:
+      - name: count_future_records_pc
+        description: |
+          {{ doc("rpt_ic_forecast_input_health_checks__count_future_records_pc") }}
+
+      - name: unique_financial_accounts
+        description: |
+          {{ doc("rpt_ic_forecast_input_health_checks__unique_financial_accounts") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("rpt_ic_forecast_input_health_checks__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: snapshot_date
+        description: |
+          {{ doc("rpt_ic_forecast_input_health_checks__snapshot_date") }}

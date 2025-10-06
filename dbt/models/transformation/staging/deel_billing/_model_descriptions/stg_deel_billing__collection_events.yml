@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: stg_deel_billing__collection_events
+    config:
+      group: payments
+    description: |
+
+      Staging model for the deel_billing_stream.collection_events source.
+
+    columns:
+      - name: collection_event_id
+        description: |
+          {{ doc("stg_deel_billing__collection_events__collection_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fee_billing_input_id
+        description: |
+          {{ doc("stg_deel_billing__collection_events__fee_billing_input_id") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_billing__collection_events__idempotency_key") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("stg_deel_billing__collection_events__line_item_id") }}
+
+      - name: pricing_plan_id
+        description: |
+          {{ doc("stg_deel_billing__collection_events__pricing_plan_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_billing__collection_events__public_id") }}
+
+      - name: billable_unit_key
+        description: |
+          {{ doc("stg_deel_billing__collection_events__billable_unit_key") }}
+
+      - name: billable_unit_value
+        description: |
+          {{ doc("stg_deel_billing__collection_events__billable_unit_value") }}
+
+      - name: collection_event_type
+        description: |
+          {{ doc("stg_deel_billing__collection_events__collection_event_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_billing__collection_events__currency") }}
+
+      - name: product_sku_code
+        description: |
+          {{ doc("stg_deel_billing__collection_events__product_sku_code") }}
+
+      - name: total
+        description: |
+          {{ doc("stg_deel_billing__collection_events__total") }}
+
+      - name: price_per_unit
+        description: |
+          {{ doc("stg_deel_billing__collection_events__price_per_unit") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_billing__collection_events__quantity") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_billing__collection_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_billing__collection_events__updated_at") }}
+
+      - name: date_service_start_at
+        description: |
+          {{ doc("stg_deel_billing__collection_events__date_service_start_at") }}
+
+      - name: date_service_start_end
+        description: |
+          {{ doc("stg_deel_billing__collection_events__date_service_start_end") }}
+
+      - name: billing_metadata
+        description: |
+          {{ doc("stg_deel_billing__collection_events__billing_metadata") }}
+
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_billing__collection_events__flow_document") }}

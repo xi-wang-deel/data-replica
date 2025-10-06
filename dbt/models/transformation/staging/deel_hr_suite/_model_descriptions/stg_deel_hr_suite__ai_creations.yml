@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__ai_creations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for staging the data from the hr_suite.ai_creations source
+
+    columns:
+      - name: ai_creation_id
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__ai_creation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__status_slug") }}
+
+      - name: ai_creatable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__ai_creatable_type") }}
+
+      - name: ai_creatable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__ai_creatable_id") }}
+
+      - name: ai_creatable_engage_id
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__ai_creatable_engage_id") }}
+
+      - name: ai_creation_request_id
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__ai_creation_request_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__ai_creations__fivetran_synced") }}

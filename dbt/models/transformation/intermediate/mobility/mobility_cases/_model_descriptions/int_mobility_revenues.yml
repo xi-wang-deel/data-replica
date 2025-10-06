@@ -1,0 +1,148 @@
+models:
+  - name: int_mobility_revenues
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing all mobility revenues linked to cases and contract information.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("int_mobility_revenues__case_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_mobility_revenues__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_mobility_revenues__invoice_id") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("int_mobility_revenues__line_item_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_mobility_revenues__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_mobility_revenues__profile_id") }}
+
+      - name: report_id
+        description: |
+          {{ doc("int_mobility_revenues__report_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_mobility_revenues__revenue_stream_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_mobility_revenues__transaction_id") }}
+
+      - name: amount_charged_lc
+        description: |
+          {{ doc("int_mobility_revenues__amount_charged_lc") }}
+
+      - name: amount_charged_usd
+        description: |
+          {{ doc("int_mobility_revenues__amount_charged_usd") }}
+
+      - name: case_status
+        description: |
+          {{ doc("int_mobility_revenues__case_status") }}
+
+      - name: case_type_name
+        description: |
+          {{ doc("int_mobility_revenues__case_type_name") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_mobility_revenues__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_mobility_revenues__contract_type_main") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_mobility_revenues__currency") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("int_mobility_revenues__employment_country") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_mobility_revenues__fx_rate") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("int_mobility_revenues__invoice_status") }}
+
+      - name: is_revenue_without_contract
+        description: |
+          {{ doc("int_mobility_revenues__is_revenue_without_contract") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("int_mobility_revenues__line_item_type") }}
+
+      - name: mobility_type
+        description: |
+          {{ doc("int_mobility_revenues__mobility_type") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("int_mobility_revenues__payment_method") }}
+
+      - name: process_status
+        description: |
+          {{ doc("int_mobility_revenues__process_status") }}
+
+      - name: report_type
+        description: |
+          {{ doc("int_mobility_revenues__report_type") }}
+
+      - name: revenue_date_ts
+        description: |
+          {{ doc("int_mobility_revenues__revenue_date_ts") }}
+
+      - name: revenue_in_local_currency
+        description: |
+          {{ doc("int_mobility_revenues__revenue_in_local_currency") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("int_mobility_revenues__revenue_in_usd") }}
+
+      - name: standalone_eor_revenue
+        description: |
+          {{ doc("int_mobility_revenues__standalone_eor_revenue") }}
+
+      - name: visa_type
+        description: |
+          {{ doc("int_mobility_revenues__visa_type") }}
+
+      - name: invoice_issued_date
+        description: |
+          {{ doc("int_mobility_revenues__invoice_issued_date") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("int_mobility_revenues__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("int_mobility_revenues__sales_revenue_date") }}
+

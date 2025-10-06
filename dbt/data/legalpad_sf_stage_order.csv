@@ -1,0 +1,23 @@
+stage,stage_order
+Payment Validation, 1
+Awaiting Assignment, 2
+Intakes Sent, 3
+Intakes Received, 4
+Intakes Review, 5
+Case Strategy, 6
+ET Drafting, 7
+Awaiting Signed ETs, 8
+Drafting + Client Review, 9
+LCA, 10
+Shipping, 11
+Awaiting Receipt Notice, 12
+Awaiting Adjudication, 13
+RFE Received + Scheduling Call, 14
+RFE Strategy, 15
+Awaiting RFE Docs/Info, 16
+RFE Response Prep, 17
+RFE Response Shipping, 18
+Awaiting RFE Adjudication, 19
+Denial Received, 20
+Approval Received, 21
+Approval Hardcopy Shipping + Case Closed, 22

@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: stg_slack_deel__channel
+    config:
+      group: ops
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+
+        Staging model containing the slack channels in our Deel Slack instance. One row per channel.
+
+    columns:
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_slack_deel__channel__slack_channel_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: channel_creator
+        description: |
+          {{ doc("stg_slack_deel__channel__channel_creator") }}
+
+      - name: channel_name
+        description: |
+          {{ doc("stg_slack_deel__channel__channel_name") }}
+
+      - name: channel_name_normalized
+        description: |
+          {{ doc("stg_slack_deel__channel__channel_name_normalized") }}
+
+      - name: topic_value
+        description: |
+          {{ doc("stg_slack_deel__channel__topic_value") }}
+
+      - name: topic_creator
+        description: |
+          {{ doc("stg_slack_deel__channel__topic_creator") }}
+
+      - name: purpose_value
+        description: |
+          {{ doc("stg_slack_deel__channel__purpose_value") }}
+
+      - name: purpose_creator
+        description: |
+          {{ doc("stg_slack_deel__channel__purpose_creator") }}
+
+      - name: is_externally_shared
+        description: |
+          {{ doc("stg_slack_deel__channel__is_externally_shared") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("stg_slack_deel__channel__is_archived") }}
+
+      - name: is_private
+        description: |
+          {{ doc("stg_slack_deel__channel__is_private") }}
+
+      - name: is_group
+        description: |
+          {{ doc("stg_slack_deel__channel__is_group") }}
+
+      - name: is_shared
+        description: |
+          {{ doc("stg_slack_deel__channel__is_shared") }}
+
+      - name: is_pending_externally_shared
+        description: |
+          {{ doc("stg_slack_deel__channel__is_pending_externally_shared") }}
+
+      - name: is_mpim
+        description: |
+          {{ doc("stg_slack_deel__channel__is_mpim") }}
+
+      - name: is_org_shared
+        description: |
+          {{ doc("stg_slack_deel__channel__is_org_shared") }}
+
+      - name: is_channel
+        description: |
+          {{ doc("stg_slack_deel__channel__is_channel") }}
+
+      - name: is_im
+        description: |
+          {{ doc("stg_slack_deel__channel__is_im") }}
+
+      - name: is_moved
+        description: |
+          {{ doc("stg_slack_deel__channel__is_moved") }}
+
+      - name: is_unlinked
+        description: |
+          {{ doc("stg_slack_deel__channel__is_unlinked") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_slack_deel__channel__created_at") }}
+
+      - name: topic_last_set_at
+        description: |
+          {{ doc("stg_slack_deel__channel__topic_last_set_at") }}
+
+      - name: purpose_last_set_at
+        description: |
+          {{ doc("stg_slack_deel__channel__purpose_last_set_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_slack_deel__channel___fivetran_synced") }}

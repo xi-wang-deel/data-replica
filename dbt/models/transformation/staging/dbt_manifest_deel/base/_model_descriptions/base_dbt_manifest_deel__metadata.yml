@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_dbt_manifest_deel__metadata
+    config:
+      group: data_platform
+    description: |
+      This base files is for filtering the metadata source to only display the most recent invocation. This is then utilized in all manifest staging models to filter for the same invocations.
+
+    columns:
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__metadata__invocation_id") }}
+        data_tests:
+          - unique
+          - not_null

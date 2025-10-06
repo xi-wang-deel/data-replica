@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: int_deel_ai_chat_support_conversation_tags
+    config:
+      group: connectivity
+    description: |
+      This table shows tags for Deel AI chat support conversations, capturing user intent, interests, and relevant business contexts.
+
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: business_lines
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__business_lines") }}
+      
+      - name: items_in_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__items_in_interest") }}
+      
+      - name: country_codes
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__country_codes") }}
+      
+      - name: reason_for_chat
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__reason_for_chat") }}
+      
+      - name: is_product_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__is_product_interest") }}
+
+      - name: has_asked_for_documents
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_asked_for_documents") }}
+
+      - name: has_asked_for_knowledge
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_asked_for_knowledge") }}
+
+      - name: has_flagged_problem
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_flagged_problem") }}
+
+      - name: has_wanted_perform_action
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_wanted_perform_action") }}
+
+      - name: is_chat_support_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__is_chat_support_tagged") }}
+
+      - name: tag_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: tag_json
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__tag_json") }}

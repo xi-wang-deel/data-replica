@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_data_team__product_features_revenue_streams
+    config:
+      group: data_platform
+    description: |
+      
+      This table is a SSOT for all revenue stream codes for product features included in PDH. It's manually maintained.
+      It is in feature + revenue stream code granulairty and here only the features that generates revenue exists.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_team__product_features_revenue_streams__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: feature_name
+        description: |
+          {{ doc("stg_data_team__product_features__feature_name") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_stream_code
+        description: |
+          {{ doc("product_features_revenue_streams__revenue_stream_code") }}
+        data_tests:
+          - not_null

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_deel_it_end_of_contract_settings
+    config:
+      group: deel_it
+
+    description: |
+      Default contract expiry settings for devices and accessories by organization.
+      This model consolidates contract extension and end options for different product categories.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_end_of_contract_settings__organization_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: default_contract_extend_option_devices
+        description: |
+          {{ doc("int_deel_it_end_of_contract_settings__default_contract_extend_option_devices") }}
+
+      - name: default_contract_end_option_devices
+        description: |
+          {{ doc("int_deel_it_end_of_contract_settings__default_contract_end_option_devices") }}
+
+      - name: default_contract_extend_option_accessories
+        description: |
+          {{ doc("int_deel_it_end_of_contract_settings__default_contract_extend_option_accessories") }}
+
+      - name: default_contract_end_option_accessories
+        description: |
+          {{ doc("int_deel_it_end_of_contract_settings__default_contract_end_option_accessories") }}

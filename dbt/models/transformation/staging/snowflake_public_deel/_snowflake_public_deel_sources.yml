@@ -1,0 +1,54 @@
+version: 2
+
+sources:
+  - name: snowflake_org_usage
+    database: snowflake
+    schema: organization_usage
+    tables:
+      - name: usage_in_currency_daily
+      - name: remaining_balance_daily
+      - name: contract_items
+      - name: warehouse_metering_history
+      - name: database_storage_usage_history
+
+  - name: snowflake_account_usage
+    database: snowflake
+    schema: account_usage
+    tables:
+      - name: grants_to_users
+      - name: grants_to_roles
+      - name: roles
+
+  - name: public
+    database: RAW
+    tables:
+      - name: contract_changes
+      - name: audit_cdc
+
+  - name: raw_information_schema
+    database: RAW
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables
+      - name: columns
+
+  - name: transformation_information_schema
+    database: TRANSFORMATION
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables
+      - name: columns
+
+  - name: analytics_information_schema
+    database: ANALYTICS
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables
+      - name: columns
+
+  - name: landing_information_schema
+    database: LANDING
+    schema: INFORMATION_SCHEMA
+    tables:
+      - name: tables
+      - name: columns

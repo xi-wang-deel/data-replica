@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: int_support_case_components
+    config:
+      group: ops
+    description:  |
+
+      This model aims to allow us to split a support case into the time spent with certain groups, processes, agents and teams.
+      This intermediate model outputs time slices within a support case and the corresponding value for each of these measures.
+      As soon as one of these measures changes, a new time slice starts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_support_case_components__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: agent_user_id
+        description: |
+          {{ doc("int_support_case_components__agent_user_id") }}
+
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
+      - name: component_combination_key
+        description: |
+          {{ doc("int_support_case_components__component_combination_key") }}
+
+      - name: duration_seconds
+        description: |
+          {{ doc("int_support_case_components__duration_seconds") }}
+
+      - name: escalation_group
+        description: |
+          {{ doc("int_support_case_components__escalation_group") }}
+
+      - name: escalation_level
+        description: |
+          {{ doc("int_support_case_components__escalation_level") }}
+
+      - name: escalation_chain_depth
+        description: |
+          {{ doc("int_support_case_components__escalation_chain_depth") }}
+
+      - name: active_ticket_id
+        description: |
+          {{ doc("int_support_case_components__active_ticket_id") }}
+
+      - name: event
+        description: |
+          {{ doc("int_support_case_components__event") }}
+
+      - name: group_id
+        description: |
+          {{ doc("int_support_case_components__group_id") }}
+
+      - name: end_at
+        description: |
+          {{ doc("int_support_case_time_slices__end_at") }}
+
+      - name: start_at
+        description: |
+          {{ doc("int_support_case_time_slices__start_at") }}

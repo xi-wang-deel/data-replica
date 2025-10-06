@@ -1,0 +1,184 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ic_l2_work_statement_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ic_l2_work_statement_live source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__organization_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__transaction_id") }}
+      
+      - name: amended_work_statement_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__amended_work_statement_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live___id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__contract_id") }}
+      
+      - name: work_statement_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__contractor_profile_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__group_id") }}
+      
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__client_profile_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__worker_id") }}
+      
+      - name: payment_cycle_due_type
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__payment_cycle_due_type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__status") }}
+      
+      - name: special_clause
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__special_clause") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__source_schema") }}
+      
+      - name: seniority_level
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__seniority_level") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__source_table") }}
+      
+      - name: payment_cycle_due_days
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__payment_cycle_due_days") }}
+      
+      - name: payment_cycle_end_type
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__payment_cycle_end_type") }}
+      
+      - name: client_signature
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__client_signature") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__version") }}
+      
+      - name: job_title_name
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__job_title_name") }}
+      
+      - name: contractor_signature
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__contractor_signature") }}
+      
+      - name: rate
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__rate") }}
+      
+      - name: work_scale
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__work_scale") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__currency") }}
+      
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__payment_cycle_scale") }}
+      
+      - name: scope
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__scope") }}
+      
+      - name: seniority_name
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__seniority_name") }}
+      
+      - name: payment_cycle_end_day
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__payment_cycle_end_day") }}
+      
+      - name: pay_before_weekends
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__pay_before_weekends") }}
+      
+      - name: completion_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__completion_date") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__effective_date") }}
+      
+      - name: first_pay_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__first_pay_date") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__start_date") }}
+      
+      - name: closest_affected_pay_date
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__closest_affected_pay_date") }}
+      
+      - name: client_signed_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__client_signed_at") }}
+      
+      - name: completion_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__completion_timestamp") }}
+      
+      - name: effective_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__effective_timestamp") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__source_system_timestamp") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__deleted_at") }}
+      
+      - name: contractor_signed_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__contractor_signed_at") }}
+      
+      - name: signed_at
+        description: |
+          {{ doc("stg_ddd_l2__ic_l2_work_statement_live__signed_at") }}
+      

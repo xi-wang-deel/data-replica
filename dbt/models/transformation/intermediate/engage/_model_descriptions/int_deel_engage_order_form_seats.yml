@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_deel_engage_order_form_seats
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Data Owner: Deel Engage
+
+      Trial or Minimum Deel Engage Seats purchased on Order Form based on start date
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_order_form_seats__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_deel_engage_order_form_seats__date") }}
+        data_type: date
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_engage_order_form_seats__organization_id") }}
+        data_type: number
+
+      - name: total_seats
+        description: |
+          {{ doc("int_deel_engage_order_form_seats__total_seats") }}
+        data_type: number
+
+ 

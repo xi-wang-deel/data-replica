@@ -1,0 +1,234 @@
+version: 2
+
+models:
+  - name: fact_deel_it_invoices
+    config:
+      group: deel_it
+    description:  |
+
+      Invoices mart. Used for understanding how much cash our customers own (accounts receivable).
+
+    columns:
+      - name: amount_paid
+        description: |
+          {{ doc("fact_deel_it_invoices__amount_paid") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("fact_deel_it_invoices__billing_entity_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_subsidiary_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_invoices__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_invoices__organization_id") }}
+
+      - name: two_amount_paid
+        description: |
+          {{ doc("fact_deel_it_invoices__two_amount_paid") }}
+
+      - name: age_in_days
+        description: |
+          {{ doc("fact_deel_it_invoices__age_in_days") }}
+
+      - name: age_in_months
+        description: |
+          {{ doc("fact_deel_it_invoices__age_in_months") }}
+
+      - name: amount_paid_gbp
+        description: |
+          {{ doc("fact_deel_it_invoices__amount_paid_gbp") }}
+
+      - name: billing_entity_country_code
+        description: |
+          {{ doc("fact_deel_it_invoices__billing_entity_country_code") }}
+
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("fact_deel_it_invoices__billing_entity_country_name") }}
+
+      - name: billing_entity_country_region
+        description: |
+          {{ doc("fact_deel_it_invoices__billing_entity_country_region") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("fact_deel_it_invoices__billing_entity_name") }}
+
+      - name: count_payment_methods
+        description: |
+          {{ doc("fact_deel_it_invoices__count_payment_methods") }}
+
+      - name: count_payments
+        description: |
+          {{ doc("fact_deel_it_invoices__count_payments") }}
+
+      - name: days_overdue
+        description: |
+          {{ doc("fact_deel_it_invoices__days_overdue") }}
+
+      - name: days_to_receive_payment
+        description: |
+          {{ doc("fact_deel_it_invoices__days_to_receive_payment") }}
+
+      - name: draft_on
+        description: |
+          {{ doc("fact_deel_it_invoices__draft_on") }}
+
+      - name: exchange_rate_from_local_currency_to_gbp
+        description: |
+          {{ doc("fact_deel_it_invoices__exchange_rate_from_local_currency_to_gbp") }}
+
+      - name: hofy_or_two_invoice_type
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_or_two_invoice_type") }}
+
+      - name: hofy_quarter_name
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_quarter_name") }}
+
+      - name: hofy_quarter_reverse_age_sequence
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_quarter_reverse_age_sequence") }}
+
+      - name: hofy_subsidiary_alias
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_subsidiary_alias") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_subsidiary_name") }}
+
+      - name: invoice_reference
+        description: |
+          {{ doc("fact_deel_it_invoices__invoice_reference") }}
+
+      - name: invoice_time
+        description: |
+          {{ doc("fact_deel_it_invoices__invoice_time") }}
+
+      - name: is_billing_entity_country_core
+        description: |
+          {{ doc("fact_deel_it_invoices__is_billing_entity_country_core") }}
+
+      - name: is_credit_note
+        description: |
+          {{ doc("fact_deel_it_invoices__is_credit_note") }}
+
+      - name: is_two_invoice
+        description: |
+          {{ doc("fact_deel_it_invoices__is_two_invoice") }}
+
+      - name: open_balance
+        description: |
+          {{ doc("fact_deel_it_invoices__open_balance") }}
+
+      - name: open_balance_gbp
+        description: |
+          {{ doc("fact_deel_it_invoices__open_balance_gbp") }}
+
+      - name: open_on
+        description: |
+          {{ doc("fact_deel_it_invoices__open_on") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_invoices__organization_name") }}
+
+      - name: overdue_on
+        description: |
+          {{ doc("fact_deel_it_invoices__overdue_on") }}
+
+      - name: paid_on
+        description: |
+          {{ doc("fact_deel_it_invoices__paid_on") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("fact_deel_it_invoices__payment_method") }}
+
+      - name: payment_provider
+        description: |
+          {{ doc("fact_deel_it_invoices__payment_provider") }}
+
+      - name: payment_session_type
+        description: |
+          {{ doc("fact_deel_it_invoices__payment_session_type") }}
+
+      - name: payment_terms
+        description: |
+          {{ doc("fact_deel_it_invoices__payment_terms") }}
+
+      - name: payment_terms_in_days
+        description: |
+          {{ doc("fact_deel_it_invoices__payment_terms_in_days") }}
+
+      - name: payment_timing
+        description: |
+          {{ doc("fact_deel_it_invoices__payment_timing") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("fact_deel_it_invoices__price_currency") }}
+
+      - name: processing_payment_on
+        description: |
+          {{ doc("fact_deel_it_invoices__processing_payment_on") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_invoices__status") }}
+
+      - name: total_price_amount
+        description: |
+          {{ doc("fact_deel_it_invoices__total_price_amount") }}
+
+      - name: total_price_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_invoices__total_price_amount_gbp") }}
+
+      - name: two_amount_paid_gbp
+        description: |
+          {{ doc("fact_deel_it_invoices__two_amount_paid_gbp") }}
+
+      - name: two_invoice_type
+        description: |
+          {{ doc("fact_deel_it_invoices__two_invoice_type") }}
+
+      - name: two_non_recourse_amount
+        description: |
+          {{ doc("fact_deel_it_invoices__two_non_recourse_amount") }}
+
+      - name: two_payment_reference
+        description: |
+          {{ doc("fact_deel_it_invoices__two_payment_reference") }}
+
+      - name: two_recourse_amount
+        description: |
+          {{ doc("fact_deel_it_invoices__two_recourse_amount") }}
+
+      - name: voided_on
+        description: |
+          {{ doc("fact_deel_it_invoices__voided_on") }}
+
+      - name: was_paid_late
+        description: |
+          {{ doc("fact_deel_it_invoices__was_paid_late") }}
+
+      - name: due_date
+        description: |
+          {{ doc("fact_deel_it_invoices__due_date") }}
+
+      - name: hofy_quarter_start_date
+        description: |
+          {{ doc("fact_deel_it_invoices__hofy_quarter_start_date") }}
+

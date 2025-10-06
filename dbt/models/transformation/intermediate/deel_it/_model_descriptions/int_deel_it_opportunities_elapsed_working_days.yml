@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_deel_it_opportunities_elapsed_working_days
+    config:
+      group: deel_it
+    description: Intermediate model that calculates elapsed working days for opportunities from creation to close date.
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("int_deel_it_opportunities_elapsed_working_days__opportunity_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_opportunities_elapsed_working_days__created_date") }}
+      
+      - name: close_date
+        description: |
+          {{ doc("int_deel_it_opportunities_elapsed_working_days__close_date") }}
+      
+      - name: elapsed_working_days_to_close
+        description: |
+          {{ doc("int_deel_it_opportunities_elapsed_working_days__elapsed_working_days_to_close") }}

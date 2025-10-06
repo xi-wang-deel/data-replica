@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_deel_it_laptop_config_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates laptop configuration costs for contracts.
+      This model applies a minimum cost of 54 USD or computes organization-specific
+      rates based on configuration count and implementation hours.
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__contract_id") }}
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: config_count
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__config_count") }}
+      - name: implementation_hours
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__implementation_hours") }}
+      - name: total_hours
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__total_hours") }}
+      - name: total_cost
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__total_cost") }}
+      - name: cost_per_config
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__cost_per_config") }}
+      - name: laptop_config_cost_usd
+        description: |
+          {{ doc("int_deel_it_laptop_config_costs__laptop_config_cost_usd") }}
+

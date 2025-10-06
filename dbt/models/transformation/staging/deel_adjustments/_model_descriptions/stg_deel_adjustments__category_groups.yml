@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__category_groups
+    config:
+      group: payments
+    description: |
+
+        Table which stores all Deel adjustments related to category group of expense
+
+    columns:
+      - name: category_group_id
+        description: |
+          {{ doc("stg_deel_adjustments__category_groups__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: category_group_label
+        description: |
+          {{ doc("stg_deel_adjustments__category_groups__label") }}

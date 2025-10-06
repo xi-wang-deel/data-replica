@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: base_profile_organization_mapping
+    config:
+      group: data_platform
+    description: Profile to org mapping
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

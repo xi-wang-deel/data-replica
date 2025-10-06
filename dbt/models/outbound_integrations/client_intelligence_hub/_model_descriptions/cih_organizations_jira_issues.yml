@@ -1,0 +1,143 @@
+version: 2
+
+models:
+  - name: cih_organizations_jira_issues
+    description: Table to send the Jira Issues data to Admin in the tab Issues/Risks
+    config:
+      group: sales
+      contract:
+          enforced: true
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__unique_key") }}
+
+      - name: issue_key
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__issue_key") }}
+
+      - name: oshd_request_type2
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__oshd_request_type2") }}
+
+      - name: organization_id
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__organization_id") }}
+
+      - name: project_key
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__project_key") }}
+
+      - name: issue_summary
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__issue_summary") }}
+
+      - name: issue_description
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__issue_description") }}
+
+      - name: reporter_name
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__reporter_name") }}
+
+      - name: assignee_name
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__assignee_name") }}
+
+      - name: status_name
+        data_type: string
+        description: |
+                {{ doc("cih_organizations_jira_issues__status_name") }}
+
+      - name: created_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("cih_organizations_jira_issues__created_date") }}
+
+      - name: resolved_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("cih_organizations_jira_issues__resolved_date") }}
+
+      - name: sla_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("cih_organizations_jira_issues__sla_date") }}
+
+      - name: assignee_department
+        data_type: string
+        description: |
+                {{ doc("fact_jira_issues__assignee_department") }}
+
+      - name: assignee_direct_manager_email
+        data_type: string
+        description: |
+                {{ doc("fact_jira_issues__assignee_direct_manager_email") }}
+
+      - name: contract_oid
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__contract_oid") }}
+
+      - name: deel_user_profile_id
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__deel_user_profile_id") }}
+
+      - name: employment_country
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__employment_country") }}
+
+      - name: first_assigned_at
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__first_assigned_at") }}
+
+      - name: first_response_time
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__first_response_time") }}
+
+      - name: form_name
+        data_type: string
+        description: |
+                {{ doc("stg_zendesk_support_deel__tickets_form_history__name") }}
+
+      - name: issue_domain
+        data_type: string
+        description: |
+                {{ doc("int_jira_deel_issues__issue_domain") }}
+
+      - name: issue_type
+        data_type: string
+        description: |
+                {{ doc("stg_jira_deel__issue_type__issue_type") }}
+
+      - name: last_comment_date
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__last_comment_date") }}
+
+      - name: sla_starting_timer
+        data_type: timestamp_tz
+        description: |
+                {{ doc("int_jira_deel_issues__sla_starting_timer") }}
+
+      - name: organization_id
+        data_type: string
+        description: |
+          {{ doc("deel_public_organization__id") }}

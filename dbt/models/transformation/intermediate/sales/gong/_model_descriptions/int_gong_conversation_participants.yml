@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_gong_conversation_participants
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      Model Description: This model enriches the Gong conversation participants data with Salesforce users data.
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__conversation_key") }}
+      - name: speaker_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__speaker_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__user_id") }}
+      - name: participant_email
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__participant_email") }}
+      - name: participant_name
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__participant_name") }}
+      - name: participant_type
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__participant_type") }}
+      - name: salesforce_email
+        description: |
+          {{ doc("int_gong_conversation_participants__salesforce_email") }}
+      - name: salesforce_username
+        description: |
+          {{ doc("int_gong_conversation_participants__salesforce_username") }}
+      - name: salesforce_user_id
+        description: |
+          {{ doc("int_gong_conversation_participants__salesforce_user_id") }}

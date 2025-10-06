@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_excluded_organizations
+    config:
+      group: deel_it
+    description: |
+      tbd
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_seeds__deel_it_excluded_organizations__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: exclusion_reason
+        description: |
+          {{ doc("stg_seeds__deel_it_excluded_organizations__exclusion_reason") }} 

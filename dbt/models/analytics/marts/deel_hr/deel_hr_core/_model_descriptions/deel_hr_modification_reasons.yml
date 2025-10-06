@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: deel_hr_modification_reasons
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+        Stores modification reasons that have to be used for certain approval requests. 
+    columns:
+    - name: id
+      description: |
+        {{ doc("deel_hr_modification_reasons__modification_reason_id") }}
+
+    - name: oid
+      description: |
+        {{ doc("deel_hr_modification_reasons__modification_reason_oid") }}
+
+    - name: organization_id
+      description: |
+        {{ doc("deel_hr_modification_reasons__organization_id") }}
+
+    - name: description
+      description: |
+        {{ doc("deel_hr_modification_reasons__modification_reason_description") }}
+
+    - name: reason
+      description: |
+        {{ doc("deel_hr_modification_reasons__modification_reason") }}
+
+    - name: modified_by
+      description: |
+        {{ doc("deel_hr_modification_reasons__modified_by") }}
+
+    - name: modified_at
+      description: |
+        {{ doc("deel_hr_modification_reasons__modified_at") }}
+
+    - name: deleted_at
+      description: |
+        {{ doc("deel_hr_modification_reasons__deleted_at") }}

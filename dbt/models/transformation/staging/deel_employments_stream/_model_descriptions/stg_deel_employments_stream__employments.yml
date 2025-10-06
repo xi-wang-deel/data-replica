@@ -1,0 +1,160 @@
+version: 2
+
+models:
+  - name: stg_deel_employments_stream__employments
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_EMPLOYMENT_STREAM.EMPLOYMENTS source for downstream data modeling.
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__payroll_legal_entity_id") }}
+      
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__icp_id") }}
+      
+      - name: client_team_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__client_team_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__organization_id") }}
+      
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__eor_contract_id") }}
+      
+      - name: migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__migrated_from_previous_payroll_provider") }}
+      
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__employee_id") }}
+      
+      - name: external_payroll_employee_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__external_payroll_employee_id") }}
+      
+      - name: provider_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__provider_id") }}
+      
+      - name: cost_center_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__cost_center_id") }}
+      
+      - name: employment_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: gp_contract_id
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__gp_contract_id") }}
+      
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__contract_oid") }}
+      
+      - name: state
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__state") }}
+      
+      - name: employee_number
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__employee_number") }}
+      
+      - name: payroll_note
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__payroll_note") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__country") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__meta_op") }}
+      
+      - name: icp_status
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__icp_status") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__email") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__status") }}
+      
+      - name: offboarded_by
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__offboarded_by") }}
+      
+      - name: registered_by
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__registered_by") }}
+      
+      - name: pto_yearly_allowance
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__pto_yearly_allowance") }}
+      
+      - name: work_visa
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__work_visa") }}
+      
+      - name: registered_by_icp
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__registered_by_icp") }}
+      
+      - name: offboarded_by_icp
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__offboarded_by_icp") }}
+      
+      - name: is_start_date_finalized
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__is_start_date_finalized") }}
+      
+      - name: onboarding_due_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__onboarding_due_date") }}
+      
+      - name: offboarded_by_icp_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__offboarded_by_icp_at") }}
+      
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__registered_by_icp_at") }}
+      
+      - name: pto_accrual_start_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__pto_accrual_start_date") }}
+      
+      - name: deel_start_date
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__deel_start_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__flow_document") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employments_stream__employments__created_at") }}
+      

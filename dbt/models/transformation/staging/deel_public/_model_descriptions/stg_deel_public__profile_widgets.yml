@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__profile_widgets
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.profile_widgets source for downstream data modeling.
+    columns:
+      - name: profile_widget_id
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__profile_widget_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: custom_widget_id
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__custom_widget_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__profile_id") }}
+      
+      - name: widget_id
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__widget_id") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__position") }}
+      
+      - name: widget_order
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__widget_order") }}
+      
+      - name: mobile_order
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__mobile_order") }}
+      
+      - name: is_installed
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__is_installed") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__deleted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__updated_at") }}
+      

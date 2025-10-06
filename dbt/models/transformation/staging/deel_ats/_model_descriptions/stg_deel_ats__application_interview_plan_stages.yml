@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__application_interview_plan_stages
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.application_interview_plan_stages source for downstream data modeling.
+    columns:
+      - name: application_interview_plan_stages_id
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__application_interview_plan_stages_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: application_id
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__application_id") }}
+      
+      - name: interview_plan_stage_id
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__interview_plan_stage_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__organization_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__created_by_hris_organization_user_id") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages___fivetran_synced") }}
+      
+      - name: moved_out_of_stage_at
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__moved_out_of_stage_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__created_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_ats__application_interview_plan_stages__deleted_at") }}
+      

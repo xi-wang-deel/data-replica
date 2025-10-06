@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_ats_job_criterias
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains job criteria titles and descriptions.
+
+    columns:
+      - name: job_criterias_id
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__job_criterias_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__job_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__organization_id") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__title") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__description") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__job_criterias__updated_at") }}

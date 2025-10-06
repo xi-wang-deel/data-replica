@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_employee_onboarding_flows
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.eor_employee_onboarding_flows
+
+    columns:
+      - name: onboarding_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ea_auto_sendout_details
+        description: |
+          {{ doc('stg_deel_public__eor_employee_onboarding_flows__ea_auto_sendout_details') }}

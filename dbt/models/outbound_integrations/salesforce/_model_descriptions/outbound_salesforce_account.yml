@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_account
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to send organization level data from admin to sync to the Account object in Salesforce. 
+      account_id is taken from the admin UI.
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: deel_survey_answer_accounting
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_accounting") }}
+
+      - name: deel_survey_free_text_accounting
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_accounting") }}
+
+      - name: deel_survey_answer_payroll
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_payroll") }}
+
+      - name: deel_survey_free_text_payroll
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_payroll") }}
+
+      - name: deel_survey_answer_applicant_tracking
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_applicant_tracking") }}
+
+      - name: deel_survey_free_text_applicant_tracking
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_applicant_tracking") }}
+
+      - name: deel_survey_answer_hris
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_hris") }}
+
+      - name: deel_survey_free_text_hris
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_hris") }}         
+
+      - name: deel_crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date") }}
+
+      - name: deel_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date") }}
+
+      - name: deel_adjusted_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__adjusted_crediting_window_end_date") }}
+
+      - name: deel_gp_crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_gp") }}
+
+      - name: deel_gp_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_gp") }}
+
+      - name: deel_deelhr_crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_deel_hr") }}
+
+      - name: deel_deelhr_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_deel_hr") }}
+
+      - name: overdue_eor_invoice_expected_payment_date
+        description: |
+          {{ doc("outbound_salesforce_account__overdue_eor_invoice_expected_payment_date") }}
+
+      - name: total_overdue_eor_work_invoices_usd
+        description: |
+          {{ doc("outbound_salesforce_account__total_overdue_eor_work_invoices_usd") }}
+
+      - name: num_employees_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: segment_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}
+
+      - name: num_employees_enriched_source
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched_source") }}
+
+      - name: num_employees_sources_list
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_sources_list") }}
+
+      - name: account_industry
+        description: |
+          {{ doc("int_account_enriched_firmographics__industry_enriched") }}
+
+      - name: account_type
+        description: |
+          {{ doc("int_client_intelligence_account__account_type") }}
+
+      - name: annual_revenue_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__annual_revenue_enriched") }}
+
+      - name: year_founded_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__year_founded_enriched") }}
+
+      - name: total_funding_amount_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__total_funding_amount_enriched") }}
+
+      - name: latest_funding_amount_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_amount_enriched") }}
+
+      - name: latest_funding_date_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_date_enriched") }}
+
+      - name: number_of_locations_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__number_of_locations_enriched") }}
+
+      - name: latest_funding_round_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_round_enriched") }}
+
+      - name: ownership_type_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__ownership_type_enriched") }}
+
+      - name: employee_growth_1_year_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_1_year_enriched") }}
+
+      - name: employee_growth_2_year_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_2_year_enriched") }}

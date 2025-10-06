@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__email_event_delivered
+    config:
+      group: marketing
+    description: |
+      This staging model captures the events where emails sent through Hubspot have delivered.
+
+    columns:
+      - name: email_event_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_delivered__email_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: email_campaign_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__email_campaign_id") }}
+
+      - name: email_chain_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__email_chain_id") }}
+
+      - name: app_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__app_id") }}
+
+      - name: email_event_type
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_delivered__email_event_type") }}
+          
+      - name: created_at
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__created_at") }}

@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__collection_requests
+    config:
+      group: deel_it
+    description: |
+      Staging model for collection requests from Deel IT public stream.
+      Contains collection request data with parsed JSON arrays for user availability and form sent times.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: shipment_id
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__shipment_id") }}
+
+      - name: user_confirmed_address_id
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_confirmed_address_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__created_by") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__updated_by") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__status") }}
+
+      - name: form_link
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__form_link") }}
+
+      - name: additional_notes
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__additional_notes") }}
+
+      - name: shipment_labels_status
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__shipment_labels_status") }}
+
+      - name: user_availability
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_availability") }}
+
+      - name: form_sent_at_times
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__form_sent_at_times") }}
+
+      - name: number_of_parcels_to_collect
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__number_of_parcels_to_collect") }}
+
+      - name: user_availability_count
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_availability_count") }}
+
+      - name: form_sent_count
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__form_sent_count") }}
+
+      - name: can_use_drop_point
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__can_use_drop_point") }}
+
+      - name: user_availability_1
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_availability_1") }}
+
+      - name: user_availability_2
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_availability_2") }}
+
+      - name: user_availability_3
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_availability_3") }}
+
+      - name: user_availability_4
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__user_availability_4") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__updated_at") }}
+
+      - name: form_first_sent_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__form_first_sent_at") }}
+
+      - name: form_last_sent_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__form_last_sent_at") }}
+
+      - name: form_last_opened_by_user_at
+        description: |
+          {{ doc("stg_deel_it_public__collection_requests__form_last_opened_by_user_at") }}

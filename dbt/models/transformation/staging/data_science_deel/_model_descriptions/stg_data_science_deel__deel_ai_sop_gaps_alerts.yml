@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__deel_ai_sop_gaps_alerts
+    config:
+      group: data_science
+    description: |
+      This staging file is for preparing the raw.data_science.deel_ai_sop_gaps_alerts source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_slack_id
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__user_slack_id") }}
+      
+      - name: manager_slack_id
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__manager_slack_id") }}
+      
+      - name: conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__conversation_id") }}
+      
+      - name: user_department
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__user_department") }}
+      
+      - name: questions
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__questions") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__country") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__created_at") }}
+      
+      - name: link
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__link") }}
+      
+      - name: user_name
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__user_name") }}
+      
+      - name: required_sop_name
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__required_sop_name") }}
+      
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_sop_gaps_alerts__saved_at") }}
+      

@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: rpt_dbc_expiry_events_no_contracts_remaining
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: Model calculates when the organization had (or will have) no active order forms remaining.
+      (1) contracts can be cancelled or terminated early.
+      (2) contracts are not renewed.
+
+      With no active order forms remaining, we can expire all remaining DBCs. This would resolve issues related to:
+      (a) miscalculations
+      (b) refunds/credits where credits were returned to the client
+      (c) rollovers which can be expired immediately if the client didn't renew their contract
+      
+      The model has a buffer of 7 days which accounts for gaps between contracts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_dbc_expiry_events_no_contracts_remaining__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__organization_id") }}
+
+      - name: prepaid_credit_valid_to
+        description: |
+          {{ doc("rpt_dbc_expiry_events_no_contracts_remaining__prepaid_contract_valid_to") }}

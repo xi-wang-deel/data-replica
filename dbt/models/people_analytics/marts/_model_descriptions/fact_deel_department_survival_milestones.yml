@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: fact_deel_department_survival_milestones
+    config:
+      group: people
+    description: |
+      Table containing the worker's survival (activeness) probability on different month milestones and the current department headcount.
+      Each row is a department
+
+    columns:
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+        data_tests:
+          - unique
+          - not_null

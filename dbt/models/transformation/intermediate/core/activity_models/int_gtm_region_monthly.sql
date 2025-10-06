@@ -1,0 +1,253 @@
+-- int_gtm_region_monthly
+
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily']
+) }}
+
+{% set opportunity_types = ['new_logo', 'expansion', 'cross_sell'] %}
+
+{% set horsemen = ['marketing', 'ae', 'sdr', 'partner'] %}
+
+with date_base as ( -- import month values for date spine
+    select distinct date_trunc(month, date) as date
+    from {{ ref('int_date') }}
+    where date <= current_date() + interval '12 months'
+),
+
+-- Import CTEs
+accounts_monthly as (
+    select * from {{ ref('int_accounts_region_monthly') }}
+),
+
+opportunities_decided as (
+    select
+        unique_key_wo_org,
+        reporting_month,
+        region,
+        sub_region,
+        segment,
+        sum(opportunities_won) as opportunities_won,
+        sum(opportunities_decided) as opportunities_decided,
+        {% for opportunity_type in opportunity_types %}
+            sum(opportunities_{{ opportunity_type }}_decided) as opportunities_{{ opportunity_type }}_decided,
+            sum(opportunities_{{ opportunity_type }}_won) as opportunities_{{ opportunity_type }}_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            sum(opportunities_{{ horseman }}_decided) as opportunities_{{ horseman }}_decided,
+            sum(opportunities_{{ horseman }}_won) as opportunities_{{ horseman }}_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_decided) as opportunities_{{ opportunity_type }}_{{ horseman }}_decided,
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_won) as opportunities_{{ opportunity_type }}_{{ horseman }}_won
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+    from {{ ref('int_opportunity_decided_region_organization_monthly') }}
+    group by all
+),
+
+opportunities_sales_qualified as (
+    select * from {{ ref('int_opportunity_sales_qualified_region_monthly') }}
+),
+
+retention_and_churn as (
+    select * from {{ ref('int_retention_region_monthly') }}
+),
+
+targets as (
+    select * from {{ ref('int_targets_region_segment_monthly') }}
+),
+
+sessions as (
+    select
+        date_trunc(month, event_date) as reporting_month,
+        region,
+        sub_region,
+        account_owner_segment as segment,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
+        count(distinct session_id) as website_sessions,
+        count(distinct case when is_user_session then session_id end) as user_sessions,
+        count(distinct case when is_mobile_app_session then session_id end) as mobile_app_sessions,
+        count(distinct case when has_demo_booking then session_id end) as demo_booked_sessions,
+        count(distinct case when has_call_booking then session_id end) as call_booked_sessions,
+        count(distinct case when has_resource_download then session_id end) as resource_download_sessions
+    from {{ ref('int_sessions_daily') }}
+    group by all
+),
+
+ranges_unioned as (
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from accounts_monthly
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from opportunities_decided
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from opportunities_sales_qualified
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from retention_and_churn
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from targets
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from sessions
+    group by all
+),
+
+ranges as (
+    select
+        region,
+        sub_region,
+        segment,
+        min(start_date) as start_date,
+        max(end_date) as end_date
+    from ranges_unioned
+    group by all
+),
+
+date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['d.date', 'r.region', 'r.sub_region', 'r.segment']) }} as unique_key,
+        d.date,
+        r.region,
+        r.sub_region,
+        r.segment
+    from
+        date_base as d
+        inner join ranges as r
+            on d.date::date between r.start_date::date and r.end_date::date
+),
+
+final as (
+    select
+        ds.unique_key,
+        ds.date as reporting_month,
+        ds.region,
+        ds.sub_region,
+        ds.segment,
+        am.accounts_marketing_qualified,
+        am.accounts_sales_ready,
+        am.accounts_sales_working,
+        osq.opportunities_sales_qualified,
+        oc.opportunities_decided,
+        oc.opportunities_won,
+        rc.saas_revenue_usd_12m,
+        rc.saas_revenue_usd_0m,
+        rc.least_saas_revenue_usd_0m_12m,
+        rc.revenue_usd_12m,
+        rc.revenue_usd_0m,
+        rc.least_revenue_usd_0m_12m,
+        rc.orgs_churning_end_of_month,
+        rc.orgs_active_start_of_month,
+        rc.orgs_churned_end_of_month_after_active_12m,
+        rc.orgs_active_12m,
+        rc.orgs_churned_in_next_12m,
+        rc.orgs_won_back_in_next_12m,
+        rc.orgs_churning_end_of_month_orgs_above_500_usd,
+        rc.orgs_active_start_of_month_orgs_above_500_usd,
+        rc.orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        rc.orgs_active_12m_orgs_above_500_usd,
+        rc.orgs_churned_in_next_12m_orgs_above_500_usd,
+        rc.orgs_won_back_in_next_12m_orgs_above_500_usd,
+        rc.mrr_expanded_yoy,
+        rc.mrr_cross_sell_yoy,
+        rc.mrr_contracted_yoy,
+        rc.mrr_churned_yoy,
+        rc.mrr_new_mom,
+        rc.mrr_expanded_mom,
+        rc.mrr_contracted_mom,
+        rc.mrr_at_risk_mom,
+        rc.mrr_returned_mom,
+        rc.mrr_won_back_mom,
+        rc.mrr_churned_mom,
+
+        {% for opportunity_type in opportunity_types %}
+            osq.opportunities_{{ opportunity_type }}_sales_qualified,
+            oc.opportunities_{{ opportunity_type }}_decided,
+            oc.opportunities_{{ opportunity_type }}_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            osq.opportunities_{{ horseman }}_sales_qualified,
+            oc.opportunities_{{ horseman }}_decided,
+            oc.opportunities_{{ horseman }}_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                osq.opportunities_{{ opportunity_type }}_{{ horseman }}_sales_qualified,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_decided,
+                oc.opportunities_{{ opportunity_type }}_{{ horseman }}_won,
+            {% endfor %}
+        {% endfor %}
+        t.opportunities_new_logo_sales_qualified_target,
+        t.opportunities_cross_sell_sales_qualified_target,
+        t.organizations_new_logo_target,
+        t.organizations_cross_sell_target,
+        s.website_sessions,
+        s.user_sessions,
+        s.mobile_app_sessions,
+        s.demo_booked_sessions,
+        s.call_booked_sessions,
+        s.resource_download_sessions
+
+    from
+        date_spine as ds
+        left join accounts_monthly as am
+            on ds.unique_key = am.unique_key
+        left join opportunities_sales_qualified as osq
+            on ds.unique_key = osq.unique_key
+        left join opportunities_decided as oc
+            on ds.unique_key = oc.unique_key_wo_org
+        left join retention_and_churn as rc
+            on ds.unique_key = rc.unique_key
+        left join targets as t
+            on ds.unique_key = t.unique_key
+        left join sessions as s
+            on ds.unique_key = s.unique_key
+)
+
+select * from final

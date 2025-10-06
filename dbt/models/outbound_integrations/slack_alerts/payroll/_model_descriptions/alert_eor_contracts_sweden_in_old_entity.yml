@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: alert_eor_contracts_sweden_in_old_entity
+    config:
+      group: payroll
+    description:  |
+
+      Slack alert model to check contracts added to old Sweden EOR entity and need to be moved to the right entity 
+
+    columns:
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__client_legal_entity_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__contract_oid") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__eor_contract_id") }}
+
+      - name: eor_id
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__eor_id") }}
+
+      - name: eor_legal_entity_id
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__eor_legal_entity_id") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__entity_type") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__organization_name") }}
+
+      - name: status
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("alert_eor_contracts_sweden_in_old_entity__created_at") }}

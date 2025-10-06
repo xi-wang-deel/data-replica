@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_deel_it_org_first_order_date
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates the first order date for each organization by combining rental and purchase contracts, excluding cancelled orders
+
+    columns:
+      - name: organization_id
+        description: '{{ doc("int_deel_it_org_first_order_date__organization_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_order_date
+        description: '{{ doc("int_deel_it_org_first_order_date__first_order_date") }}'
+
+      - name: first_order_plus_3_months
+        description: '{{ doc("int_deel_it_org_first_order_date__first_order_plus_3_months") }}' 

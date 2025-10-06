@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_deel_it_revenue_forecast
+    config:
+      group: deel_it
+
+    description: |
+      Forecasted revenue for Deel IT: combines already deferred invoices with purchases and new rentals for the current month, and expected billing amounts for subscriptions for the current month.
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("common_fields__unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: revenue_month
+        description: |
+          {{ doc("int_deel_it_revenue_forecast__revenue_month") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("int_deel_it_revenue_forecast__revenue_date") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("int_deel_it_revenue_forecast__revenue_stream") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("int_deel_it_revenue_forecast__revenue_in_usd") }}

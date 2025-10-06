@@ -1,0 +1,114 @@
+version: 2
+
+models:
+
+  - name: stg_deel_mobility__cases
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+        
+        Core table for the Mobility Cases product
+
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__case_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: applicant_id
+        description: |
+          {{ doc("deel_mobility_visa_applicants__visa_applicant_id") }}
+
+      - name: case_type_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__case_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_mobility_contracts__contract_oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__organization_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_mobility__cases__country") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__cases__status") }}
+
+      - name: travel_purpose
+        description: |
+          {{ doc("stg_deel_mobility__cases__travel_purpose") }}
+
+      - name: travel_purpose_details
+        description: |
+          {{ doc("stg_deel_mobility__cases__travel_purpose_details") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__cases__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__cases__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__cases___fivetran_synced") }}
+
+      - name: new_case_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__new_case_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__updated_by_id") }}
+
+      - name: closure_note
+        description: |
+          {{ doc("stg_deel_mobility__cases__closure_note") }}
+
+      - name: closure_reason_type
+        description: |
+          {{ doc("stg_deel_mobility__cases__closure_reason_type") }}
+
+      - name: is_onboarding
+        description: |
+          {{ doc("stg_deel_mobility__cases__is_onboarding") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("stg_deel_mobility__cases__closed_at") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("stg_deel_mobility__cases__expected_completion_date") }}
+
+      - name: applicant_name
+        description: |
+          {{ doc("stg_deel_mobility__cases__applicant_name") }}
+
+      - name: paralegal_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__paralegal_agent_id") }}
+
+      - name: print_ship_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__print_ship_agent_id") }}
+
+      - name: attorney_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__attorney_agent_id") }}
+
+      - name: ae_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__ae_agent_id") }}
+
+      - name: gsc_agent_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__gsc_agent_id") }}

@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: rpt_eor_reconciliation
+    config:
+      group: payroll
+    description: |
+      
+      This report compares the G2N value with the invoice value at component level to track whether the contract is invoiced correctly each cycle 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_eor_reconciliation__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_day_of_month
+        description: |
+          {{ doc("rpt_eor_reconciliation__first_day_of_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_oid") }}          
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__payroll_legal_entity_id") }}          
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("rpt_eor_reconciliation__legal_entity_name") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_oid") }}
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_report_item_id") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_report_id") }}          
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__payroll_event_external_id") }}          
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("rpt_eor_reconciliation__payroll_event_type") }}
+
+      - name: invoice_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_currency") }}
+
+      - name: invoice_currency_fx_rate
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_currency_fx_rate") }}
+
+      - name: is_invoice_paid
+        description: |
+          {{ doc("rpt_eor_reconciliation__is_invoice_paid") }}
+
+      - name: invoice_paid_at
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_paid_at") }}          
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_eor_reconciliation__cycle_start_date") }}          
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_eor_reconciliation__cycle_end_date") }}
+
+      - name: invoice_component_type
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_component_type") }}
+
+      - name: invoice_component_amount
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_component_amount") }}
+
+      - name: g2n_amount
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_amount") }}
+
+      - name: diff_invoice_g2n
+        description: |
+          {{ doc("rpt_eor_reconciliation__diff_invoice_g2n") }}
+
+      - name: diff_invoice_g2n_usd
+        description: |
+          {{ doc("rpt_eor_reconciliation__diff_invoice_g2n_usd") }}
+
+      - name: reconciliation_status
+        description: |
+          {{ doc("rpt_eor_reconciliation__reconciliation_status") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("rpt_eor_reconciliation__payroll_legal_entity_country_code") }}
+
+      - name: g2n_funding_amount
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_funding_amount") }}
+
+      - name: diff_invoice_g2n_funding
+        description: |
+          {{ doc("rpt_eor_reconciliation__diff_invoice_g2n_funding") }}
+
+      - name: diff_invoice_g2n_funding_usd
+        description: |
+          {{ doc("rpt_eor_reconciliation__diff_invoice_g2n_funding_usd") }}          
+
+      - name: funding_reconciliation_status
+        description: |
+          {{ doc("rpt_eor_reconciliation__funding_reconciliation_status") }}
+
+      - name: is_entity_validated
+        description: |
+          {{ doc("rpt_eor_reconciliation__is_entity_validated") }}
+
+      - name: invoice_issued_at
+        description: |
+          {{ doc("rpt_eor_reconciliation__invoice_issued_at") }}
+
+      - name: contract_fx_rate
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_rate") }}
+
+      - name: contract_fx_conversion_date
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_conversion_date") }}
+
+      - name: contract_fx_destination_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_destination_currency") }}
+
+      - name: contract_fx_source_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__contract_fx_source_currency") }}          
+
+      - name: g2n_amount_contract_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_amount_contract_currency") }}
+
+      - name: g2n_funding_amount_contract_currency
+        description: |
+          {{ doc("rpt_eor_reconciliation__g2n_funding_amount_contract_currency") }}                    
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("rpt_eor_reconciliation__client_legal_entity_id") }}                    
+
+      - name: client_entity_name
+        description: |
+          {{ doc("rpt_eor_reconciliation__client_entity_name") }}                    

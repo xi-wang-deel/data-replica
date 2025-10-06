@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fact_treasury_missing_balances
+    config:
+      group: finance
+    description: |
+      
+      Capture missing financial account balances as a metric of operational capacity and quality
+
+    columns:
+      - name: missing_balance_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("fact_treasury_missing_balances__financial_account_id") }}
+        data_tests:
+          - not_null
+
+      - name: balance_id
+        description: |
+          {{ doc("fact_treasury_missing_balances__balance_id") }}
+        data_tests:
+          - unique
+
+      - name: balance_creation_status
+        description: |
+          {{ doc("fact_treasury_missing_balances__balance_creation_status") }}
+
+      - name: balance_creation_status_agg
+        description: |
+          {{ doc("fact_treasury_missing_balances__balance_creation_status_agg") }}
+
+      - name: currency
+        description: |
+          {{ doc("fact_treasury_missing_balances__currency") }}
+
+      - name: usd_balance
+        description: |
+          {{ doc("fact_treasury_missing_balances__usd_balance") }}
+
+      - name: has_missing_balance
+        description: |
+          {{ doc("fact_treasury_missing_balances__has_missing_balance") }}
+
+      - name: has_system_creator_type
+        description: |
+          {{ doc("fact_treasury_missing_balances__has_system_creator_type") }}
+
+      - name: balance_at
+        description: |
+          {{ doc("fact_treasury_missing_balances__balance_at") }}
+
+      - name: balance_created_at
+        description: |
+          {{ doc("fact_treasury_missing_balances__balance_created_at") }}          
+
+      - name: first_system_creator_type_at
+        description: |
+          {{ doc("fact_treasury_missing_balances__first_system_creator_type_at") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("fact_treasury_missing_balances__creator_type") }}

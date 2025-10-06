@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: int_reconciliation_payslips
+    config:
+      group: finance
+    description: |
+      Aggregated TMS transactions reconciled with payslips
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_reconciliation_payslips__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payslip_id
+        description: |
+          {{ doc("int_reconciliation_payslips__payslip_id") }}
+
+      - name: deel_platform_id
+        description: |
+          {{ doc("int_reconciliation_payslips__deel_platform_id") }}
+
+      - name: transaction_amount
+        description: |
+          {{ doc("int_reconciliation_payslips__transaction_amount") }}
+
+      - name: transaction_amount_usd
+        description: |
+          {{ doc("int_reconciliation_payslips__transaction_amount_usd") }}
+
+      - name: fee
+        description: |
+          {{ doc("int_reconciliation_payslips__fee") }}
+
+      - name: count_tms_transactions
+        description: |
+          {{ doc("int_reconciliation_payslips__count_tms_transactions") }}
+
+      - name: count_tms_reconciliations
+        description: |
+          {{ doc("int_reconciliation_payslips__count_tms_reconciliations") }}          
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_reconciliation_payslips__deel_platform_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_reconciliation_payslips__currency") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_reconciliation_payslips__is_tms_reconciled") }}
+
+      - name: has_outgoing_amount
+        description: |
+          {{ doc("int_reconciliation_payslips__has_outgoing_amount") }}
+
+      - name: transaction_created_date
+        description: |
+          {{ doc("int_reconciliation_payslips__transaction_created_date") }}
+
+      - name: financial_transaction_id_array
+        description: |
+          {{ doc("int_reconciliation_payslips__financial_transaction_id_array") }}
+
+      - name: reconciliation_id_array
+        description: |
+          {{ doc("int_reconciliation_payslips__reconciliation_id_array") }}
+
+      - name: transaction_amount_array
+        description: |
+          {{ doc("int_reconciliation_payslips__transaction_amount_array") }}

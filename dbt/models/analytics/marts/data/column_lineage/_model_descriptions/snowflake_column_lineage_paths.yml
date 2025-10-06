@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: snowflake_column_lineage_paths
+    config:
+      group: data_platform
+    description: |
+      Table containing column lineages in the form of an edgelist. Each source column is a dependency of the target column.
+    columns:
+      - name: column_reference
+        description: |
+          {{ doc("snowflake_column_lineage_paths__column_reference") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: node
+        description: |
+          {{ doc("snowflake_column_lineage_paths__node") }}
+
+      - name: table_reference
+        description: |
+          {{ doc("snowflake_column_lineage_paths__table_reference") }}
+
+      - name: column_name
+        description: |
+          {{ doc("snowflake_column_lineage_paths__column_name") }}
+
+      - name: paths
+        description: |
+          {{ doc("snowflake_column_lineage_paths__paths") }}
+
+      - name: source_nodes
+        description: |
+          {{ doc("snowflake_column_lineage_paths__source_nodes") }}
+
+      - name: sensitive_source_nodes
+        description: |
+          {{ doc("snowflake_column_lineage_paths__sensitive_source_nodes") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("snowflake_column_lineage_edgelist__is_sensitive") }}

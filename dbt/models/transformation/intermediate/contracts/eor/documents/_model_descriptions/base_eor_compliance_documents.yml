@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_eor_compliance_documents
+    config:
+      group: eor
+    description: Base eor compliance document table
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ai_validation_result
+        description: |
+          {{ doc("deel_public_contractor_files__ai_validation_result") }}

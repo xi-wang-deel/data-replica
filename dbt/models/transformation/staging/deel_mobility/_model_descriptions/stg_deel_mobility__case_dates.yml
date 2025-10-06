@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__case_dates
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_mobility.case_dates source for downstream data modeling.
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__case_id") }}
+      
+      - name: id
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__organization_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__type") }}
+      
+      - name: details
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__details") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__name") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_mobility__case_dates___fivetran_deleted") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__deleted_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__case_dates___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__created_at") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_mobility__case_dates__due_date") }}
+      

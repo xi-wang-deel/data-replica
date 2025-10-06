@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_client_intelligence_account_product_monthly
+    config:
+      group: data_platform
+    description: |
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_client_intelligence_account_product_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: reporting_month
+        description: |
+          {{ doc("int_client_intelligence_account_product_monthly__reporting_month") }}
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+      - name: salesforce_accounts_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}
+      - name: has_active_order_form
+        description: |
+          {{ doc("int_client_intelligence_account_product_monthly__has_active_order_form") }}
+      - name: has_active_or_signed_order_form
+        description: |
+          {{ doc("int_client_intelligence_account_product_monthly__has_active_or_signed_order_form") }}

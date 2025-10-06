@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__approval_status
+    config:
+      group: finance
+    description: |
+      Staging model for NetSuite approval statuses.
+
+    columns:
+      - name: approval_status_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approval_status_name
+        description: |
+          {{ doc("stg_netsuite_deel__approval_status__approval_status_name") }}

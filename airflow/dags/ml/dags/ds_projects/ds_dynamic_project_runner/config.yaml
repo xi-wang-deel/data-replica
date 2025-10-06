@@ -1,0 +1,100 @@
+# Hourly at 30 minutes past the hour
+# - name: transaction_monitoring # Runs on global-general-prod
+#   schedule_interval: "30 * * * *"
+#   description: "Runs the transaction monitoring project"
+
+- name: salary_insights
+  schedule_interval: "30 * * * *"
+  description: "Runs the salary insights project"
+
+# Every 2 hours projects
+- name: deel_ai_tagging
+  schedule_interval: "0 */2 * * *"
+  description: "Runs the Deel AI tagging project"
+
+# Daily projects at 2:00 UTC on business days
+- name: product_org_teams_processor
+  schedule_interval: "0 2 * * 1-5"
+  description: "Runs the product org teams processor project"
+
+# Slack threads indexer - run on business days at 3:00 UTC
+- name: slack_knowledge_indexer
+  schedule_interval: "0 3 * * 1-5"
+  description: "Runs the slack knowledge indexer project"
+
+- name: root_cause
+  schedule_interval: "0 */2 * * *"
+  description: "Runs root cause assignment project"
+
+# Daily projects at 3:00 UTC
+- name: ai_sat
+  schedule_interval: "0 3 * * *"
+  description: "Runs the AI satisfaction project"
+
+- name: customer_intelligence_hub
+  schedule_interval: "0 3 * * *"
+  description: "Runs the Customer Intelligence Hub project (summaries and sentiments)"
+
+- name: deel_ai_sop_gaps
+  schedule_interval: "30 * * * *"
+  description: "Runs the Deel AI SOP gaps project"
+
+# Daily projects (at 3:00 and 15:00 UTC)
+- name: fincrime_graph
+  schedule_interval: "0 3,15 * * *"
+  description: "Runs the financial crime graph project"
+
+# - name: fincrime_multiple_profiles # Requires --no-build-isolation
+#   schedule_interval: "0 3,15 * * *"
+#   dcripon: uns the financial crime multiple profiles project"
+
+# Daily projects (at 15:00 UTC)
+# - name: product_recommender
+#   schedule_interval: "0 15 * * *"
+#   description: "Runs the product recommender project"
+
+# Daily projects (at 23:00 UTC)
+- name: conversation_summarisation
+  schedule_interval: "0 23 * * *"
+  description: "Runs the conversation summarisation project"
+
+# Weekly projects (Mondays at 00:00 UTC)
+- name: knowledge_gaps_sop
+  schedule_interval: "0 0 * * 1"
+  description: "Runs the knowledge gaps SOP project"
+
+# Weekly projects (Wednesdays at 00:00 UTC)
+- name: product_intelligence
+  schedule_interval: "0 0 * * 3"
+  description: "Runs the product intelligence project"
+
+- name: nps_gtm_release_match
+  schedule_interval: "0 0 * * 3"
+  description: "Runs the NPS GTM release match project"
+
+# Biweekly projects (every 14 days at 00:00 UTC)
+- name: zendesk_keywords
+  schedule_interval: "0 0 */14 * *"
+  description: "Runs the Zendesk keywords project"
+
+# Twice a month projects (1st and 16th of month at 00:00 UTC)
+- name: zendesk_summary
+  schedule_interval: "0 0 1,16 * *"
+  description: "Runs the Zendesk summary project"
+
+- name: risks_escalations_rca
+  schedule_interval: "0 0 1 * *"
+  description: "Runs the risks escalations RCA project"
+
+# Monthly projects (2nd day of month at 01:00 UTC)
+- name: popular_questions_calculation
+  schedule_interval: "0 1 2 * *"
+  description: "Runs the popular questions calculation project"
+
+- name: credit_control_analytics
+  schedule_interval: "0 1 2 * *"
+  description: "Runs the credit control analytics project"
+
+- name: org_churn_prediction
+  schedule_interval: "0 1 2 * *"
+  description: "Runs the org churn prediction project"

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__sources
+    config:
+      group: data_platform
+    description: |
+      A table of sources in the project, which are external tables or datasets used as inputs to the models. Each source has metadata, such as the database, schema, table, and freshness policies.
+
+    columns:
+      - name: source_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__source_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__invocation_id") }}
+        
+      - name: source_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__source_name") }}
+
+      - name: source_description
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__source_description") }}
+
+      - name: database
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__database") }}
+
+      - name: schema
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__schema") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__created_at") }}
+
+      - name: freshness
+        description: |
+          {{ doc("stg_dbt_manifest_deel__sources__freshness") }}

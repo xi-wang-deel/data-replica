@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_eor_expected_pay_dates
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model consolidating expected pay dates per EOR
+
+    columns:
+      - name: eor_id
+        data_tests:
+          - unique
+          - not_null

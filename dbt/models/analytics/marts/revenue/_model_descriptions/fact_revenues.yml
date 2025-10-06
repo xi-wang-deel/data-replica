@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fact_revenues
+    config:
+      group: finance
+    description: Revenue records
+    columns:
+      - name: revenue_key
+        description: Revenue surrogate key
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                warn_if: ">1"
+          - not_null

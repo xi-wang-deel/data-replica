@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_activity_timeline_daily
+    config:
+      group: customer_success
+    description: |
+      This model is utilized to track gainsight activity timelines by day. For each Activity Timeline in Gainsight, we will present a record for the day that the activity took place.
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        data_tests:
+          - unique
+          - not_null

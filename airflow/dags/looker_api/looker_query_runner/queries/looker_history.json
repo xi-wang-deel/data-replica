@@ -1,0 +1,28 @@
+{
+    "model": "system__activity",
+    "view": "history",
+    "fields": [
+        "history.slug",
+        "user.id",
+        "history.id",
+        "history.created_date",
+        "history.status",
+        "history.result_source",
+        "dashboard.id",
+        "dashboard.title",
+        "query.id",
+        "query.slug",
+        "query.fields",
+        "query.explore",
+        "query.filters",
+        "query.formatted_pivots",
+        "query.model",
+        "query.view",
+        "user.name",
+        "user.email",
+        "result_maker.id"
+    ],
+    "filters": {
+        "history.created_date": "<placeholder will be replaced in script>"
+    }
+}

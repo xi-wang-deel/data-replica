@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_organization_engage_monthly
+    config:
+      group: data_platform
+    description: |
+      This model is intended to aggegate Engage activity at the month, organization, business unit, and product code granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_engage_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: business_unit
+        description: 'This field is under TESTING - hardcoded to hris_people_software'
+
+      - name: primary_product_code
+        description: 'This field is under TESTING - hardcoded to eng'
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_engage_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_engage_daily__organization_id") }}
+
+      - name: engage_plugins_active_monthly
+        description: |
+          {{ doc("int_organization_engage_monthly__engage_plugins_active_monthly") }}

@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__forms
+    config:
+      group: marketing
+    description: |
+      Table storing data related to forms.
+    columns:
+      - name: form_id
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_name
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_name") }}
+      
+      - name: form_status
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_status") }}

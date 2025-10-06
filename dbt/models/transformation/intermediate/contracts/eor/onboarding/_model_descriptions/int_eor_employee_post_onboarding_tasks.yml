@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_eor_employee_post_onboarding_tasks
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: Dmitry Shamshurin, EOR OC Team
+
+      Table contains information about current statuses of all post onboarding tasks from employee manager. Unique key in this table is created based on eor_contract_id and task_name.
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

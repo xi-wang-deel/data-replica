@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: dim_payment_automations
+    config:
+      group: payments
+    description:  |
+
+      Table to schedule payment automations and keep record of results
+
+    columns:
+      - name: payment_automation_id
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__payment_automation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__payment_id") }}
+
+      - name: is_dry_run
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__is_dry_run") }}
+
+      - name: is_initial_automation
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__is_initial_automation") }}
+
+      - name: result
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__result") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__created_at") }}
+
+      - name: initiation_date
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__initiation_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__updated_at") }}
+
+      - name: automation_result_error_code
+        description: |
+          {{ doc("stg_deel_payments__automation_result_error_code") }}
+
+      - name: automation_result_message
+        description: |
+          {{ doc("stg_deel_payments__automation_result_message") }}
+
+      - name: automation_result_name
+        description: |
+          {{ doc("stg_deel_payments__automation_result_name") }}
+
+      - name: automation_result_reason
+        description: |
+          {{ doc("stg_deel_payments__automation_result_reason") }}
+
+      - name: automation_result_error_code
+        description: |
+          {{ doc("stg_deel_payments__automation_result_error_code") }}

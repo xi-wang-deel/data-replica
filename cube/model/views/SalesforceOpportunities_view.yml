@@ -1,0 +1,18 @@
+views: [
+  {
+    name: 'SalesforceOpportunities_view',
+    title: 'Salesforce Opportunities View',
+    cubes: [
+      {
+        joinPath: 'SalesforceOpportunities',
+        prefix: false,
+        includes: ['opportunityId','opportunityOwnerId','opportunityName','stageName','lostReason','productCodeList','opportunityTypeGtm','qualifyingHorseman','dealRoomStatus','dealType','numProducts','expectedMrr','tcvUsd','isWon','isMultiProduct','salesQualifiedDate','opportunityCloseDate','opportunityDecidedDate','opportunityCreatedAt','avgSalesCycle','isRenewal']
+      },
+      {
+        joinPath: 'SalesforceOpportunities.SalesforceUsers',
+        prefix: false,
+        includes: ['userId','name', 'email','region','subRegion','segment','salesRole','managementEmailRoute','managerName','isCurrentlyActive','cohort','avgDealSizeTarget','avgSalesCycleTarget','winRateTarget','arrGeneratedTarget','sqoCreatedTarget','multiProductTarget','accessEmailRoute']
+      }
+    ]
+  }
+]

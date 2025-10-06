@@ -1,0 +1,177 @@
+version: 2
+
+models:
+  - name: int_ops_p4p_individual_metrics
+    config:
+      group: ops
+    description:  |
+
+      Table containing the individual performance metric values for operations employees that are used to calculate their P4P scores on each performance cycle.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: employee_email
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__employee_email") }}
+
+      - name: calcom_n_calls
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__calcom_n_calls") }}
+
+      - name: intryc_qa_score
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__intryc_qa_score") }}
+      
+      - name: intryc_qa_score_manual
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__intryc_qa_score_manual") }}
+
+      - name: jira_avg_tpt_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__jira_avg_tpt_hours") }}
+
+      - name: jira_avg_tpt_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__jira_avg_tpt_minutes") }}
+
+      - name: jira_n_tickets_solved
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__jira_n_tickets_solved") }}
+
+      - name: zd_escalation_rate
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_escalation_rate") }}
+
+      - name: zd_incorrect_escalation_rate
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_incorrect_escalation_rate") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__reporting_month") }}
+
+      - name: workbench_n_tasks_fintech
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__workbench_n_tasks_fintech") }}
+
+      - name: workbench_n_tasks
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__workbench_n_tasks") }}      
+
+      - name: zd_avg_aicsat
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_aicsat") }}
+
+      - name: zd_avg_aisat
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_aisat") }}
+
+      - name: zd_avg_csat
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_csat") }}
+
+      - name: zd_avg_frt_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_frt_hours") }}
+
+      - name: zd_avg_frt_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_frt_minutes") }}
+
+      - name: zd_avg_nrt_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_nrt_hours") }}
+
+      - name: zd_avg_nrt_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_nrt_minutes") }}
+      
+      - name: zd_avg_rt_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_rt_hours") }}
+      
+      - name: zd_avg_rt_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_rt_minutes") }}
+
+      - name: zd_avg_speed_of_answer_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_speed_of_answer_hours") }}
+
+      - name: zd_avg_speed_of_answer_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_speed_of_answer_minutes") }}
+
+      - name: zd_avg_tpt_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_tpt_hours") }}
+
+      - name: zd_avg_tpt_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_tpt_minutes") }}
+
+      - name: zd_avg_trt_hours
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_trt_hours") }}
+
+      - name: zd_avg_trt_minutes
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_avg_trt_minutes") }}
+      
+      - name: zd_calcom_calls
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_calcom_calls") }}
+      
+      - name: zd_independence_score
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_independence_score") }}
+
+      - name: zd_ih_assistance_rate
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_ih_assistance_rate") }}
+
+      - name: zd_n_calls
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_calls") }}
+
+      - name: zd_n_tickets_assigned
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_tickets_assigned") }}
+
+      - name: zd_n_tickets_escalated
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_tickets_escalated") }}
+
+      - name: zd_n_tickets_handled
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_tickets_handled") }}
+
+      - name: zd_n_tickets_solved
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_tickets_solved") }}
+
+      - name: zd_n_times_assigned
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_times_assigned") }}
+
+      - name: zd_n_times_escalated
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_times_escalated") }}
+
+      - name: zd_n_times_handled
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_times_handled") }}
+
+      - name: zd_n_times_incorrectly_escalated
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_times_incorrectly_escalated") }}
+
+      - name: zd_n_times_solved
+        description: |
+          {{ doc("int_ops_p4p_individual_metrics__zd_n_times_solved") }}

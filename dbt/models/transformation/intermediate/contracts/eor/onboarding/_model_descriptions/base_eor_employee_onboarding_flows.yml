@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: base_eor_employee_onboarding_flows
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: EOR  
+
+      TBD
+
+    columns:
+      - name: onboarding_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ea_template_id
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_template_id") }}
+
+      - name: ea_country_code
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_country_code") }}
+
+      - name: ea_created_at
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_created_at") }}
+
+      - name: ea_contract_title
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_contract_title") }}
+
+      - name: is_ea_sent
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__is_ea_sent") }}
+
+      - name: ea_auto_send_error_type
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_auto_send_error_type") }}
+
+      - name: ea_auto_send_error_title
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_auto_send_error_title") }}
+
+      - name: ea_auto_send_errors
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_auto_send_errors") }}
+
+      - name: is_not_invited
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__is_not_invited") }}

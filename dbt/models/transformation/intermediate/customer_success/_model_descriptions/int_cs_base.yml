@@ -1,0 +1,199 @@
+version: 2
+
+models:
+  - name: int_cs_base
+    config:
+      group: customer_success
+    description: |
+      This table holds the base for all CS downstream models. It has a daily, account granularity.
+    columns:
+      - name: account_date_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_date_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+      
+      - name: date_org_id
+        description: |
+          {{ doc("int_cs_base__date_org_id") }}
+      
+      - name: account_csm_id
+        description: |
+          {{ doc("int_cs_base__account_csm_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("int_cs_base__account_owner_id") }}
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("int_gs_company_history__slack_channel_id") }}
+      
+      - name: reporting_date
+        description: |
+          {{ doc("int_partition_date") }}
+
+      - name: csm_start_date
+        description: |
+          {{ doc("int_cs_base__csm_start_date") }}
+
+      - name: csm_actual_end_date
+        description: |
+          {{ doc("int_cs_base__csm_actual_end_date") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_gs_company_history__csm_segment") }}
+      
+      - name: hris_provider_main
+        description: |
+          {{ doc("int_gs_company_history__hris_provider_main") }}
+
+      - name: hris_provider_other
+        description: |
+          {{ doc("int_gs_company_history__hris_provider_other") }}
+      
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("int_gs_company_history__contractor_eor_provider") }}
+      
+      - name: global_payroll_provider_main
+        description: |
+          {{ doc("int_gs_company_history__global_payroll_provider_main") }}
+      
+      - name: global_payroll_provider_other
+        description: |
+          {{ doc("int_gs_company_history__global_payroll_provider_other") }}
+      
+      - name: domestic_payroll_provider_main
+        description: |
+          {{ doc("int_gs_company_history__domestic_payroll_provider_main") }}
+
+      - name: domestic_payroll_provider_other
+        description: |
+          {{ doc("int_gs_company_history__domestic_payroll_provider_other") }}
+
+      - name: applicant_tracking_provider
+        description: |
+          {{ doc("int_gs_company_history__applicant_tracking_provider") }}
+
+      - name: account_csm_email
+        description: |
+          {{ doc("int_cs_base__account_csm_email") }}
+      
+      - name: account_csm_name
+        description: |
+          {{ doc("int_cs_base__account_csm_name") }}
+
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+      
+      - name: normalized_csm_name
+        description: |
+          {{ doc("int_cs_base__normalized_csm_name") }}
+
+      - name: csm_target_group
+        description: |
+          {{ doc("int_cs_base__csm_target_group") }}
+
+      - name: account_csm_manager_name
+        description: |
+          {{ doc("int_cs_base__account_csm_manager_name") }}
+
+      - name: account_csm_region
+        description: |
+          {{ doc("int_cs_base__account_csm_region") }}
+
+      - name: account_csm_sub_region
+        description: |
+          {{ doc("int_cs_base__account_csm_sub_region") }}
+
+      - name: account_owner_region
+        description: |
+          {{ doc("int_cs_base__account_owner_region") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("int_cs_base__account_owner_sub_region") }}
+
+      - name: days_since_csm_start_date
+        description: |
+          {{ doc("int_cs_base__days_since_csm_start_date") }}
+      
+      - name: open_opportunities
+        description: |
+          {{ doc("int_cs_base__open_opportunities") }}
+
+      - name: hris_opportunities
+        description: |
+          {{ doc("int_cs_base__hris_opportunities") }}
+
+      - name: contractor_eor_opportunities
+        description: |
+          {{ doc("int_cs_base__contractor_eor_opportunities") }}
+
+      - name: global_payroll_opportunities
+        description: |
+          {{ doc("int_cs_base__global_payroll_opportunities") }}
+
+      - name: domestic_payroll_opportunities
+        description: |
+          {{ doc("int_cs_base__domestic_payroll_opportunities") }}
+
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_cs_base__is_escalations_only") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_gs_company_history__has_slack_channel") }}
+
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+      
+      - name: is_csm_scaled_pooled
+        description: |
+          {{ doc("int_cs_base__is_csm_scaled_pooled") }}
+
+      - name: is_csm_currently_active
+        description: |
+          {{ doc("int_cs_base__is_csm_currently_active") }}
+
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: churned_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_sub_reason") }}
+
+      - name: is_csm_ramping_up
+        description: |
+          {{ doc("int_cs_base__is_csm_ramping_up") }}

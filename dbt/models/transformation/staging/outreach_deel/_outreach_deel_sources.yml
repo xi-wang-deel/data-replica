@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: outreach
+    database: RAW
+    tables:
+      - name: mailing
+      - name: prospect
+      - name: prospect_email
+      - name: users
+      - name: user_team
+      - name: team
+      - name: mailbox
+      - name: template
+      - name: call_tag
+      - name: call
+      - name: call_purpose
+      - name: call_disposition
+      - name: data_connection
+
+    freshness:
+      warn_after: { count: 24, period: hour }

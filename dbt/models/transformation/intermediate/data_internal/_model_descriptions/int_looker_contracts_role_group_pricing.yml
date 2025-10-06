@@ -1,0 +1,60 @@
+
+version: 2
+
+models:
+  - name: int_looker_contracts_role_group_pricing
+    config:
+      group: data_platform
+    description: |
+      This view contains information about looker pricing by user group, its commitment values
+      and agreed user quotas, based on registered looker contracts.
+    columns:
+      - name: role_group_pricing_id
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__role_group_pricing_id') }}
+        data_type: integer
+        data_tests:
+          - unique
+          - not_null
+
+      - name: looker_contract_id
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__looker_contract_id') }}
+        data_type: integer
+        data_tests:
+          - not_null
+
+      - name: role_group
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__role_group') }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: user_count_commitment
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__commitment_amount') }}
+        data_type: integer
+        data_tests:
+          - not_null
+
+      - name: price_per_user_usd
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__commitment_unit_price') }}
+        data_type: integer
+        data_tests:
+          - not_null
+
+      - name: total_commitment_usd
+        description: |
+          {{ doc('data_team__looker_contract_role_group_pricing__commitment_total_price') }}
+        data_type: integer
+        data_tests:
+          - not_null
+
+      - name: is_currently_active
+        description: |
+          {{ doc('int_looker_contracts__is_currently_active') }}
+        data_type: boolean
+        data_tests:
+          - not_null

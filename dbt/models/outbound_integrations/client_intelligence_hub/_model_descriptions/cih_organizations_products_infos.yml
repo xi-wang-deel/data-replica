@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: cih_organizations_products_infos
+    config:
+      group: sales
+      contract:
+          enforced: true
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        data_type: string
+
+      - name: organization_id
+        data_type: number
+
+      - name: primary_product_code
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_products_infos__primary_product_code") }}
+
+      - name: value_type
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_products_infos__value_type") }}
+
+      - name: committed_value
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_products_infos__committed_value") }}
+
+      - name: actual_value
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_products_infos__actual_value") }}
+
+      - name: activatable_value
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_products_infos__activatable_value") }}
+
+      - name: whitespace_value
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_products_infos__whitespace_value") }}
+
+      - name: product_action
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_products_infos__product_action") }}

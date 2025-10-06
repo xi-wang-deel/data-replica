@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_survey_settings
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This table contains data about survey settings within deel engage
+
+    columns:
+      - name: survey_setting_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_id") }}
+
+      - name: survey_setting_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_setting_type_slug") }}
+
+      - name: survey_setting_value
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_setting_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__updated_at") }}
+

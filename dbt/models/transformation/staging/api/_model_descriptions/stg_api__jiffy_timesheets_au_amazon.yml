@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_api__jiffy_timesheets_au_amazon
+    description: |
+      Jiffy timesheets data for Australian Amazon DSPs including timecard details, punch times, and approval status.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+      - name: contract_oid
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__contract_oid") }}
+      - name: transporter_id
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__transporter_id") }}
+      - name: first_name
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__first_name") }}
+      - name: last_name
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__last_name") }}
+      - name: timecard_date
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__timecard_date") }}
+      - name: pay_period_start_date
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__pay_period_start_date") }}
+      - name: pay_period_end_date
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__pay_period_end_date") }}
+      - name: regular_hours
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__regular_hours") }}
+      - name: overtime_hours
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__overtime_hours") }}
+      - name: total_timecard_hours
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__total_timecard_hours") }}
+      - name: mealbreak_ifa
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__mealbreak_ifa") }}
+      - name: type
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__type") }}
+      - name: punch_in_original
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__punch_in_original") }}
+      - name: punch_out_original
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__punch_out_original") }}
+      - name: punch_in_final
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__punch_in_final") }}
+      - name: punch_out_final
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__punch_out_final") }}
+      - name: manually_modified
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__manually_modified") }}
+      - name: modified_by_id
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__modified_by_id") }}
+      - name: modified_by_name
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__modified_by_name") }}
+      - name: final_record_approved_by_employee
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__final_record_approved_by_employee") }}
+      - name: final_record_approved_by_employee_on
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__final_record_approved_by_employee_on") }}
+      - name: hour
+        description: |
+          {{ doc("stg_api_jiffy_timesheets_au_amazon__hour") }}

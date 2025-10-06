@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__org_locations
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.org_location source for downstream data modeling.
+    columns:
+      - name: org_location_id
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: parent_location_hierarchy_id
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__parent_location_hierarchy_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__organization_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__imported_id") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__label") }}
+      
+      - name: org_location_name
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_name") }}
+      
+      - name: org_location_type
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_type") }}
+      
+      - name: path
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__path") }}
+      
+      - name: is_remote
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__is_remote") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__is_archived") }}
+      
+      - name: org_location_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_updated_at") }}
+      
+      - name: org_location_created_at
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_created_at") }}
+      
+      - name: org_location_address
+        description: |
+          {{ doc("stg_ashby_deel__org_locations__org_location_address") }}
+      

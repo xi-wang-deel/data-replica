@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: dim_gp_expenses
+    config:
+      group: payroll
+    description: |
+
+      Dim model for GP expenses
+
+    columns:
+      - name: expense_request_id
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null

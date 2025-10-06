@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__ats_l2_application_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.ats_l2_application_live source for downstream data modeling.
+    columns:
+      - name: application_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live___id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__job_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__transaction_id") }}
+      
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__candidate_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__organization_id") }}
+      
+      - name: employment_type
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__employment_type") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__source_table") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__source_schema") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__version") }}
+      
+      - name: team
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__team") }}
+      
+      - name: department
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__department") }}
+      
+      - name: offered_at
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__offered_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__processing_timestamp") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__created_at") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__source_system_timestamp") }}
+      
+      - name: locations
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__locations") }}
+      
+      - name: current_interview_plan_stage
+        description: |
+          {{ doc("stg_ddd_l2__ats_l2_application_live__current_interview_plan_stage") }}
+      

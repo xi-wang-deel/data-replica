@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_public__implementation_steps
+    config:
+      group: payroll
+    description:  |
+
+      Staging model of the deel_public.implementation_steps that have data for the implementation steps
+
+    columns:
+      - name: implementation_step_id
+        description: |
+          {{ doc("stg_deel_public__implementation_steps__implementation_step_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__implementation_steps__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__implementation_steps__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__implementation_steps__updated_at") }}

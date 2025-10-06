@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_dlm_status
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that tracks Device Lifecycle Management (DLM) enrollment status for items. 
+      This model identifies items enrolled in DLM programs and provides enrollment details including 
+      duration, remaining months, and subcontract type information.
+
+    columns:
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_dlm_status__item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_dlm_enrolled
+        description: |
+          {{ doc("int_deel_it_item_dlm_status__is_dlm_enrolled") }}
+
+      - name: dlm_enrollment_subcontract_type
+        description: |
+          {{ doc("int_deel_it_item_dlm_status__dlm_enrollment_subcontract_type") }}
+
+      - name: dlm_enrollment_date
+        description: |
+          {{ doc("int_deel_it_item_dlm_status__dlm_enrollment_date") }}
+
+      - name: dlm_enrollment_initial_duration
+        description: |
+          {{ doc("int_deel_it_item_dlm_status__dlm_enrollment_initial_duration") }}
+
+      - name: dlm_remaining_months
+        description: |
+          {{ doc("int_deel_it_item_dlm_status__dlm_remaining_months") }}

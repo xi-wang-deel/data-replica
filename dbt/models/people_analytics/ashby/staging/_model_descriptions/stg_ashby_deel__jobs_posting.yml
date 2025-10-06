@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__jobs_posting
+    config:
+      group: people
+    description: |
+      Each row in this table represents a Job Posting. Every Job Posting is associated with a Job in Ashby, but Jobs can have multiple Job Postings.
+    
+    columns:
+      - name: job_posting_id
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_posting_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: location_id
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__location_id") }}
+      
+      - name: application_confirmation_email_template_id
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__application_confirmation_email_template_id") }}
+      
+      - name: structured_metadata_override
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__structured_metadata_override") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__imported_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__organization_id") }}
+      
+      - name: job_posting_title
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_posting_title") }}
+      
+      - name: short_description
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__short_description") }}
+      
+      - name: job_posting_status
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_posting_status") }}
+      
+      - name: is_listed
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__is_listed") }}
+      
+      - name: job_posting_created_at
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_posting_created_at") }}
+      
+      - name: job_posting_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_posting_updated_at") }}
+      
+      - name: published_at
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__published_at") }}
+      
+      - name: job_posting_description
+        description: |
+          {{ doc("stg_ashby_deel__jobs_posting__job_posting_description") }}
+      

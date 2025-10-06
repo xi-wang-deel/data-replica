@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: int_jira_deel__daily_activity
+    config:
+      group: ops
+    description: |
+
+      Model Description: JIRA Actionable Issues (not Solved) aggregated by Calendar Date for OPS monitoring - Project Falcon.
+
+    columns:
+      ## Primary key
+      - name: key
+        data_tests:
+          - unique:
+              where: "d_date >= current_date() - interval '30 days'"
+          - not_null
+
+      ## IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_jira_deel__issue__issue_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("stg_jira_deel__user__id") }}
+
+      ## Strings
+      - name: status
+        description: |
+          {{ doc("int_jira_daily_activity__status") }}
+
+      - name: status_category
+        description: |
+          {{ doc("int_jira_daily_activity__status_category") }}
+
+      - name: team_assigned
+        description: |
+          {{ doc("int_jira_daily_activity__team_assigned") }}
+
+      - name: ops_sd_subcategory
+        description: |
+          {{ doc("int_jira_daily_activity__ops_sd_subcategory") }}
+
+      - name: assignee
+        description: |
+          {{ doc("int_jira_daily_activity__assignee") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("int_jira_daily_activity__assignee_email") }}
+
+      ## Numerics
+      - name: d_day_number
+        description: "Month Day number"
+
+      - name: days_since_created
+        description: |
+          {{ doc("int_jira_deel_issues__days_open") }}
+
+      ## Booleans
+      - name: is_tpt_sla_breached
+        description: |
+          {{ doc("int_jira_daily_activity__is_tpt_sla_breached") }}
+
+      - name: is_created
+        description: |
+          {{ doc("int_jira_daily_activity__is_created") }}
+
+      - name: is_reopened
+        description: |
+          {{ doc("int_jira_daily_activity__is_reopened") }}
+
+      - name: is_backlog
+        description: |
+          {{ doc("int_jira_daily_activity__is_backlog") }}
+
+      - name: is_solved
+        description: |
+          {{ doc("int_jira_daily_activity__is_solved") }}
+
+      - name: resolved_on_this_date
+        description: "True if the issue was resolved on this date"
+
+      ## Dates
+      - name: d_date
+        description: "Calendar Date"
+
+      ## Timestamps
+      ## Semi-structured data
+

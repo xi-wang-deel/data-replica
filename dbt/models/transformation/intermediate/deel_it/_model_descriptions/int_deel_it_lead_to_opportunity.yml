@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_deel_it_lead_to_opportunity
+    config:
+      group: deel_it
+
+    description: |
+      Lead to opportunity mapping model that creates relationships between leads and opportunities based on account and timing logic
+
+    columns:
+      - name: lead_id
+        description: '{{ doc("int_deel_it_lead_to_opportunity__lead_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: '{{ doc("int_deel_it_lead_to_opportunity__opportunity_id") }}'

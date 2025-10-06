@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: rpt_int_paid_platforms_abm
+    config:
+      group: marketing
+    description: |
+      Data Owner: Max Schlafli
+
+      This model unions platform data on a granularity of date, source, medium, campaign join key (name or ID), ad name 
+      and country 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__reporting_date") }}
+
+      - name: campaign_join_key
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__campaign_join_key") }}
+
+      - name: account_name
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__account_name") }}
+
+      - name: traffic_source
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__traffic_source") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__marketing_program") }}
+
+      - name: num_engagements
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_engagements") }}
+
+      - name: num_clicks
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_clicks") }}
+
+      - name: num_lp_clicks
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_lp_clicks") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_impressions") }}
+
+      - name: cost
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__cost") }}

@@ -1,0 +1,135 @@
+version: 2
+
+models:
+  - name: worker_terminations__us_west
+    config:
+      group: data_platform
+    description: |
+      This table represents contract terminations and their details
+
+    columns:
+      - name: termination_id
+        description: | 
+          {{ doc("ddd_int_terminations__termination_id") }}
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null
+
+      - name: contract_id
+        description: | 
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+        meta:
+          foreign_key:
+            - ref_model: ref('worker_contracts__us_west')
+              ref_column: contract_id
+
+      - name: termination_impact
+        description: |
+          {{ doc("ddd_int_terminations__termination_impact") }}
+
+      - name: termination_impact_id
+        description: |
+          {{ doc("ddd_int_terminations__termination_impact_id") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("ddd_int_terminations__termination_end_date") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
+
+      - name: termination_description
+        description: |
+          {{ doc("ddd_int_terminations__termination_description") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__termination_reason") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("ddd_int_terminations__termination_created_at") }}
+
+      - name: termination_updated_at
+        description: |
+          {{ doc("ddd_int_terminations__termination_updated_at") }}
+
+      - name: is_termination_executed
+        description: |
+          {{ doc("ddd_int_terminations__is_termination_executed") }}
+
+      - name: termination_initiated_by
+        description: |
+          {{ doc("ddd_int_terminations__termination_initiated_by") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+        data_tests:
+          - not_null
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+        meta:
+          foreign_key:
+            - ref_model: ref('workers__us_west')
+              ref_column: deel_people_id
+
+      - name: contract_type
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type") }}
+
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_reason_id") }}
+
+      - name: custom_termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_reason") }}
+
+      - name: custom_termination_description
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_description") }}
+
+      - name: contractor_termination_letter_status
+        description: |
+          {{ doc("ddd_int_terminations__contractor_termination_letter_status") }}
+
+      - name: number_of_offboarding_reminders_sent
+        description: |
+          {{ doc("ddd_int_terminations__number_of_offboarding_reminders_sent") }}
+
+      - name: severance_amount
+        description: |
+          {{ doc("ddd_int_terminations__severance_amount") }}
+
+      - name: deposit_refund_amount
+        description: |
+          {{ doc("ddd_int_terminations__deposit_refund_amount") }}
+
+      - name: hris_confirmed_vacation_days_used
+        description: |
+          {{ doc("ddd_int_terminations__hris_confirmed_vacation_days_used") }}
+
+      - name: eor_time_off_used_last_year
+        description: |
+          {{ doc("ddd_int_terminations__eor_time_off_used_last_year") }}
+
+      - name: eor_time_off_used_current_year
+        description: |
+          {{ doc("ddd_int_terminations__eor_time_off_used_current_year") }}
+
+      - name: is_eligible_for_rehire
+        description: |
+          {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
+
+      - name: eor_desired_end_date
+        description: |
+          {{ doc("ddd_int_terminations__eor_desired_end_date") }}

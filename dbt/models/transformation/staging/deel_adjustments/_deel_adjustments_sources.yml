@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: deel_adjustments_stream
+    database: RAW
+    tables:
+      - name: adjustment_categories
+      - name: adjustment_category_contract_types
+      - name: adjustment_category_groups
+      - name: adjustment_histories
+      - name: adjustment_reviews
+      - name: adjustments
+      - name: payroll_event_adjustments
+      - name: vendors
+      - name: country_adjustment_categories
+      - name: payroll_verification_details
+      - name: adjustment_attachments
+      - name: attachments
+      - name: on_demand_payroll
+      - name: payroll_event_on_demand_payrolls
+      - name: ai_verify_adjustment_histories
+      - name: adjustment_groups
+      - name: adjustment_compliance_issues
+      - name: adjustment_ocr_issues
+      - name: ocr_results
+      - name: legal_entity_categories

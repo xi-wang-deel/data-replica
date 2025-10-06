@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: fact_referral_invitations
+    config:
+      group: connectivity
+    description: |
+      This model captures referral invitations, including inviter and invitee details, referral status, suspicious activity flags, and aggregated reward metrics.
+
+    columns:
+      - name: referral_invitation_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitation_rewards__referral_invitation_id") }}
+        data_tests:
+          - unique
+          - not_null
+    
+      - name: inviter_profile_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__inviter_profile_id") }}
+
+      - name: invitee_profile_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_profile_id") }}
+
+      - name: existing_invitee_id
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__existing_invitee_id") }}
+
+      - name: inviter_full_name
+        description: |
+          {{ doc("fact_referral_invitations__inviter_full_name") }}
+      
+      - name: inviter_email
+        description: |
+          {{ doc("fact_referral_invitations__inviter_email") }}
+
+      - name: inviter_profile_type
+        description: |
+          {{ doc("fact_referral_invitations__inviter_profile_type") }}
+
+      - name: inviter_profile_category
+        description: |
+          {{ doc("fact_referral_invitations__inviter_profile_category") }}
+
+      - name: invitee_email
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_email") }}
+
+      - name: invitee_full_name
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invitee_full_name") }}
+
+      - name: referral_status
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_status") }}
+
+      - name: referral_status_description
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_status_description") }}
+
+      - name: referral_source
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_source") }}
+
+      - name: gift_card_code
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__gift_card_code") }}
+
+      - name: gift_country_code
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__gift_country_code") }}
+        
+      - name: gift_country_name
+        description: |
+          {{ doc("fact_referral_invitations__gift_country_name") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__admin_link") }}
+
+      - name: reward_count
+        description: |
+          {{ doc("fact_referral_invitations__reward_count") }}
+
+      - name: paid_reward_count
+        description: |
+          {{ doc("fact_referral_invitations__paid_reward_count") }}
+
+      - name: pending_reward_count
+        description: |
+          {{ doc("fact_referral_invitations__pending_reward_count") }}
+
+      - name: total_rewards_amount
+        description: |
+          {{ doc("fact_referral_invitations__total_rewards_amount") }}
+
+      - name: total_paid_rewards_amount
+        description: |
+          {{ doc("fact_referral_invitations__total_paid_rewards_amount") }}
+
+      - name: total_pending_rewards_amount
+        description: |
+          {{ doc("fact_referral_invitations__total_pending_rewards_amount") }}
+
+      - name: is_suspicious
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious") }}
+      
+      - name: is_suspicious_existing_invitee
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious_existing_invitee") }}
+
+      - name: is_suspicious_many_eligible
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious_many_eligible") }}
+
+      - name: is_suspicious_too_fast
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_suspicious_too_fast") }}
+
+      - name: is_eligible_popup_dismissed
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__is_eligible_popup_dismissed") }}
+
+      - name: qualify_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__qualify_date") }}
+
+      - name: claim_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__claim_date") }}
+
+      - name: expire_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__expire_date") }}
+
+      - name: invalid_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__invalid_date") }}
+
+      - name: signup_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__signup_date") }}
+
+      - name: gift_issue_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__gift_issue_date") }}
+
+      - name: demo_date
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__demo_date") }}
+
+      - name: notified_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__notified_at") }}
+
+      - name: last_notified_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__last_notified_at") }}
+
+      - name: referral_created_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_created_at") }}
+
+      - name: referral_updated_at
+        description: |
+          {{ doc("stg_deel_public__referral_invitations__referral_updated_at") }}

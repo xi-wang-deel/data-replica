@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: int_eor_onboarding_obstacle_flags
+    config:
+      group: eor
+    description:  |
+        Dev Owner: None
+        
+        Shows flags per EOR Contract ID that correspond to "obstacles", or parts of the process that may have long SLA's, during their respective onboarding flows.
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__eor_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: onboarding_flow_id
+        description: |
+          {{ doc("eor_onboarding_obstacle_flags__onboarding_flow_id") }}
+        data_tests:
+          - unique
+          - not_null

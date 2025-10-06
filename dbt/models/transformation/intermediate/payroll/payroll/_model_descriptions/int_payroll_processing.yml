@@ -1,0 +1,294 @@
+version: 2
+
+models:
+  - name: int_payroll_processing
+    config:
+      group: payroll
+    description: |
+        
+        This table centralizes the main information related to the payroll cycle at contract level from various data sources. 
+        The table contains data on gross to net (G2N) reports, payment requests, payslips and payroll cycle dimensions.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_payroll_processing__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("int_payroll_processing__employment_payroll_event_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_payroll_processing__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_payroll_processing__contract_oid") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("int_payroll_processing__employment_id") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("int_payroll_processing__g2n_report_id") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("int_payroll_processing__payroll_organization_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("int_payroll_processing__payout_package_id") }}
+
+      - name: payout_request_id
+        description: |
+          {{ doc("int_payroll_processing__payout_request_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_payroll_processing__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_processing__payroll_legal_entity_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("int_payroll_processing__payroll_package_id") }}
+
+      - name: payslip_id
+        description: |
+          {{ doc("int_payroll_processing__payslip_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("int_payroll_processing__third_party_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("int_payroll_processing__worker_profile_id") }}
+
+      - name: worker_user_id
+        description: |
+          {{ doc("int_payroll_processing__worker_user_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("int_payroll_processing__base_salary") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_payroll_processing__contract_type_main") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("int_payroll_processing__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("int_payroll_processing__cycle_state") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("int_payroll_processing__employee_status") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("int_payroll_processing__employer_cost") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("int_payroll_processing__experience_type") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("int_payroll_processing__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("int_payroll_processing__gross_pay") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("int_payroll_processing__has_embedded_payroll_enabled") }}
+
+      - name: is_payslip_published_on_time
+        description: |
+          {{ doc("int_payroll_processing__is_payslip_published_on_time") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("int_payroll_processing__is_soft_gp_enabled") }}
+
+      - name: last_payslip_status
+        description: |
+          {{ doc("int_payroll_processing__last_payslip_status") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("int_payroll_processing__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("int_payroll_processing__not_paid_through_deel") }}
+
+      - name: payroll_organization_name
+        description: |
+          {{ doc("int_payroll_processing__payroll_organization_name") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("int_payroll_processing__paid_through_deel") }}
+
+      - name: payout_request_amount
+        description: |
+          {{ doc("int_payroll_processing__payout_request_amount") }}
+
+      - name: payout_request_payment_timeliness
+        description: |
+          {{ doc("int_payroll_processing__payout_request_payment_timeliness") }}
+
+      - name: payout_request_status
+        description: |
+          {{ doc("int_payroll_processing__payout_request_status") }}
+
+      - name: payroll_current_version
+        description: |
+          {{ doc("int_payroll_processing__payroll_current_version") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("int_payroll_processing__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_payroll_processing__payroll_event_type") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("int_payroll_processing__payroll_legal_entity_country_code") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("int_payroll_processing__payroll_legal_entity_name") }}
+
+      - name: payroll_payment_method
+        description: |
+          {{ doc("int_payroll_processing__payroll_payment_method") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_payroll_processing__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("int_payroll_processing__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_payroll_processing__cycle_start_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("int_payroll_processing__expected_payslips_published_date") }}
+
+      - name: last_payslip_created_at
+        description: |
+          {{ doc("int_payroll_processing__last_payslip_created_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("int_payroll_processing__last_payslip_published_at") }}
+
+      - name: last_request_approved_at
+        description: |
+          {{ doc("int_payroll_processing__last_request_approved_at") }}
+
+      - name: last_request_created_at
+        description: |
+          {{ doc("int_payroll_processing__last_request_created_at") }}
+
+      - name: last_request_payment_done_at
+        description: |
+          {{ doc("int_payroll_processing__last_request_payment_done_at") }}
+
+      - name: payout_request_due_date
+        description: |
+          {{ doc("int_payroll_processing__payout_request_due_date") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("int_payroll_processing__payroll_event_created_at") }}
+
+      - name: payroll_last_step_state
+        description: |
+          {{ doc("int_payroll_events__payroll_last_step_state") }}          
+
+      - name: g2n_validation_category
+        description: |
+          {{ doc("int_payroll_processing__g2n_validation_category") }}
+
+      - name: is_cycle_missing_payroll_package
+        description: |
+          {{ doc("int_payroll_processing__is_cycle_missing_payroll_package") }}
+
+      - name: is_cycle_missing_payroll_step
+        description: |
+          {{ doc("int_payroll_processing__is_cycle_missing_payroll_step") }}
+
+      - name: is_contract_in_client_payroll_report
+        description: |
+          {{ doc("int_payroll_processing__is_contract_in_client_payroll_report") }}
+
+      - name: is_cycle_missing_g2n_report
+        description: |
+          {{ doc("int_payroll_processing__is_cycle_missing_g2n_report") }}
+
+      - name: has_cycle_g2n_blocking_errors
+        description: |
+          {{ doc("int_payroll_processing__has_cycle_g2n_blocking_errors") }}
+
+      - name: has_cycle_g2n_blocking_errors
+        description: |
+          {{ doc("int_payroll_processing__has_cycle_g2n_blocking_errors") }}          
+
+      - name: g2n_currency_code
+        description: |
+          {{ doc("int_g2n_reports__g2n_currency_code") }}
+
+      - name: payout_request_currency_code
+        description: |
+          {{ doc("int_payroll_processing__payout_request_currency_code") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__contract_owning_legal_entity_id") }}
+
+      - name: client_organization_id
+        description: |
+          {{ doc("int_payroll_processing__client_organization_id") }}
+
+      - name: client_legal_entity_name
+        description: |
+          {{ doc("int_contract_client_entity_scd__client_legal_entity_name") }}
+
+      - name: client_legal_entity_country
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_country") }}
+
+      - name: client_organization_name
+        description: |
+          {{ doc("int_payroll_processing__client_organization_name") }}
+
+      - name: payroll_settings_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__payroll_settings_id") }}          

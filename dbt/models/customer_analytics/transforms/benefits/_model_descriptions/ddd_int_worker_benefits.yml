@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: ddd_int_worker_benefits
+    config:
+      group: data_platform
+    description:  |
+
+      Data on Benefits each worker is enrolled to and their corresponding details (contributions, dependents, etc).
+      Shows only currently-enrolled benefits.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("ddd_int_worker_benefits__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: benefit_id
+        description: |
+          {{ doc("ddd_int_worker_benefits__benefit_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_id") }}
+
+      - name: organization_uuid
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+
+      - name: beneficiary_type
+        description: |
+          {{ doc("ddd_int_worker_benefits__beneficiary_type") }}
+
+      - name: benefit_name
+        description: |
+          {{ doc("ddd_int_worker_benefits__benefit_name") }}
+
+      - name: benefit_plan_year
+        description: |
+          {{ doc("ddd_int_worker_benefits__benefit_plan_year") }}
+
+      - name: change_type
+        description: |
+          {{ doc("ddd_int_worker_benefits__change_type") }}
+
+      - name: client_period_contribution
+        description: |
+          {{ doc("ddd_int_worker_benefits__client_period_contribution") }}
+
+      - name: client_total_contribution
+        description: |
+          {{ doc("ddd_int_worker_benefits__client_total_contribution") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_category") }}
+
+      - name: country_code
+        description: |
+          {{ doc("ddd_int_employment_terms__contract_country") }}
+
+      - name: currency
+        description: |
+          {{ doc("ddd_int_employment_terms__compensation_currency") }}
+
+      - name: date_of_birth
+        description: |
+          {{ doc("ddd_int_workers__date_of_birth") }}
+
+      - name: employee_contribution_period
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_contribution_period") }}
+
+      - name: employee_coverage_cost
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_coverage_cost") }}
+
+      - name: employee_period_contribution
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_period_contribution") }}
+
+      - name: employee_plan_name
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_plan_name") }}
+
+      - name: employee_provider_name
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_provider_name") }}
+
+      - name: employee_rejection_reason
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_rejection_reason") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_status") }}
+
+      - name: employee_total_contribution
+        description: |
+          {{ doc("ddd_int_worker_benefits__employee_total_contribution") }}
+
+      - name: enrolment_status
+        description: |
+          {{ doc("ddd_int_worker_benefits__enrolment_status") }}
+
+      - name: has_employee_disability
+        description: |
+          {{ doc("ddd_int_worker_benefits__has_employee_disability") }}
+
+      - name: is_beneficiary
+        description: |
+          {{ doc("ddd_int_worker_benefits__is_beneficiary") }}
+
+      - name: is_current_open_enrollment
+        description: |
+          {{ doc("ddd_int_worker_benefits__is_current_open_enrollment") }}
+
+      - name: is_employee_tobacco_user
+        description: |
+          {{ doc("ddd_int_worker_benefits__is_employee_tobacco_user") }}
+
+      - name: last_ingest_at
+        description: |
+          {{ doc("ddd_int_worker_benefits__last_ingest_at") }}
+
+      - name: number_of_dependents_on_plan
+        description: |
+          {{ doc("ddd_int_worker_benefits__number_of_dependents_on_plan") }}
+
+      - name: payroll_month_contribution_by_client
+        description: |
+          {{ doc("ddd_int_worker_benefits__payroll_month_contribution_by_client") }}
+
+      - name: payroll_month_contribution_by_employee
+        description: |
+          {{ doc("ddd_int_worker_benefits__payroll_month_contribution_by_employee") }}
+
+      - name: payroll_month_total_cost_of_plan
+        description: |
+          {{ doc("ddd_int_worker_benefits__payroll_month_total_cost_of_plan") }}
+
+      - name: qle_status
+        description: |
+          {{ doc("ddd_int_worker_benefits__qle_status") }}
+
+      - name: qle_type
+        description: |
+          {{ doc("ddd_int_worker_benefits__qle_type") }}
+
+      - name: standard_monthly_contribution_by_client
+        description: |
+          {{ doc("ddd_int_worker_benefits__standard_monthly_contribution_by_client") }}
+
+      - name: standard_monthly_contribution_by_employee
+        description: |
+          {{ doc("ddd_int_worker_benefits__standard_monthly_contribution_by_employee") }}
+
+      - name: standard_total_monthly_cost_of_plan
+        description: |
+          {{ doc("ddd_int_worker_benefits__standard_total_monthly_cost_of_plan") }}
+
+      - name: qle_date
+        description: |
+          {{ doc("ddd_int_worker_benefits__qle_date") }}

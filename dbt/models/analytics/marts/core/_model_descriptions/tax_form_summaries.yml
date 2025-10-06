@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: tax_form_summaries
+    description: |
+      Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Table used by Platform team to understand usage of Tax form feature
+
+    columns:
+      - name: tax_form_summary_id
+        description: "Primary key, tests not necessary right now, because we're just selecting from stg"

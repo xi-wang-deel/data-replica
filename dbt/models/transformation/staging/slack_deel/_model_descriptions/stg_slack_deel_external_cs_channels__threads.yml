@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_slack_deel_external_cs_channels__threads
+    config:
+      group: ops
+    description:  |
+        Staging model for Slack CS threads from Deel's external Slack integration.
+
+    columns:
+      # IDs
+      - name: slack_cs_thread_client_msg_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_client_msg_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_cs_thread_channel_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_channel_id") }}
+
+      # Strings
+      - name: slack_cs_thread_text
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_text") }}
+
+      - name: slack_cs_thread_team
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_team") }}
+
+      - name: slack_cs_thread_type
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_type") }}
+
+      - name: slack_cs_thread_latest_reply
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_latest_reply") }}
+
+      - name: slack_cs_thread_user
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_user") }}
+
+      # Numerics
+      - name: slack_cs_thread_reply_count
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_reply_count") }}
+
+      - name: slack_cs_thread_reply_users_count
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_reply_users_count") }}
+
+      - name: slack_cs_thread_float_ts
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_float_ts") }}
+
+      # Booleans
+      - name: slack_cs_thread_is_subscribed
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_is_subscribed") }}
+
+      # Timestamps
+      - name: slack_cs_thread_created_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_created_at") }}
+
+      - name: slack_cs_thread_message_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_message_at") }}
+
+      - name: slack_cs_thread_published_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_published_at") }}
+
+      # JSON / Variants
+      - name: slack_cs_thread_blocks
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_blocks") }}
+
+      - name: slack_cs_thread_reply_users
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_reply_users") }}
+
+      - name: slack_cs_thread_flow_document
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__threads__slack_cs_thread_flow_document") }}

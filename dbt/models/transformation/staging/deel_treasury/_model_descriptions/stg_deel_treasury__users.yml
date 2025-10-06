@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__users
+    config:
+      group: finance
+    description: |
+
+      Table holding data for all treasury app users.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("deel_treasury__treasury_users__user_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: email
+        description: |
+          {{ doc("deel_treasury__treasury_users__email") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__treasury_users__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__treasury_users__deleted_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__treasury_users___fivetran_synced") }}

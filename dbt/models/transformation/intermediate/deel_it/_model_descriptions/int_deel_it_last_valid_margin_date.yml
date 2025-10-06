@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_deel_it_last_valid_margin_date
+    config:
+      group: deel_it
+
+    description: |
+      Filter model that determines the last valid date for margin calculations based on data quality. 
+      This model identifies the most recent date where at least 50% of contracts have valid COGS data, 
+      ensuring reliable margin analysis by filtering out dates with poor data completeness.
+
+    columns:
+      - name: last_valid_date
+        description: |
+          {{ doc("int_deel_it_last_valid_margin_date__last_valid_date") }}
+        data_tests:
+          - not_null
+          - unique

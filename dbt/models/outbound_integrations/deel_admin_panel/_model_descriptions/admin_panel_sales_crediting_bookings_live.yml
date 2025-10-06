@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: admin_panel_sales_crediting_bookings_live
+    config:
+      group: sales
+      contract:
+        enforced: true
+    description: |
+      This table is the admin_panel outbound_integration of sales_crediting_bookings_live. It keeps the exact same structure as the referenced table.
+      Description: Query for  Sales Crediting ARR values used in commisisons calculation & Deel Admin MySales.
+      Data Owner: Floss Pearson
+      Business Owner: Austing Kiessig
+      Slack Channel ID: U06MAQTMF40
+
+    columns:
+      - name: uid
+        data_type: text
+        data_tests:
+          - unique
+        description: |
+            {{ doc("int_sales_crediting_bookings_union__uid") }}
+
+      - name: is_credited
+        data_type: boolean
+
+      - name: is_superseding
+        data_type: boolean
+
+      - name: is_product_credit_eligible
+        data_type: boolean
+
+      - name: is_signed
+        data_type: boolean
+
+      - name: is_closed_won
+        data_type: boolean
+
+      - name: is_synced
+        data_type: boolean
+
+      - name: is_payment_initiated
+        data_type: boolean
+
+      - name: has_valid_contract
+        data_type: boolean
+
+      - name: crediting_month
+        data_type: date
+        description: |
+          {{ doc("int_sales_crediting_bookings_live__crediting_month") }}
+
+      - name: organization_id
+        data_type: text
+
+      - name: company_name
+        data_type: text
+
+      - name: opportunity_id
+        data_type: text
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: quote_number
+        data_type: text
+
+      - name: quote_status
+        data_type: text
+
+      - name: prepaid_contract_ids
+        data_type: text
+
+      - name: crediting_owner_type
+        data_type: text
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__crediting_owner_type") }}
+
+      - name: quote_payment_frequency
+        data_type: text
+
+      - name: quote_agreement_term
+        data_type: text
+
+      - name: product_name_sfdc
+        data_type: text
+
+      - name: product_category_comp
+        data_type: text
+
+      - name: product_credit_type
+        data_type: text
+
+      - name: is_product_sor
+        data_type: boolean
+
+      - name: closed_won_date
+        data_type: date
+
+      - name: signed_date
+        data_type: date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
+      - name: first_contract_created_date
+        data_type: date
+        description: |
+          {{ doc("int_order_forms__first_contract_created_date") }}
+
+      - name: first_payment_date
+        data_type: date
+
+      - name: crediting_date
+        data_type: date
+        description: |
+          {{ doc("int_sales_crediting_bookings_live__crediting_date") }}
+
+      - name: year_1
+        data_type: number
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__year_1") }}
+
+      - name: year_2
+        data_type: number
+
+      - name: year_3
+        data_type: number
+
+      - name: year_4
+        data_type: number
+
+      - name: year_5
+        data_type: number
+
+      - name: crediting_owner_id
+        data_type: text
+
+      - name: crediting_owner_name
+        data_type: text
+        description: |
+          {{ doc("int_sales_crediting_bookings_pre_audit__crediting_owner_name") }}
+
+      - name: crediting_owner_email
+        data_type: text
+        description: |
+          {{ doc("int_sales_crediting_bookings_pre_audit__crediting_owner_email") }}
+
+      - name: updated_at
+        data_type: timestamp_ntz
+
+      - name: is_deleted_uid
+        data_type: boolean

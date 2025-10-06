@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__contr_l2_contract_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.contr_l2_contract_live source for downstream data modeling.
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__worker_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live___id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__organization_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__transaction_id") }}
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__group_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__status") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__job_title") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__source_table") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__source_schema") }}
+      
+      - name: employment_state
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__employment_state") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__type") }}
+      
+      - name: employment_country
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__employment_country") }}
+      
+      - name: seniority
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__seniority") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__version") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__timezone") }}
+      
+      - name: employment_type
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__employment_type") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__name") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__start_date") }}
+      
+      - name: last_day_of_work
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__last_day_of_work") }}
+      
+      - name: creation_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__creation_date") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__processing_timestamp") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__end_date") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__contr_l2_contract_live__source_system_timestamp") }}
+      

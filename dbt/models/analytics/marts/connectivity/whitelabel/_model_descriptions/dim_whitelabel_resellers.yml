@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dim_whitelabel_resellers
+    config:
+      group: connectivity
+    description: |
+      This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: client_category
+        description: |
+          {{ doc("dim_whitelabel_resellers__client_category") }}
+        data_tests:
+          - not_null
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("base_organization__legal_entity_country_code") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("base_organization__created_at") }}
+
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("deel_public_organization__whitelabel_enabled_at") }}
+      
+      - name: reseller_tagged_at
+        description: |
+          {{ doc("dim_whitelabel_resellers__reseller_tagged_at") }}
+
+      - name: is_ai_enabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__is_ai_enabled") }}
+      
+      - name: profile_types_ai_enabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__profile_types_ai_enabled") }}
+
+      - name: profile_types_ai_disabled
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__profile_types_ai_disabled") }}
+
+      - name: deel_ai_settings
+        description: |
+          {{ doc("int_whitelabel_ai_feature_settings__deel_ai_settings") }}
+
+      - name: custom_domain_url
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_url") }}
+
+      - name: custom_domain_status
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_status") }}
+      
+      - name: custom_domain_request_created_at
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_created_at") }}
+
+      - name: custom_domain_request_updated_at
+        description: |
+          {{ doc("stg_deel_public__white_label_custom_domain_requests__custom_domain_request_updated_at") }}

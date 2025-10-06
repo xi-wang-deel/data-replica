@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: alert_no_compliance_issue_for_country_ever
+    config:
+      group: ops
+    description: |
+      This model generates alerts for countries with no compliance issues ever.
+    columns:
+      - name: country
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_ever__country") }}
+      - name: user_group_id
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_ever__user_group_id") }}
+      - name: active_eor_contracts
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_ever__active_eor_contracts") }}
+      - name: active_gp_contracts
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_ever__active_gp_contracts") }}
+      - name: active_ic_contracts
+        description: |
+          {{ doc("alert_no_compliance_issue_for_country_ever__active_ic_contracts") }}

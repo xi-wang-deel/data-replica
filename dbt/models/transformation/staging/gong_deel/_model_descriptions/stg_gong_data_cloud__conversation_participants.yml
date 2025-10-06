@@ -1,0 +1,42 @@
+
+version: 2
+
+models:
+  - name: stg_gong_data_cloud__conversation_participants
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for staging the data from the gong_data_cloud.conversation_participants source.
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__conversation_key") }}
+      - name: speaker_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__speaker_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__user_id") }}
+      - name: participant_email
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__participant_email") }}
+      - name: participant_name
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__participant_name") }}
+      - name: participant_type
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__participant_type") }}
+      - name: invitee_status
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__invitee_status") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_participants__updated_at") }}

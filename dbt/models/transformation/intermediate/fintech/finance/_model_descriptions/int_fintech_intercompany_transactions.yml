@@ -1,0 +1,232 @@
+version: 2
+
+models:
+  - name: int_fintech_intercompany_transactions
+    config:
+      group: finance
+    description: |
+        Represents reconciled inter-company or inter-account treasury transfers, pairing the outgoing buyer leg with the corresponding incoming receiver leg and calculating fees, FX impacts and residual unreconciled amounts
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: buyer_reconciliation_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_reconciliation_id") }}
+
+      - name: receiver_reconciliation_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_reconciliation_id") }}
+
+      - name: buyer_tms_transaction_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_tms_transaction_id") }}
+
+      - name: receiver_tms_transaction_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_tms_transaction_id") }}
+
+      - name: buyer_financial_account_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_financial_account_id") }}
+
+      - name: receiver_financial_account_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_financial_account_id") }}
+
+      - name: buyer_account_name
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_account_name") }}
+
+      - name: buyer_currency_type
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_currency_type") }}
+
+      - name: buyer_provider
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_provider") }}
+
+      - name: buyer_legal_entity_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_legal_entity_id") }}
+
+      - name: receiver_provider
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_provider") }}
+
+      - name: receiver_legal_entity_id
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_legal_entity_id") }}
+
+      - name: buyer_currency
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_currency") }}
+
+      - name: receiver_currency
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_currency") }}
+
+      - name: buyer_amount
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_amount") }}
+
+      - name: buyer_amount_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_amount_usd") }}
+
+      - name: receiver_amount
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_amount") }}
+
+      - name: receiver_amount_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_amount_usd") }}
+
+      - name: buyer_fixed_fee_lc
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_fixed_fee_lc") }}
+
+      - name: buyer_fixed_fee_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_fixed_fee_usd") }}
+
+      - name: receiver_fixed_fee_lc
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_fixed_fee_lc") }}
+
+      - name: receiver_fixed_fee_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_fixed_fee_usd") }}
+
+      - name: tms_live_rate_buyer_currency_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__tms_live_rate_buyer_currency_usd") }}
+
+      - name: tms_live_rate_receiver_currency_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__tms_live_rate_receiver_currency_usd") }}
+
+      - name: tms_live_rate_buyer_receiver
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__tms_live_rate_buyer_receiver") }}
+
+      - name: conversion_fx_impact_receiver_lc
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__conversion_fx_impact_receiver_lc") }}
+
+      - name: conversion_fx_impact_receiver_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__conversion_fx_impact_receiver_usd") }}
+
+      - name: recalculated_provider_fx_rate
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__recalculated_provider_fx_rate") }}
+
+      - name: total_costs_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__total_costs_usd") }}
+
+      - name: unrec_amount_usd
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__unrec_amount_usd") }}
+
+      - name: is_wise
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_wise") }}
+
+      - name: is_currency_buyer_receiver_the_same
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_currency_buyer_receiver_the_same") }}
+
+      - name: is_buyer_multi_transaction
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_buyer_multi_transaction") }}
+
+      - name: is_receiver_multi_transaction
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_receiver_multi_transaction") }}
+
+      - name: is_buyer_multi_currency_transaction
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_buyer_multi_currency_transaction") }}
+
+      - name: is_receiver_multi_currency_transaction
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_receiver_multi_currency_transaction") }}
+
+      - name: is_buyer_multi_account
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_buyer_multi_account") }}
+
+      - name: is_receiver_multi_account
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_receiver_multi_account") }}
+
+      - name: is_buyer_multi_entity
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_buyer_multi_entity") }}
+
+      - name: is_receiver_multi_entity
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__is_receiver_multi_entity") }}
+
+      - name: buyer_created_at
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_created_at") }}
+
+      - name: receiver_created_at
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_created_at") }}
+
+      - name: buyer_tms_transaction_id_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_tms_transaction_id_array") }}
+
+      - name: receiver_tms_transaction_id_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_tms_transaction_id_array") }}
+
+      - name: buyer_currency_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_currency_array") }}
+
+      - name: receiver_currency_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_currency_array") }}
+
+      - name: buyer_account_name_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_account_name_array") }}
+
+      - name: receiver_account_name_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_account_name_array") }}
+
+      - name: buyer_provider_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_provider_array") }}
+
+      - name: receiver_provider_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_provider_array") }}
+
+      - name: buyer_legal_entity_id_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_legal_entity_id_array") }}
+
+      - name: receiver_legal_entity_id_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_legal_entity_id_array") }}
+
+      - name: buyer_financial_account_id_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__buyer_financial_account_id_array") }}
+
+      - name: receiver_financial_account_id_array
+        description: |
+          {{ doc("int_fintech_intercompany_transactions__receiver_financial_account_id_array") }}

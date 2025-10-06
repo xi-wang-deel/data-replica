@@ -1,0 +1,3 @@
+create or replace table raw.data_science.zendesk_ticket_to_conversation_pii_md5_map_test as select * from dev_raw.data_science.zendesk_ticket_to_conversation_pii_md5_map;
+create or replace table raw.data_science.deel_ai_conversation_to_conversation_pii_md5_map_test as select * from dev_raw.data_science.deel_ai_conversation_to_conversation_pii_md5_map;
+create or replace table raw.data_science.conversation_categories_test as select * from dev_raw.data_science.conversation_categories;

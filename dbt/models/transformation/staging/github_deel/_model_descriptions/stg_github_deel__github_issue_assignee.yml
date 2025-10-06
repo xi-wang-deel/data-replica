@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_assignee
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue assignees, representing the assignment of users to issues.
+
+    columns:
+      # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee__issue_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee__user_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id and user_id.
+        data_tests:
+          - unique
+          - not_null
+
+      # Timestamp
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_assignee___fivetran_synced") }}
+

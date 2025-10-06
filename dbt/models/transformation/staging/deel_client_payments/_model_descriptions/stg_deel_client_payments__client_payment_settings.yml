@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__client_payment_settings
+    config:
+      group: payments
+    description: |
+      
+      Staging model for the deel_client_payments.client_payment_settings source.
+      This table stores client payment settings.
+
+    columns:
+      - name: client_payment_settings_id
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__client_payment_settings_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_payment_settings_uuid
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__client_payment_settings_uuid") }}
+
+      - name: organization_uuid
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__organization_uuid") }}
+        data_tests:
+          - unique
+
+      - name: late_payment_fee
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__late_payment_fee") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_payment_settings__updated_at") }}

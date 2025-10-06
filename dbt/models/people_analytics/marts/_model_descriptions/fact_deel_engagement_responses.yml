@@ -1,0 +1,166 @@
+version: 2
+
+models:
+  - name: fact_deel_engagement_responses
+    config:
+      group: people
+    description: |
+      This table contains responses to Deel's engagement surveys. Each row represents a response
+      to a specific question in the survey, including details about the worker and the survey itself.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_deel_engagement_responses__unique_key') }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        data_tests:
+          - not_null
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: survey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_title") }}
+
+      - name: question_text
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__text") }}
+
+      - name: selected_option_label
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__label") }}
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree']
+              where: "answer_type = 'Multiple Choice'"
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: selected_option_value
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__value") }}
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: [1,2,3,4,5]
+              where: "answer_type = 'Multiple Choice'"
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          
+
+      - name: rich_text_answer
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__rich_text_answer") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("im_survey_responses__answer_type") }}
+
+      - name: submitted_date
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submitted_date") }}
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('ddd_int_workers__contract_country_code') }}
+
+      - name: region
+        description: |
+          {{ doc('dim_deel_employees_hris__region') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_org_structure__department') }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc('dim_deel_employees_hris__legal_entity_name') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: tenure_months
+        description: |
+          {{ doc('ddd_int_workers__tenure_months') }}
+
+      - name: is_manager
+        description: |
+          {{ doc('dim_workers_source__is_manager') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
+
+      - name: rating_group
+        description: |
+          {{ doc('fact_deel_engagement_responses__rating_group') }}
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_in_set:
+              value_set: ['Unfavorable', 'Neutral', 'Favorable']
+              where: "answer_type = 'Multiple Choice'"
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: factor
+        description: |
+          {{ doc('fact_deel_engagement_responses__factor') }}
+        data_tests:
+          - not_null:
+              where: is_survey_completed = true
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: question_number
+        description: |
+          {{ doc('fact_deel_engagement_responses__question_number') }}
+        data_tests:
+          - not_null:
+              where: is_survey_completed = true
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: is_survey_completed
+        description: |
+          {{ doc('fact_deel_engagement_responses__is_survey_completed') }}
+
+      - name: snapshot_date
+        description: |
+          {{ doc('fact_workers_daily_activity__base_date') }}

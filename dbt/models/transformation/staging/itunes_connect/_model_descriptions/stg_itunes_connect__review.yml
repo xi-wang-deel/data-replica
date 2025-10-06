@@ -1,0 +1,61 @@
+version: 2
+
+models:
+    - name: stg_itunes_connect__review
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+
+        Table containing user reviews of the mobile app on the App Store
+
+      columns:
+        - name: review_id
+          description: |
+            {{ doc("stg_itunes_connect__review__review_id") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: app_version_string
+          description: |
+            {{ doc("stg_itunes_connect__review__app_version_string") }}
+
+        - name: country_code
+          description: |
+            {{ doc("stg_itunes_connect__review__country_code") }}
+
+        - name: edited
+          description: |
+            {{ doc("stg_itunes_connect__review__edited") }}
+
+        - name: helpful_views
+          description: |
+            {{ doc("stg_itunes_connect__review__helpful_views") }}
+
+        - name: is_editable
+          description: |
+            {{ doc("stg_itunes_connect__review__is_editable") }}
+
+        - name: is_required
+          description: |
+            {{ doc("stg_itunes_connect__review__is_required") }}
+
+        - name: rating
+          description: |
+            {{ doc("stg_itunes_connect__review__rating") }}
+
+        - name: review
+          description: |
+            {{ doc("stg_itunes_connect__review__review") }}
+
+        - name: title
+          description: |
+            {{ doc("stg_itunes_connect__review__title") }}
+
+        - name: total_views
+          description: |
+            {{ doc("stg_itunes_connect__review__total_views") }}
+
+        - name: last_modified_at
+          description: |
+            {{ doc("stg_itunes_connect__review__last_modified_at") }}

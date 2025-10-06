@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: int_deel_it_purchase_order_items
+    config:
+      group: deel_it
+
+    description: |
+      Purchase order items with enriched data including supplier information, warehouse details, variant information, and currency conversions
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_purchase_order_items__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: purchase_order_id
+        description: |
+          {{ doc("int_purchase_order_items__purchase_order_id") }}
+
+      - name: purchase_order_reference
+        description: |
+          {{ doc("int_purchase_order_items__purchase_order_reference") }}
+
+      - name: status
+        description: |
+          {{ doc("int_purchase_order_items__status") }}
+
+      - name: ordered_on
+        description: |
+          {{ doc("int_purchase_order_items__ordered_on") }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc("int_purchase_order_items__estimated_receive_on") }}
+
+      - name: purchase_order_currency
+        description: |
+          {{ doc("int_purchase_order_items__purchase_order_currency") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("int_purchase_order_items__unit_price_amount") }}
+
+      - name: unit_price_usd
+        description: |
+          {{ doc("int_purchase_order_items__unit_price_usd") }}
+
+      - name: quantity
+        description: |
+          {{ doc("int_purchase_order_items__quantity") }}
+
+      - name: received_quantity
+        description: |
+          {{ doc("int_purchase_order_items__received_quantity") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_purchase_order_items__price_amount") }}
+
+      - name: price_amount_usd
+        description: |
+          {{ doc("int_purchase_order_items__price_amount_usd") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_purchase_order_items__variant_id") }}
+
+      - name: receipt_status
+        description: |
+          {{ doc("int_purchase_order_items__receipt_status") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_purchase_order_items__sku") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("int_purchase_order_items__variant_style") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_purchase_order_items__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_purchase_order_items__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_purchase_order_items__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_purchase_order_items__parent_product_category") }}
+
+      - name: supplier_id
+        description: |
+          {{ doc("int_purchase_order_items__supplier_id") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("int_purchase_order_items__supplier_name") }}
+
+      - name: supplier_billing_country_code
+        description: |
+          {{ doc("int_purchase_order_items__supplier_billing_country_code") }}
+
+      - name: supplier_billing_country_name
+        description: |
+          {{ doc("int_purchase_order_items__supplier_billing_country_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("int_purchase_order_items__supplier_name_top_20") }}
+
+      - name: is_dropship
+        description: |
+          {{ doc("int_purchase_order_items__is_dropship") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("int_purchase_order_items__warehouse_id") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("int_purchase_order_items__warehouse_name") }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc("int_purchase_order_items__warehouse_country_code") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("int_purchase_order_items__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("int_purchase_order_items__warehouse_country_region") }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("int_purchase_order_items__is_warehouse_in_core_country") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_purchase_order_items__is_main_hofy_warehouse") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_purchase_order_items__hofy_subsidiary_id") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_purchase_order_items__hofy_subsidiary_name") }}
+
+      - name: warranty
+        description: |
+          {{ doc("int_purchase_order_items__warranty") }} 

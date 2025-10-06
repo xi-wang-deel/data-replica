@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: rpt_payroll_efficiency_detail
+    config:
+      group: payroll
+    description: |
+      
+      Description: This model is a v0 Payroll efficiency metrics table by month and country. 
+      Built by Kamau for Charles Phillips the lead Prod Ops manager for Core payroll.
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null

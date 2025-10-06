@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_milestone
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub milestones, which track project deliverables or goals.
+
+    columns:
+      # IDs
+      - name: milestone_id
+        description: |
+          {{ doc("stg_github_deel__github_milestone__milestone_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_milestone__repository_id") }}
+      - name: creator_id
+        description: |
+          {{ doc("stg_github_deel__github_milestone__creator_id") }}
+
+      # String
+      - name: title
+        description: |
+          {{ doc("stg_github_deel__github_milestone__title") }}
+      - name: description
+        description: |
+          {{ doc("stg_github_deel__github_milestone__description") }}
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_milestone__state") }}
+
+      # Boolean
+      - name: is_deleted
+        description: |
+          {{ doc("stg_github_deel__github_milestone__is_deleted") }}
+
+      # Numerics
+      - name: milestone_number
+        description: |
+          {{ doc("stg_github_deel__github_milestone__milestone_number") }}
+
+      # Timestamp
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_milestone__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_milestone__updated_at") }}
+      - name: closed_at
+        description: |
+          {{ doc("stg_github_deel__github_milestone__closed_at") }}
+      - name: due_on
+        description: |
+          {{ doc("stg_github_deel__github_milestone__due_on") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_milestone___fivetran_synced") }}

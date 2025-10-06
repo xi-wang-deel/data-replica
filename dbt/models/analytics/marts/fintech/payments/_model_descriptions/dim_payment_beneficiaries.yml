@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_payment_beneficiaries
+    config:
+      group: payments
+    description:  |
+
+      Represents information on beneficiary of payment request
+
+    columns:
+      - name: beneficiary_id
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__beneficiary_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__hris_profile_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__profile_id") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__client_ref") }}
+
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__beneficiary_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__updated_at") }}

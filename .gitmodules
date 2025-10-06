@@ -1,0 +1,4 @@
+[submodule "airflow/dags/external_packages/ai"]
+	path = airflow/dags/external_packages/ai
+	url = git@github.com:letsdeel/ai-projects.git
+	branch = DR-17841-deploy-contractor-forecast-airflow-merge

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: roots_engage
+    schema: engage_roots
+    database: "RAW"
+    tables:
+      - name: roots_appconnection
+      - name: roots_appcredentials
+      - name: roots_company
+      - name: roots_companybillinginfo

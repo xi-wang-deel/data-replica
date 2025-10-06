@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_employee_dependents
+    config:
+      group: eor
+    description:  |
+
+      Table to store the each PEO employee dependents information
+
+    columns:
+
+      - name: peo_employee_dependent_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__peo_employee_dependent_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__benefit_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__organization_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__peo_contract_id") }}
+
+      - name: beneficiary_type
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__beneficiary_type") }}
+
+      - name: benefit_percent
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__benefit_percent") }}
+
+      - name: benefit_relation_type
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__benefit_relation_type") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__first_name") }}
+
+      - name: gender
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__gender") }}
+
+      - name: has_disability
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__has_disability") }}
+
+      - name: home_address
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__home_address") }}
+
+      - name: home_city
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__home_city") }}
+
+      - name: home_state
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__home_state") }}
+
+      - name: home_zip_code
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__home_zip_code") }}
+
+      - name: is_beneficiary
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__is_beneficiary") }}
+
+      - name: is_student
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__is_student") }}
+
+      - name: is_tobacco_user
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__is_tobacco_user") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__last_name") }}
+
+      - name: ssn
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__ssn") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__status") }}
+
+      - name: birth_date
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__birth_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employee_dependents__updated_at") }}

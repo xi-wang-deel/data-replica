@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_eor_contract_requirements
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model consolidating contract requirements data per EOR contract
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public__client_balance_transactions
+    config:
+      group: finance
+    description: |
+
+      This model is for storing the records for the deel_public.client_balance_transactions source.
+      Light transformations are performed here to make the data ready for further data modeling.
+
+      The table stores client balances. Each row is a contribution (either negative or positive) to the clients balance.
+
+    columns:
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__organization_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__item_id") }}
+
+      - name: client_balance_transaction_oid
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_oid") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__idempotency_key") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__currency") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__type") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__created_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}
+
+      - name: available_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__available_at") }}

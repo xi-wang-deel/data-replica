@@ -1,0 +1,135 @@
+version: 2
+
+models:
+  - name: fact_pcc_tasks
+    config:
+      group: payroll
+    description: |
+
+      This table records tasks in Payroll Control Center, by payroll event id and by tasks.
+
+    columns:
+      - name: unique_key
+        description: |
+          Primary key. Concatenation of payroll_event_id and task's template_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_pcc_tasks__payroll_event_id") }}
+
+      - name: task_template_id
+        description: |
+          {{ doc("fact_pcc_tasks__task_template_id") }}
+
+      - name: action_source
+        description: |
+          {{ doc("fact_pcc_tasks__action_source") }}
+
+      - name: completed_by
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by") }}
+
+      - name: completed_by_email
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_email") }}
+
+      - name: completed_by_name
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_name") }}
+
+      - name: completed_by_title
+        description: |
+          {{ doc("fact_pcc_tasks__completed_by_title") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("fact_pcc_tasks__cycle_end") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("fact_pcc_tasks__cycle_start") }}
+
+      - name: department
+        description: |
+          {{ doc("fact_pcc_tasks__department") }}
+
+      - name: group_name
+        description: |
+          {{ doc("fact_pcc_tasks__group_name") }}
+
+      - name: is_prm
+        description: |
+          {{ doc("fact_pcc_tasks__is_prm") }}
+
+      - name: is_prm_active_now
+        description: |
+          {{ doc("fact_pcc_tasks__is_prm_active_now") }}
+
+      - name: phase_name
+        description: |
+          {{ doc("fact_pcc_tasks__phase_name") }}
+
+      - name: task_name
+        description: |
+          {{ doc("fact_pcc_tasks__task_name") }}
+
+      - name: task_state
+        description: |
+          {{ doc("fact_pcc_tasks__task_state") }}
+
+      - name: task_completed_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_completed_at") }}
+
+      - name: task_created_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_created_at") }}
+
+      - name: task_due_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_due_at") }}
+
+      - name: task_updated_at
+        description: |
+          {{ doc("fact_pcc_tasks__task_updated_at") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_pcc_tasks__legal_entity_id") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_pcc_tasks__legal_entity_name") }}
+      
+      - name: justification_reason
+        description: |
+          {{ doc("fact_pcc_tasks__justification_reason") }}
+      
+      - name: justification_ticket_link
+        description: |
+          {{ doc("fact_pcc_tasks__justification_ticket_link") }}
+      
+      - name: justification_eta
+        description: |
+          {{ doc("fact_pcc_tasks__justification_eta") }}
+
+      - name: overdue_justification
+        description: |
+          {{ doc("fact_pcc_tasks__overdue_justification") }}
+      
+      - name: assigned_profile_id
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_profile_id") }}
+      
+      - name: assigned_to_name
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_to_name") }}
+
+      - name: assigned_to_email
+        description: |
+          {{ doc("fact_pcc_tasks__assigned_to_email") }}
+
+

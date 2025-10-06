@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_product_of_interest_intents
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.organization_product_of_interest_intents source for downstream data modeling.
+    columns:
+      - name: product_of_interest_intent_id
+        description: |
+          {{ doc("stg_deel_public__organization_product_of_interest_intents__product_of_interest_intent_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_product_of_interest_intents__organization_id") }}
+      
+      - name: intent_value
+        description: |
+          {{ doc("stg_deel_public__organization_product_of_interest_intents__intent_value") }}
+      
+      - name: product
+        description: |
+          {{ doc("stg_deel_public__organization_product_of_interest_intents__product") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__organization_product_of_interest_intents__updated_at") }}
+
+      

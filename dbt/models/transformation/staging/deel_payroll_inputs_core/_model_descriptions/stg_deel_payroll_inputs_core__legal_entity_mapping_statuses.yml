@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_inputs_core__legal_entity_mapping_statuses
+    config:
+      group: payroll
+    description: |
+      This staging table stores the mapping statuses of a legal entity’s payroll components. When creating a client component, it must be mapped to a specific Deel G2N column and a corresponding payroll processing component.
+
+
+    columns:
+      - name: entity_mapping_status_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__legal_entity_mapping_statuses__entity_mapping_status_id") }}
+        data_tests:
+          - unique
+          - not_null
+        
+      - name: copied_from_legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__legal_entity_mapping_statuses__copied_from_legal_entity_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__legal_entity_mapping_statuses__legal_entity_id") }}
+
+      - name: is_legal_entity_mapped
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__legal_entity_mapping_statuses__is_legal_entity_mapped") }}
+
+      - name: copied_from_legal_entity_at
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__legal_entity_mapping_statuses__copied_from_legal_entity_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__legal_entity_mapping_statuses__created_at") }}

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__invoice_category
+    config:
+      group: payments
+    description: |
+
+      This staging table is to bring in the invoice categories from the seed
+
+    columns:
+      - name: invoice_type
+        description: |
+          {{ doc("stg_deel_payments__invoice_type") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_category
+        description: |
+          {{ doc("stg_deel_payments__invoice_category") }}
+

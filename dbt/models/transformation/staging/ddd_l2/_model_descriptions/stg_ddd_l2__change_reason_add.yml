@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__change_reason_add
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.contr_l2_contract_live source for downstream data modeling.
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add__transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reason
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add__transaction_reason") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add__organization_id") }}
+
+      - name: _processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add___processing_timestamp") }}
+
+      - name: id
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add__id") }}
+
+      - name: _id
+        description: |
+            {{ doc("stg_ddd_l2__change_reason_add___id") }}
+
+      - name: _version
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add___version") }}
+
+      - name: _source_schema
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add___source_schema") }}
+
+      - name: reason_description
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add__reason_description") }}
+
+      - name: additional_info
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add__additional_info") }}
+
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_ddd_l2__change_reason_add___record_merged_at") }}

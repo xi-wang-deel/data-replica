@@ -1,0 +1,318 @@
+version: 2
+
+models:
+  - name: int_platform_invoice_enriched_account_receivable
+    config:
+      group: finance
+    description:  |
+
+       Used for account receivable reconciliation. Represents all platform invoices enriched of all columns used in the AR definition.
+
+    columns:
+      - name: invoice_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__organization_id") }}
+
+      - name: sender_legal_entity_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__sender_legal_entity_id") }}
+
+      - name: sender_organization_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__sender_organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__recipient_legal_entity_id") }}
+
+      - name: shield_child_invoice_id
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__shield_child_invoice_id") }}
+
+      - name: status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__status") }}
+
+      - name: currency
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__currency") }}
+
+      - name: parent_fintech_client_payment_invoice_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_fintech_client_payment_invoice_type") }}
+
+      - name: adjusted_parent_fintech_client_payment_invoice_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_client_payment_invoice_type") }}
+
+      - name: invoice_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__invoice_type") }}
+
+      - name: payment_method
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__payment_method") }}
+
+      - name: contract_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_type_main") }}
+
+      - name: contract_owning_legal_entity_country
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_owning_legal_entity_country") }}
+
+      - name: contract_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__contract_name") }}
+
+      - name: organization_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__organization_name") }}
+
+      - name: legal_company_name_clean
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__legal_company_name_clean") }}
+
+      - name: sender_legal_entity_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__sender_legal_entity_name") }}
+
+      - name: recipient_legal_entity_name
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__recipient_legal_entity_name") }}
+
+      - name: parent_deel_organization_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_deel_organization_type") }}
+
+      - name: parent_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_status") }}
+
+      - name: parent_fintech_invoice_payment_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_fintech_invoice_payment_status") }}
+
+      - name: adjusted_parent_deel_organization_type
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_deel_organization_type") }}
+
+      - name: adjusted_parent_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_status") }}
+
+      - name: adjusted_parent_fintech_invoice_payment_status
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_invoice_payment_status") }}
+
+      - name: platform_amount_usd
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__platform_amount_usd") }}
+
+      - name: platform_amount_lc
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__platform_amount_lc") }}
+
+      - name: is_written_off
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__is_written_off") }}
+
+      - name: is_shield_invoice
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__is_shield_invoice") }}
+
+      - name: parent_fintech_is_payment_with_client_balance
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_fintech_is_payment_with_client_balance") }}
+
+      - name: adjusted_parent_fintech_is_payment_with_client_balance
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_fintech_is_payment_with_client_balance") }}
+
+      - name: issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__issued_at") }}
+
+      - name: due_date
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__due_date") }}
+
+      - name: parent_due_date
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_due_date") }}
+
+      - name: paid_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__paid_at") }}
+
+      - name: updated_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__updated_at") }}
+
+      - name: parent_transaction_created_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_transaction_created_at") }}
+
+      - name: parent_paid_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__parent_paid_at") }}
+
+      - name: adjusted_parent_transaction_created_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_transaction_created_at") }}
+
+      - name: adjusted_parent_paid_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__adjusted_parent_paid_at") }}
+      
+      - name: credit_note_after_2023_01_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_02_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_03_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_04_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_05_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_06_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_07_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_08_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_09_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_10_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_11_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2023_12_01_issued_at
+        description: |
+          {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+      
+      - name: credit_note_after_2024_01_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_02_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_03_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_04_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_05_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_06_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_07_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_08_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_09_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_10_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_11_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2024_12_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_01_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_02_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_03_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_04_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_05_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_06_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_07_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_08_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_09_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+
+      - name: credit_note_after_2025_10_01_issued_at
+        description: |
+            {{ doc("int_platform_invoice_enriched_account_receivable__credit_note_after_issued_at") }}
+      

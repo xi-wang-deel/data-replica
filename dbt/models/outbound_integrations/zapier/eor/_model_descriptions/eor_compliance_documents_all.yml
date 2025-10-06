@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: eor_compliance_documents_all
+    config:
+      group: eor
+    description: |
+      Consolidated EOR compliance documents for all processes. This model combines all compliance document models, providing a comprehensive view of all EOR compliance documents across different workflows including educational certificates, ID documents, employment agreements, tax forms, bank statements, and various country-specific documents.
+    columns:
+      - name: eor_compliance_documents_all_id
+        description: |
+          {{ doc("eor_compliance_documents_all__eor_compliance_documents_all_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: employee_legal_name
+        description: |
+          {{ doc("stg_deel_public__profile__name") }}
+
+      - name: title
+        description: |
+          {{ doc("int_compliance_documents__title") }}
+
+      - name: country
+        description: |
+          {{ doc("int_country__name") }}
+
+      - name: first_rejection_reason
+        description: |
+          {{ doc("int_compliance_documents__first_rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: eor_type
+        description: |
+          {{ doc("dim_eor_contracts__eor_type") }}
+
+      - name: document_type
+        description: |
+          {{ doc("stg_deel_public__compliance_docs_validation_logs__document_type") }}
+
+      - name: file_document_type
+        description: |
+          {{ doc("eor_compliance_documents_all__file_document_type") }}
+
+      - name: onboarding_active_compliance_docs_status
+        description: |
+          {{ doc("fact_eor_employee_onboarding_flows__active_compliance_docs_status") }}
+
+      - name: company_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: is_delivered
+        description: |
+          {{ doc("eor_compliance_documents_all__is_delivered") }}
+
+      - name: onboarding_active_employee_provided_compliance_docs_timestamp_last_attempt
+        description: |
+          {{ doc("fact_eor_employee_onboarding_flows__employee_provided_compliance_docs_timestamp_last_attempt") }}
+
+      - name: onboarding_active_ex_approved_compliance_docs_timestamp_last_attempt
+        description: |
+          {{ doc("fact_eor_employee_onboarding_flows__active_ex_approved_compliance_docs_timestamp_last_attempt") }}
+
+      - name: onboarding_ex_rejected_compliance_docs_timestamp
+        description: |
+          {{ doc("fact_eor_employee_onboarding_flows__ex_rejected_compliance_docs_timestamp") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__start_date") }}

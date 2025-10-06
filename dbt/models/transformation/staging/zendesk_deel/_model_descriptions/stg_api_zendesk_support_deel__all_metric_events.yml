@@ -1,0 +1,65 @@
+version: 2
+
+models:
+- name: stg_api_zendesk_support_deel__all_metric_events
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Ticket metric/sla events API to track reply times, agent work times, and requester wait times.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_metric_events/
+
+  columns:
+    # IDs
+  - name: metric_event_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric_event_id") }}
+    data_tests:
+    - unique
+    - not_null
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__ticket_id") }}
+
+  - name: instance_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__instance_id") }}
+
+    # Strings
+  - name: metric
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric") }}
+
+  - name: event_type
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__event_type") }}
+
+    # Numerics
+  - name: metric_instance_event_order_desc
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__metric_instance_event_order_desc") }}
+
+    # Booleans
+  - name: is_deleted
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__is_deleted") }}
+
+    # Timestamps
+  - name: event_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__event_at") }}
+
+  - name: next_event_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__next_event_at") }}
+
+    # Semi-structured data
+  - name: status
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__status") }}
+
+  - name: sla
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__all_metric_events__sla") }}

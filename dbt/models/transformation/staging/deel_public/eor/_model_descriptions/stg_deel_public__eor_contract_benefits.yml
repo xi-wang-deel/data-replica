@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_contract_benefits
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: 
+
+      Staging file containing source data from eor_contract_benefit
+
+    columns:
+      - name: eor_contract_benefit_id
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_api__github_copilot_metrics
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.api.github_copilot_metrics source for downstream data modeling.
+    columns:
+      - name: ide_code_completions_editors
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_code_completions_editors") }}
+
+      - name: ide_chat_editors
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_chat_editors") }}
+
+      - name: ide_chat_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_chat_engaged_users") }}
+
+      - name: ide_code_completions_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_code_completions_engaged_users") }}
+
+      - name: ide_code_completions_languages
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_code_completions_languages") }}
+
+      - name: total_active_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__total_active_users") }}
+
+      - name: dotcom_pr_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__dotcom_pr_engaged_users") }}
+
+      - name: dotcom_chat_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__dotcom_chat_engaged_users") }}
+
+      - name: total_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__total_engaged_users") }}
+
+      - name: date
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__date") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: dotcom_pr_repositories
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__dotcom_pr_repositories") }}
+
+      - name: dotcom_chat_models
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__dotcom_chat_models") }}

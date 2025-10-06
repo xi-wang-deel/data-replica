@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: rpt_account_attribution_daily
+    description: |
+      Data Owner: Juliano Garcia, GTM Analytics
+
+      Description: Table that stores daily account ownership and crediting window, used for Sales credit attribution.

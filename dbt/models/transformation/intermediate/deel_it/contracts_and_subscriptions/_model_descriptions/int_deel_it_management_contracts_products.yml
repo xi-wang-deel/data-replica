@@ -1,0 +1,275 @@
+version: 2
+
+models:
+  - name: int_deel_it_management_contracts_products
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that consolidates IT management service contracts with their associated products,
+      addons, and store/reuse contract details. This model provides a comprehensive view of management
+      contracts including support services, maintenance agreements, and related service addons.
+      Each row represents a unique combination of management contract, addon, and store/reuse contract.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__organization_id") }}
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__deel_organization_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__contract_type") }}
+
+      - name: main_item_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__main_item_id") }}
+
+      - name: rental_term
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__rental_term") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__created_date") }}
+
+      - name: current_user_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__current_user_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__organization_name") }}
+
+      - name: organization_status
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__organization_status") }}
+
+      - name: management_contract_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_id") }}
+
+      - name: management_contract_organization_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_organization_id") }}
+
+      - name: management_contract_variant_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_variant_id") }}
+
+      - name: management_contract_billing_entity_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_billing_entity_id") }}
+
+      - name: management_contract_hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_hofy_subsidiary_id") }}
+
+      - name: management_contract_status
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_status") }}
+
+      - name: management_contract_type
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_type") }}
+
+      - name: management_contract_pending_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_pending_at") }}
+
+      - name: management_contract_created_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_created_at") }}
+
+      - name: management_contract_active_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_active_at") }}
+
+      - name: management_contract_cancelled_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_cancelled_at") }}
+
+      - name: management_contract_ended_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_ended_at") }}
+
+      - name: management_contract_product_name
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_product_name") }}
+
+      - name: management_contract_product_brand
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_product_brand") }}
+
+      - name: management_contract_product_category
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_product_category") }}
+
+      - name: management_contract_parent_product_category
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__management_contract_parent_product_category") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__contract_addon_id") }}
+
+      - name: addon_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_id") }}
+
+      - name: addon_type
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_type") }}
+
+      - name: addon_items
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_items") }}
+
+      - name: addon_name
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_name") }}
+
+      - name: is_premium
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__is_premium") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__payment_schema") }}
+
+      - name: duration
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__duration") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__price_currency") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__unit_price_amount") }}
+
+      - name: unit_price_currency
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__unit_price_currency") }}
+
+      - name: addon_active_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_active_at") }}
+
+      - name: addon_end_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_end_at") }}
+
+      - name: addon_master_name
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_master_name") }}
+
+      - name: addon_master_is_premium
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__addon_master_is_premium") }}
+
+      - name: store_reuse_contract_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__store_reuse_contract_id") }}
+
+      - name: country
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__country") }}
+
+      - name: is_main
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__is_main") }}
+
+      - name: collection_location
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__collection_location") }}
+
+      - name: storage_monthly_fee_amount
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__storage_monthly_fee_amount") }}
+
+      - name: storage_monthly_fee_currency
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__storage_monthly_fee_currency") }}
+
+      - name: activation_fee_amount
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__activation_fee_amount") }}
+
+      - name: activation_fee_currency
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__activation_fee_currency") }}
+
+      - name: byod_item_storage_details_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__byod_item_storage_details_id") }}
+
+      - name: byod_order_item_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__byod_order_item_id") }}
+
+      - name: byod_order_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__byod_order_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__variant_id") }}
+
+      - name: grace_period_in_months
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__grace_period_in_months") }}
+
+      - name: expected_quantity
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__expected_quantity") }}
+
+      - name: received_quantity
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__received_quantity") }}
+
+      - name: storage_fee_amount
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__storage_fee_amount") }}
+
+      - name: unit_purchase_price_amount
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__unit_purchase_price_amount") }}
+
+      - name: storage_fee_currency
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__storage_fee_currency") }}
+
+      - name: unit_purchase_price_currency
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__unit_purchase_price_currency") }}
+
+      - name: item_created_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__item_created_at") }}
+
+      - name: item_updated_at
+        description: |
+          {{ doc("int_deel_it_management_contracts_products__item_updated_at") }}

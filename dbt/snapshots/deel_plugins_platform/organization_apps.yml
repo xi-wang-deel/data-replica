@@ -1,0 +1,51 @@
+version: 2
+
+snapshots:
+  - name: deel_plugins_platform__organization_apps_snapshot
+    config:
+      group: deelhr_engage_onboarding
+    description: This snapshot is for preparing the raw.deel_plugins_platform.organization_apps source for historic downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null   
+      
+      - name: deel_organization_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_deel_organization_id") }}
+      
+      - name: parent_app_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_parent_app_id") }}
+      
+      - name: organization_id_old
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_organization_id_old") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_status") }}
+      
+      - name: fivetran_deleted
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_fivetran_deleted") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_updated_at") }}
+      
+      - name: fivetran_synced
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_fivetran_synced") }}
+      
+      - name: last_permission_update_at
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_last_permission_update_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_plugins_platform__organization_apps__organization_app_created_at") }}

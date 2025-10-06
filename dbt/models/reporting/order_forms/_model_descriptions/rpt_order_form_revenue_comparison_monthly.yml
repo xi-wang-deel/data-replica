@@ -1,0 +1,204 @@
+version: 2
+
+models:
+  - name: rpt_order_form_revenue_comparison_monthly
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: For each expected revenue by primary product, compares revenue actuals each month.
+      
+      Refresh frequency is hourly to keep in sync with fact_revenues, but Order Form data upstream is daily. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_order_form_line_items__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("rpt_order_form_line_items__organization_name") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("rpt_order_form_line_items__primary_product_code") }}
+
+      - name: committed_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_recurring_revenue") }}
+
+      - name: committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_one_time_revenue") }}
+
+      - name: committed_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_revenue") }}
+
+      - name: committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_primary_recurring_quantity") }}
+
+      - name: committed_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_quantity") }}
+
+      - name: count_primary_products_this_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__count_primary_products_this_month") }}
+
+      - name: actual_revenue
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__actual_revenue") }}
+
+      - name: actual_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__actual_recurring_revenue") }}
+
+      - name: unrealized_commitment_fee
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__unrealized_commitment_fee") }}
+
+      - name: net_realized_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__net_realized_commitment") }}
+
+      - name: gross_realized_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__gross_realized_commitment") }}
+
+      - name: under_realized_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__under_realized_commitment") }}
+
+      - name: over_realized_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__over_realized_commitment") }}
+
+      - name: committed_no_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__committed_no_comparison") }}
+
+      - name: net_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__net_realized_recurring_commitment") }}
+
+      - name: gross_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__gross_realized_recurring_commitment") }}
+
+      - name: under_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__under_realized_recurring_commitment") }}
+
+      - name: over_realized_recurring_commitment
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__over_realized_recurring_commitment") }}
+
+      - name: recurring_committed_no_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__recurring_committed_no_comparison") }}
+
+      - name: number_opportunities
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__number_opportunities") }}
+
+      - name: has_multiple_opportunities
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__has_multiple_opportunities") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__opportunity_id") }}
+
+      - name: list_opportunity_ids
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__list_opportunity_ids") }}
+
+      - name: opportunity_product_committed_start_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__opportunity_product_committed_start_month") }}
+
+      - name: is_opportunity_product_committed_start_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__is_opportunity_product_committed_start_month") }}
+
+      - name: first_realized_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__first_realized_month") }}
+
+      - name: had_first_realized_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__had_first_realized_month") }}
+
+      - name: months_to_realized
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__months_to_realized") }}
+
+      - name: is_realized_in_committed_start_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__is_realized_in_committed_start_month") }}
+
+      - name: is_realized_in_committed_start_month_or_next_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__is_realized_in_committed_start_month_or_next_month") }}
+
+      - name: months_since_committed_start_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__months_since_committed_start_month") }}
+
+      - name: net_change_in_committed_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_recurring_revenue") }}
+
+      - name: net_change_in_committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_one_time_revenue") }}
+
+      - name: net_change_in_committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_primary_recurring_quantity") }}
+
+      - name: net_change_in_committed_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_quantity") }}
+
+      - name: net_change_in_committed_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_revenue") }}
+
+      - name: has_revenue_comparison
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__has_revenue_comparison") }}
+
+      - name: has_missing_product_only
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__has_missing_product_only") }}
+
+      - name: activated_comparison_month
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__activated_comparison_month") }}
+
+      - name: net_activated_recurring_revenue_estimate
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__net_activated_recurring_revenue_estimate") }}
+
+      - name: gross_activated_recurring_revenue_estimate
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__gross_activated_recurring_revenue_estimate") }}
+
+      - name: activatable_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_revenue_comparison_monthly__activatable_recurring_revenue") }}

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__admin_profile_skills
+    config:
+      group: connectivity
+    description: |
+      This table holds skills assigned to profiles in People Assignment Manager in Deel Admin.
+
+    columns:
+      - name: admin_profile_skill_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__admin_profile_skill_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__admin_profile_id") }}
+
+      - name: skill_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_id") }}
+
+      - name: skill_option_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_option_id") }}
+
+      - name: profile_skill_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: profile_skill_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

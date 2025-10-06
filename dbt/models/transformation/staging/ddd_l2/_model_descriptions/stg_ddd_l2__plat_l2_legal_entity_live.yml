@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__plat_l2_legal_entity_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.plat_l2_legal_entity_live source for downstream data modeling.
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__transaction_id") }}
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live___id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__organization_id") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__version") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__name") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__source_table") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__source_schema") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__archived_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__source_system_timestamp") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__created_at") }}
+      
+      - name: registration_address
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__registration_address") }}
+      
+      - name: mailing_address
+        description: |
+          {{ doc("stg_ddd_l2__plat_l2_legal_entity_live__mailing_address") }}
+      

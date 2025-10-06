@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__answer_options
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.answer_options source for downstream data modeling.
+      The model contains all possible answers to a Question - used in the Deel Engage Learning and Survey models
+    columns:
+      - name: answer_option_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__answer_option_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: lineage_uuid
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__lineage_uuid") }}
+      
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__duplicated_from_id") }}
+      
+      - name: question_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__question_id") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__label") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__value") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__position") }}
+      
+      - name: is_text_answer_allowed
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__is_text_answer_allowed") }}
+      
+      - name: is_text_answer_required
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__is_text_answer_required") }}
+      
+      - name: is_ignored_in_analytics
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__is_ignored_in_analytics") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options___fivetran_synced") }}
+      

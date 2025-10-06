@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__country_adjustment_categories
+    config:
+      group: payments
+    description: |
+      
+      table for country specific adjustment categories
+
+    columns:
+      - name: adjustment_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__adjustment_category_id") }}
+
+      - name: country_adjustment_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__country_adjustment_category_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: active
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__active") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__country") }}
+
+      - name: g2n_label
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__g2n_label") }}
+
+      - name: is_taxable
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__is_taxable") }}
+
+      - name: payroll_report_column_system_name
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories__payroll_report_column_system_name") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_adjustments__country_adjustment_categories___fivetran_synced") }}

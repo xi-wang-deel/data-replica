@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__job_posting_publication_states
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats.job_posting_publication_states source for downstream data modeling.
+    columns:
+
+      - name: job_posting_publication_states_id
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__job_posting_publication_states_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__created_by_hris_organization_user_id") }}
+      
+      - name: job_posting_publication_id
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__job_posting_publication_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__organization_id") }}
+      
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__error_message") }}
+      
+      - name: state_slug
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__state_slug") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__created_at") }}
+
+      

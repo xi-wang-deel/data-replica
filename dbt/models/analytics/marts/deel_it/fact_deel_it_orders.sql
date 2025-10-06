@@ -1,0 +1,43 @@
+-- fact_deel_it_orders.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_it',
+    tags = ['bi_daily']
+) }}
+
+with final as (
+
+    select
+
+        -- ids
+        delivery_address_id,
+        order_id,
+        residence_address_id,
+        user_id,
+
+        -- strings
+        delivery_fee_currency,
+        express_delivery_fee_currency,
+        to_country_region,
+
+        -- numerics
+        delivery_fee_amount,
+        express_delivery_fee_amount,
+
+        -- booleans
+        is_manager_order,
+        to_country_is_core,
+        was_otif,
+        was_request_fully_approved,
+        was_request_partially_approved,
+
+        -- dates
+        ordered_at
+
+    from {{ ref('int_deel_it_orders') }}
+
+)
+
+select * from final

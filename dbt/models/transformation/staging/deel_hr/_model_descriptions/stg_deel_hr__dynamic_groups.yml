@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__dynamic_groups
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.dynamic_groups source for downstream data modeling.
+    columns:
+      - name: dynamic_group_id
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__dynamic_group_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: dql_query_id
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__dql_query_id") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr__dynamic_groups__name") }}

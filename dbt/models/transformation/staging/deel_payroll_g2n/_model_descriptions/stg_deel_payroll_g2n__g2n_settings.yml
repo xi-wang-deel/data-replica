@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_g2n__g2n_settings
+    config:
+      group: payroll
+    description:  |
+
+      This staging table stores the g2n settings per payroll entity.
+
+    columns:
+      - name: g2n_setting_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_settings__g2n_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_settings__legal_entity_id") }}
+
+      - name: g2n_setting_key
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_settings__g2n_setting_key") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_settings__is_enabled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_settings__updated_at") }}

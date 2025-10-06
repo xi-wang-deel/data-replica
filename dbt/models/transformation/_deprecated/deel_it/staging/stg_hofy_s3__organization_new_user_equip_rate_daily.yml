@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__organization_new_user_equip_rate_daily
+    config:
+      group: deel_it
+    description:  |
+
+      Metric table to compute 2025 OKR. To be persisted properly once deel it migration completed. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: date_day
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_daily__date_day") }}
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_daily__hofy_organization_id") }}
+
+      - name: organization_country_name
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_daily__organization_country_name") }}
+
+      - name: organization_country_is_core
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_daily__organization_country_is_core") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_daily__employee_id") }}
+
+      - name: laptop_user_id
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_daily__laptop_user_id") }}
+

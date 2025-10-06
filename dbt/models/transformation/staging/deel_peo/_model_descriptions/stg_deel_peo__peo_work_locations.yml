@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_work_locations
+    config:
+      group: eor
+    description:  |
+
+      Table containing data on PEO work locations synced via Prism
+
+    columns:
+      - name: peo_work_location_id
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__peo_work_location_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_id
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__client_id") }}
+
+      - name: deel_entity_work_location_id
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__deel_entity_work_location_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__organization_id") }}
+
+      - name: prism_client_work_location_id
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__prism_client_work_location_id") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__city") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__state") }}
+
+      - name: street
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__street") }}
+
+      - name: sync_operation
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__sync_operation") }}
+
+      - name: zip
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__zip") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__created_at") }}
+
+      - name: sync_date
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__sync_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_work_locations__updated_at") }}

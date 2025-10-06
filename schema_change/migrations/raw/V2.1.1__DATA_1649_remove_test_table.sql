@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS RAW.schema_change_testing.init_test;

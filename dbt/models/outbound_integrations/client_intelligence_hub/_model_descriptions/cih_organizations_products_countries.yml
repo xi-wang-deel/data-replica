@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: cih_organizations_products_countries
+    config:
+      group: sales
+      contract:
+          enforced: true
+
+    columns:
+      - name: uid
+        data_tests:
+          - unique
+          - not_null
+        data_type: string
+
+      - name: organization_id
+        data_type: number
+
+      - name: country_code
+        data_type: string
+
+      - name: primary_product_code
+        data_type: string
+
+      - name: actual_recurring_revenue_last_6_months
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_overview__actual_recurring_revenue_last_6_months") }}
+
+      - name: actual_recurring_revenue_last_month
+        data_type: double
+        description: |
+          {{ doc("cih_organizations_overview__actual_recurring_revenue_last_month") }}
+
+      - name: contracts_last_month
+        data_type: number
+        description: |
+          {{ doc("cih_organizations_overview__contracts_last_month") }}
+
+      - name: revenue_json
+        data_type: array
+        description: |
+          {{ doc("cih_organizations_overview__revenue_json") }}
+
+      - name: country_rule
+        data_type: string
+        description: |
+          {{ doc("cih_organizations_overview__country_rule") }}
+
+      - name: committed_quantity
+        data_type: double
+
+      - name: committed_recurring_revenue
+        data_type: double

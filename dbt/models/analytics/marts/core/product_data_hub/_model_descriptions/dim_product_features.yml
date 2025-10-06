@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: dim_product_features
+    config:
+      group: data_platform
+    description: |
+      This model is a dimension table with one row per product feature name.

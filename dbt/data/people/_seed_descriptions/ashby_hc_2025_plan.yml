@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: ashby_hc_2025_plan
+
+    description: |
+      This table contains the planned headcount for each planning group in the year 2025
+    columns:
+      - name: hc_planning_group
+        description: |
+          {{ doc('ashby_teams__hc_planning_group') }}
+        data_tests:
+          - not_null
+
+      - name: planned_role_count
+        description: |
+          {{ doc('ashby_hc_2025_plan__planned_role_count') }}
+
+      - name: month
+        description: |
+          {{ doc('ashby_hc_2025_plan__month') }}
+

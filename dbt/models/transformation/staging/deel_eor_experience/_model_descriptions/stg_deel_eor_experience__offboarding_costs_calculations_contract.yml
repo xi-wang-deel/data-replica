@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__offboarding_costs_calculations_contract
+    config:
+      group: eor
+    description:  |
+
+      Table to store offboarding costs calculations for one specific cost for a specific contract
+
+    columns:
+
+      - name: offboarding_costs_calculations_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__offboarding_costs_calculations_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__eor_contract_id") }}
+
+      - name: offboarding_costs_calculation_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__offboarding_costs_calculation_id") }}
+
+      - name: unused_days_to_be_paid
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__unused_days_to_be_paid") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__termination_type") }}
+
+      - name: total_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__total_amount") }}
+
+      - name: total_amount_usd
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__total_amount_usd") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__end_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations_contract__updated_at") }}

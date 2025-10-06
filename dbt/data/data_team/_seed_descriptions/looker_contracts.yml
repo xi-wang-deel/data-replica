@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: looker_contracts
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    description: |
+      This table contains the Looker contracts, its commitment values and due dates.
+    columns:
+      - name: looker_contract_id
+        description: |
+          {{ doc('data_team__looker_contracts__looker_contract_id') }}
+        data_type: INTEGER
+
+      - name: contract_start_date
+        description: |
+          {{ doc('data_team__looker_contracts__contract_start_date') }}
+        data_type: DATE
+
+      - name: contract_end_date
+        description: |
+          {{ doc('data_team__looker_contracts__contract_end_date') }}
+        data_type: DATE
+
+      - name: contract_commitment
+        description: |
+          {{ doc('data_team__looker_contracts__contract_commitment') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null
+
+      - name: hosting_commitment
+        description: |
+          {{ doc('data_team__looker_contracts__hosting_commitment') }}
+        data_type: FLOAT
+        data_tests:
+          - not_null
+
+      - name: user_count_commitment
+        description: |
+          {{ doc('data_team__looker_contracts__user_count_commitment') }}
+        data_type: INTEGER
+        data_tests:
+          - not_null
+
+      - name: enabled
+        description: |
+          {{ doc('data_team__looker_contracts__enabled') }}

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_auto_publish_errors
+    config:
+      group: payroll
+    description:  |
+
+      Fact table that holds information on errors when payslips auto publishing ran
+
+    columns:
+      - name: auto_publish_run_id
+        description: |
+          {{ doc("fact_auto_publish_errors__auto_publish_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_auto_publish_errors__payroll_event_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_auto_publish_errors__legal_entity_id") }}
+
+      - name: errors_list
+        description: |
+          {{ doc("fact_auto_publish_errors__errors_list") }}
+
+      - name: expected_auto_published_timezone
+        description: |
+          {{ doc("fact_auto_publish_errors__expected_auto_published_timezone") }}
+
+      - name: scheduled_auto_published_at
+        description: |
+          {{ doc("fact_auto_publish_errors__scheduled_auto_published_at") }}
+
+      - name: actual_auto_published_at
+        description: |
+          {{ doc("fact_auto_publish_errors__actual_auto_published_at") }}
+
+      - name: expected_auto_published_date
+        description: |
+          {{ doc("fact_auto_publish_errors__expected_auto_published_date") }}

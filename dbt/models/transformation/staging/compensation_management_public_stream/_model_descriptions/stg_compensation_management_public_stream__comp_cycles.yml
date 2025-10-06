@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_compensation_management_public_stream__comp_cycles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.compensation_management_public_stream.comp_cycles source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: author_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__author_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__organization_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__name") }}
+      
+      - name: csv_export
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__csv_export") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__meta") }}
+      
+      - name: allow_salary_merit
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__allow_salary_merit") }}
+      
+      - name: is_published
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__is_published") }}
+      
+      - name: allow_managers_to_edit_performance_scores
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__allow_managers_to_edit_performance_scores") }}
+      
+      - name: is_view_only
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__is_view_only") }}
+      
+      - name: allow_salary_market
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__allow_salary_market") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__flow_document") }}
+      
+      - name: ended_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__ended_at") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__start_date") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__end_date") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__created_at") }}
+      
+      - name: close_date
+        description: |
+          {{ doc("stg_compensation_management_public_stream__comp_cycles__close_date") }}
+      

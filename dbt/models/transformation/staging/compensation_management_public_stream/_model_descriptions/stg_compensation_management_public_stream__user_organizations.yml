@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_compensation_management_public_stream__user_organizations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.compensation_management_public_stream.user_organizations source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__user_id") }}
+      
+      - name: deel_user_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__deel_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__organization_id") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__meta") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__user_organizations__flow_published_at") }}
+      

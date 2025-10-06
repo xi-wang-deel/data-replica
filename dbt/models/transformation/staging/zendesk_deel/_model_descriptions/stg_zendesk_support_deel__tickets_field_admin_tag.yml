@@ -1,0 +1,37 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_field_admin_tag
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+    Staging model for Zendesk Support Ticket Field Admin Tags, containing metadata about administrative tags applied to tickets.  
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__unique_key") }}
+    data_tests:
+      - unique
+      - not_null
+
+  - name: admin_tag_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__admin_tag_id") }}
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__ticket_id") }}
+
+    # Strings
+
+  - name: value
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__value") }}
+
+    # Numerics
+  - name: index
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_admin_tag__index") }}

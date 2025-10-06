@@ -1,0 +1,100 @@
+version: 2
+
+models:
+- name: stg_jira_deel__sla
+  config:
+    group: ops
+  description: |
+    This model is for storing the records for the JIRA's SLAs table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_jira_deel__sla__unique_key") }}
+    data_tests:
+    - unique
+    - not_null
+
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__sla__issue_id") }}
+
+  - name: sla_id
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_id") }}
+
+    # Strings
+
+    # Numerics
+  - name: goal_duration
+    description: |
+      {{ doc("stg_jira_deel__sla__goal_duration") }}
+
+  - name: elapsed_time
+    description: |
+      {{ doc("stg_jira_deel__sla__elapsed_time") }}
+
+  - name: sla_goal_duration_hs
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_goal_duration_hs") }}
+
+  - name: sla_remaining_time_hs
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_remaining_time_hs") }}
+
+  - name: elapsed_time_business_hs_open
+    description: |
+      {{ doc("stg_jira_deel__sla__elapsed_time_business_hs_open") }}
+
+  - name: elapsed_time_calendar_hs_open
+    description: |
+      {{ doc("stg_jira_deel__sla__elapsed_time_calendar_hs_open") }}
+
+  - name: sla_goal_duration_seconds
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_goal_duration_seconds") }}
+
+  - name: sla_remaining_time_seconds
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_remaining_time_seconds") }}
+
+  - name: elapsed_time_business_seconds_open
+    description: |
+      {{ doc("stg_jira_deel__sla__elapsed_time_business_seconds_open") }}
+
+  - name: elapsed_time_calendar_seconds_open
+    description: |
+      {{ doc("stg_jira_deel__sla__elapsed_time_calendar_seconds_open") }}
+
+    # Booleans
+
+  - name: is_sla_breached
+    description: |
+      {{ doc("stg_jira_deel__sla__is_sla_breached") }}
+
+
+  - name: is_sla_paused
+    description: |
+      {{ doc("stg_jira_deel__sla__is_sla_paused") }}
+
+  - name: is_within_calendar_hours
+    description: |
+      {{ doc("stg_jira_deel__sla__is_within_calendar_hours") }}
+
+  - name: is_ongoing_cycle
+    description: |
+      {{ doc("stg_jira_deel__sla__is_ongoing_cycle") }}
+
+    # Dates
+
+    # Timestamps
+  - name: sla_start_time
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_start_time") }}
+
+  - name: sla_stop_time
+    description: |
+      {{ doc("stg_jira_deel__sla__sla_stop_time") }}
+
+    ## Semi-structured data

@@ -1,0 +1,47 @@
+version: 2
+
+seeds:
+  - name: business_units
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    columns:
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}
+
+  - name: business_unit_contract_mapping
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    columns:
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+  - name: business_unit_zendesk_mapping
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    columns:
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_zendesk_mapping__business_unit") }}
+
+  - name: business_unit_csat_mapping
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    columns:
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_csat_mapping__business_unit") }}
+
+  - name: business_units_product_code_mapping
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+    columns:
+      - name: business_unit
+        description: |
+          {{ doc("business_units_product_code_mapping__business_unit") }}

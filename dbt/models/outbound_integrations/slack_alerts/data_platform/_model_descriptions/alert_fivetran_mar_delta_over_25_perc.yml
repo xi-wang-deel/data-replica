@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: alert_fivetran_mar_delta_over_25_perc
+    config:
+      group: data_platform

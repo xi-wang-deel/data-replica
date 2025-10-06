@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: stg_api__cursor_api_daily_usage
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.api.cursor_api_daily_usage source for downstream data modeling.
+    columns:
+      - name: cursor_daily_usage_id
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__cursor_daily_usage_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__user_id") }}
+
+      - name: client_version
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__client_version") }}
+
+      - name: tab_most_used_extension
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__tab_most_used_extension") }}
+
+      - name: most_used_model
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__most_used_model") }}
+
+      - name: apply_most_used_extension
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__apply_most_used_extension") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__email") }}
+
+      - name: composer_requests
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__composer_requests") }}
+
+      - name: accepted_lines_deleted
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__accepted_lines_deleted") }}
+
+      - name: total_applies
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_applies") }}
+
+      - name: total_tabs_shown
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_tabs_shown") }}
+
+      - name: total_lines_added
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_lines_added") }}
+
+      - name: api_key_reqs
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__api_key_reqs") }}
+
+      - name: accepted_lines_added
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__accepted_lines_added") }}
+
+      - name: chat_requests
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__chat_requests") }}
+
+      - name: total_tabs_accepted
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_tabs_accepted") }}
+
+      - name: usage_based_reqs
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__usage_based_reqs") }}
+
+      - name: bugbot_usages
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__bugbot_usages") }}
+
+      - name: cmdk_usages
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__cmdk_usages") }}
+
+      - name: subscription_included_reqs
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__subscription_included_reqs") }}
+
+      - name: total_rejects
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_rejects") }}
+
+      - name: agent_requests
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__agent_requests") }}
+
+      - name: total_lines_deleted
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_lines_deleted") }}
+
+      - name: total_accepts
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__total_accepts") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__is_active") }}
+
+      - name: usage_date
+        description: |
+          {{ doc("stg_api__cursor_api_daily_usage__usage_date") }}

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__liabilities_calendar_items
+    config:
+      group: payroll
+    description: |
+        Staging table that stores liability calendar items along with their associated dates for each item
+
+    columns:
+      - name: liabilities_calendar_item_id
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__liabilities_calendar_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: liabilities_calendar_id
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__liabilities_calendar_id") }}
+
+      - name: accrual_period_end_date
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__accrual_period_end_date") }}
+
+      - name: accrual_period_start_date
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__accrual_period_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__liabilities_calendar_items__updated_at") }}

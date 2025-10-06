@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__contract_expiry_settings
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.contract_expiry_settings source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__contract_expiry_settings__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__contract_expiry_settings__payment_schema") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__contract_expiry_settings__organization_id") }}
+      
+      - name: contract_end_option
+        description: |
+          {{ doc("stg_deel_it_public__contract_expiry_settings__contract_end_option") }}
+      
+      - name: contract_extend_option
+        description: |
+          {{ doc("stg_deel_it_public__contract_expiry_settings__contract_extend_option") }}
+      
+      - name: parent_product_category_group
+        description: |
+          {{ doc("stg_deel_it_public__contract_expiry_settings__parent_product_category_group") }} 

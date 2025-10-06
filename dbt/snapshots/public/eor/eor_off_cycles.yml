@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: eor_off_cycles_snapshot
+    description: EOR off cycles snapshot
+
+    columns:
+      - name: eor_off_cycle_id
+        description: Technical ID
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

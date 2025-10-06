@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_employees__new_hires_equity
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.new_hires_equity source for downstream data modeling.
+    columns:
+      - name: key
+        description: |
+          {{ doc("stg_employees__new_hires_equity__key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: req_id
+        description: |
+          {{ doc("stg_employees__new_hires_equity__req_id") }}
+      
+      - name: employment_type
+        description: |
+          {{ doc("stg_employees__new_hires_equity__employment_type") }}
+      
+      - name: work_country
+        description: |
+          {{ doc("stg_employees__new_hires_equity__work_country") }}
+      
+      - name: assignee
+        description: |
+          {{ doc("stg_employees__new_hires_equity__assignee") }}
+      
+      - name: contract_type_deel
+        description: |
+          {{ doc("stg_employees__new_hires_equity__contract_type_deel") }}
+      
+      - name: time_to_people_ops_complete
+        description: |
+          {{ doc("stg_employees__new_hires_equity__time_to_people_ops_complete") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_employees__new_hires_equity__status") }}
+      
+      - name: new_hire_grant_equity_amount
+        description: |
+          {{ doc("stg_employees__new_hires_equity__new_hire_grant_equity_amount") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_employees__new_hires_equity__job_title") }}
+
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_employees__new_hires_equity__team_member_full_name") }}
+      
+      - name: reporter
+        description: |
+          {{ doc("stg_employees__new_hires_equity__reporter") }}
+      
+      - name: nationality_text
+        description: |
+          {{ doc("stg_employees__new_hires_equity__nationality_text") }}
+      
+      - name: current_department
+        description: |
+          {{ doc("stg_employees__new_hires_equity__current_department") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__new_hires_equity___row") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_employees__new_hires_equity__start_date") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("stg_employees__new_hires_equity__created_date") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_employees__new_hires_equity__inserted_at") }}
+      

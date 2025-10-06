@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: dim_equity_tax_events
+    config:
+      group: contractors
+    description: |
+      This model is for equity tax events data.
+    columns:
+      - name: equity_tax_event_id
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__equity_tax_event_id") }}
+        data_tests:
+          - not_null
+          - unique
+  
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__organization_id") }}
+      
+      - name: equity_grant_event_id
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__equity_grant_event_id") }}
+      
+      - name: equity_exercise_request_id
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__equity_exercise_request_id") }}
+      
+      - name: equity_grant_id
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__equity_grant_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__contract_id") }}
+      
+      - name: plan_currency
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__plan_currency") }}
+      
+      - name: tax_jurisdiction
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__tax_jurisdiction") }}
+      
+      - name: method_of_tax_coverage
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__method_of_tax_coverage") }}
+      
+      - name: note
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__note") }}
+      
+      - name: verification_status
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__verification_status") }}
+      
+      - name: payroll_currency
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__payroll_currency") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__source") }}
+      
+      - name: gross_value
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__gross_value") }}
+      
+      - name: total_exercise_price
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__total_exercise_price") }}
+      
+      - name: transaction_fees
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__transaction_fees") }}
+      
+      - name: quantity_exercised_or_released
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__quantity_exercised_or_released") }}
+      
+      - name: quantity_remaining
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__quantity_remaining") }}
+      
+      - name: unit_fmv
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__unit_fmv") }}
+      
+      - name: tax_rate
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__tax_rate") }}
+      
+      - name: fx_rate
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__fx_rate") }}
+      
+      - name: sale_price
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__sale_price") }}
+      
+      - name: benefit_in_kind_local_currency
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__benefit_in_kind_local_currency") }}
+      
+      - name: quantity_withheld_or_sold
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__quantity_withheld_or_sold") }}
+      
+      - name: taxable_gain_or_loss
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__taxable_gain_or_loss") }}
+      
+      - name: exercise_price
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__exercise_price") }}
+      
+      - name: withheld_tax_local_currency
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__withheld_tax_local_currency") }}
+      
+      - name: total_taxes_withheld
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__total_taxes_withheld") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__is_archived") }}
+      
+      - name: event_date
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__event_date") }}
+      
+      - name: settlement_date
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__settlement_date") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__archived_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__updated_at") }}
+      
+      - name: sent_for_processing_at
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__sent_for_processing_at") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__equity_tax_events__created_by") }}
+      

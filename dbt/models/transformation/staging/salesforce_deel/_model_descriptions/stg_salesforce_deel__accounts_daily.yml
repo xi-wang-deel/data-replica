@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__accounts_daily
+    config:
+      group: marketing
+    columns:
+      - name: id
+        data_tests:
+          - unique:
+              config:
+                where: "partition_date = current_date - 1"
+          - not_null

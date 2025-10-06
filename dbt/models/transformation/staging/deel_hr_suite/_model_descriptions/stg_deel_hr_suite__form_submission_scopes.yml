@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__form_submission_scopes
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.form_submission_scopes source for downstream data modeling
+      This table stores polymorphic associations between form submissions and 'scopeables' i.e. competency or goals
+      Used in the Deel Engage Learning and Surveys modules
+    columns:
+      - name: form_submission_scope_id
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__form_submission_scope_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__form_submission_id") }}
+      
+      - name: scopeable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__scopeable_id") }}
+      
+      - name: scopeable_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__scopeable_type_slug") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submission_scopes___fivetran_synced") }}
+      

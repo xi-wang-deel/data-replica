@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__offboarding_costs_calculations
+    config:
+      group: eor
+    description:  |
+
+      Table containing identifiers for calculations done on EOR Offboarding Cost Calculator
+
+    columns:
+      - name: offboarding_costs_calculation_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations__offboarding_costs_calculation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations__requester_profile_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__offboarding_costs_calculations__updated_at") }}

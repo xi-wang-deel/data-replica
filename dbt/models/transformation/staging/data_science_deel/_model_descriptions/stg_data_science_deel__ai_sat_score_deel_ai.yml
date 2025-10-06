@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__ai_sat_score_deel_ai
+    config:
+      group: data_science
+    description: |
+      This model stores AI satisfaction scores, reasoning, and suggestions for AI conversations.
+    columns:
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__deel_ai_conversation_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: ticket_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_id") }}
+      
+      - name: customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+      
+      - name: agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+      
+      - name: resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
+      
+      - name: customer_sentiment_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_suggestions") }}
+      
+      - name: agent_communication_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_suggestions") }}
+      
+      - name: resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_suggestions") }}
+
+      - name: customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+      
+      - name: agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+      
+      - name: resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+      
+      - name: final_sat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+      
+      - name: total_cost
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__total_cost") }}
+
+      - name: ticket_updated_at
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_updated_at") }}
+
+      - name: sat_score_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

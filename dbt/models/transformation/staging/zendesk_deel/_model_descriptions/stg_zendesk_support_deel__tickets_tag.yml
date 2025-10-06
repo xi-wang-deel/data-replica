@@ -1,0 +1,30 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_tag
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    This model is for storing the zendesk tickets current tags.
+    Table links many-to-many tags & tickets and therefore has no primary key.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#json-format
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag__unique_key") }}
+    data_tests:
+      - unique
+      - not_null
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag__unique_key") }}
+
+    # Strings
+  - name: tag
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_tag__tag") }}

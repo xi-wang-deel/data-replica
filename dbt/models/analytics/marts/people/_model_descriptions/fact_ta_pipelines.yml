@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fact_ta_pipelines
+    config:
+      group: people
+    description: |
+      Staging table for Ashby pipeline data from Google Sheets ingestion. Contains pipeline metrics including counts, interview plans, and stage information for job considerations.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - interview_plan
+            - stage
+            - started_date
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: count
+        description: |
+          {{ doc('fact_ta_pipelines__count') }}
+
+      - name: interview_plan
+        description: |
+          {{ doc('fact_ta_pipelines__interview_plan') }}
+
+      - name: started_date
+        description: |
+          {{ doc('fact_ta_pipelines__started_date') }}
+
+      - name: stage
+        description: |
+          {{ doc('fact_ta_pipelines__stage') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('fact_ta_pipelines__inserted_at') }}

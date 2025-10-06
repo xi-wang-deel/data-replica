@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__adjustment_ocr_issues
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_adjustments.adjustment_ocr_issues source for downstream data modeling.
+    columns:
+      - name: adjustment_ocr_issue_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_issues__adjustment_ocr_issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__id") }}
+      
+      - name: issue
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_issues__issue") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      

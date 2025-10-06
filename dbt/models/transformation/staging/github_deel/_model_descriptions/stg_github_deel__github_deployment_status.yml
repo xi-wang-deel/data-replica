@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_deployment_status
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub deployment statuses, which track the state of a deployment over time.
+
+    columns:
+      # IDs
+      - name: deployment_status_id
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__deployment_status_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: deployment_id
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__deployment_id") }}
+      - name: creator_id
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__creator_id") }}
+
+      # String
+      - name: environment
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__environment") }}
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__state") }}
+      - name: description
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__description") }}
+
+      # String
+      - name: is_deleted
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__is_deleted") }}
+
+      # Timestamp
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_deployment_status___fivetran_synced") }}

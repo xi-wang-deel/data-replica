@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: fact_global_ledger_logs
+    config:
+      group: payroll
+    description:  |
+
+      This table captures everytime we run a global ledger log with the business context attached
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_global_ledger_logs__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+    
+      - name: global_ledger_log_id
+        description: |
+          {{ doc("fact_global_ledger_logs__global_ledger_log_id") }}
+      - name: global_ledger_report_template_id
+        description: |
+          {{ doc("fact_global_ledger_logs__global_ledger_report_template_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_global_ledger_logs__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_global_ledger_logs__payroll_legal_entity_id") }}
+
+      - name: detail_reason
+        description: |
+          {{ doc("fact_global_ledger_logs__detail_reason") }}
+
+      - name: detail_reasoning
+        description: |
+          {{ doc("fact_global_ledger_logs__detail_reasoning") }}
+
+      - name: global_ledger_log_type
+        description: |
+          {{ doc("fact_global_ledger_logs__global_ledger_log_type") }}
+
+      - name: global_ledger_report_key
+        description: |
+          {{ doc("fact_global_ledger_logs__global_ledger_report_key") }}
+
+      - name: log_attempt
+        description: |
+          {{ doc("fact_global_ledger_logs__log_attempt") }}
+
+      - name: log_status
+        description: |
+          {{ doc("fact_global_ledger_logs__log_status") }}
+
+      - name: run_mode
+        description: |
+          {{ doc("fact_global_ledger_logs__run_mode") }}
+
+      - name: source
+        description: |
+          {{ doc("fact_global_ledger_logs__source") }}
+
+      - name: log_created_at
+        description: |
+          {{ doc("fact_global_ledger_logs__log_created_at") }}
+
+      - name: log_updated_at
+        description: |
+          {{ doc("fact_global_ledger_logs__log_updated_at") }}
+
+      - name: is_failed_generated_on_1st_attempt
+        description: |
+          {{ doc("fact_global_ledger_logs__is_failed_generated_on_1st_attempt") }}
+
+      - name: is_successfully_generated
+        description: |
+          {{ doc("fact_global_ledger_logs__is_successfully_generated") }}
+
+      - name: is_successfully_generated_on_1st_attempt
+        description: |
+          {{ doc("fact_global_ledger_logs__is_successfully_generated_on_1st_attempt") }}
+

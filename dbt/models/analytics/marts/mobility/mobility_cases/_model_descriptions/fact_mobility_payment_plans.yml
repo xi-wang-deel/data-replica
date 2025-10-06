@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_mobility_payment_plans
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains all data related to deel mobility payment plans
+
+    columns:
+      - name: payment_plan_id
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__payment_plan_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_id") }}
+
+      - name: invoice_public_id
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_oid") }}
+
+      - name: process_quote_id
+        description: |
+          {{ doc("stg_deel_mobility__process_quotes__quote_id") }}
+
+      - name: split
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__split") }}
+
+      - name: percentage
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__percentage") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__amount") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__payment_status") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__processed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__payment_plans__created_at") }}

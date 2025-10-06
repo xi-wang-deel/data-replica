@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__template_redline_request_item_settings
+    config:
+      group: eor
+    description: |
+      
+      Table containing data on template item settings for redline requests
+
+    columns:
+      - name: template_redline_request_item_settings_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__template_redline_request_item_settings_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: redline_request_type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__redline_request_type") }}
+
+      - name: is_advanced
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__is_advanced") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__is_enabled") }}
+
+      - name: requested_change
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__requested_change") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__updated_at") }}

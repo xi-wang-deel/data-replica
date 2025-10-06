@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: historical_data
+    database: RAW
+    tables:
+      - name: rpt_sales_crediting_arr

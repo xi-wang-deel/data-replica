@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: base_jira_deel__status
+    config:
+      group: ops
+    description:  |
+        
+        This base model brings the status category onto the status model.
+
+    columns:
+      ## IDs
+      - name: status_id
+        description: |
+          {{ doc("stg_jira_deel__status__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_category_id
+        description: |
+          {{ doc("stg_jira_deel__status__status_category_id") }}
+
+      ## Strings
+      - name: status_description
+        description: |
+          {{ doc("stg_jira_deel__status__description") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_jira_deel__status__name") }}
+
+      - name: status_name
+        description: |
+          {{ doc("stg_jira_deel__status__status_name") }}
+
+      - name: status_category_name
+        description: |
+          {{ doc("stg_jira_deel__status_category__name") }}
+
+      ## Numerics
+      ## Booleans
+      ## Dates
+      ## Timestamps
+      ## Semi-structured data
+

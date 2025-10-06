@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__ops_p4p_manager_ratings
+    config:
+      group: ops
+    description:  |
+
+      Table containing manager ratings for employees for the P4P, submitted through a Google Form.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: comment
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__comment") }}
+
+      - name: employee_email
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__employee_email") }}
+
+      - name: manager_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__manager_rating") }}
+
+      - name: rating_month
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__rating_month") }}
+
+      - name: submitter_email
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__submitter_email") }}
+
+      - name: team
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__team") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__ops_p4p_manager_ratings__submitted_at") }}

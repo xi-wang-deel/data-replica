@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_test_monthly_active_contract_count
+    config:
+      group: contracts
+    description:  |
+
+      Temp table that checks whether the monthly active contract count changes over time for the previous months.
+    columns:
+      - name: unique_key
+        description: |
+          Tabel Unique key
+        data_tests:
+          - unique
+          - not_null
+

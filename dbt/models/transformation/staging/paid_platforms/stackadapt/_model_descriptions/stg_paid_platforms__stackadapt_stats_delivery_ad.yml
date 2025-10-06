@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_paid_platforms__stackadapt_stats_delivery_ad
+    config:
+      group: marketing
+    description: |
+
+      Paid ads data from Stackadapt platform starting from 2025.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__traffic_date") }}
+      
+      - name: ad_id
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_ad__ad_id") }}
+
+      - name: ad_name
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__ad_name") }}
+      
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__num_clicks") }}
+      
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__num_impressions") }}
+      
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_stats_delivery_ad__cost") }}

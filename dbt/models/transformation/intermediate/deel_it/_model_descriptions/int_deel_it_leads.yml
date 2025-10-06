@@ -1,0 +1,196 @@
+version: 2
+
+models:
+  - name: int_deel_it_leads
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive leads model with enriched data including organization mapping, acquisition channels, industry data, and cost attribution
+
+    columns:
+      - name: lead_id
+        description: '{{ doc("int_deel_it_leads__lead_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by
+        description: '{{ doc("int_deel_it_leads__created_by") }}'
+
+      - name: has_linked_account
+        description: '{{ doc("int_deel_it_leads__has_linked_account") }}'
+
+      - name: account_id
+        description: '{{ doc("int_deel_it_leads__account_id") }}'
+
+      - name: is_submitted_for_approval
+        description: '{{ doc("int_deel_it_leads__is_submitted_for_approval") }}'
+
+      - name: is_converted
+        description: '{{ doc("int_deel_it_leads__is_converted") }}'
+
+      - name: opportunity_id
+        description: '{{ doc("int_deel_it_leads__opportunity_id") }}'
+
+      - name: owner_id
+        description: '{{ doc("int_deel_it_leads__owner_id") }}'
+
+      - name: sales_territory
+        description: '{{ doc("int_deel_it_leads__sales_territory") }}'
+
+      - name: company_name
+        description: '{{ doc("int_deel_it_leads__company_name") }}'
+
+      - name: contact_job_title
+        description: '{{ doc("int_deel_it_leads__contact_job_title") }}'
+
+      - name: partner_type
+        description: '{{ doc("int_deel_it_leads__partner_type") }}'
+
+      - name: website
+        description: '{{ doc("int_deel_it_leads__website") }}'
+
+      - name: status
+        description: '{{ doc("int_deel_it_leads__status") }}'
+
+      - name: booking_status
+        description: '{{ doc("int_deel_it_leads__booking_status") }}'
+
+      - name: lead_source_category
+        description: '{{ doc("int_deel_it_leads__lead_source_category") }}'
+
+      - name: lead_source
+        description: '{{ doc("int_deel_it_leads__lead_source") }}'
+
+      - name: disqualified_reason
+        description: '{{ doc("int_deel_it_leads__disqualified_reason") }}'
+
+      - name: outreach_activity_in_sequence
+        description: '{{ doc("int_deel_it_leads__outreach_activity_in_sequence") }}'
+
+      - name: outreach_current_sequence_step
+        description: '{{ doc("int_deel_it_leads__outreach_current_sequence_step") }}'
+
+      - name: country
+        description: '{{ doc("int_deel_it_leads__country") }}'
+
+      - name: is_approved
+        description: '{{ doc("int_deel_it_leads__is_approved") }}'
+
+      - name: meeting_type
+        description: '{{ doc("int_deel_it_leads__meeting_type") }}'
+
+      - name: nurture_reason
+        description: '{{ doc("int_deel_it_leads__nurture_reason") }}'
+
+      - name: created_at
+        description: '{{ doc("int_deel_it_leads__created_at") }}'
+
+      - name: created_date
+        description: '{{ doc("int_deel_it_leads__created_date") }}'
+
+      - name: first_responded_at
+        description: '{{ doc("int_deel_it_leads__first_responded_at") }}'
+
+      - name: first_responded_date
+        description: '{{ doc("int_deel_it_leads__first_responded_date") }}'
+
+      - name: indicated_timeframe
+        description: '{{ doc("int_deel_it_leads__indicated_timeframe") }}'
+
+      - name: referred_at
+        description: '{{ doc("int_deel_it_leads__referred_at") }}'
+
+      - name: converted_date
+        description: '{{ doc("int_deel_it_leads__converted_date") }}'
+
+      - name: last_email_sent_at
+        description: '{{ doc("int_deel_it_leads__last_email_sent_at") }}'
+
+      - name: last_remail_received_date
+        description: '{{ doc("int_deel_it_leads__last_remail_received_date") }}'
+
+      - name: last_activity_date
+        description: '{{ doc("int_deel_it_leads__last_activity_date") }}'
+
+      - name: referral_partner_account_id
+        description: '{{ doc("int_deel_it_leads__referral_partner_account_id") }}'
+
+      - name: hiring_strategy
+        description: '{{ doc("int_deel_it_leads__hiring_strategy") }}'
+
+      - name: company_size_segment
+        description: '{{ doc("int_deel_it_leads__company_size_segment") }}'
+
+      - name: number_of_employees
+        description: '{{ doc("int_deel_it_leads__number_of_employees") }}'
+
+      - name: number_of_countries_staff_is_based_in
+        description: '{{ doc("int_deel_it_leads__number_of_countries_staff_is_based_in") }}'
+
+      - name: number_of_remote_employees
+        description: '{{ doc("int_deel_it_leads__number_of_remote_employees") }}'
+
+      - name: number_of_remote_employees_outside_home
+        description: '{{ doc("int_deel_it_leads__number_of_remote_employees_outside_home") }}'
+
+      - name: utm_source
+        description: '{{ doc("int_deel_it_leads__utm_source") }}'
+
+      - name: utm_medium
+        description: '{{ doc("int_deel_it_leads__utm_medium") }}'
+
+      - name: utm_campaign
+        description: '{{ doc("int_deel_it_leads__utm_campaign") }}'
+
+      - name: utm_content
+        description: '{{ doc("int_deel_it_leads__utm_content") }}'
+
+      - name: utm_term
+        description: '{{ doc("int_deel_it_leads__utm_term") }}'
+
+      - name: utm_attribution_date
+        description: '{{ doc("int_deel_it_leads__utm_attribution_date") }}'
+
+      - name: gclid
+        description: '{{ doc("int_deel_it_leads__gclid") }}'
+
+      - name: do_not_call
+        description: '{{ doc("int_deel_it_leads__do_not_call") }}'
+
+      - name: lead_cost_amount
+        description: '{{ doc("int_deel_it_leads__lead_cost_amount") }}'
+
+      - name: lead_cost_currency
+        description: '{{ doc("int_deel_it_leads__lead_cost_currency") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_leads__organization_id") }}'
+
+      - name: organization_name
+        description: '{{ doc("int_deel_it_leads__organization_name") }}'
+
+      - name: account_territory
+        description: '{{ doc("int_deel_it_leads__account_territory") }}'
+
+      - name: industry_l1
+        description: '{{ doc("int_deel_it_leads__industry_l1") }}'
+
+      - name: industry_l1_source
+        description: '{{ doc("int_deel_it_leads__industry_l1_source") }}'
+
+      - name: is_marketing_qualified_lead
+        description: '{{ doc("int_deel_it_leads__is_marketing_qualified_lead") }}'
+
+      - name: referral_partner_organization_id
+        description: '{{ doc("int_deel_it_leads__referral_partner_organization_id") }}'
+
+      - name: referral_partner_organization_name
+        description: '{{ doc("int_deel_it_leads__referral_partner_organization_name") }}'
+
+      - name: customer_acquisition_channel_l1
+        description: '{{ doc("int_deel_it_leads__customer_acquisition_channel_l1") }}'
+
+      - name: deel_customer_type
+        description: '{{ doc("int_deel_it_leads__deel_customer_type") }}'

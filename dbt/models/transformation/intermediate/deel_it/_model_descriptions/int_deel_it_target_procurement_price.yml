@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: int_deel_it_target_procurement_price
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates target procurement prices for both purchase and rental contracts.
+      This model combines contract data with variant pricing and item dropship information to determine
+      target procurement costs based on country multipliers and procurement discount percentages.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__purchase_contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__rental_contract_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__variant_id") }}
+
+      - name: country_multiplier
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__country_multiplier") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__item_id") }}
+
+      - name: is_dropship
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__is_dropship") }}
+
+      - name: target_procurement_pct_of_rrp
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__target_procurement_pct_of_rrp") }}
+
+      - name: us_rrp
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__us_rrp") }}
+
+      - name: target_usd_procurement_price
+        description: |
+          {{ doc("int_deel_it_target_procurement_price__target_usd_procurement_price") }} 

@@ -1,0 +1,163 @@
+version: 2
+
+models:
+  - name: stg_datadog__deel_demo_api_logs
+    config:
+      group: connectivity
+    description: |
+      This model stores demo account creation logs from Datadog.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: request_id
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__request_id") }}
+
+      - name: log_level
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__log_level") }}
+
+      - name: log_message
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__log_message") }}
+
+      - name: demo_email
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__demo_email") }}
+
+      - name: user_email
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__user_email") }}
+
+      - name: client_first_name
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__client_first_name") }}
+
+      - name: client_last_name
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__client_last_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__organization_name") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__account_type") }}
+
+      - name: account_creation_duration_in_minutes
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__account_creation_duration_in_minutes") }}
+
+      - name: is_account_generated
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_account_generated") }}
+
+      - name: is_error
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_error") }}
+
+      - name: is_analytics_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_analytics_enabled") }}
+
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_deel_it_enabled") }}
+
+      - name: is_vms_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_vms_enabled") }}
+
+      - name: is_plugins_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_plugins_enabled") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_deel_engage_enabled") }}
+
+      - name: is_compensation_management_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_compensation_management_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_global_payroll_enabled") }}
+
+      - name: is_payroll_connect_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_payroll_connect_enabled") }}
+
+      - name: is_hris_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_hris_enabled") }}
+
+      - name: is_peo_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_peo_enabled") }}
+
+      - name: is_mobility_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_mobility_enabled") }}
+
+      - name: is_workflow_automation_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_workflow_automation_enabled") }}
+
+      - name: is_prevent_account_deletion_enabled
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_prevent_account_deletion_enabled") }}
+
+      - name: is_global_payroll_customized
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_global_payroll_customized") }}
+
+      - name: is_contractor_settings_customized
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_contractor_settings_customized") }}
+
+      - name: is_eor_settings_customized
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__is_eor_settings_customized") }}
+
+      - name: log_saved_at
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__log_saved_at") }}
+
+      - name: started_at
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__started_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__completed_at") }}
+
+      - name: row_synced_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: log_record
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__log_record") }}
+
+      - name: gp_countries
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__gp_countries") }}
+
+      - name: gp_pay_through_deel_countries
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__gp_pay_through_deel_countries") }}
+
+      - name: salesforce_opportunity_id
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__salesforce_opportunity_id") }}
+
+      - name: usage_type
+        description: |
+          {{ doc("stg_datadog__deel_demo_api_logs__salesforce_usage_type") }}

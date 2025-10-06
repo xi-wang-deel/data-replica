@@ -1,0 +1,33 @@
+version: 2
+
+seeds:
+  - name: auto_reply_email_keywords
+    config:
+      group: marketing
+    description: |
+      This seed contains the list of keywords that are used to identify auto-reply emails in activities in following languages;
+      - English
+      - Spanish
+      - French
+      - German
+      - Italian
+      - Porteguese
+      - Dutch
+      - Polish
+      - Czech
+      - Turkish
+      - Norwegian
+      - Danish
+      - Swedish
+      - Hebrew
+      - Japanese
+      - Chinese (Simplified)
+      - Korean
+      - Malay
+      - Vietnamese
+      - Indonesian
+
+    columns:
+      - name: keyword
+        description: |
+          {{ doc("auto_reply_email_keywords__keyword") }}

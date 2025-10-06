@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__url_linkable_linked_urls
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.url_linkable_linked_urls source for downstream data modeling
+      This model gets the linked urls added in sub goals, related to the Parent goal - used in Performance Deel Engage
+    columns:
+      - name: url_linkable_linked_url_id
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__url_linkable_linked_url_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: linked_url_id
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__linked_url_id") }}
+      
+      - name: url_linkable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__url_linkable_id") }}
+      
+      - name: url_linkable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__url_linkable_type") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__updated_at") }}
+      

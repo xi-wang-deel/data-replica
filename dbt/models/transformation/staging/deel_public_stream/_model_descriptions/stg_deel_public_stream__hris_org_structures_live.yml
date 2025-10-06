@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_org_structures_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_org_structures_live source for downstream data modeling.
+    columns:
+      - name: hris_org_structure_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__external_id") }}
+      
+      - name: last_auto_gen_external_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__last_auto_gen_external_id") }}
+      
+      - name: auto_gen_hris_teams_external_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__auto_gen_hris_teams_external_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__organization_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__meta_op") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__name") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__type") }}
+      
+      - name: enable_roles
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__enable_roles") }}
+      
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__is_mandatory") }}
+      
+      - name: is_multiselect
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__is_multiselect") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_org_structures_live__created_at") }}
+      

@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fact_gp_employments_activity
+    config:
+      group: payroll
+    description: |
+
+      Table storing active global payroll contracts with payroll cycle information in day granularity
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_gp_employments_activity__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_milestone_dates__contract_oid") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("fact_gp_employments_activity__contractor_profile_id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("fact_gp_employments_activity__gp_contract_id") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("int_payroll_events__payroll_organization_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_legal_entity_id") }}
+
+      - name: is_parallel_payroll
+        description: |
+          {{ doc("fact_gp_employments_activity__is_parallel_payroll") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_type") }}
+
+      - name: activity_date
+        description: |
+          {{ doc("fact_gp_employments_activity__activity_date") }}
+
+      - name: start_effective_date
+        description: |
+          {{ doc("fact_gp_employments_activity__start_effective_date") }}
+
+      - name: monthly_contract_status
+        description: |
+          {{ doc("fact_gp_employments_activity__monthly_contract_status") }}

@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: int_account_enriched_country
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hq_country_iso_2_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
+
+      - name: hq_country_name_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_name_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}

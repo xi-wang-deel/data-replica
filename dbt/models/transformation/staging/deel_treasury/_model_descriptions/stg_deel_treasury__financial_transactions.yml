@@ -1,0 +1,165 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__financial_transactions
+    config:
+      group: finance
+    description: |
+
+      Table holding all financial transactions, at a transaction id granularity.
+
+    columns:
+      - name: financial_transaction_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__financial_transaction_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__financial_account_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__reconciliation_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__creator_id") }}
+
+      - name: bank_reference_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__bank_reference_id") }}
+
+      - name: provider_ref_transaction_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_ref_transaction_id") }}
+
+      - name: standard_value_id
+        description: |
+          {{ doc("deel_treasury__financial_transactions__standard_value_id") }}          
+
+      - name: currency
+        description: |
+          {{ doc("deel_treasury__financial_transactions__currency") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__creator_type") }}
+
+      - name: provider_ref
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_ref") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_treasury__financial_transactions__description") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider") }}
+
+      - name: connectivity_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__connectivity_type") }}      
+
+      - name: direction
+        description: |
+          {{ doc("deel_treasury__financial_transactions__direction") }}
+
+      - name: counter_party_currency
+        description: |
+          {{ doc("deel_treasury__financial_transactions__counter_party_currency") }}
+
+      - name: provider_tax_fee
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_tax_fee") }}
+
+      - name: provider_tax_fee_currency
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_tax_fee_currency") }}
+
+      - name: provider_official_fx_rate
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_official_fx_rate") }}
+
+      - name: provider_fx_rate
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_fx_rate") }}
+
+      - name: amount
+        description: |
+          {{ doc("deel_treasury__financial_transactions__amount") }}
+
+      - name: account_no
+        description: |
+          {{ doc("deel_treasury__financial_transactions__account_no") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("deel_treasury__financial_transactions__usd_amount") }}
+
+      - name: counter_party_amount
+        description: |
+          {{ doc("deel_treasury__financial_transactions__counter_party_amount") }}
+
+      - name: card_type
+        description: |
+          {{ doc("deel_treasury__financial_transactions__card_type") }}
+
+      - name: provider_fee_lc
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_fee_lc") }}
+
+      - name: issuing_bank_fee_lc
+        description: |
+          {{ doc("deel_treasury__financial_transactions__issuing_bank_fee_lc") }}
+
+      - name: scheme_card_fee_lc
+        description: |
+          {{ doc("deel_treasury__financial_transactions__scheme_card_fee_lc") }}          
+
+      - name: fee
+        description: |
+          {{ doc("deel_treasury__financial_transactions__fee") }}
+
+      - name: tax_fee
+        description: |
+          {{ doc("deel_treasury__financial_transactions__tax_fee") }}
+
+      - name: market_fx_rate
+        description: |
+          {{ doc("deel_treasury__financial_transactions__market_fx_rate") }}
+
+      - name: provider_rate
+        description: |
+          {{ doc("deel_treasury__financial_transactions__provider_rate") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__financial_transactions__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("deel_treasury__financial_transactions__deleted_at") }}
+
+      - name: transaction_value_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_value_date") }}
+
+      - name: transaction_as_of_date
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date") }}
+
+      - name: transaction_as_of_date_time
+        description: |
+          {{ doc("deel_treasury__financial_transactions__transaction_as_of_date_time") }}          
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_treasury__financial_transactions___fivetran_synced") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_treasury__financial_transactions__data") }}          

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_zendesk_abusive_worker_alert
+    config:
+      group: ops
+    description: |
+      This alert sends notifications about abusive language used by customers in Zendesk tickets.
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_zendesk_abusive_worker_alert__message") }}

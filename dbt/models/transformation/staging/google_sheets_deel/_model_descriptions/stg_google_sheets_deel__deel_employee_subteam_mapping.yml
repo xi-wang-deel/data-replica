@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__deel_employee_subteam_mapping
+    config:
+      group: ops
+    description:  |
+
+      Staging model to surface the mapping file for ops sub teams. The google sheet is currently maintained by the ops stakeholders and is a temporary solution until the HRIS reorg is completed.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_work_email
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__deel_work_email") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__effective_to") }}
+
+      - name: ops_department
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__ops_department") }}
+
+      - name: subteam
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__subteam") }}

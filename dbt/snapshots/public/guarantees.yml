@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: guarantees_snapshot
+    description: ""
+
+    columns:
+      - name: guarantees_id
+        description: Id for guarantees unique
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

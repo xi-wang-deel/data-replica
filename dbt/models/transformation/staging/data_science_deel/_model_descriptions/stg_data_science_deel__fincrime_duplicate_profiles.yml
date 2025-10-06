@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__fincrime_duplicate_profiles
+    config:
+      group: data_science
+    description: |
+      Stores pairs of profile id's (contractors and clients) that have matched based on the duplicate profile logic algorithm. Using string comparison on certain characteristics such as IP address, fullname etc.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__fincrime_duplicate_profiles__unique_key") }}
+        data_tests:
+          - not_null
+          - unique

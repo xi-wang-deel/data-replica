@@ -1,0 +1,168 @@
+- name: verzuimmakelaar_report
+  owner: data_platform
+  schedule_interval: '@daily'
+  secret: VERZUIMMAKELAAR_SFTP_AUTH
+  schema: dbt_time_offs
+  table: eor_time_off_requests_nl
+  sftp_folder_name: "volledige verzuim historie/"
+  file_prefix: deel_eor_timeoff_requests
+  file_delimeter: ";"
+  description: send Verzuimmakelaar report via sftp
+
+- name: verzuimmakelaar_employees
+  owner: data_platform
+  schedule_interval: '@daily'
+  secret: VERZUIMMAKELAAR_SFTP_AUTH
+  schema: dbt_eor
+  table: eor_joiners_and_leavers_nl
+  sftp_folder_name: "Werknemers/"
+  file_prefix: employee_file
+  file_delimeter: ";"
+  description: send Verzuimmakelaar employees report via sftp
+
+- name: amazon_dsp_deel_it_payroll_report
+  description: Send Deel Italy DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: SFTP_AMAZON_DEEL_IT
+  schema: dbt_customer_analytics
+  table: deel_it_payroll_report_test
+  sftp_folder_name: ""
+  file_prefix: deel_it_payroll_report_test
+  date_format: "%Y%m%d"
+  encrypt_data: true
+
+- name: amazon_dsp_deel_au_payroll_report
+  description: Send Deel Australia DSP payroll report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_payroll_report
+  sftp_folder_name: ""
+  file_prefix: deel_au_payroll_report
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+    - date_trunc('day', cycle_start_date::date) = dateadd(day, -11, current_date::date)
+    - date_trunc('day', cycle_end_date::date) = dateadd(day, -5, current_date::date)
+  exclude_columns:
+    - dsp_country
+
+
+- name: amazon_dsp_deel_au_employee_profile_report
+  description: Send Deel Australia DSP employee profile report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_employee_profile_report
+  sftp_folder_name: ""
+  file_prefix: deel_au_employee_profile_report
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+  exclude_columns:
+    - dsp_country
+
+
+- name: amazon_dsp_deel_au_payroll_pto_report
+  description: Send Deel Australia DSP payroll pto report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_payroll_pto_report
+  sftp_folder_name: ""
+  file_prefix: deel_au_payroll_pto_report
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+    - date_trunc('day', cycle_start_date::date) = dateadd(day, -11, current_date::date)
+    - date_trunc('day', cycle_end_date::date) = dateadd(day, -5, current_date::date)
+  exclude_columns:
+    - dsp_country
+
+- name: amazon_dsp_deel_au_timesheet_report
+  description: Send Deel Australia DSP timesheet report to Amazon SFTP bucket on weekly basis
+  owner: data_platform
+  schedule_interval: '0 12 * * 4' # Every Thursday at 1200 UTC
+  secret: AMAZON_DEEL_AU_SFTP
+  schema: dbt_customer_analytics
+  table: deel_dsp_timesheet_report
+  sftp_folder_name: ""
+  file_prefix: deel_au_timesheet_report
+  date_format: "%Y%m%d"
+  encrypt_data: true
+  data_filters:
+    - dsp_country='australia'
+    - date_trunc('day', pay_period_start_date::date) = dateadd(day, -11, current_date::date)
+    - date_trunc('day', pay_period_end_date::date) = dateadd(day, -5, current_date::date)
+  exclude_columns:
+    - dsp_country
+
+- name: amazon_dsp_deel_nl_payroll_report
+  description: Send Deel Netherlands DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_NL_SFTP
+  schema: dbt_customer_analytics
+  table: deel_nl_payroll_report_test
+  sftp_folder_name: ""
+  file_prefix: deel_nl_payroll_report_test
+  date_format: "%Y%m%d"
+  encrypt_data: true
+
+- name: amazon_dsp_deel_be_payroll_report
+  description: Send Deel Belgium DSP payroll report to Amazon SFTP bucket
+  owner: data_platform
+  schedule_interval: '0 0 3 * *' # 3rd day of month
+  secret: AMAZON_DEEL_BE_SFTP
+  schema: dbt_customer_analytics
+  table: deel_be_payroll_report_test
+  sftp_folder_name: ""
+  file_prefix: deel_be_payroll_report_test
+  date_format: "%Y%m%d"
+  encrypt_data: true
+
+- name: atidiv_contractor_onboarding_report
+  description: Send Atidiv Contractor Onboarding report to Deel SFTP every 6 hours
+  owner: data_platform
+  schedule_interval: '0 */4 * * *' # Every 4 hours
+  secret: ATIDIV_DEEL_SFTP
+  schema: dbt_customer_analytics
+  table: atidiv_contractor_onboarding_report
+  sftp_folder_name: "atidiv"
+  sftp_include_date_folder: true
+  file_prefix: atidiv_contractor_onboarding_report
+  date_format: "%Y%m%d_%h%m%s"
+  encrypt_data: true
+
+- name: atidiv_contractor_workflow_email_report
+  description: Send Atidiv Contractor Workflow emails report to Deel SFTP every 6 hours
+  owner: data_platform
+  schedule_interval: '0 */4 * * *' # Every 4 hours
+  secret: ATIDIV_DEEL_SFTP
+  schema: dbt_customer_analytics
+  table: atidiv_contractor_workflow_email_report
+  sftp_folder_name: "atidiv"
+  sftp_include_date_folder: true
+  file_prefix: atidiv_contractor_workflow_email_report
+  date_format: "%Y%m%d_%h%m%s"
+  encrypt_data: true
+
+- name: atidiv_contractor_emails_report
+  description: Send Atidiv Contractor email report to Deel SFTP every 24 hours
+  owner: data_platform
+  schedule_interval: '30 2 * * *' # Every day at 0230 UTC
+  secret: ATIDIV_DEEL_SFTP
+  schema: dbt_customer_analytics
+  table: atidiv_contractor_emails_report
+  sftp_folder_name: "atidiv"
+  sftp_include_date_folder: true
+  file_prefix: atidiv_contractor_emails_report
+  date_format: "%Y%m%d_%h%m%s"
+  encrypt_data: true

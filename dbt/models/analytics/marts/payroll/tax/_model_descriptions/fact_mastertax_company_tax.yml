@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: fact_mastertax_company_tax
+    config:
+      group: payroll
+    description: |
+
+      Analytics model with MasterTax's system data for company taxes for USP companies.
+      Slack with more details: https://letsdeel.slack.com/archives/C096QE7TNL8/p1753780229569859
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__legal_entity_id") }}
+
+      - name: ein
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__ein") }}
+
+      - name: ein_type
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__ein_type") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__legal_entity_name") }}
+
+      - name: file_name
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__file_name") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_rate") }}
+
+      - name: tax_status
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_status") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__data_ingested_at") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__reporting_date") }}
+
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__tax_id") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("stg_api__mastertax_company_tax__tax_code") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__effective_from") }}

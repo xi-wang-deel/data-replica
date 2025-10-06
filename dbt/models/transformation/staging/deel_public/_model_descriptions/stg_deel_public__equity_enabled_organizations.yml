@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_enabled_organizations
+    config:
+      group: contractors
+    description: |
+
+      Dev Owner: Egor Yatsuk, Extra Team
+
+      Staging model storing contents of equity enabled organizations.
+
+    columns:
+      - name: equity_enabled_organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__public_id") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled") }}
+
+      - name: is_enabled_as_deel_grant
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled_as_deel_grant") }}
+
+      - name: is_enabled_as_direct_grant
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__is_enabled_as_direct_grant") }}
+
+      - name: enabled_as_direct_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__enabled_as_direct_grant_date") }}
+
+      - name: disabled_as_direct_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_direct_grant_date") }}
+
+      - name: enabled_as_deel_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__enabled_as_deel_grant_date") }}
+
+      - name: disabled_as_deel_grant_date
+        description: |
+          {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date") }}

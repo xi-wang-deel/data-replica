@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_mobility_stream
+    database: raw
+    tables:
+      - name: vendor_cases
+      - name: vendors

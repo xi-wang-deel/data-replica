@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off__policy_adopters
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Dev Owner: Gabriel Giancristofaro, Time Off Team
+
+      Table storing Deel Time Off policy adopter data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_time_off_policy_adopters__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: policy_id
+        description: |
+          {{ doc("deel_time_off_policy_adopters__policy_id") }}
+
+      - name: adopter_id
+        description: |
+          {{ doc("deel_time_off_policy_adopters__adopter_id") }}
+
+      - name: adopter_type
+        description: |
+          {{ doc("deel_time_off_policy_adopters__adopter_type") }}
+        data_tests:
+          - accepted_values:
+              values:
+                [
+                  "ORGANIZATION",
+                  "PROFILE",
+                  "COUNTRY",
+                  "LEGAL_ENTITY",
+                  "LABEL",
+                  "STATE",
+                ]
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_policy_adopters__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_policy_adopters__updated_at") }}

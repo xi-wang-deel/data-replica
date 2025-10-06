@@ -1,0 +1,32 @@
+snowflake:
+  target: transformation
+  outputs:
+    transformation: &snowflake-common
+      type: snowflake
+      account: SNOWFLAKE_ACCOUNT
+      user: SNOWFLAKE_DBT_USER
+      role: TRANSFORMER
+      private_key: SNOWFLAKE_DBT_USER_PRIVATE_KEY
+      private_key_passphrase: SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE
+      schema: DBT
+      database: TRANSFORMATION
+      warehouse: TRANSFORMING
+      threads: 12
+      client_session_keep_alive: False
+      query_tag: dbt_airflow
+
+    analytics:
+      <<: *snowflake-common
+      database: ANALYTICS
+
+    people_analytics:
+      <<: *snowflake-common
+      database: PEOPLE_ANALYTICS
+    customer_support:
+      <<: *snowflake-common
+      warehouse: CUSTOMER_SUPPORT
+    dev_refresh:
+      <<: *snowflake-common
+      role: PEOPLE_ANALYTICS_DEVELOPER
+      warehouse: DBT_DEV_REFRESH
+      database: DEV_TRANSFORMATION

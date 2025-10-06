@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: dim_ba_benefit_providers_per_country
+    config:
+      group: contracts
+    description:  |
+        Dev Owner: None
+        
+        Shows benefit providers and types available per country per Employer of Record (EOR) legal entity
+
+    columns:
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__country_name") }}
+
+      - name: global_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_health") }}
+
+      - name: global_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_life") }}
+
+      - name: global_providers_meal_voucher
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_meal_vouchers") }}
+
+      - name: global_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_pension") }}
+
+      - name: global_providers_fertility
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_fertility") }}
+
+      - name: global_providers_mental_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__global_providers_mental_health") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__legal_entity_name") }}
+
+      - name: local_providers_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_health") }}
+
+      - name: local_providers_life
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_life") }}
+
+      - name: local_providers_meal_voucher
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_meal_vouchers") }}
+
+      - name: local_providers_pension
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_pension") }}
+
+      - name: local_providers_fertility
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_fertility") }}
+
+      - name: local_providers_mental_health
+        description: |
+          {{ doc("dim_ba_benefit_providers_per_country__local_providers_mental_health") }}
+
+      - name: eor_is_internal
+        description: |
+          {{ doc("int_contract_activity_daily__eor_is_internal") }}

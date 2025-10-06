@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_reports_stream__dashboard_tiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_reports_stream.dashboard_tiles source for downstream data modeling.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__dashboard_id") }}
+      
+      - name: tile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__tile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__organization_id") }}
+      
+      - name: active_type
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__active_type") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__meta_op") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles___record_merged_at") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__meta") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__flow_document") }}
+      
+      - name: layout
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__layout") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__created_at") }}
+      

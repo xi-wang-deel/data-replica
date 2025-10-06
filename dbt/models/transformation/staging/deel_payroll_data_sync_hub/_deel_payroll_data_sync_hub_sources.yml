@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: deel_payroll_data_sync_hub_stream
+    database: RAW
+    tables:
+      - name: synced_entities
+      - name: integration_parameters
+      - name: integration_parameter_values
+      - name: payroll_integrations
+      - name: sync_entities 
+      - name: sync_runs
+      - name: history_log_records
+      - name: payslip_package_retrieval_tasks
+      - name: sync_errors
+      - name: provider_change_logs
+
+  - name: deel_payroll_data_sync_hub
+    database: RAW
+    tables:
+      - name: payroll_entry_sync_results

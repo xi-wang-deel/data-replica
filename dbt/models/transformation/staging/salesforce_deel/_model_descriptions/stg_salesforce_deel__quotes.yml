@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__quotes
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Staging model for Quotes from Dealhub in Salesforce. Currency fields are converted to USD using the exchange rate set in Salesforce on quote level, stored as conversion_rate_c.
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: quote_number
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_number") }} 
+
+      - name: quote_name
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_name") }}
+
+      - name: quote_status
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_status") }}     
+
+      - name: quote_agreement_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+
+      - name: quote_agreement_term_years
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term_years") }}
+
+      - name: currency_code
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__currency_code") }}
+
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }} 
+
+      - name: discount_justification
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_justification") }}     
+
+      - name: discount_rationale
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_rationale") }} 
+
+      - name: deal_type
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__deal_type") }}
+
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }}     
+
+      - name: quote_payment_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_term") }}    
+
+      - name: quote_discount
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_discount") }} 
+
+      - name: quote_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_owner_id") }} 
+
+      - name: quote_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_created_at") }} 
+
+      - name: quote_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
+
+      - name: is_syncing
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_syncing") }}
+
+      - name: is_superseding
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_superseding") }}  
+
+      - name: has_custom_tc
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__has_custom_tc") }}  
+
+      - name: tcv_usd
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}    
+
+      - name: quote_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_start_date") }}    
+
+      - name: quote_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_end_date") }}    
+
+      - name: quote_approval_started_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_approval_started_at") }}
+
+      - name: supersede_reason_description
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__supersede_reason_description") }}
+
+      - name: dealhub_quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__dealhub_quote_id") }}  

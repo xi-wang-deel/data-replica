@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_public__profile_tasks
+    config:
+      group: payments
+    description: |
+
+      Staging file storing the tasks sent to user profiles
+
+    columns:
+      - name: profile_task_id
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__profile_task_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__profile_id") }}
+        data_tests:
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__organization_id") }}
+
+      - name: dismissed
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__dismissed") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__due_date") }}
+
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_public__profile_tasks__expires_at") }}

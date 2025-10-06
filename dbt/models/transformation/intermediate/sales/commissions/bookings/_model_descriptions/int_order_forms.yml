@@ -1,0 +1,133 @@
+version: 2
+models:
+  - name: int_order_forms
+    config:
+      group: sales
+    description:  |
+      Data Owner: Sales Analytics
+
+      This table combines order forms from Salesforce and aggregated prepaid contracts data.
+      Used in the bookings crediting queries, and provides other dimensions useful for order form analytics.
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("int_order_forms__opportunity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+      - name: opportunity_stage
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+      - name: global_payroll_solution_engineer_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id") }}
+      - name: peo_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}
+      - name: quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+      - name: quote_number
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_number") }} 
+      - name: quote_name
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_name") }}
+      - name: quote_status
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_status") }}
+      - name: quote_agreement_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}
+      - name: quote_agreement_term_years
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term_years") }}
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }} 
+      - name: is_superseding
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__is_superseding") }}
+      - name: is_sales_led_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_sales_led_renewal") }}
+      - name: is_renewal
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_renewal") }}
+      - name: original_opportunity_id
+        description: |
+          {{ doc("int_order_forms__original_opportunity_id") }}
+      - name: is_superseded
+        description: |
+          {{ doc("int_order_forms__is_superseded") }}
+      - name: closed_won_date
+        description: |
+          {{ doc("deel_marketing_int_salesforce_opportunities__closed_won_date") }}
+      - name: signed_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+      - name: won_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}
+      - name: prepaid_contract_ids
+        description: |
+          {{ doc("int_order_forms__prepaid_contract_ids") }}
+      - name: prepaid_billing_client_contract_ids_array
+        description: |
+          {{ doc("int_order_forms__prepaid_billing_client_contract_ids_array") }}
+      - name: first_contract_created_date
+        description: |
+          {{ doc("int_order_forms__first_contract_created_date") }}
+      - name: first_payment_date
+        description: |
+          {{ doc("int_order_forms__first_payment_date") }}
+      - name: first_payment_date_local
+        description: |
+          {{ doc("int_order_forms__first_payment_date_local") }}
+      - name: has_valid_contract
+        description: |
+          {{ doc("int_order_forms__has_valid_contract") }}
+      - name: organization_ids_array
+        description: |
+          {{ doc("int_order_forms__organization_ids_array") }}
+      - name: organization_ids
+        description: |
+          {{ doc("int_order_forms__organization_ids") }}
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
+      - name: is_paid
+        description: |
+          {{ doc("int_order_forms__is_paid") }}
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_start_date") }}
+      - name: order_form_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_end_date") }}
+      - name: order_form_duration_months
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_duration_months") }}
+      - name: billing_term
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__billing_term") }}
+      - name: is_upfront_billing_term
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_upfront_billing_term") }}
+      - name: is_active_order_form
+        description: |
+          {{ doc("int_order_forms__is_active_order_form") }}
+      - name: is_active_or_signed_order_form
+        description: |
+          {{ doc("int_order_forms__is_active_or_signed_order_form") }}
+      - name: is_valid_order_form_today
+        description: |
+          {{ doc("int_order_forms__is_valid_order_form_today") }}

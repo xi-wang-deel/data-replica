@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_deel__tr_tickets
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets_inhouse_ingestion.tr_tickets source for downstream data modeling.
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("ddd_int_employment_terms__worker_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel__tr_tickets__status") }}
+      
+      - name: request_type
+        description: |
+          {{ doc("stg_deel__tr_tickets__request_type") }}
+      
+      - name: key
+        description: |
+          {{ doc("stg_deel__tr_tickets__key") }}
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: additional_rationale_or_notes
+        description: |
+          {{ doc("stg_deel__tr_tickets__additional_rationale_or_notes") }}
+      
+      - name: team_member_full_name
+        description: |
+          {{ doc("stg_deel__tr_tickets__team_member_full_name") }}
+      
+      - name: work_email
+        description: |
+          {{ doc("ddd_int_workers__work_email") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_deel__tr_tickets__summary") }}
+      
+      - name: reporter
+        description: |
+          {{ doc("stg_deel__tr_tickets__reporter") }}
+      
+      - name: termination_date
+        description: |
+          {{ doc("stg_deel__tr_tickets__termination_date") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_deel__tr_tickets___row") }}
+      
+      - name: inserted_at
+        description: |
+          {{ doc("stg_deel__tr_tickets__inserted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel__tr_tickets__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel__tr_tickets__created_at") }}
+      

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: fact_jira_issue_links
+    config:
+      group: ops
+    description: |
+
+      Model Description: This model stores the relationship between different JIRA ISSUES. Issues can be linked through several type of relationships (i.e; blocks , relates to, is cloned by, split from, must be completed after, clones, is implemented by, must be completed with, implements, reviews). Linked Issues can belong to different Projects or Boards.
+
+    columns:
+      # IDs
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: issue_id
+        description: |
+          {{ doc("stg_jira_deel__issue__issue_id") }}
+
+      - name: related_issue_id
+        description: |
+          {{ doc("stg_jira_deel__issue_link__related_issue_id") }}
+
+      # Strings
+      - name: relationship
+        description: |
+          {{ doc("stg_jira_deel__issue_link__relationship") }}
+
+      - name: related_issue_key
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_key") }}
+
+      - name: related_issue_summary
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_summary") }}
+
+      - name: related_issue_project_key
+        description: |
+          {{ doc("fact_jira_issue_links__related_issue_project_key") }}
+
+      # Numerics
+
+      # Booleans
+
+      # Dates
+
+      # Timestamps
+
+      # Semi-structured data
+

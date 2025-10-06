@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_deel_it_fx_spine
+    config:
+      group: deel_it
+
+    description: |
+      Foreign exchange rate spine with date-currency pair mappings and backfilled rates for deel_it domain
+
+    columns:
+      - name: apply_on
+        description: |
+          {{ doc("int_deel_it_fx_spine__apply_on") }}
+
+      - name: from_currency
+        description: |
+          {{ doc("int_deel_it_fx_spine__from_currency") }}
+
+      - name: to_currency
+        description: |
+          {{ doc("int_deel_it_fx_spine__to_currency") }}
+
+      - name: rate
+        description: |
+          {{ doc("int_deel_it_fx_spine__rate") }}
+
+      - name: fx_rate_key
+        description: |
+          {{ doc("int_deel_it_fx_spine__fx_rate_key") }}
+        data_tests:
+          - unique
+          - not_null 

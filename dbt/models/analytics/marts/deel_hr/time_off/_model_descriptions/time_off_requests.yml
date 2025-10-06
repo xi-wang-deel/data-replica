@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: time_off_requests
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Mart table with individual time off requests and associated information about the request.
+
+    columns:
+      - name: time_off_id
+        description: |
+          {{ doc("time_off_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approval_rule_id
+        description: |
+          {{ doc("approval_rule_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("organization_id") }}
+
+      - name: policy_id
+        description: |
+          {{ doc("policy_id") }}
+
+      - name: recipient_profile_id
+        description: |
+          {{ doc("recipient_profile_id") }}
+
+      - name: requestor_profile_id
+        description: |
+          {{ doc("requestor_profile_id") }}
+
+      - name: time_off_event_id
+        description: |
+          {{ doc("time_off_event_id") }}
+
+      - name: time_off_id
+        description: |
+          {{ doc("time_off_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("contract_type") }}
+
+      - name: description
+        description: |
+          {{ doc("description") }}
+
+      - name: hris_relationship
+        description: |
+          {{ doc("hris_relationship") }}
+
+      - name: is_client_profile
+        description: |
+          {{ doc("is_client_profile") }}
+
+      - name: is_hris_profile
+        description: |
+          {{ doc("is_hris_profile") }}
+
+      - name: policy_country
+        description: |
+          {{ doc("policy_country") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("profile_type") }}
+
+      - name: requires_attachment_for_time_off
+        description: |
+          {{ doc("requires_attachment_for_time_off") }}
+
+      - name: status
+        description: |
+          {{ doc("status") }}
+
+      - name: time_off_can_allow_half_day
+        description: |
+          {{ doc("time_off_can_allow_half_day") }}
+
+      - name: time_off_can_allow_unpaid_time_off
+        description: |
+          {{ doc("time_off_can_allow_unpaid_time_off") }}
+
+      - name: time_off_description
+        description: |
+          {{ doc("time_off_description") }}
+
+      - name: time_off_granted_amount
+        description: |
+          {{ doc("time_off_granted_amount") }}
+
+      - name: time_off_request_amount
+        description: |
+          {{ doc("time_off_request_amount") }}
+
+      - name: time_off_type
+        description: |
+          {{ doc("time_off_type") }}
+
+      - name: time_off_type_requires_description_for_time_off
+        description: |
+          {{ doc("time_off_type_requires_description_for_time_off") }}
+
+      - name: tracking_period
+        description: |
+          {{ doc("tracking_period") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("worker_country") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("end_date") }}
+
+      - name: event_date
+        description: |
+          {{ doc("event_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("updated_at") }}
+
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("registered_by_icp_at") }}

@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__learning_program_resources
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.learning_program_resources source for downstream data modeling.
+    columns:
+      
+      - name: learning_program_resources_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__learning_program_resources_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: resourceable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__resourceable_id") }}
+      
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__draft_for_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__created_by_hris_organization_user_id") }}
+      
+      - name: learning_program_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__learning_program_id") }}
+      
+      - name: due_date_interval_unit
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__due_date_interval_unit") }}
+      
+      - name: resourceable_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__resourceable_type_slug") }}
+      
+      - name: unlocks_days_after_previous_resource
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__unlocks_days_after_previous_resource") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__position") }}
+      
+      - name: due_date_interval_value
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__due_date_interval_value") }}
+      
+      - name: is_completion_required
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__is_completion_required") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__updated_at") }}
+      

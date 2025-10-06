@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_pull_request_review_dismissed
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub pull request review dismissals, capturing details about when and by whom a review was dismissed.
+
+    columns:
+      # IDs
+      - name: pull_request_review_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed__pull_request_review_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed__actor_id") }}
+      - name: dismissal_commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed__dismissal_commit_sha") }}
+      - name: unique_key
+        description: Surrogate key generated using pull request review ID, actor ID, and created timestamp.
+        data_tests:
+          - not_null
+          - unique
+
+      # Strings
+      - name: dismissal_message
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed__dismissal_message") }}
+      - name: state
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed__state") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed__created_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_dismissed___fivetran_synced") }}
+
+
+
+

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__role_card_competencies
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.role_card_competencies source for downstream data modeling.
+      This model contains Career Path competency data created in the Deel Engage Careers module
+    columns:
+      - name: role_card_competency_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__role_card_competency_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: competency_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__competency_id") }}
+      
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__role_card_id") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__position") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_competencies__created_at") }}
+      

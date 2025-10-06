@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__cs_task
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.cs_task source.
+
+    columns:
+      - name: task_id
+        description: |
+          {{ doc("stg_gainsight_deel__cs_task__task_id") }}
+        data_tests:
+          - unique
+          - not_null

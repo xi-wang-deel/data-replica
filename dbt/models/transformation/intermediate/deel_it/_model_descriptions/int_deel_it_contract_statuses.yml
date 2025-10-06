@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_deel_it_contract_statuses
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that consolidates contract statuses from both rental and purchase contracts.
+      For rental contracts, it selects the most recent status based on created_at timestamp.
+      For purchase contracts, it includes all statuses as they don't have the same temporal logic.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contract_statuses__contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_status
+        description: |
+          {{ doc("int_deel_it_contract_statuses__contract_status") }}

@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: fact_third_party_liabilities_calendar
+    config:
+      group: payroll
+    description: |
+      This table stores third-party liabilities calendars at the granular level of individual calendar items. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: liabilities_calendar_id
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__liabilities_calendar_id") }}
+
+      - name: liabilities_calendar_item_id
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__liabilities_calendar_item_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__third_party_id") }}
+
+      - name: is_calendar_active
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__is_calendar_active") }}
+
+      - name: libailities_calendar_name
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__libailities_calendar_name") }}
+
+      - name: accrual_period_end_date
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__accrual_period_end_date") }}
+
+      - name: accrual_period_start_date
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__accrual_period_start_date") }}
+
+      - name: calendar_created_at
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__calendar_created_at") }}
+
+      - name: calendar_item_created_at
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__calendar_item_created_at") }}
+
+      - name: calendar_item_due_date
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__calendar_item_due_date") }}
+
+      - name: calendar_item_updated_at
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__calendar_item_updated_at") }}
+
+      - name: calendar_updated_at
+        description: |
+          {{ doc("fact_third_party_liabilities_calendar__calendar_updated_at") }}

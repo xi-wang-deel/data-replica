@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__prm_entity_handover_feedbacks
+    config:
+      group: payroll
+    description:  |
+
+      Staging table from a Google sheet of PIM handover to PRM form
+
+    columns:
+      - name: entity_id
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: comments
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__comments") }}
+
+      - name: handover_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__handover_rating") }}
+
+      - name: implementation_rating
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__implementation_rating") }}
+
+      - name: pim_email
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__pim_email") }}
+
+      - name: prm
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__prm") }}
+
+      - name: prm_email
+        description: |
+          {{ doc("stg_google_sheets_deel__prm_entity_handover_feedbacks__prm_email") }}

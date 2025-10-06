@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_outreach_users
+    config:
+      group: sales
+    columns:
+      - name: outreach_user_id
+        description: |
+          {{ doc("stg_outreach_users__outreach_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: outreach_user_name
+        description: |
+          {{ doc("stg_outreach_users__outreach_user_name") }}
+                
+      - name: outreach_user_email
+        description: |
+          {{ doc("stg_outreach_users__outreach_user_email") }}
+
+      - name: outreach_region
+        description: |
+          {{ doc("stg_outreach_users__outreach_region") }}
+                
+      - name: outreach_sub_region
+        description: |
+          {{ doc("stg_outreach_users__outreach_sub_region") }}

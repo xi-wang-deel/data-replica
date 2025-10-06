@@ -1,0 +1,195 @@
+version: 2
+
+models:
+  - name: int_deel_it_bookings
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive intermediate model that provides unified booking information combining equipment and 
+      services TCV data. This model consolidates revenue data from equipment and services, categorizes 
+      transactions by type (Recurring/One Off/Cancellation) and product type (Equipment/Services/Platform), 
+      and provides a complete view of all bookings with cohort analysis, attainment calculations, and 
+      multi-currency conversions.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_bookings__reporting_date") }}
+        data_tests:
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_deel_it_bookings__reporting_month") }}
+
+      - name: reporting_quarter
+        description: |
+          {{ doc("int_deel_it_bookings__reporting_quarter") }}
+
+      - name: reporting_quarter_reverse_age
+        description: |
+          {{ doc("int_deel_it_bookings__reporting_quarter_reverse_age") }}
+
+      - name: reporting_type
+        description: |
+          {{ doc("int_deel_it_bookings__reporting_type") }}
+
+      - name: end_user_country_code
+        description: |
+          {{ doc("int_deel_it_bookings__end_user_country_code") }}
+
+      - name: end_user_country_name
+        description: |
+          {{ doc("int_deel_it_bookings__end_user_country_name") }}
+
+      - name: end_user_region
+        description: |
+          {{ doc("int_deel_it_bookings__end_user_region") }}
+
+      - name: billing_entity_region
+        description: |
+          {{ doc("int_deel_it_bookings__billing_entity_region") }}
+
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("int_deel_it_bookings__billing_entity_country_name") }}
+
+      - name: billing_entity_default_country_name
+        description: |
+          {{ doc("int_deel_it_bookings__billing_entity_default_country_name") }}
+
+      - name: billing_entity_default_country_region
+        description: |
+          {{ doc("int_deel_it_bookings__billing_entity_default_country_region") }}
+
+      - name: tcv_source_type
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_source_type") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_bookings__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_bookings__organization_name") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("int_deel_it_bookings__cohort_start_date") }}
+
+      - name: cohort_name
+        description: |
+          {{ doc("int_deel_it_bookings__cohort_name") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("int_deel_it_bookings__is_deel") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_bookings__payment_schema") }}
+
+      - name: tcv
+        description: |
+          {{ doc("int_deel_it_bookings__tcv") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_deel_it_bookings__currency") }}
+
+      - name: tcv_gbp
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_gbp") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_usd") }}
+
+      - name: tcv_eur
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_eur") }}
+
+      - name: tcv_discount_gbp
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_discount_gbp") }}
+
+      - name: tcv_discount_usd
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_discount_usd") }}
+
+      - name: tcv_discount_eur
+        description: |
+          {{ doc("int_deel_it_bookings__tcv_discount_eur") }}
+
+      - name: fx_rate_date
+        description: |
+          {{ doc("int_deel_it_bookings__fx_rate_date") }}
+
+      - name: fx_rate_to_gbp
+        description: |
+          {{ doc("int_deel_it_bookings__fx_rate_to_gbp") }}
+
+      - name: fx_rate_to_usd
+        description: |
+          {{ doc("int_deel_it_bookings__fx_rate_to_usd") }}
+
+      - name: fx_rate_to_eur
+        description: |
+          {{ doc("int_deel_it_bookings__fx_rate_to_eur") }}
+
+      - name: recurring_vs_one_off
+        description: |
+          {{ doc("int_deel_it_bookings__recurring_vs_one_off") }}
+
+      - name: product_type
+        description: |
+          {{ doc("int_deel_it_bookings__product_type") }}
+
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_bookings__invoice_entry_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_bookings__contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_bookings__rental_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_bookings__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_bookings__contract_addon_id") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("int_deel_it_bookings__bundle_type") }}
+
+      - name: attainment_multiplier
+        description: |
+          {{ doc("int_deel_it_bookings__attainment_multiplier") }}
+
+      - name: attainment_billing_uplift
+        description: |
+          {{ doc("int_deel_it_bookings__attainment_billing_uplift") }}
+
+      - name: attainment_gbp
+        description: |
+          {{ doc("int_deel_it_bookings__attainment_gbp") }}
+
+      - name: attainment_usd
+        description: |
+          {{ doc("int_deel_it_bookings__attainment_usd") }} 

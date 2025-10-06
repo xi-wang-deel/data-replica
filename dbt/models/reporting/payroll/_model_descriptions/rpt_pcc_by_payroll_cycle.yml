@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: rpt_pcc_by_payroll_cycle
+    config:
+      group: payroll
+    description: |
+      
+      This table is the reporting layer for Payroll Control Center activities aggregated by payroll cycle.
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__payroll_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: count_tasks_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed") }}
+
+      - name: count_tasks_completed_ontime
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed_ontime") }}
+
+      - name: count_total_tasks
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_total_tasks") }}
+
+      - name: cycle_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed") }}
+
+      - name: cycle_completed_ontime
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed_ontime") }}
+
+      - name: cycle_end
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_end") }}
+
+      - name: cycle_start
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_start") }}
+
+      - name: days_to_approve_payroll_packages
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_approve_payroll_packages") }}
+
+      - name: days_to_complete_cycle
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_complete_cycle") }}
+
+      - name: days_to_publish_payroll_packages
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_publish_payroll_packages") }}
+
+      - name: days_to_upload_g2n
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_upload_g2n") }}
+
+      - name: days_to_process_payroll_cycles
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__days_to_process_payroll_cycles") }}
+
+      - name: hours_to_process_payroll_cycles
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__hours_to_process_payroll_cycles") }}
+
+      - name: payment_released_ontime
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__payment_released_ontime") }}
+
+      - name: tasks_completion_ontime_rate
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__tasks_completion_ontime_rate") }}
+
+      - name: tasks_completion_rate
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__tasks_completion_rate") }}
+
+      - name: publish_payroll_package_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__publish_payroll_package_completed") }}
+
+      - name: publish_payslip_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__publish_payslip_completed") }}
+
+      - name: client_submission_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__client_submission_completed") }}
+
+      - name: review_payroll_package_completed
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__review_payroll_package_completed") }}
+
+      - name: task_completion_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__task_completion_filtered") }}
+      
+      - name: cycle_completed_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_completed_filtered") }}
+      
+      - name: count_total_tasks_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_total_tasks_filtered") }}
+
+      - name: count_tasks_completed_filtered
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__count_tasks_completed_filtered") }}
+      
+      - name: cycle_overdue
+        description: |
+          {{ doc("rpt_pcc_by_payroll_cycle__cycle_overdue") }}

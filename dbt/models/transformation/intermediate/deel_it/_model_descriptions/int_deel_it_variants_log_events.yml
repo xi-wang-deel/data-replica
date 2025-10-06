@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_deel_it_variants_log_events
+    config:
+      group: deel_it
+
+    description: |
+      Variant audit log events extracted from stored JSON data, tracking changes to variant configurations and availability
+
+    columns:
+      - name: created_at
+        description: '{{ doc("int_deel_it_variants_log_events__created_at") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: variant_id
+        description: '{{ doc("int_deel_it_variants_log_events__variant_id") }}'
+
+      - name: sku
+        description: '{{ doc("int_deel_it_variants_log_events__sku") }}'
+
+      - name: product_id
+        description: '{{ doc("int_deel_it_variants_log_events__product_id") }}'
+
+      - name: internal_in_organization_id
+        description: '{{ doc("int_deel_it_variants_log_events__internal_in_organization_id") }}'
+
+      - name: availability
+        description: '{{ doc("int_deel_it_variants_log_events__availability") }}'
+
+      - name: is_active
+        description: '{{ doc("int_deel_it_variants_log_events__is_active") }}'

@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__exchange_rates
+    config:
+      group: deel_it
+
+    description: Staging model for exchange_rates from the hofy_app source. This model cleans and prepares the exchange_rates data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__exchange_rates__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: from_currency
+        description: '{{ doc("stg_deel_it_public__exchange_rates__from_currency") }}'
+
+      - name: to_currency
+        description: '{{ doc("stg_deel_it_public__exchange_rates__to_currency") }}'
+
+      - name: apply_on
+        description: '{{ doc("stg_deel_it_public__exchange_rates__apply_on") }}'
+
+      - name: rate
+        description: '{{ doc("stg_deel_it_public__exchange_rates__rate") }}'
+
+      - name: rate_type
+        description: '{{ doc("stg_deel_it_public__exchange_rates__rate_type") }}' 

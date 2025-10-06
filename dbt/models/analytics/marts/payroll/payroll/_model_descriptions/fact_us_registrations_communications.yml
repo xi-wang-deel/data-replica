@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: fact_us_registrations_communications
+    config:
+      group: payroll
+    description:  |
+
+      Table containing data for US Registrations' related communications. Relevant for PEO and USP entities. 
+
+    columns:
+      - name: middesk_communication_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__middesk_communication_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: middesk_communication_oid
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__middesk_communication_oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__organization_id") }}
+
+      - name: middesk_registration_oid
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__middesk_registration_oid") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__state") }}
+
+      - name: agency
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__agency") }}
+
+      - name: communication_type
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__communication_type") }}
+
+      - name: document_url
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__document_url") }}
+
+      - name: subject
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__subject") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_managed_hr__middesk_communications__updated_at") }}
+

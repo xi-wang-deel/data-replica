@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_organization_products_of_interest
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This model aggregates the products an organization expressed interest in during signup,
+        providing both a complete list and individual boolean flags for each product.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_products_of_interests__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: interest_products
+        description: |
+          {{ doc("int_organization_products_of_interest__interest_products") }}
+
+      - name: has_interest_in_deel_hr_at_signup
+        description: |
+          {{ doc("int_organization_products_of_interest__has_interest_in_deel_hr_at_signup") }}
+
+      - name: has_interest_in_ic_at_signup
+        description: |
+          {{ doc("int_organization_products_of_interest__has_interest_in_ic_at_signup") }}
+
+      - name: has_interest_in_eor_at_signup
+        description: |
+          {{ doc("int_organization_products_of_interest__has_interest_in_eor_at_signup") }}
+
+      - name: has_interest_in_gp_at_signup
+        description: |
+          {{ doc("int_organization_products_of_interest__has_interest_in_gp_at_signup") }}
+
+      - name: has_interest_in_deel_engage_at_signup
+        description: |
+          {{ doc("int_organization_products_of_interest__has_interest_in_deel_engage_at_signup") }}
+
+      - name: has_interest_in_peo_at_signup
+        description: |
+          {{ doc("int_organization_products_of_interest__has_interest_in_peo_at_signup") }}

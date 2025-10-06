@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_github_user
+    config:
+      group: data_platform
+    description: >
+      github users enriched with company email (derived from user_email table
+      or login-based pattern) and joined user attributes from dim_deelers_categorization.
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_user__user_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_login
+        description: |
+          {{ doc("stg_github_deel__github_user__login") }}
+
+      - name: user_type
+        description: |
+          {{ doc("stg_github_deel__github_user__type") }}
+
+      - name: user_name
+        description: |
+          {{ doc("stg_github_deel__github_user__name") }}
+
+      - name: user_email
+        description: |
+          {{ doc("int_github_user__user_email") }}
+
+      - name: user_created_at
+        description: |
+          {{ doc("stg_github_deel__github_user__created_at") }}
+
+      - name: user_updated_at
+        description: |
+          {{ doc("stg_github_deel__github_user__updated_at") }}

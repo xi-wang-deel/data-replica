@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_time_offs
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.eor_time_offs
+
+    columns:
+      - name: eor_time_off_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null

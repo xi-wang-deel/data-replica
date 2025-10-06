@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_label
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue labels. Contains mappings between issues and their assigned labels.
+
+    columns:
+       # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_label__issue_id") }}
+      - name: label_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_label__label_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id and label_id.
+        data_tests:
+          - unique
+          - not_null
+
+       # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_label___fivetran_synced") }}

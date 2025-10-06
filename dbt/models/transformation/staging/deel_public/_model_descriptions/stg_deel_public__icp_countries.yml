@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_public__icp_countries
+    config:
+      group: payroll
+    description:  |
+
+      This tables stores the icp country mapping
+
+    columns:
+      - name: icp_country_id
+        description: |
+          {{ doc("stg_deel_public__icp_countries__icp_country_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_public__icp_countries__icp_id") }}
+
+      - name: field_mapping_required
+        description: |
+          {{ doc("stg_deel_public__icp_countries__field_mapping_required") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__icp_countries__country") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__icp_countries__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__icp_countries__updated_at") }}

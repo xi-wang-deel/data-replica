@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: dim_uploaded_invoices
+    config:
+      group: payments
+    description:  |
+
+        This table stores the data for the invoices that are uploaded by the user
+
+    columns:
+      - name: business_id
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__business_id") }}
+
+      - name: uploaded_invoice_id
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__uploaded_invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: recipient_tax_id
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__recipient_tax_id") }}
+
+      - name: attachment_filename
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__attachment_filename") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__currency") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__description") }}
+
+      - name: invoice_number
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__invoice_number") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__invoice_type") }}
+
+      - name: recipient_billing_address
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__recipient_billing_address") }}
+
+      - name: recipient_name
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__recipient_name") }}
+
+      - name: tax_amount
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__tax_amount") }}
+
+      - name: tax_rate
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__tax_rate") }}
+
+      - name: total_amount
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__total_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__created_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__paid_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sorted_public__uploaded_invoices___fivetran_synced") }}

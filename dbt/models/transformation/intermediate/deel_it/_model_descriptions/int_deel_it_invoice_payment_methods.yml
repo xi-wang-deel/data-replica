@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_deel_it_invoice_payment_methods
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that maps invoices to their payment methods and providers.
+      This model consolidates payment information from both TWO payment system and Stripe,
+      providing a unified view of how invoices are paid across different payment providers.
+      It includes payment counts, method counts, and provider details for each invoice.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_deel_it_invoice_payment_methods__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_provider
+        description: |
+          {{ doc("int_deel_it_invoice_payment_methods__payment_provider") }}
+        data_tests:
+          - not_null
+
+      - name: payment_method
+        description: |
+          {{ doc("int_deel_it_invoice_payment_methods__payment_method") }}
+
+      - name: payment_session_type
+        description: |
+          {{ doc("int_deel_it_invoice_payment_methods__payment_session_type") }}
+
+      - name: count_payments
+        description: |
+          {{ doc("int_deel_it_invoice_payment_methods__count_payments") }}
+
+      - name: count_payment_methods
+        description: |
+          {{ doc("int_deel_it_invoice_payment_methods__count_payment_methods") }}

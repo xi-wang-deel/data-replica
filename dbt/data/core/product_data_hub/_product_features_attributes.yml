@@ -1,0 +1,75 @@
+version: 2
+
+seeds:
+  - name: product_features_attributes
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+
+    columns:
+      - name: product_item_name
+        description: |
+          {{ doc("product_features_attributes__product_item_name") }}
+        data_tests:
+          - unique
+          - not_null          
+          - relationships:
+              to: ref('product_features_revenue_streams')
+              field: feature_name
+              config:
+                where: "is_revenue_generating = true"
+          - relationships:
+              to: source('data_team', 'manual_product_feature_ssot')
+              field: product_item_name
+
+      - name: data_team_ownership
+        description: |
+          {{ doc("product_features_attributes__data_team_ownership") }}
+        data_tests:
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("product_features_attributes__type") }}
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('feature_metric_types')
+              field: feature_type
+
+      - name: is_recommendable
+        description: |
+          {{ doc("product_features_attributes__is_recommendable") }}
+        data_tests:
+          - not_null
+
+      - name: is_golden_deel_feature
+        description: |
+          {{ doc("product_features_attributes__is_golden_deel_feature") }}
+        data_tests:
+          - not_null
+
+      - name: is_revenue_generating
+        description: |
+          {{ doc("product_features_attributes__is_revenue_generating") }}
+        data_tests:
+          - not_null
+
+      - name: adoption_threshold_definition
+        description: |
+          {{ doc("product_features_attributes__adoption_threshold_definition") }}
+
+      - name: recommendation_ownership
+        description: |
+          {{ doc("product_features_attributes__recommendation_ownership") }}
+
+      - name: category
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ["connectivity", "contract_type", "contracts", "deel_engage", "eor", "equity", "fintech",
+                               "hr", "onboarding", "peo", "platform", "customer_success", "sales_deel_payroll", "sales_deel_services", "sales_deel_hr", "deel_it", "sales_deel_it"]
+
+      - name: product_definition
+        description: |
+          {{ doc("product_features_attributes__product_definition") }}

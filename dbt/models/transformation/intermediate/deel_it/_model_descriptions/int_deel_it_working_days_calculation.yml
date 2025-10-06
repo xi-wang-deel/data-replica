@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_deel_it_working_days_calculation
+    config:
+      group: deel_it
+
+    description: |
+      Calculates working days between delivery pending date and delivery completion date for assignments.
+      This model replaces the count_working_days macro and provides working day calculations excluding weekends.
+      Each row represents a single assignment with its working days calculation.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_working_days_calculation__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: delivery_pending_at
+        description: |
+          {{ doc("int_deel_it_working_days_calculation__delivery_pending_at") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("int_deel_it_working_days_calculation__delivered_on") }}
+
+      - name: delivery_elapsed_working_days
+        description: |
+          {{ doc("int_deel_it_working_days_calculation__delivery_elapsed_working_days") }} 

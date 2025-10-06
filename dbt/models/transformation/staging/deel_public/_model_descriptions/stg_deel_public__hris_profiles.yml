@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profiles
+    config:
+      group: data_platform
+    description: |
+      Table of all Deel Employees pulling from Deel HRIS system.
+      This stg file is for the active data from our deel_public.hris_profiles data source in PostgreSQL.
+
+    columns:
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_oid
+        description: |
+          {{ doc("deel_public_hris_profiles__oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_public_hris_profiles__user_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("deel_public_hris_profiles__external_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("deel_public_hris_profiles__first_name") }}
+
+      - name: middle_name
+        description: |
+          {{ doc("deel_public_hris_profiles__middle_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("deel_public_hris_profiles__last_name") }}
+
+      - name: country
+        description: |
+          {{ doc("deel_public_hris_profiles__country") }}
+
+      - name: state
+        description: |
+          {{ doc("deel_public_hris_profiles__state") }}
+
+      - name: email
+        description: |
+          {{ doc("deel_public_hris_profiles__email") }}
+
+      - name: work_email
+        description: |
+          {{ doc("deel_public_hris_profiles__work_email") }}
+
+      - name: nationality
+        description: |
+          {{ doc("deel_public_hris_profiles__nationality") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_hris_profiles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_hris_profiles__updated_at") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("deel_public_hris_profiles__slack_user_id") }}
+
+      - name: start_date
+        description: |
+          {{ doc("deel_public_hris_profiles__start_date") }}
+
+      - name: preferred_last_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_last_name') }}
+
+      - name: preferred_first_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_first_name') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_name') }}
+
+      - name: app_experience
+        description: |
+          {{ doc('deel_public_hris_profiles__app_experience') }}   
+
+      - name: date_of_birth
+        description: |
+          {{ doc('deel_public_hris_profiles__date_of_birth') }}
+
+      - name: address_id
+        description: |
+          {{ doc('deel_public_hris_profiles__address_id') }}

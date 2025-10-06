@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_ats_job_postings
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model contains job postings data. It can be joined to the Applications model and will include application forms data as well 
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_deel_engage_ats_job_postings__unique_key") }}    
+        data_tests:
+          - unique
+          - not_null
+
+      - name: job_postings_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__job_postings_id") }}
+
+      - name: job_board_id
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publications__job_board_id") }}
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__created_by_hris_organization_user_id") }}
+      
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__updated_by_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__organization_id") }}
+      
+      - name: application_form_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__application_form_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__job_postings__job_id") }}
+      
+      - name: job_posting_current_state
+        description: |
+          {{ doc("stg_deel_ats__job_posting_publication_states__state_slug") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_ats__job_postings__richtext_description") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_ats__job_postings__title") }}
+      
+      - name: is_visible_on_career_page
+        description: |
+          {{ doc("stg_deel_ats__job_postings__is_visible_on_career_page") }}
+      
+      - name: is_compensation_visible
+        description: |
+          {{ doc("stg_deel_ats__job_postings__is_compensation_visible") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_ats__job_postings__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__job_postings__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__job_postings__created_at") }}
+      
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_ats__job_postings__published_at") }}
+
+      - name: job_board_status
+        description: |
+          {{ doc("stg_deel_ats__job_boards__status_enum") }}
+      
+      - name: job_board_type
+        description: |
+          {{ doc("stg_deel_ats__job_boards__type_enum") }}
+
+      - name: career_page_title
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__title") }}
+      
+      - name: is_career_page_primary
+        description: |
+          {{ doc("stg_deel_ats__career_page_settings__is_primary") }}

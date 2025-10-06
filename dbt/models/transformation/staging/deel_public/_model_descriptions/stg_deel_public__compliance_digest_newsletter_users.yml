@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_public__compliance_digest_newsletter_users
+    config:
+      group: connectivity
+    description: |
+      Contains prospect-level compliance newsletter subscription data, including frequency preference and subscription source.
+    
+    columns:
+      - name: compliance_newsletter_user_id
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_subscriptions__compliance_newsletter_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: compliance_newsletter_user_uuid
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__compliance_newsletter_user_uuid") }}
+
+      - name: user_email
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__user_email") }}
+
+      - name: frequency
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__frequency") }}
+
+      - name: subscription_source
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__subscription_source") }}
+
+      - name: compliance_categories
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__compliance_categories") }}
+
+      - name: is_email_verified
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__is_email_verified") }}
+
+      - name: email_verified_at
+        description: |
+          {{ doc("stg_deel_public__compliance_digest_newsletter_users__email_verified_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

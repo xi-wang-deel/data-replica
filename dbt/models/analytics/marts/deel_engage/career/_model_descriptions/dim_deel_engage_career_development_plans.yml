@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_career_development_plans
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+        Dimension model for Deel Engage career development plans. This table contains detailed information about each development plan created.
+
+    columns:
+      - name: development_plan_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plans__development_plan_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plans__title") }}
+
+      - name: is_created_from_template
+        description: |
+          {{ doc("int_deel_engage_career_development_plans__is_created_from_template") }}
+
+      - name: development_plan_template_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plans__development_plan_template_id") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plans__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plans__end_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_development_plans__organization_id") }}
+
+      - name: template_created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__development_plan_templates__created_by_hris_organization_user_id") }}

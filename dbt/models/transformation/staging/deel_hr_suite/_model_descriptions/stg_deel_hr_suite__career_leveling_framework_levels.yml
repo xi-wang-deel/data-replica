@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__career_leveling_framework_levels
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.career_leveling_framework_levels source for downstream data modeling.
+      Contains data about every career level framework level that is created in the Career module, Deel Engage
+    columns:
+      - name: career_leveling_framework_level_id
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__career_leveling_framework_level_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: career_leveling_framework_id
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__career_leveling_framework_id") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__richtext_description") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__label") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__name") }}
+      
+      - name: seniority_level_position
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__seniority_level_position") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__career_leveling_framework_levels__updated_at") }}
+      

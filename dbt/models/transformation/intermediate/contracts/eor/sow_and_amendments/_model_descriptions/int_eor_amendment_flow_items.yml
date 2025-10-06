@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_eor_amendment_flow_items
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: EOR
+
+      Shows data on individual items amended within each EOR amendment flow
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("eor_amendment_flow_items__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

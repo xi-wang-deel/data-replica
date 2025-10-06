@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fact_contract_rate_codes
+    config:
+      group: payroll
+    description:  |
+
+      Mart model with contracts and rate codes data
+
+    columns:
+      - name: contract_rate_code_id
+        description: |
+          {{ doc("fact_contract_rate_codes__contract_rate_code_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_contract_rate_codes__contract_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_contract_rate_codes__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_contract_rate_codes__organization_id") }}
+
+      - name: rate_code_id
+        description: |
+          {{ doc("fact_contract_rate_codes__rate_code_id") }}
+
+      - name: code
+        description: |
+          {{ doc("fact_contract_rate_codes__code") }}
+
+      - name: is_contract_rate_code_active
+        description: |
+          {{ doc("fact_contract_rate_codes__is_contract_rate_code_active") }}
+
+      - name: is_contract_rate_code_primary
+        description: |
+          {{ doc("fact_contract_rate_codes__is_contract_rate_code_primary") }}
+
+      - name: rate
+        description: |
+          {{ doc("fact_contract_rate_codes__rate") }}
+
+      - name: rate_code_label
+        description: |
+          {{ doc("fact_contract_rate_codes__rate_code_label") }}
+
+      - name: contract_rate_created_at
+        description: |
+          {{ doc("fact_contract_rate_codes__contract_rate_created_at") }}
+
+      - name: contract_rate_effective_date
+        description: |
+          {{ doc("fact_contract_rate_codes__contract_rate_effective_date") }}
+
+      - name: rate_code_created_at
+        description: |
+          {{ doc("fact_contract_rate_codes__rate_code_created_at") }}

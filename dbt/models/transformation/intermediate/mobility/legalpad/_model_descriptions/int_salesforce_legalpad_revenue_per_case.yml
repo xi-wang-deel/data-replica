@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_salesforce_legalpad_revenue_per_case
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Owner: Elijah Evans
+
+      Table that calculates the revenue per case, split by contribution date
+
+    columns:
+      - name: case_rev_surrogate_key
+        description: ''
+        data_tests:
+          - unique
+          - not_null

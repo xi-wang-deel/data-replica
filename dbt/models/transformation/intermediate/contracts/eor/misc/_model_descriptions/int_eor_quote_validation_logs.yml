@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_eor_quote_validation_logs
+    config:
+      group: eor
+    description:  |
+      Dev Owner: None
+
+      Contains logs of AI checks for Job Title and Job Scope during EOR contract creation
+
+    columns:
+      - name: eor_quote_validation_log_id
+        description: |
+          {{ doc("stg_deel_public__eor_quote_validation_logs__eor_quote_validation_log_id") }}
+        data_tests:
+          - unique
+          - not_null

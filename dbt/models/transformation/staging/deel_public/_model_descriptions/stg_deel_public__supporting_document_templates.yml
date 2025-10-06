@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_public__supporting_document_templates
+    config:
+      group: contracts
+    description:  |
+
+      DEV Owner: Dmitry Shamshurin
+
+      This table stores templates for contracts' supporting documents
+
+    columns:
+      - name: supporting_document_template_id
+        description: |
+          {{ doc("stg_deel_public__supporting_document_templates__supporting_document_template_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__supporting_document_templates__country") }}
+
+      - name: domains
+        description: |
+          {{ doc("stg_deel_public__supporting_document_templates__domains") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__supporting_document_templates__is_active") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__supporting_document_templates__name") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__supporting_document_templates__type") }}

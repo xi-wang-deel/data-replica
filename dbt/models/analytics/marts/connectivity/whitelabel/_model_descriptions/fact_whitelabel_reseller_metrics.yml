@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: fact_whitelabel_reseller_metrics
+    config:
+      group: connectivity
+    description: |
+      This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("common_fields__reporting_month") }}
+
+      - name: client_category
+        description: |
+          {{ doc("dim_whitelabel_resellers__client_category") }}
+    
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__arr_usd") }}
+
+      - name: count_active_contracts
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
+
+      - name: contract_count_details
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__contract_count_details") }}
+
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("deel_public_organization__whitelabel_enabled_at") }}
+
+      - name: reseller_tagged_at
+        description: |
+          {{ doc("dim_whitelabel_resellers__reseller_tagged_at") }}
+
+      - name: arr_usd_since_first_won
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__arr_usd_since_first_won") }}
+
+      - name: has_first_won_opportunity
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__has_first_won_opportunity") }}
+
+      - name: first_won_month
+        description: |
+          {{ doc("fact_whitelabel_reseller_metrics__first_won_month") }}

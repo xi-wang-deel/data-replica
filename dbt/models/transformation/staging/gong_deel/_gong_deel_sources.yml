@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: gong_data_cloud
+    database: gong
+    tables:
+      - name: calls
+      - name: users
+      - name: conversation_contexts
+      - name: conversation_trackers
+      - name: trackers
+      - name: conversation_participants
+      - name: call_recordings
+      - name: call_transcripts
+
+      - name: meetings
+      - name: scorecard_answers
+      - name: user_conversation_gong_activities

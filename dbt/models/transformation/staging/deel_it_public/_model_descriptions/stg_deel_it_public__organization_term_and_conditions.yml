@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__organization_term_and_conditions
+    config:
+      group: deel_it
+
+    description: Staging model for organization_term_and_conditions from the deel_it_public source. This model cleans and prepares the organization_term_and_conditions data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__organization_term_and_conditions__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__organization_term_and_conditions__organization_id") }}'
+
+      - name: term_and_condition_id
+        description: '{{ doc("stg_deel_it_public__organization_term_and_conditions__term_and_condition_id") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__organization_term_and_conditions__created_at") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__organization_term_and_conditions__updated_at") }}'
+
+      - name: start_on
+        description: '{{ doc("stg_deel_it_public__organization_term_and_conditions__start_on") }}' 

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public_eor__payroll_report_rows
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: Dmitry Shamshurin, EOR OC Team
+
+      Staging file containing data from the raw table payroll_report_rows.
+
+    columns:
+      - name: id
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_snowflake_security_monitoring__account_warehouse_configurations
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.security_monitoring.account_warehouse_configurations source for downstream data modeling.
+    columns:
+      - name: name
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__name") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: size
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__size") }}
+      
+      - name: max_cluster_count
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__max_cluster_count") }}
+      
+      - name: enable_query_acceleration
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__enable_query_acceleration") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__type") }}
+      
+      - name: min_cluster_count
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__min_cluster_count") }}
+      
+      - name: query_acceleration_max_scale_factor
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__query_acceleration_max_scale_factor") }}
+      
+      - name: auto_suspend
+        description: |
+          {{ doc("stg_snowflake_security_monitoring__account_warehouse_configurations__auto_suspend") }}
+      

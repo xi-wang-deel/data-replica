@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_lead
+    config:
+      group: marketing
+    description: |
+      Outbound integration model to send enriched contact data to Salesforce
+
+    columns:
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: marketing_engaged_at
+        description: |
+          {{ doc("outbound_salesforce_lead__marketing_engaged_at") }}
+
+      - name: job_title_enriched
+        description: |
+          {{ doc("int_account_user_enriched__job_title_enriched") }}
+
+      - name: management_level_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_management_level") }}
+
+      - name: direct_phone_number_enriched
+        description: |
+          {{ doc("int_account_user_enriched__zoominfo_direct_phone_number") }}
+
+      - name: department_enriched
+        description: |
+          {{ doc("int_account_user_enriched__department_enriched") }}
+
+      - name: country_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_country") }}
+
+      - name: linkedin_profile_url_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: education_list_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_education") }}
+
+      - name: skills_list_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_skills") }}
+
+      - name: previous_accounts_list_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_previous_accounts") }}
+
+      - name: hire_date_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_current_position_start_date") }}

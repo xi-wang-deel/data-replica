@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_cs_onboarding_organizations
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        This table contains the CS onboarding steps for each organization for Deel Engage
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__organization_id") }}
+
+      - name: onboarding_step
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__onboarding_step") }}
+
+      - name: onboarding_step_completed_date
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__onboarding_step_completed_date") }}
+
+      - name: previous_onboarding_step_completed_date
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__previous_onboarding_step_completed_date") }}
+
+      - name: days_spent_in_step
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__days_spent_in_step") }}
+
+      - name: start_of_onboarding_date
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__start_of_onboarding_date") }}

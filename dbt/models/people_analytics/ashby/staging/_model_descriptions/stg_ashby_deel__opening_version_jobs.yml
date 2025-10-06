@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__opening_version_jobs
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.opening_version_jobs source for downstream data modeling.
+    columns:
+      - name: opening_version_jobs_id
+        description: |
+          {{ doc("stg_ashby_deel__opening_version_jobs__opening_version_jobs_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__opening_version_jobs__organization_id") }}
+      
+      - name: job_id
+        description: |
+          {{ doc("stg_ashby_deel__opening_version_jobs__job_id") }}
+      
+      - name: opening_version_id
+        description: |
+          {{ doc("stg_ashby_deel__opening_version_jobs__opening_version_id") }}
+      
+      - name: opening_version_jobs_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__opening_version_jobs__opening_version_jobs_updated_at") }}
+      
+      - name: opening_version_jobs_created_at
+        description: |
+          {{ doc("stg_ashby_deel__opening_version_jobs__opening_version_jobs_created_at") }}
+      

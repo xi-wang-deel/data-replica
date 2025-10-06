@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_api_calcom_deel__routing_forms
+    config:
+      group: ops
+    description: |
+      This model holds the routing forms data from the Cal.com API.
+      The routing forms are used to collect information from users and route them to the appropriate destination based on their responses.
+
+    columns:
+      - name: form_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_description
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_description") }}
+
+      - name: form_name
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_name") }}
+
+      - name: form_fields
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_fields") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__created_at") }}

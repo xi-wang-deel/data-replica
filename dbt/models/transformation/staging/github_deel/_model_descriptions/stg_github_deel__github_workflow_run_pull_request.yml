@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_workflow_run_pull_request
+    config:
+      group: ops
+    description: |
+      Staging model linking workflow runs to the pull requests that triggered them.
+
+    columns:
+      # IDs
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run_pull_request__pull_request_id") }}
+      - name: workflow_run_id
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run_pull_request__workflow_run_id") }}
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run_pull_request__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_workflow_run_pull_request___fivetran_synced") }}

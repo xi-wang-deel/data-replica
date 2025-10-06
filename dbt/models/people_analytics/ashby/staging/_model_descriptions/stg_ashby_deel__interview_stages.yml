@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__interview_stages
+    config:
+      group: people
+    description: |
+      Each row in this table represents a stage within an interview plan. All stages are tied to an interview plan and have an order in that interview plan, representing the sequence of steps an application will move through for a given job.
+    
+    columns:
+      - name: interview_stage_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_stage_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__organization_id') }}
+
+      - name: interview_plan_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_plan_id') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__imported_id') }}
+
+      - name: interview_stage_group_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_stage_group_id') }}
+
+      - name: built_in_id
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__built_in_id') }}
+
+      - name: interview_stage_title
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_stage_title') }}
+
+      - name: stage_type
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__stage_type') }}
+
+      - name: is_default_stage
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__is_default_stage') }}
+
+      - name: is_archived
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__is_archived') }}
+
+      - name: interview_stage_created_at
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_stage_created_at') }}
+
+      - name: interview_stage_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__interview_stages__interview_stage_updated_at') }}

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_asset_counts_by_month
+    config:
+      group: deel_it
+
+    description: |
+      Monthly asset counts per organization including historical trends and device additions over time
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("common_fields__unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_month
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__date_month") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__organization_id") }}'
+        data_tests:
+          - not_null
+
+      - name: number_of_assets
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__number_of_assets") }}'
+
+      - name: number_of_devices
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__number_of_devices") }}'
+
+      - name: number_of_assets_uploaded
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__number_of_assets_uploaded") }}'
+
+      - name: number_of_devices_uploaded
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__number_of_devices_uploaded") }}'
+
+      - name: number_of_devices_added
+        description: '{{ doc("int_deel_it_organization_asset_counts_by_month__number_of_devices_added") }}'

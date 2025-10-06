@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: int_retention_region_product_monthly
+    config:
+      group: customer_success
+    description: |
+      This model aims to aggregate the base metrics for churn and NRR calculation. by month, organization, business unit, and product code.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_retention_organization_product_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_revenue_monthly__reporting_month") }}
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}  
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: saas_revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_0m") }}
+
+      - name: saas_revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
+
+      - name: least_saas_revenue_usd_0m_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__least_saas_revenue_usd_0m_12m") }}
+
+      - name: revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
+
+      - name: revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+
+      - name: least_revenue_usd_0m_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__least_revenue_usd_0m_12m") }}
+
+      - name: products_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_start_of_month") }}
+
+      - name: products_churning_end_of_month
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churning_end_of_month") }}
+
+      - name: products_active_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_12m") }}
+
+      - name: products_churned_end_of_month_after_active_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_end_of_month_after_active_12m") }}
+
+      - name: products_churned_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_in_next_12m") }}
+
+      - name: products_won_back_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m") }}
+
+      - name: products_active_start_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_start_of_month_orgs_above_500_usd") }}
+
+      - name: products_churning_end_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churning_end_of_month") }}
+
+      - name: products_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_12m_orgs_above_500_usd") }}
+
+      - name: products_churned_end_of_month_after_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_end_of_month_after_active_12m_orgs_above_500_usd") }}
+
+      - name: products_churned_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_in_next_12m_orgs_above_500_usd") }}
+
+      - name: products_won_back_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m_orgs_above_500_usd") }}
+
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_yoy") }}
+
+      - name: mrr_new_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
+
+      - name: mrr_expanded_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_contracted_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_at_risk_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_returned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
+
+      - name: mrr_churned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}

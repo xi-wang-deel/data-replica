@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: legalpad_product_questionnaire_comments
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains Legalpad data around comments from questionnaires sent to visa applicants.

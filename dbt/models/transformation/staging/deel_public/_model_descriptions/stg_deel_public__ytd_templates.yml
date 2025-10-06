@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_public__ytd_templates
+    config:
+      group: payroll
+    description: |
+        
+        Staging table to register templates that created for payroll parsing engine tool. 
+        Feature description: https://docs.google.com/document/d/1JgEBsqexpcb9KfY4ryIxR2jpylpPEQBCht_b1MaBB_8/edit?tab=t.0#heading=h.nmtts8ti32wk
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_public__ytd_templates__template_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_public__ytd_templates__template_name") }}
+
+      - name: template_description
+        description: |
+          {{ doc("stg_deel_public__ytd_templates__template_description") }}
+
+      - name: template_created_by_user_id
+        description: |
+          {{ doc("stg_deel_public__ytd_templates__template_created_by_user_id") }}
+
+      - name: template_created_at
+        description: |
+          {{ doc("stg_deel_public__ytd_templates__template_created_at") }}
+
+      - name: template_updated_at
+        description: |
+          {{ doc("stg_deel_public__ytd_templates__template_updated_at") }}
+

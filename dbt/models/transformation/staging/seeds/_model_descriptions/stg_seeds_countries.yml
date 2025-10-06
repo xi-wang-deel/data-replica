@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_seeds_countries
+    config:
+      group: data_platform
+
+    columns:
+      - name: alpha_2
+        description: |
+          {{ doc("stg_seeds_countries__alpha_2") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: alpha_3
+        description: |
+          {{ doc("stg_seeds_countries__alpha_3") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("stg_seeds_countries__name") }}
+        data_tests:
+          - not_null
+
+      - name: country_id
+        data_tests:
+          - unique
+          - not_null

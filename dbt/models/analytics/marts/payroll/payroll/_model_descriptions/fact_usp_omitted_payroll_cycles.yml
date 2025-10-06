@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_usp_omitted_payroll_cycles
+    config:
+      group: payroll
+    description:  |
+
+      Table description
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_tax_report_job_id
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__payroll_tax_report_job_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__payroll_event_id") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__cycle_action_state") }}
+
+      - name: omission_reason
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__omission_reason") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__payroll_event_type") }}
+
+      - name: source
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__source") }}
+
+      - name: vendor
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__vendor") }}
+
+      - name: effective_pay_date
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__effective_pay_date") }}
+
+      - name: reported_at
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__reported_at") }}
+
+      - name: skipped_at
+        description: |
+          {{ doc("fact_usp_omitted_payroll_cycles__skipped_at") }}

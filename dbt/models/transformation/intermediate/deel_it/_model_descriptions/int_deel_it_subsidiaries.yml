@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_deel_it_subsidiaries
+    config:
+      group: deel_it
+
+    description: |
+      Hofy subsidiaries with country information for deel_it domain, combining subsidiary data with country details
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_subsidiaries__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_deel_it_subsidiaries__hofy_subsidiary_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_deel_it_subsidiaries__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_subsidiaries__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_subsidiaries__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_subsidiaries__is_core") }} 

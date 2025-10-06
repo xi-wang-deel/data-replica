@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__hris_organization_user_role_card_levels
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.hris_organization_user_role_card_levels source for downstream data modeling.
+      The model contains user data on Career path levels - used in the Careers module in Deel Engage 
+    columns:
+      - name: hris_user_role_card_level_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__hris_user_role_card_level_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assigned_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__assigned_by_hris_organization_user_id") }}
+      
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__hris_organization_user_id") }}
+      
+      - name: role_card_level_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__role_card_level_id") }}
+      
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__role_card_id") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__hris_organization_user_role_card_levels__created_at") }}
+      

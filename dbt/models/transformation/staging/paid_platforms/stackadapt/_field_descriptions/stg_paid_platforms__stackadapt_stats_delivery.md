@@ -1,0 +1,1 @@
+# stg_paid_platforms__stackadapt_stats_delivery

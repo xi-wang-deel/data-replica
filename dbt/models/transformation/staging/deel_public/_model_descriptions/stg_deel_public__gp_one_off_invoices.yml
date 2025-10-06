@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_public__gp_one_off_invoices
+    config:
+      group: payments
+    description: |
+
+      Staging file for the deel_public.gp_one_off_invoices source.
+      Invoices in this table are GP one-off invoices.
+
+    columns:
+      - name: gp_one_off_invoice_id
+        description: |
+          {{ doc("stg_deel_public_gp_one_off_invoices__gp_one_off_invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public_gp_one_off_invoices__invoice_id") }}
+        data_tests:
+          - unique
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_public_gp_one_off_invoices__reason") }}

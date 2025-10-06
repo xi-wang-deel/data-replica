@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: eor_funnel_additions
+    config:
+      group: revenue
+    description: |
+        Storing the estimative of contract addings on EOR funnel for revenue landing
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("eor_funnel_additions__reporting_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("eor_funnel_additions__contract_id") }}
+
+      - name: forecast_revenue
+        description: |
+          {{ doc("eor_funnel_additions__forecast_revenue") }}

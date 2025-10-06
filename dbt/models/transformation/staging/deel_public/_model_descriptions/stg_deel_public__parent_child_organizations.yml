@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_public__parent_child_organizations
+    config:
+      group: connectivity
+    description: |
+      This model shows parent-child relationship structure within the Partner Portal. A partner can create a child org. 
+      Child org is a new org created under a partner, inherits branding and is fully controlled by the partner.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__parent_child_organizations__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: parent_organization_id
+        description: |
+          {{ doc("stg_deel_public__parent_child_organizations__parent_organization_id") }}
+
+      - name: child_organization_id
+        description: |
+          {{ doc("stg_deel_public__parent_child_organizations__child_organization_id") }}
+
+      - name: hierarchy_status
+        description: |
+          {{ doc("stg_deel_public__parent_child_organizations__hierarchy_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__parent_child_organizations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__parent_child_organizations__updated_at") }} 

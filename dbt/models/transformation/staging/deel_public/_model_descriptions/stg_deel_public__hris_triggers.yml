@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_triggers
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      DEV Owner: Herman Havrysh (HRIS Team)
+      This model is for staging all records from the raw.deel_public.hris_triggers table, which contains data related to HRIS workflow triggers
+
+
+    columns:
+      - name: hris_triggers_id
+        description: |
+          {{ doc('deel_public_hris_triggers__hris_triggers_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_workflow_id
+        description: |
+          {{ doc('deel_public_hris_triggers__hris_workflow_id') }}
+
+      - name: next_step_id
+        description: |
+          {{ doc('deel_public_hris_triggers__next_step_id') }}
+
+      - name: assigned_event
+        description: |
+          {{ doc('deel_public_hris_triggers__assigned_event') }}
+
+      - name: date_offset
+        description: |
+          {{ doc('deel_public_hris_triggers__date_offset') }}
+
+      - name: is_fully_defined
+        description: |
+          {{ doc('deel_public_hris_triggers__is_fully_defined') }}
+
+      - name: offset_direction
+        description: |
+          {{ doc('deel_public_hris_triggers__offset_direction') }}
+
+      - name: offset_units
+        description: |
+          {{ doc('deel_public_hris_triggers__offset_units') }}
+
+      - name: repeat_interval
+        description: |
+          {{ doc('deel_public_hris_triggers__repeat_interval') }}
+      
+      - name: condition_mapping
+        description: |
+          {{ doc('stg_deel_public__hris_triggers__condition_mapping') }}
+
+      - name: trigger_description
+        description: |
+          {{ doc('deel_public_hris_triggers__trigger_description') }}
+
+      - name: trigger_field
+        description: |
+          {{ doc('deel_public_hris_triggers__trigger_field') }}
+
+      - name: trigger_type
+        description: |
+          {{ doc('deel_public_hris_triggers__trigger_type') }}

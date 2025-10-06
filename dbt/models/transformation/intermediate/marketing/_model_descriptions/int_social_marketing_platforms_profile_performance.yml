@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: int_social_marketing_platforms_profile_performance
+    config:
+      group: marketing
+    description: |
+      Data model capturing performance metrics for Social Media Marketing Platforms at profile level, with an emphasis on organic engagement and reach.
+      API Documentation: https://api.sproutsocial.com/docs/#post-types
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__profile_id") }}
+        data_tests:
+          - not_null
+
+      - name: platform_source
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__platform_source") }}
+
+      - name: profile_followers
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_followers") }}
+
+      - name: profile_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_impressions") }}
+
+      - name: profile_paid_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_impressions") }}
+
+      - name: profile_organic_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_impressions") }}
+
+      - name: profile_reactions
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_reactions") }}
+
+      - name: profile_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_comments") }}
+
+      - name: profile_shares
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_shares") }}
+
+      - name: profile_story_replies
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_story_replies") }}
+
+      - name: profile_saves
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_saves") }}
+
+      - name: profile_likes
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_likes") }}
+
+      - name: profile_reposts
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_reposts") }}
+
+      - name: profile_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__traffic_date") }}
+        data_tests:
+          - not_null
+
+      - name: profile_net_follower_growth
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_net_follower_growth") }}

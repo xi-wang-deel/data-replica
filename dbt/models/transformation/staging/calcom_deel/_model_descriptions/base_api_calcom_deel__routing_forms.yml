@@ -1,0 +1,43 @@
+
+models:
+  - name: base_api_calcom_deel__routing_forms
+    config:
+      group: ops
+    description: |
+      This model holds the routing forms data from the Cal.com API.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("base_api_calcom_deel__routing_forms__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_id
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_id") }}
+
+      - name: form_description
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_description") }}
+
+      - name: form_name
+        description: |
+          {{ doc("stg_api_calcom_deel__routing_forms__form_name") }}
+
+      - name: field_id
+        description: |
+          {{ doc("base_api_calcom_deel__routing_forms__field_id") }}
+        data_tests:
+          - not_null
+
+      - name: field_label
+        description: |
+          {{ doc("base_api_calcom_deel__routing_forms__field_label") }}
+        data_tests:
+          - not_null
+
+      - name: field_options
+        description: |
+          {{ doc("base_api_calcom_deel__routing_forms_field_options") }}

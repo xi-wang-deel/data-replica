@@ -1,0 +1,89 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy
+  config:
+    group: ops
+  description: |
+
+    OPS Owner: steven.underwood@deel.com, jennifer.west@deel.com
+
+    This model is for storing the zendesk Root Cause Custom Object details. Light transformations are performed here to make the Root Cause data ready for further data modeling.
+    Endpoint: https://letsdeel.zendesk.com/api/v2/custom_objects
+    Root Cause Master List: https://docs.google.com/spreadsheets/d/1LcRrGh5In8R2-qssFA3M5f5Io9TYb6xpOkCae7sYO5M/edit?gid=0#gid=0
+
+  columns:
+    # IDs
+  - name: root_cause_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_id") }}
+    data_tests:
+    - unique
+    - not_null
+
+  # Strings
+  - name: root_cause_raw_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_raw_name") }}
+
+  - name: root_cause_display_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_display_name") }}
+
+  - name: product_team
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__product_team") }}
+
+  - name: pod
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__pod") }}
+
+  - name: description
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__description") }}
+
+  - name: domain
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__domain") }}
+
+  - name: product_vertical
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__product_vertical") }}
+
+  - name: contract_type
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__contract_type") }}
+
+  - name: product_feature_list
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__product_feature_list") }}
+
+  - name: relevant_ops_team
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__relevant_ops_team") }}
+
+  - name: formatted_product_team
+    description: "Product team name formatted for readability."
+
+  - name: formatted_domain
+    description: "Domain name formatted for readability."
+
+  - name: formatted_product_vertical
+    description: "Product vertical formatted for readability."
+
+  - name: product_vertical_label
+    description: "Human-readable product vertical label, standardized."
+
+  # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__created_at") }}
+
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__updated_at") }}
+
+  # Semi-structured data
+  - name: root_cause_json
+    description: |
+      {{ doc("stg_zendesk_support_deel__root_causes_custom_object_mapping_legacy__root_cause_json") }}

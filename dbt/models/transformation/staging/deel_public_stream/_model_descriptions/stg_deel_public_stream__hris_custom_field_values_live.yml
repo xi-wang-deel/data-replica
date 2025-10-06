@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_custom_field_values_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_custom_field_values_live source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__public_id") }}
+      
+      - name: custom_field_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__custom_field_id") }}
+      
+      - name: parent_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__parent_id") }}
+      
+      - name: hris_custom_field_value_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__meta_op") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__value") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__position") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_custom_field_values_live__created_at") }}
+      

@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__on_demand_payroll
+    config:
+      group: payroll
+    description:  |
+
+      Dev Owner: Expenses and Payroll Adjustments team
+
+      This staging file is for preparing the on demand payment request data for downstream data modeling.
+      The source of this model, adjustments.on_demand_payroll table, replace the eor_experience.one_off_payments table as the result of migration done by Engineering Team
+
+    columns:
+      - name: on_demand_payroll_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__on_demand_payroll_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__contract_oid") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__invoice_id") }}
+
+      - name: legacy_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__legacy_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__public_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__submitted_by_profile_id") }}
+
+      - name: initiated_by
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__initiated_by") }}
+        data_tests:
+          - accepted_values:
+              severity: warn
+              values: ['TERMINATION', 'CLIENT', 'DEEL']
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__is_active") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__created_at") }}
+
+      - name: deel_reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__deel_reviewed_at") }}
+
+      - name: estimated_payday_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__estimated_payday_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__updated_at") }}

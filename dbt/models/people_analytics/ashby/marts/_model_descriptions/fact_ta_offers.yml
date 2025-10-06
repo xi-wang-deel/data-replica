@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: fact_ta_offers
+    config:
+      group: people
+    description: |
+      Fact table for Talent Acquisition offers data from Google Sheets ingestion. Contains job offer information including candidate details, compensation, employment terms, and offer status.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - candidate
+            - job
+            - offers_status
+            - outcome
+            - start_date
+            - decided_at
+            - created_at
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: candidate
+        description: |
+          {{ doc('fact_ta_offers__candidate') }}
+
+      - name: job
+        description: |
+          {{ doc('fact_ta_offers__job') }}
+
+      - name: acquired_company
+        description: |
+          {{ doc('fact_ta_offers__acquired_company') }}
+
+      - name: country_of_residence
+        description: |
+          {{ doc('fact_ta_offers__country_of_residence') }}
+
+      - name: department
+        description: |
+          {{ doc('fact_ta_offers__department') }}
+
+      - name: employment_type
+        description: |
+          {{ doc('fact_ta_offers__employment_type') }}
+
+      - name: is_a_people_manager
+        description: |
+          {{ doc('fact_ta_offers__is_a_people_manager') }}
+
+      - name: is_this_a_rehire_offer
+        description: |
+          {{ doc('fact_ta_offers__is_this_a_rehire_offer') }}
+
+      - name: manager
+        description: |
+          {{ doc('fact_ta_offers__manager') }}
+
+      - name: split
+        description: |
+          {{ doc('fact_ta_offers__split') }}
+
+      - name: offers_status
+        description: |
+          {{ doc('fact_ta_offers__offers_status') }}
+
+      - name: outcome
+        description: |
+          {{ doc('fact_ta_offers__outcome') }}
+
+      - name: ta_cost_centers
+        description: |
+          {{ doc('fact_ta_offers__ta_cost_centers') }}
+
+      - name: csm_variable_comp
+        description: |
+          {{ doc('fact_ta_offers__csm_variable_comp') }}
+
+      - name: equity
+        description: |
+          {{ doc('fact_ta_offers__equity') }}
+
+      - name: ote_currency
+        description: |
+          {{ doc('fact_ta_offers__ote_currency') }}
+
+      - name: ote_value
+        description: |
+          {{ doc('fact_ta_offers__ote_value') }}
+
+      - name: salary_currency
+        description: |
+          {{ doc('fact_ta_offers__salary_currency') }}
+
+      - name: salary_value
+        description: |
+          {{ doc('fact_ta_offers__salary_value') }}
+
+      - name: target_variable_compensation_currency
+        description: |
+          {{ doc('fact_ta_offers__target_variable_compensation_currency') }}
+
+      - name: target_variable_compensation_value
+        description: |
+          {{ doc('fact_ta_offers__target_variable_compensation_value') }}
+
+      - name: start_date
+        description: |
+          {{ doc('fact_ta_offers__start_date') }}
+
+      - name: decided_at
+        description: |
+          {{ doc('fact_ta_offers__decided_at') }}
+
+      - name: created_at
+        description: |
+          {{ doc('fact_ta_offers__created_at') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('fact_ta_offers__inserted_at') }}

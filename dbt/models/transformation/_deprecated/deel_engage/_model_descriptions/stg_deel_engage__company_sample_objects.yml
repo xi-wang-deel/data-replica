@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__company_sample_objects
+    config:
+        group: deelhr_engage_onboarding
+    description:  |
+        This table contains data about the sample objects assigned to companies, which is mostly test data and can be used to filter out test data from the production data 
+
+    columns:
+      - name: sample_object_id
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__sample_object_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__company_id") }}
+
+      - name: objectable_id
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__objectable_id") }}
+
+      - name: source_objectable_id
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__source_objectable_id") }}
+
+      - name: objectable_type
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__objectable_type") }}
+
+      - name: source_objectable_type
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__source_objectable_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__company_sample_objects___fivetran_synced") }}

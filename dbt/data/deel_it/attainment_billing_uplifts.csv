@@ -1,0 +1,11 @@
+payment_schema,initial_term,attainment_billing_uplift
+monthly,6,-0.03
+monthly,12,-0.09
+monthly,24,-0.16
+monthly,36,-0.24
+annual,24,-0.11
+annual,36,-0.19
+upfront,6,0
+upfront,12,0
+upfront,24,0
+upfront,36,0

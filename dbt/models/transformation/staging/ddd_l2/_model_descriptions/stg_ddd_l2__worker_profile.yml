@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__worker_profile
+    config:
+      group: data_platform
+    description: |
+      TBD
+
+    columns:
+      - name: _transaction_id
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile___transaction_id") }}
+
+      - name: _id
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile___id") }}
+
+      - name: id
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__id") }}
+
+      - name: _version
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile___version") }}
+
+      - name: _source_schema
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile___source_schema") }}
+
+      - name: _source_ts_ms
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile___source_ts_ms") }}
+
+      - name: _processing_timestamp
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile___processing_timestamp") }}
+
+      - name: action_type
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__action_type") }}
+
+      - name: changed_array
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__changed_array") }}
+
+      - name: before
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__before") }}
+
+      - name: after
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__after") }}
+
+      - name: legal_first_name
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__legal_first_name") }}
+
+      - name: legal_middle_name
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__legal_middle_name") }}
+
+      - name: legal_last_name
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__legal_last_name") }}
+
+      - name: slack_user_id
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__slack_user_id") }}
+
+      - name: display_name
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__display_name") }}
+
+      - name: preferred_first_name
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__preferred_first_name") }}
+
+      - name: preferred_last_name
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__preferred_last_name") }}
+
+      - name: internal
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__internal") }}
+
+      - name: general
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__general") }}
+
+      - name: employments
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__employments") }}
+
+      - name: personal
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__personal") }}
+
+      - name: eligibilities
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__eligibilities") }}
+
+      - name: kyc
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__kyc") }}
+
+      - name: app_experience
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__app_experience") }}
+
+      - name: organization
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__organization") }}
+
+      - name: worker_relations
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__worker_relations") }}
+
+      - name: ooo
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__ooo") }}
+
+      - name: account_information
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__account_information") }}
+
+      - name: org_structures
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__org_structures") }}
+
+      - name: work_location
+        description: | 
+          {{ doc("stg_ddd_l2__worker_profile__work_location") }}

@@ -1,0 +1,263 @@
+version: 2
+
+models:
+
+  - name: dim_ba_benefit_providers
+    config:
+      group: eor
+    description:  |
+
+      Table containing data per Benefit Provider
+
+    columns:
+      - name: ba_benefit_provider_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__ba_benefit_provider_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__legal_entity_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__payroll_report_column_id") }}
+
+      - name: benefit_type
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__benefit_type") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__country") }}
+
+      - name: billing_period_rule
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__billing_period_rule") }}
+
+      - name: eligibility_rule
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__eligibility_rule") }}
+
+      - name: eligibility_value
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__eligibility_value") }}
+
+      - name: is_administered_by_deel
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_administered_by_deel") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_active") }}
+
+      - name: is_visible_to_admin_only
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_visible_to_admin_only") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__deleted_at") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__currency") }}
+
+      - name: broker_name
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__broker_name") }}
+
+      - name: renewal_date
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__renewal_date") }}
+
+      - name: contribution_increase_percentage
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__contribution_increase_percentage") }}
+
+      - name: administered_by_deel_starting_at
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__administered_by_deel_starting_at") }}
+
+      - name: after_onboarding_banner_for_client
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__after_onboarding_banner_for_client") }}
+
+      - name: after_onboarding_banner_for_employee
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__after_onboarding_banner_for_employee") }}
+
+      - name: allows_changes_on_coverage
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__allows_changes_on_coverage") }}
+
+      - name: are_change_events_allowed_anytime
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__are_change_events_allowed_anytime") }}
+
+      - name: is_automatic_qle_applicable
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_automatic_qle_applicable") }}
+
+      - name: is_available_on_g2n_report
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_available_on_g2n_report") }}
+
+      - name: benefit_contribution_flat_limit
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__benefit_contribution_flat_limit") }}
+
+      - name: benefit_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__benefit_id") }}
+
+      - name: billing_period_value
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__billing_period_value") }}
+
+      - name: billing_termination_strategy
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__billing_termination_strategy") }}
+
+      - name: billing_termination_value
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__billing_termination_value") }}
+
+      - name: can_coincide_with_current_month
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__can_coincide_with_current_month") }}
+
+      - name: carrier_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__carrier_id") }}
+
+      - name: contribution_settings
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__contribution_settings") }}
+
+      - name: coverage_end_date
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__coverage_end_date") }}
+
+      - name: coverage_start_date
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__coverage_start_date") }}
+
+      - name: coverage_start_rule
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__coverage_start_rule") }}
+
+      - name: coverage_start_value
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__coverage_start_value") }}
+
+      - name: coverage_termination_strategy
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__coverage_termination_strategy") }}
+
+      - name: coverage_termination_value
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__coverage_termination_value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__created_at") }}
+
+      - name: is_dependents_and_waivers_required
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_dependents_and_waivers_required") }}
+
+      - name: enrollment_expiration_policy
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__enrollment_expiration_policy") }}
+
+      - name: franchise_amount
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__franchise_amount") }}
+
+      - name: is_plan_price_fixed
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_plan_price_fixed") }}
+
+      - name: is_unisure
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_unisure") }}
+
+      - name: managed_by
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__managed_by") }}
+
+      - name: new_benefit_type
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__new_benefit_type") }}
+
+      - name: note_description
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__note_description") }}
+
+      - name: note_title
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__note_title") }}
+
+      - name: old_id
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__old_id") }}
+
+      - name: onboarding_banner_for_client
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__onboarding_banner_for_client") }}
+
+      - name: onboarding_banner_for_employee
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__onboarding_banner_for_employee") }}
+
+      - name: is_payroll_mapping_enabled
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_payroll_mapping_enabled") }}
+
+      - name: payroll_mapping_owner
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__payroll_mapping_owner") }}
+
+      - name: payroll_mapping_updated_at
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__payroll_mapping_updated_at") }}
+
+      - name: policy_number
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__policy_number") }}
+
+      - name: pricing_info_url
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__pricing_info_url") }}
+
+      - name: is_processed_as_a_benefit_in_kind
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_processed_as_a_benefit_in_kind") }}
+
+      - name: is_qle_applicable
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__is_qle_applicable") }}
+
+      - name: quote_banner
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__quote_banner") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__state") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__updated_at") }}
+
+      - name: website_url
+        description: |
+          {{ doc("stg_deel_benefits__benefit_providers__website_url") }}
+
+      - name: is_global
+        description: |
+          {{ doc("dim_ba_benefit_providers__is_global") }}
+

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: dim_eor_offer_letter_events
+    config:
+      group: eor
+    description: |
+      Table containing data on EOR offer letter events. A single offer letter can be associated with many events
+    columns:
+      - name: offer_letter_event_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_events__offer_letter_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: changed_by_profile_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_events__changed_by_profile_id") }}
+      
+      - name: offer_letter_id
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_events__offer_letter_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_events__status") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_events__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_offer_letter_stream__offer_letter_events__created_at") }}
+      

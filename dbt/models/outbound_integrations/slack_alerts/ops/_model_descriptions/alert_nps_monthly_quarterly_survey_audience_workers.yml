@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: alert_nps_monthly_quarterly_survey_audience_workers
+    config:
+      group: ops
+    description: |
+      This model selects a subset of active workers based on the months since their onboarding,
+      used for sending quarterly NPS surveys.
+
+    columns:
+    - name: worker_first_name
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__worker_first_name") }}
+
+    - name: worker_last_name
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__worker_last_name") }}
+
+    - name: worker_email
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__worker_email") }}
+
+    - name: organization_organization_id
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__organization_organization_id") }}
+
+    - name: organization_company_name
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__organization_company_name") }}
+
+    - name: employment_country
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__employment_country") }}
+
+    - name: contract_worker_profile_id
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__contract_worker_profile_id") }}
+
+    - name: contract_contract_id
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__contract_contract_id") }}
+
+    - name: contract_contract_oid
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__contract_contract_oid") }}
+
+    - name: contract_worker_start_date
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__contract_worker_start_date") }}
+
+    - name: worker_type
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__worker_type") }}
+
+    - name: months_since_active_for_nps
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__months_since_active_for_nps") }}
+
+    - name: current_month_of_survey_sendout
+      description: |
+        {{ doc("alert_nps_monthly_quarterly_survey_audience_workers__current_month_of_survey_sendout") }}

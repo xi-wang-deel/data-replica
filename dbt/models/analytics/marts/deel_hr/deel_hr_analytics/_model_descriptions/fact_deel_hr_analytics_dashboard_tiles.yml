@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fact_deel_hr_analytics_dashboard_tiles
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is exposing the raw dashboard_tiles staging file for analytics purposes.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: dashboard_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__dashboard_id") }}
+      
+      - name: tile_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__tile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__organization_id") }}
+      
+      - name: active_type
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__active_type") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__deleted_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_reports_stream__dashboard_tiles__created_at") }}

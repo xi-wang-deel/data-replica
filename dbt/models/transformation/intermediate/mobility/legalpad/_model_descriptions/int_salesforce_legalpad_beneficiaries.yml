@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_salesforce_legalpad_beneficiaries
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Owner: Elijah Evans
+
+      Base view for transformed beneficiary data flowing from Salesforce
+
+    columns:
+      - name: beneficiary_id
+        description: |
+          {{ doc("beneficiary_id_lp") }}
+        data_tests:
+          - unique
+          - not_null:
+              config:
+                severity: warn

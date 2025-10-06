@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_new_customer_opportunities
+    config:
+      group: deel_it
+
+    description: |
+      New customer opportunities for organizations, filtered to show only the most recent opportunity per organization
+
+    columns:
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__organization_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_owner_id
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__opportunity_owner_id") }}'
+
+      - name: hofy_opportunity_owner
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__hofy_opportunity_owner") }}'
+
+      - name: final_deal_target_amount_gbp
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__final_deal_target_amount_gbp") }}'
+
+      - name: referral_partner_account_id
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__referral_partner_account_id") }}'
+
+      - name: referral_partner_organization_name
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__referral_partner_organization_name") }}'
+
+      - name: contract_signed_date
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__contract_signed_date") }}'
+
+      - name: close_date
+        description: '{{ doc("int_deel_it_organization_new_customer_opportunities__close_date") }}'

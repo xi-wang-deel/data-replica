@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_public__admin_profile_entities
+    config:
+      group: ops
+    description:  |
+        Data from entity level assignments in admin; these can be EOR or GP.
+        https://admin.deel.network/ticket-assignment-manager/eor-entities
+
+    columns:
+      - name: pk
+        description: 'Table Custom Primary key'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: entity_role_profile_unique_key
+        description: |
+          {{ doc("base_deel_public__admin_profile_entities__entity_role_profile_unique_key") }}
+
+      - name: entity_assignment_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_id") }}
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__admin_profile_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__legal_entity_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
+      - name: entity_assignment_type
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__updated_at") }}
+
+      - name: entity_role_profile_order_desc
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__entity_role_profile_order_desc") }}
+
+      - name: valid_from
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__valid_to") }}
+
+      - name: is_entity_profile_assignment_active
+        description: |
+          {{ doc("stg_deel_public__admin_profile_entities__is_entity_profile_assignment_active") }}

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__data_erasures
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.data_erasures source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__status") }}
+      
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__item_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__created_at") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__created_by") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__deleted_at") }}
+      
+      - name: pending_at
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__pending_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__updated_at") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__updated_by") }}
+      
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__cancelled_at") }}
+      
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__completed_at") }}
+      
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__assignment_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__organization_id") }}
+      
+      - name: cancellation_comment
+        description: |
+          {{ doc("stg_deel_it_public__data_erasures__cancellation_comment") }} 

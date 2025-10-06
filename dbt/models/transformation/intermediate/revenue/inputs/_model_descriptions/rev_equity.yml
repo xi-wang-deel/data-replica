@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: rev_equity
+    config:
+      group: finance
+    description: |
+      Input model responsible for bringing equity-related revenues including subscription fees, 
+      implementation fees, EOR per-head fees, and maintenance fees. This model handles revenue 
+      recognition for equity services with proper monthly allocation for annual subscriptions.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: recognition_date
+        description: |
+          {{ doc("rev_equity__recognition_date") }}
+        data_tests:
+          - not_null
+
+      - name: report_id
+        description: |
+          {{ doc("rev_equity__report_id") }}
+        data_tests:
+          - not_null
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_equity__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_equity__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("rev_equity__invoice_oid") }}
+
+      - name: root_invoice_id
+        description: |
+          {{ doc("rev_equity__root_invoice_id") }}
+
+      - name: invoice_description
+        description: |
+          {{ doc("rev_equity__invoice_description") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_equity__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rev_equity__contract_oid") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("rev_equity__contract_type") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("rev_equity__profile_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("rev_equity__team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_equity__organization_id") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("rev_equity__paid_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("rev_equity__issued_at") }}
+
+      - name: type
+        description: |
+          {{ doc("rev_equity__type") }}
+
+      - name: status
+        description: |
+          {{ doc("rev_equity__status") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_equity__currency") }}
+
+      - name: rate
+        description: |
+          {{ doc("rev_equity__rate") }}
+
+      - name: fx_risks
+        description: |
+          {{ doc("rev_equity__fx_risks") }}
+
+      - name: fx_risk
+        description: |
+          {{ doc("rev_equity__fx_risk") }}
+
+      - name: _fx_rate
+        description: |
+          {{ doc("rev_equity___fx_rate") }}
+
+      - name: equity_monthly_fee_usd
+        description: |
+          {{ doc("rev_equity__equity_monthly_fee_usd") }}
+

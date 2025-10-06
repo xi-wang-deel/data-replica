@@ -1,0 +1,433 @@
+version: 2
+
+models:
+  - name: int_netsuite_by_invoice_account_receivable
+    config:
+      group: finance
+    description:  |
+
+       Used for account receivable reconciliation. Represents all platform invoices enriched of all columns used in the AR definition.
+
+    columns:
+      - name: netsuite_invoice_id
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: netsuite_invoice_type
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_invoice_type") }}
+      
+      - name: netsuite_array_journal_entry_id
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_array_journal_entry_id") }}
+
+      - name: has_netsuite_transaction_before_2023_01_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_01_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_01_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_02_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_02_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_02_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_03_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_03_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_03_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_04_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_04_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_04_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_05_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_05_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_05_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_06_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_06_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_06_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_07_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_07_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_07_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_08_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_08_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_08_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_09_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_09_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_09_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_10_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_10_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_10_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_11_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_11_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_11_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2023_12_01
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2023_12_01_usd
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2023_12_01_lc
+        description: |
+          {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}  
+      
+      - name: has_netsuite_transaction_before_2024_01_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_01_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_01_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_02_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_02_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_02_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_03_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_03_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_03_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_04_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_04_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_04_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_05_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_05_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_05_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_06_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_06_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_06_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_07_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_07_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_07_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_08_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_08_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_08_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_09_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_09_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_09_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_10_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_10_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_10_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_11_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_11_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_11_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2024_12_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2024_12_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2024_12_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_01_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_01_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_01_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_02_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_02_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_02_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_03_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_03_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_03_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_04_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_04_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_04_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_05_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_05_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_05_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_06_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_06_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_06_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_07_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_07_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_07_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_08_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_08_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_08_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_09_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_09_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_09_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}
+
+      - name: has_netsuite_transaction_before_2025_10_01
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__has_netsuite_transaction_before") }}
+
+      - name: netsuite_amount_2025_10_01_usd
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_usd") }}
+
+      - name: netsuite_amount_2025_10_01_lc
+        description: |
+            {{ doc("int_netsuite_by_invoice_account_receivable__netsuite_amount_lc") }}

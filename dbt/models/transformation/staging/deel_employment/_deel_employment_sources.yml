@@ -1,0 +1,63 @@
+version: 2
+
+sources:
+  - name: deel_employment_stream
+    database: raw
+    tables:
+      - name: employments_live
+      - name: payroll_report_columns_live
+      - name: employment_payroll_events_live
+      - name: employment_terms_live
+      - name: payroll_settings_live
+      - name: employments
+      - name: employees
+      - name: employee_recurring_items
+      - name: employment_payroll_events
+      - name: employment_terms
+      - name: payout_packages
+      - name: payroll_calendar
+      - name: payroll_events
+      - name: payroll_settings
+      - name: payroll_schedules
+      - name: payroll_event_steps
+      - name: payroll_report_items
+      - name: payroll_report_columns
+      - name: global_ledger_reports
+      - name: global_ledger_report_templates
+      - name: global_ledger_chart_accounts
+      - name: payout_request_changelogs
+      - name: payout_requests
+      - name: payroll_event_versions
+      - name: payroll_taxes
+      - name: payroll_tax_adjustment_items
+      - name: payroll_tax_adjustments
+      - name: global_ledger_logs
+      - name: third_parties
+      - name: third_parties_settings
+      - name: payroll_report_item_templates
+      - name: payroll_report_item_template_rows
+      - name: payroll_event_bulk_update_log
+      - name: payroll_report_configurations
+      - name: employment_payroll_settings
+      - name: deel_liabilities_reports
+      - name: deel_liabilities_report_items
+      - name: liabilities_calendars
+      - name: liabilities_calendar_items
+      - name: payroll_calendar_change_log
+      - name: global_ledger_report_payroll_events
+      - name: third_party_g2n_mapping_groups
+      - name: third_party_g2n_mapping_columns
+      - name: third_party_entity_mappings
+      - name: payroll_events_to_payment_packages
+      - name: payroll_report_preferences
+      - name: payroll_tax_report_job_items
+      - name: global_ledger_log_details
+      - name: global_ledger_log_cycles
+      - name: employment_cost_centers
+      - name: payroll_report_sub_categories
+      - name: payroll_report_categories
+
+  - name: deel_employment
+    database: raw
+    tables:
+      - name: country_payroll_policies

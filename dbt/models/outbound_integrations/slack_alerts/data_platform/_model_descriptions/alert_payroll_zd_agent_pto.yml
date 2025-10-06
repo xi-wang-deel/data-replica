@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: alert_payroll_zd_agent_pto
+    config:
+      group: data_platform

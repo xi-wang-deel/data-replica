@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__legal_entity_onboarding_info
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.legal_entity_onboarding_info source for downstream data modeling.
+    columns:
+      - name: legal_entity_onboarding_info_id
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info__legal_entity_onboarding_info_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info__legal_entity_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info__updated_at") }}
+      
+      - name: products
+        description: |
+          {{ doc("stg_deel_cdd__legal_entity_onboarding_info__products") }}
+      

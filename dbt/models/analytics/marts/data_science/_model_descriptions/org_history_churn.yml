@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: org_history_churn
+    description: |
+      Owner: Moris Moysis
+      Table storing input features for the org churn predictive model, based on several sources of available
+      information about their activity and its evolution.
+    config:
+      group: data_science
+
+    columns:
+      - name: unique_key
+        description: |
+          Unique key representing an organization per month.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          Organization for which those features were computed.
+        data_tests:
+          - not_null
+
+      - name: analysed_month
+        description: |
+          Month for which those features were computed.
+        data_tests:
+          - not_null
+
+      - name: churned_long
+        description: |
+          Activity at analysed_month + 2, if available (label for model).

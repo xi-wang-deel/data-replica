@@ -1,0 +1,300 @@
+version: 2
+
+models:
+  - name: client_intelligence_account
+    config:
+      group: marketing
+    description: |
+      Consolidated data for client intelligence on account level. This includes enriched account details from our enrichment engine,
+      Deel team info from Salesforce, and product enrichment, e.g. from Golden Deel
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: bdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }}
+
+      - name: last_activity_id_gwc_sdr
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_gwc_sdr") }}
+
+      - name: last_activity_id_ae
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_ae") }}          
+
+      - name: last_activity_id_gwc
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_gwc") }}
+
+      - name: last_activity_id_sdr
+        description: |
+          {{ doc("int_client_intelligence_account__last_activity_id_sdr") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_industry
+        description: |
+          {{ doc("int_account_enriched_firmographics__industry_enriched") }}
+
+      - name: num_employees_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: segment_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
+
+      - name: hq_country_iso_2_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: access_email_list
+        description: |
+          {{ doc("int_client_intelligence_account__access_email_list") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_csm_segment__csm_segment") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}
+
+      - name: num_employees_enriched_source
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched_source") }}
+
+      - name: num_employees_sources_list
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_sources_list") }}
+
+      - name: account_type
+        description: |
+          {{ doc("int_client_intelligence_account__account_type") }}
+
+      - name: last_revenue_date
+        description: |
+          {{ doc("int_client_intelligence_account__last_revenue_date") }}
+
+      - name: annual_revenue_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__annual_revenue_enriched") }}
+
+      - name: year_founded_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__year_founded_enriched") }}
+
+      - name: total_funding_amount_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__total_funding_amount_enriched") }}
+
+      - name: latest_funding_amount_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_amount_enriched") }}
+
+      - name: latest_funding_date_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_date_enriched") }}
+
+      - name: number_of_locations_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__number_of_locations_enriched") }}
+
+      - name: latest_funding_round_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__latest_funding_round_enriched") }}
+
+      - name: ownership_type_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__ownership_type_enriched") }}
+
+      - name: employee_growth_1_year_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_1_year_enriched") }}
+
+      - name: employee_growth_2_year_enriched
+        description: |
+          {{ doc("int_client_intelligence_account__employee_growth_2_year_enriched") }}
+      - name: overdue_amount_usd
+        data_type: double
+        description: |
+          {{ doc("int_client_intelligence_account__overdue_amount_usd") }}
+
+      - name: pbc_balance
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__pbc_balance") }}
+
+      - name: pending_not_overdue_usd
+        data_type: double
+        description: |
+          {{ doc("int_client_intelligence_account__pending_not_overdue_usd") }}
+
+      - name: last_call_link
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_link") }}
+
+      - name: last_call_start_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_date") }}
+
+      - name: last_call_participants
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_participants") }}
+
+      - name: last_call_spotlight_brief
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_spotlight_brief") }}
+
+      - name: last_call_spotlight_next_steps
+        data_type: string
+        description: |
+          {{ doc("int_client_intelligence_account__last_call_spotlight_next_steps") }}
+
+      - name: total_escalations
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__total_escalations") }}
+
+      - name: open_escalations
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__open_escalations") }}
+
+      - name: closed_escalations
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__closed_escalations") }}
+
+      - name: account_owner_name
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__account_owner_name") }}
+
+      - name: csm_name
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__csm_name") }}
+      
+      - name: total_zendesk_tickets_opened
+        data_type: int
+        description: |
+          {{ doc("int_client_intelligence_account__total_zendesk_tickets_opened") }}
+      
+      - name: last_zendesk_ticket_created_at
+        data_type: timestamp
+        description: |
+          {{ doc("int_client_intelligence_account__last_zendesk_ticket_created_at") }}
+      
+      - name: last_scaled_pool_zendesk_ticket_created_at
+        data_type: timestamp
+        description: |
+          {{ doc("int_client_intelligence_account__last_scaled_pool_zendesk_ticket_created_at") }}
+      
+      - name: last_cs_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_cs_activity_date") }}
+      
+      - name: last_non_email_cs_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_non_email_cs_activity_date") }}
+      
+      - name: last_meeting_cs_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_meeting_cs_activity_date") }}
+
+      - name: last_high_engagement_cs_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_high_engagement_cs_activity_date") }}
+
+      - name: last_low_engagement_cs_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_low_engagement_cs_activity_date") }}
+
+      - name: last_cs_high_exec_activity_date
+        data_type: date
+        description: |
+          {{ doc("int_client_intelligence_account__last_cs_high_exec_activity_date") }}
+
+      - name: active_product_list
+        description: |
+          {{ doc("int_client_intelligence_account__active_product_list") }}
+
+      - name: active_product_list_6_months_ago
+        description: |
+          {{ doc("int_client_intelligence_account__active_product_list_6_months_ago") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("int_client_intelligence_account__churned_sub_reason") }}
+
+      - name: open_opportunities
+        description: |
+          {{ doc("int_client_intelligence_account__open_opportunities") }}
+
+      - name: won_opportunities_last_90_days
+        description: |
+          {{ doc("int_client_intelligence_account__won_opportunities_last_90_days") }}
+
+      - name: saas_revenue_last_month
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_month") }}
+
+      - name: saas_revenue_6_months_ago
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_6_months_ago") }}
+
+      - name: first_saas_revenue_date
+        description: |
+          {{ doc("int_client_intelligence_account__first_saas_revenue_date") }}
+
+      - name: last_saas_revenue_date
+        description: |
+          {{ doc("int_client_intelligence_account__last_saas_revenue_date") }}
+
+      - name: saas_revenue_last_6_months
+        description: |
+          {{ doc("int_client_intelligence_account__saas_revenue_last_6_months") }}
+
+      - name: account_access_email_chain
+        description: |
+          {{ doc("int_client_intelligence_account__account_access_email_chain") }}
+
+      - name: account_priority
+        description: |
+          {{ doc("int_client_intelligence_account__account_priority") }}

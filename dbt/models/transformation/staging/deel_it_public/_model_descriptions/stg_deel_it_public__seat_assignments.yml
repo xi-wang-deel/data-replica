@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__seat_assignments
+    config:
+      group: deel_it
+    description: |
+      Staging model for seat assignments from Deel IT public stream.
+      Contains seat assignment data linking users to organization contracts and addons.
+    columns:
+      - name: seat_assignment_id
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__seat_assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__organization_contract_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__user_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__contract_addon_id") }}
+
+      - name: assigned_by
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__assigned_by") }}
+
+      - name: seat_assignment_status
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__seat_assignment_status") }}
+
+      - name: deactivated_on
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__deactivated_on") }}
+
+      - name: declined_at
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__declined_at") }}
+
+      - name: assigned_at
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__assigned_at") }}
+
+      - name: active_on
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__active_on") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__created_at") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__created_by") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__updated_at") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__seat_assignments__updated_by") }}

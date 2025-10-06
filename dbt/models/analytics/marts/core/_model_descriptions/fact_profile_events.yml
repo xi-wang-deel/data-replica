@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: fact_profile_events
+    config:
+      group: data_platform
+    description: |
+      Table of profile events, usually triggered on Deel admin.
+    columns:
+      - name: profile_event_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__profile_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__profile_id") }}
+
+      - name: actor_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__actor_id") }}
+
+      - name: actor_type
+        description: |
+          {{ doc("stg_deel_public__profile_events__actor_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__profile_events__type") }}
+
+      - name: platform
+        description: |
+          {{ doc("stg_deel_public__profile_events__platform") }}
+
+      - name: device_screen_height
+        description: |
+          {{ doc("stg_deel_public__profile_events__device_screen_height") }}
+
+      - name: device_screen_width
+        description: |
+          {{ doc("stg_deel_public__profile_events__device_screen_width") }}
+
+      - name: payment_transaction_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__payment_transaction_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__transaction_id") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__withdrawal_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__invoice_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__profile_events__updated_at") }}
+
+      - name: deletion_type
+        description: |
+          {{ doc("fact_profile_events__deletion_type") }}
+
+      - name: is_using_2fa
+        description: |
+          {{ doc("stg_deel_public__profile_events__is_using_2fa") }}
+
+      - name: otp_provider
+        description: |
+          {{ doc("stg_deel_public__profile_events__otp_provider") }}
+
+      - name: grant_type
+        description: |
+          {{ doc("stg_deel_public__profile_events__grant_type") }}

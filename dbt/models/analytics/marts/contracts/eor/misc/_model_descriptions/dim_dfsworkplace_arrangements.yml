@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_dfsworkplace_arrangements
+    config:
+      group: eor
+    description: |
+      Table containing data on DFS Workplace Arrangements
+    columns:
+
+      - name: dfsworkplace_arrangement_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__dfsworkplace_arrangement_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__contract_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__organization_id") }}
+      
+      - name: work_site
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__work_site") }}
+      
+      - name: workplace_arrangement_type
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__workplace_arrangement_type") }}
+      
+      - name: tax
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__tax") }}
+      
+      - name: job_category
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__job_category") }}
+      
+      - name: frequency
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__frequency") }}
+      
+      - name: working_days_per_month
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__working_days_per_month") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements__updated_at") }}
+      

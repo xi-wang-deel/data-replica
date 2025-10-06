@@ -1,0 +1,94 @@
+version: 2
+models:
+  - name: rpt_sales_audit_flow_arr
+    config:
+      group: sales
+    description: |
+      Model contains the audit flow information from mysales 
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: uid
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__uid") }}
+
+      - name: topic
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__topic") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__request_created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__account_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__company_name") }}
+
+      - name: credited_owner_email
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credited_owner_email") }}
+
+      - name: credited_owner_id
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credited_owner_id") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__crediting_role") }}
+
+      - name: credited_arr
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credited_arr") }}
+
+      - name: credited_mrr
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credited_mrr") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__crediting_value_rule") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__contract_category") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__crediting_month") }}
+
+      - name: credit_at
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credit_at") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__crediting_status") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__is_primary_territory") }}
+
+      - name: credited_owner_manager
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credited_owner_manager") }}
+
+      - name: credited_owner_name
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__credited_owner_name") }}
+
+      - name: is_audit_override
+        description: |
+          {{ doc("rpt_sales_audit_flow_arr__is_audit_override") }}
+

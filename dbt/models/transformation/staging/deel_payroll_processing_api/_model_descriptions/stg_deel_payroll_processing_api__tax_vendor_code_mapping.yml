@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_processing_api__tax_vendor_code_mapping
+    config:
+      group: payroll
+    description:  |
+
+      Extra data that is associated with this vendor mapping
+
+    columns:
+      - name: tax_vendor_code_mapping_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__tax_vendor_code_mapping_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__tax_id") }}
+
+      - name: updated_by_user_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__updated_by_user_id") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__vendor") }}
+
+      - name: vendor_extra
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__vendor_extra") }}
+
+      - name: vendor_tax_code
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__vendor_tax_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__created_at") }}
+
+      - name: effective_from
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__effective_from") }}
+
+      - name: effective_to
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__tax_vendor_code_mapping__effective_to") }}          

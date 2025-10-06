@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_account_map
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that maps Deel IT organizations to Salesforce accounts using multiple matching strategies
+
+    columns:
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_account_map__organization_id") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: account_id
+        description: '{{ doc("int_deel_it_organization_account_map__account_id") }}'
+        data_tests:
+          - not_null
+          - unique 

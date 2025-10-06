@@ -1,0 +1,19 @@
+name: get aws secrets
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: 3.11.7
+
+    - name: get-secrets
+      uses: aws-actions/aws-secretsmanager-get-secrets@v1
+      with:
+        secret-ids: |
+          arn:aws:secretsmanager:eu-west-1:221581667315:secret:data/prod/doppler-tBfDpQ
+          arn:aws:secretsmanager:eu-west-1:221581667315:secret:deel-data-platform-snowflake-SRcL6N
+          arn:aws:secretsmanager:eu-west-1:221581667315:secret:deel-data-platform-sftp-PURiOD
+          arn:aws:secretsmanager:eu-west-1:221581667315:secret:deel-data-platform-api-IMuwAo
+        parse-json-secrets: true 

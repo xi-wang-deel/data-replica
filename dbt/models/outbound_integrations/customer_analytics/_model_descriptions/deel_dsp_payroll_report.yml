@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: data_platform
+    config:
+      group: customer_analytics
+    description: |
+      Detailed payroll report for Amazon DSP employees. This report contains comprehensive 
+      information about employee payroll data, cycles, and payment details.
+    columns:
+      - name: dsp_country
+        description: |
+          {{ doc("amazon_dsp_report_base__dsp_country") }}
+        
+      - name: company_name
+        description: |
+          {{ doc("amazon_dsp_report_base__company_name") }}
+        
+      - name: business_unit_code
+        description: |
+          {{ doc("amazon_dsp_report_base__business_unit_code") }}
+        
+      - name: dsp_short_code
+        description: |
+          {{ doc("amazon_dsp_report_base__dsp_short_code") }}
+        
+      - name: delivery_station
+        description: |
+          {{ doc("amazon_dsp_report_base__delivery_station") }}
+        
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        
+      - name: transporter_id
+        description: |
+          {{ doc("amazon_dsp_report_base__transporter_id") }}
+        
+      - name: legal_last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+        
+      - name: legal_first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+        
+      - name: job_title
+        description: |
+          {{ doc("int_contracts__job_title") }}
+        
+      - name: city
+        description: |
+          {{ doc("amazon_dsp_report_base__city") }}
+        
+      - name: start_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
+        
+      - name: years_of_service
+        description: |
+          {{ doc("amazon_dsp_report_base__years_of_service") }}
+        
+      - name: position_status
+        description: |
+          {{ doc("amazon_dsp_report_base__position_status") }}
+        
+      - name: termination_end_date
+        description: |
+          {{ doc("int_contract_terminations__termination_end_date") }}
+        
+      - name: pay_frequency
+        description: |
+          {{ doc("deel_dsp_payroll_report__pay_frequency") }}
+        
+      - name: compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+          
+      - name: year
+        description: |
+          {{ doc("deel_dsp_payroll_report__year") }}
+        
+      - name: pay_period
+        description: |
+          {{ doc("deel_dsp_payroll_report__pay_period") }}
+        
+      - name: payroll_type
+        description: |
+          {{ doc("deel_dsp_payroll_report__payroll_type") }}
+        
+      - name: cycle_start_date
+        description: |
+          {{ doc("deel_dsp_payroll_pto_report__cycle_start_date") }}
+        
+      - name: cycle_end_date
+        description: |
+          {{ doc("deel_dsp_payroll_pto_report__cycle_end_date") }}
+          
+      - name: pay_date
+        description: |
+          {{ doc("deel_dsp_payroll_report__pay_date") }}
+          
+      - name: paycode_type
+        description: |
+          {{ doc("deel_dsp_payroll_report__paycode_type") }}
+          
+      - name: title
+        description: |
+          {{ doc("deel_dsp_payroll_report__title") }}
+          
+      - name: total
+        description: |
+          {{ doc("deel_dsp_payroll_report__total") }}

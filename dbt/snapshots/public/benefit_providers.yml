@@ -1,0 +1,10 @@
+version: 2
+
+snapshots:
+  - name: benefit_providers_snapshot
+
+    columns:
+      - name: benefit_provider_id
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

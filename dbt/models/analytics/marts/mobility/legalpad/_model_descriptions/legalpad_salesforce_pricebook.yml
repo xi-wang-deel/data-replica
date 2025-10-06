@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: legalpad_salesforce_pricebook
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains Legalpad data around how much we charge per product on the LP app

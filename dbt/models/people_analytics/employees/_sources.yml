@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: google_sheets
+    database: people_analytics_raw
+    tables:
+      - name: termination_tracker
+      - name: headcount_tracker
+      - name: hris_profiles_change_requests
+      - name: historical_pmc
+
+  - name: google_sheets_inhouse_ingestion
+    database: people_analytics_raw
+    tables:
+      - name: termination_tracker
+      - name: headcount_tracker
+      - name: hris_profiles_change_requests
+      - name: historical_pmc
+      - name: promotions_consolidated
+      - name: promotions
+      - name: equity_promotions_grant
+      - name: equity_transfers_grant
+      - name: pmc_calibration_scores
+      - name: new_hires_equity

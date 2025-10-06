@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_acquisition_channel_taxonomy
+    config:
+      group: deel_it
+    description: |
+
+      Staging model for Deel IT acquisition channel taxonomy mapping.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_seeds__deel_it_acquisition_channel_taxonomy__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: raw_lead_source_category
+        description: |
+          {{ doc("stg_seeds__deel_it_acquisition_channel_taxonomy__raw_lead_source_category") }}
+
+      - name: raw_lead_source
+        description: |
+          {{ doc("stg_seeds__deel_it_acquisition_channel_taxonomy__raw_lead_source") }}
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc("stg_seeds__deel_it_acquisition_channel_taxonomy__customer_acquisition_channel_l1") }}

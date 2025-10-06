@@ -1,0 +1,177 @@
+version: 2
+
+models:
+  - name: rpt_payroll_forecast
+    config:
+      group: payroll
+    description: |
+        
+        Table to record the predicted and actual payroll amounts for PEO, EOR and GP contracts. This table is used by the Treasury team to determine how much money to withdraw before each payment cycle. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_payroll_forecast__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_forecast__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_payroll_forecast__organization_id") }}
+
+      - name: active_month
+        description: |
+          {{ doc("rpt_payroll_forecast__active_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rpt_payroll_forecast__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rpt_payroll_forecast__contract_oid") }}
+
+      - name: start_date
+        description: |
+          {{ doc("rpt_payroll_forecast__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("rpt_payroll_forecast__end_date") }}
+
+      - name: country
+        description: |
+          {{ doc("rpt_payroll_forecast__country") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("rpt_payroll_forecast__salary_currency") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("rpt_payroll_forecast__admin_dash_link") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("rpt_payroll_forecast__contract_type_main") }}
+
+      - name: base_salary_predict
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict") }}
+
+      - name: base_salary_fact
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_fact") }}
+
+      - name: base_salary_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict_with_g2n") }}
+
+      - name: gross_pay_predict
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict") }}
+
+      - name: gross_pay_fact
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_fact") }}
+
+      - name: gross_pay_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict_with_g2n") }}
+
+      - name: net_pay_predict
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict") }}
+
+      - name: net_pay_fact
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_fact") }}
+
+      - name: net_pay_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict_with_g2n") }}
+
+      - name: salary_expected_pay_date
+        description: |
+          {{ doc("rpt_payroll_forecast__salary_expected_pay_date") }}
+
+      - name: liability_expected_pay_date
+        description: |
+          {{ doc("rpt_payroll_forecast__liability_expected_pay_date") }}
+
+      - name: liabilities_predict
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict") }}
+
+      - name: liabilities_fact
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_fact") }}
+
+      - name: liabilities_predict_with_g2n
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict_with_g2n") }}
+
+      - name: base_salary_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict_usd") }}
+
+      - name: base_salary_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_fact_usd") }}
+
+      - name: base_salary_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__base_salary_predict_with_g2n_usd") }}
+
+      - name: gross_pay_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict_usd") }}
+
+      - name: gross_pay_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_fact_usd") }}
+
+      - name: gross_pay_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__gross_pay_predict_with_g2n_usd") }}
+
+      - name: net_pay_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict_usd") }}
+
+      - name: net_pay_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_fact_usd") }}
+
+      - name: net_pay_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__net_pay_predict_with_g2n_usd") }}
+
+      - name: liabilities_predict_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict_usd") }}
+
+      - name: liabilities_fact_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_fact_usd") }}
+
+      - name: liabilities_predict_with_g2n_usd
+        description: |
+          {{ doc("rpt_payroll_forecast__liabilities_predict_with_g2n_usd") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rpt_payroll_forecast__fx_rate") }}
+
+      - name: is_new_contract
+        description: |
+          {{ doc("rpt_payroll_forecast__is_new_contract") }}
+          
+          
+
+      

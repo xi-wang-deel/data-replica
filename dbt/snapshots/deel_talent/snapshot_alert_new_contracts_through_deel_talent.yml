@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: snapshot_alert_new_contracts_through_deel_talent
+    config:
+      group: contractors
+    description: |
+      This temporary snapshot is tracking the output from the alert_new_contracts_through_deel_talent model for debugging.
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+          
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: created_at_date
+        description: |
+          {{ doc("deel_public_contract_terminations__created_at") }}
+          
+      - name: activated_at_date
+        description: |
+          {{ doc("stg_deel_public__contract__activated_at") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}

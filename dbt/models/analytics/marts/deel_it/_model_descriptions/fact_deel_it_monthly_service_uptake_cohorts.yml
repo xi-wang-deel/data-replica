@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fact_deel_it_monthly_service_uptake_cohorts
+    config:
+      group: deel_it
+    description: |
+      This fact table provides comprehensive monthly service uptake analysis with cohort tracking capabilities. It combines organization activation dates (cohorts) with monthly service usage metrics to enable analysis of how service adoption evolves over time since organizations first became active. The model tracks total active organizations, service usage counts, and averages per month, while maintaining cohort context for retention and growth analysis.
+    columns:
+      - name: unique_key
+        description: '{{ doc("common_fields__unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_month
+        description: '{{ doc("fact_deel_it_monthly_service_uptake_cohorts__date_month") }}'
+        data_tests:
+          - not_null
+
+      - name: cohort_month
+        description: '{{ doc("fact_deel_it_monthly_service_uptake_cohorts__cohort_month") }}'
+        data_tests:
+          - not_null
+
+      - name: total_active_organizations
+        description: '{{ doc("fact_deel_it_monthly_service_uptake_cohorts__total_active_organizations") }}'
+        data_tests:
+          - not_null
+
+      - name: total_services_used_current_month
+        description: '{{ doc("fact_deel_it_monthly_service_uptake_cohorts__total_services_used_current_month") }}'
+
+      - name: avg_services_per_org_current_month
+        description: '{{ doc("fact_deel_it_monthly_service_uptake_cohorts__avg_services_per_org_current_month") }}'
+
+      - name: months_since_cohort_start
+        description: '{{ doc("fact_deel_it_monthly_service_uptake_cohorts__months_since_cohort_start") }}'
+        data_tests:
+          - not_null
+
+

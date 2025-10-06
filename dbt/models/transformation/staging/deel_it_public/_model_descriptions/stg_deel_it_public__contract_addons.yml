@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__contract_addons
+    config:
+      group: deel_it
+
+    description: Staging model for contract addons from the deel_it_public source. This model cleans and prepares the contract addons data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__contract_addons__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: active_on
+        description: '{{ doc("stg_deel_it_public__contract_addons__active_on") }}'
+
+      - name: addon_id
+        description: '{{ doc("stg_deel_it_public__contract_addons__addon_id") }}'
+
+      - name: addon_type
+        description: '{{ doc("stg_deel_it_public__contract_addons__addon_type") }}'
+
+      - name: addon_name
+        description: '{{ doc("stg_deel_it_public__contract_addons__addon_name") }}'
+
+      - name: addon_items
+        description: '{{ doc("stg_deel_it_public__contract_addons__addon_items") }}'
+
+      - name: is_premium
+        description: '{{ doc("stg_deel_it_public__contract_addons__is_premium") }}'
+
+      - name: rental_contract_id
+        description: '{{ doc("stg_deel_it_public__contract_addons__rental_contract_id") }}'
+
+      - name: purchase_contract_id
+        description: '{{ doc("stg_deel_it_public__contract_addons__purchase_contract_id") }}'
+
+      - name: management_contract_id
+        description: '{{ doc("stg_deel_it_public__contract_addons__management_contract_id") }}'
+
+      - name: price_amount
+        description: '{{ doc("stg_deel_it_public__contract_addons__price_amount") }}'
+
+      - name: duration
+        description: '{{ doc("stg_deel_it_public__contract_addons__duration") }}'
+
+      - name: price_currency
+        description: '{{ doc("stg_deel_it_public__contract_addons__price_currency") }}'
+
+      - name: payment_schema
+        description: '{{ doc("stg_deel_it_public__contract_addons__payment_schema") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("stg_deel_it_public__contract_addons__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("stg_deel_it_public__contract_addons__unit_price_currency") }}'
+
+      - name: end_at
+        description: '{{ doc("stg_deel_it_public__contract_addons__end_at") }}'
+
+      - name: discount
+        description: '{{ doc("stg_deel_it_public__contract_addons__discount") }}' 

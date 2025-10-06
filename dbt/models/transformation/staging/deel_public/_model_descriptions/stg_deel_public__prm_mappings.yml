@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_deel_public__prm_mappings
+    config:
+      group: payroll
+    description: | 
+      This staging file is for preparing the prm mapping data for downstream data modeling.
+    columns:
+      - name: prm_mappings_id
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null

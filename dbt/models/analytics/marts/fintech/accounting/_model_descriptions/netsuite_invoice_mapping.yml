@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: netsuite_invoice_mapping
+    config:
+      group: finance
+    description: |
+
+      Mapping of invoices to their corresponding transaction lines, including details like entity ID and external IDs.
+
+    columns:
+      - name: transaction_line_id
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__transaction_line_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__invoice_id") }}
+
+      - name: adjusted_invoice_id
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__adjusted_invoice_id") }}
+
+      - name: transaction_line_categories
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__transaction_line_categories") }}
+
+      - name: category
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__category") }}
+
+      - name: sub_category
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__sub_category") }}
+
+      - name: adjusted_invoice_id_pick
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__adjusted_invoice_id_pick") }}
+
+      - name: invoice_type
+        description: |
+            {{ doc("int_netsuite_invoice_mapping__invoice_type") }}
+

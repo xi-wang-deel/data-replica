@@ -1,0 +1,398 @@
+version: 2
+
+models:
+  - name: braze_users_organizations
+    config:
+        group: finance
+    description: |
+      Outbound integration model to send internal Deel data from Snowflake to Braze for targeted campaigns and 
+      messaging. This model gathers data on profile and organization level; as Braze only accepts entities with one
+      row per user we roll everything to user_id level. Organization fields will be added onto the profile who is the
+      main POC of the organization.
+
+      For the final table (braze_users) we only want to send properties that have changed since the last sync. This
+      model achieves this by comparing each column in the with_keys CTE to select * from {{ this }}. Updated_at is 
+      only set for rows where at least one attribute has changed.
+
+    columns:
+
+
+      - name: user_profile_organization_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("braze_users_organizations__user_profile_organization_key") }}
+            -
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: organization_id
+        description: ""
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: role
+        description: ""
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: profile_country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: is_eligible_for_deel_advance
+        description: ""
+
+      - name: poc_last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: salesforce_account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("braze_users_organizations__account_owner_name") }}
+
+      - name: account_owner_email_alias
+        description: |
+          {{ doc("braze_users_organizations__account_owner_email_alias") }}
+
+      - name: count_invoices_gp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_gp_outstanding") }}
+
+      - name: count_invoices_gp_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_gp_pending") }}
+
+      - name: count_invoices_eor_outstanding
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
+
+      - name: count_invoices_ic_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_ic_pending") }}
+
+      - name: count_invoices_peo_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_peo_outstanding") }}
+
+      - name: company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
+
+      - name: company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
+
+      - name: max_stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+
+      - name: main_poc_contact_email
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__email") }}
+
+      - name: num_eors_last_30_days
+        description: ""
+
+      - name: active_eor_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_eor_country_list") }}
+
+      - name: active_ic_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_ic_country_list") }}
+
+      - name: active_gp_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_gp_country_list") }}
+
+      - name: active_immigration_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_immigration_country_list") }}
+
+      - name: has_had_timeoff_request
+        description: ""
+
+      - name: has_used_workflows
+        description: ""
+
+      - name: deel_hr_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_hr_enabled") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("braze_users_organizations__is_deel_engage_enabled") }}
+
+      - name: has_usp_enabled
+        description: |
+          {{ doc("base_organization__is_usp_enabled") }}
+
+      - name: has_active_eor
+        description: ""
+
+      - name: has_active_immigration
+        description: |
+          {{ doc("braze_users_organizations__has_active_immigration") }}
+
+      - name: is_churned
+        description: |
+          {{ doc("base_organization__is_churn") }}
+
+      - name: first_contractor_start_date
+        description: ""
+
+      - name: first_shield_contractor_start_date
+        description: ""
+
+      - name: profile_type_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: is_eligible_for_advance_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: role_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: poc_last_name_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: salesforce_account_name_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: company_size_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: company_segment_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: cs_customer_tier_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: owned_entities_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: max_stage_name_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: main_poc_contact_email_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: max_num_eors_by_country_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: num_eors_last_30_days_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: has_had_timeoff_request_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: has_used_workflows_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: deel_hr_enabled_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: has_active_eor_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: first_contractor_start_date_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: first_shield_contractor_start_date_changed
+        description: |
+          {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: dhr_setup_date
+        description: |
+          {{ doc("braze_users_organizations__dhr_setup_date") }}
+
+      - name: dhr_aha_date
+        description: |
+          {{ doc("braze_users_organizations__dhr_aha_date") }}
+
+      - name: dhr_habit_date
+        description: |
+          {{ doc("braze_users_organizations__dhr_habit_date") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_golden_deel__is_golden_organization") }}
+
+      - name: has_hourly_compensated_worker
+        description: |
+          {{ doc("int_contracts__is_hourly_compensation") }}
+
+      - name: count_invoices_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_usp_outstanding") }}
+
+      - name: total_amount_usd_invoices_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_usp_outstanding") }}
+
+      - name: has_ic_invoice_outstanding_5d_plus
+        description: |
+          {{ doc("braze_users_organizations__has_ic_invoice_outstanding_5d_plus") }}
+
+      - name: has_gp_invoice_outstanding_3d_plus
+        description: |
+          {{ doc("braze_users_organizations__has_gp_invoice_outstanding_3d_plus") }}
+
+      - name: has_gp_invoice_pending_2d_plus
+        description: |
+          {{ doc("braze_users_organizations__has_gp_invoice_pending_2d_plus") }}
+
+      - name: has_ic_invoice_pending_2d_plus
+        description: |
+          {{ doc("braze_users_organizations__has_ic_invoice_pending_2d_plus") }}
+
+      - name: has_peo_invoice_outstanding_3d_plus
+        description: |
+          {{ doc("braze_users_organizations__has_peo_invoice_outstanding_3d_plus") }}
+
+      - name: has_usp_invoice_outstanding_3d_plus
+        description: |
+          {{ doc("braze_users_organizations__has_usp_invoice_outstanding_3d_plus") }}
+
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__setup_basic_completed_at") }}
+
+      - name: deel_hr_onboarding_completed_at
+        description: |
+          {{ doc("int_organization_onboarding_pivoted__hris_completed_at") }}
+
+      - name: legal_entity_country_list
+        description: |
+          {{ doc("braze_users_organizations__legal_entity_country_list") }}
+
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+          
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("base_organization__is_deel_it_enabled") }}     
+
+      - name: healthcare_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__healthcare_benefit_available_country_list") }}
+
+      - name: life_insurance_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__life_insurance_benefit_available_country_list") }}
+
+      - name: pension_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__pension_benefit_available_country_list") }}
+
+      - name: meal_voucher_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__meal_voucher_benefit_available_country_list") }}
+
+      - name: fertility_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__fertility_benefit_available_country_list") }}
+
+      - name: mental_health_benefit_available_country_list
+        description: |
+          {{ doc("braze_users_organizations__mental_health_benefit_available_country_list") }}
+
+      - name: healthcare_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__healthcare_benefit_mandatory_country_list") }}
+
+      - name: life_insurance_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__life_insurance_benefit_mandatory_country_list") }}
+
+      - name: pension_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__pension_benefit_mandatory_country_list") }}
+
+      - name: meal_voucher_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__meal_voucher_benefit_mandatory_country_list") }}
+
+      - name: fertility_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__fertility_benefit_mandatory_country_list") }}
+
+      - name: mental_health_benefit_mandatory_country_list
+        description: |
+          {{ doc("braze_users_organizations__mental_health_benefit_mandatory_country_list") }}
+
+      - name: top_recommended_product
+        description: |
+          {{ doc("braze_users_organizations__top_recommended_product") }}
+
+      - name: top_recommended_product
+        description: |
+          {{ doc("braze_users_organizations__top_recommended_product") }}
+
+      - name: top_2_highest_recommended_products
+        description: |
+          {{ doc("braze_users_organizations__top_2_highest_recommended_products") }}
+
+      - name: top_3_highest_recommended_products
+        description: |
+          {{ doc("braze_users_organizations__top_3_highest_recommended_products") }} 
+
+      - name: has_active_integration
+        description: |
+          {{ doc("fact_integrations_org_activity__has_active_integration") }}
+          
+          

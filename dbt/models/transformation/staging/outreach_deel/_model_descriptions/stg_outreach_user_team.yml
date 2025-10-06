@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_outreach_user_team
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

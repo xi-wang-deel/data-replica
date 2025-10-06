@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: rpt_cs_reporting_tool_usage
+    description: |
+      Data Owner: Gonçalo Rebelo, GTM Analytics
+
+      This report is ingested into looker as an explore. 
+      It is used to provide data on our clients' usage of the Reporting Tool. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__reporting_month") }}
+
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+
+      - name: is_high_value_client
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__is_high_value_client") }}
+
+      - name: csm_client_segment_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment_current") }}
+
+      - name: csm_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name_current") }}
+
+      - name: csm_manager_name_current
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_manager_name_current") }}
+
+      - name: csm_client_segment
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_client_segment") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name") }}
+
+      - name: csm_manager_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_manager_name") }}
+
+      - name: reporting_usage_level
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__reporting_usage_level") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__arr_usd") }}
+
+      - name: dashboard_usage
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__dashboard_usage") }}
+
+      - name: custom_data_report_usage
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__custom_data_report_usage") }}
+
+      - name: reporting_usage
+        description: |
+          {{ doc("rpt_cs_reporting_tool_usage__reporting_usage") }}

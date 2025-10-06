@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_team_profiles
+    config:
+      group: data_platform
+    description: |
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null

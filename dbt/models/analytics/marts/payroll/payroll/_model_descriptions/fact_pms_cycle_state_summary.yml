@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: fact_pms_cycle_state_summary
+    config:
+      group: payroll
+    description:  |
+
+      Aggregated fact table at the cycle_id level containing metrics for state transitions.
+      Includes:
+        - Duration (in minutes) spent in key states.
+        - Counts of backward transitions between specific states.
+        - Counts of special transitions such as any→DEACTIVATED, DEACTIVATED→any, and any→CANCELED.
+      Data is sourced from the event log table and computed using window functions and conditional aggregation.
+
+    columns:
+      - name: cycle_id
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__cycle_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: count_any_state_to_canceled
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_any_state_to_canceled") }}
+
+      - name: count_any_state_to_deactivated
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_any_state_to_deactivated") }}
+
+      - name: count_canceled_to_previous_state
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_canceled_to_previous_state") }}
+
+      - name: count_completed_to_processing
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_completed_to_processing") }}
+
+      - name: count_deactivated_to_previous_state
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_deactivated_to_previous_state") }}
+
+      - name: count_inputs_submitted_to_gathering_inputs
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_inputs_submitted_to_gathering_inputs") }}
+
+      - name: count_pending_approval_to_processing
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_pending_approval_to_processing") }}
+
+      - name: count_pending_outputs_to_processing
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_pending_outputs_to_processing") }}
+
+      - name: count_pending_review_to_gathering_inputs
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_pending_review_to_gathering_inputs") }}
+
+      - name: count_pending_review_to_processing
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_pending_review_to_processing") }}
+
+      - name: count_processing_to_gathering_inputs
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_processing_to_gathering_inputs") }}
+
+      - name: count_transitions
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__count_transitions") }}
+
+      - name: minutes_inputs_submitted
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_inputs_submitted") }}
+
+      - name: minutes_inputs_submitted_to_processing
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_inputs_submitted_to_processing") }}
+
+      - name: minutes_pending_approval
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_pending_approval") }}
+
+      - name: minutes_pending_approval_to_pending_outputs
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_pending_approval_to_pending_outputs") }}
+
+      - name: minutes_pending_outputs
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_pending_outputs") }}
+
+      - name: minutes_pending_outputs_to_completed
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_pending_outputs_to_completed") }}
+
+      - name: minutes_pending_review
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_pending_review") }}
+
+      - name: minutes_pending_review_to_pending_approval
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_pending_review_to_pending_approval") }}
+
+      - name: minutes_processing
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_processing") }}
+
+      - name: minutes_processing_to_pending_review
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__minutes_processing_to_pending_review") }}
+
+      - name: state_path
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__state_path") }}
+
+      - name: total_transition_elapsed_minutes
+        description: |
+          {{ doc("fact_pms_cycle_state_summary__total_transition_elapsed_minutes") }}

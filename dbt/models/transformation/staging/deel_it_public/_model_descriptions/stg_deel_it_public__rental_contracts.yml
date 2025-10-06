@@ -1,0 +1,177 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__rental_contracts
+    config:
+      group: deel_it
+
+    description: Staging model for rental contracts from the deel_it_public source. This model cleans and prepares the rental contracts data for further transformation.
+
+    columns:
+      - name: billing_entity_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__billing_entity_id") }}'
+
+      - name: contract_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__contract_id") }}'
+
+      - name: rental_length
+        description: '{{ doc("stg_deel_it_public__rental_contracts__rental_length") }}'
+
+      - name: active_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__active_on") }}'
+
+      - name: rollover_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__rollover_on") }}'
+
+      - name: shipping_from_address_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__shipping_from_address_id") }}'
+
+      - name: country_multiplier
+        description: '{{ doc("stg_deel_it_public__rental_contracts__country_multiplier") }}'
+
+      - name: base_price_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__base_price_amount") }}'
+
+      - name: parent_rental_contract_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__parent_rental_contract_id") }}'
+
+      - name: discount_reason
+        description: '{{ doc("stg_deel_it_public__rental_contracts__discount_reason") }}'
+
+      - name: id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: store_and_reuse_collection_created_by
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_collection_created_by") }}'
+
+      - name: price_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__price_currency") }}'
+
+      - name: ended_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__ended_on") }}'
+
+      - name: store_and_reuse_fee_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_fee_currency") }}'
+
+      - name: is_redistributable_or_reusable
+        description: '{{ doc("stg_deel_it_public__rental_contracts__is_redistributable_or_reusable") }}'
+
+      - name: price_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__price_amount") }}'
+
+      - name: created_by
+        description: '{{ doc("stg_deel_it_public__rental_contracts__created_by") }}'
+
+      - name: store_and_reuse_status
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_status") }}'
+
+      - name: contract_type
+        description: '{{ doc("stg_deel_it_public__rental_contracts__contract_type") }}'
+
+      - name: store_and_reuse_fee_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_fee_amount") }}'
+
+      - name: is_main
+        description: '{{ doc("stg_deel_it_public__rental_contracts__is_main") }}'
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__organization_id") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__rental_contracts__updated_by") }}'
+
+      - name: resell_price_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__resell_price_amount") }}'
+
+      - name: pending_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__pending_on") }}'
+
+      - name: billing_to_address_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__billing_to_address_id") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__rental_contracts__status") }}'
+
+      - name: payment_schema
+        description: '{{ doc("stg_deel_it_public__rental_contracts__payment_schema") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__rental_contracts__created_at") }}'
+
+      - name: resell_price_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__resell_price_currency") }}'
+
+      - name: variant_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__variant_id") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__rental_contracts__updated_at") }}'
+
+      - name: base_price_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__base_price_currency") }}'
+
+      - name: store_and_reuse_collect_to_location
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_collect_to_location") }}'
+
+      - name: storefront_fee
+        description: '{{ doc("stg_deel_it_public__rental_contracts__storefront_fee") }}'
+
+      - name: hofy_subsidiary_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__hofy_subsidiary_id") }}'
+
+      - name: store_and_reuse_delivery_created_by
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_delivery_created_by") }}'
+
+      - name: status_updated_at
+        description: '{{ doc("stg_deel_it_public__rental_contracts__status_updated_at") }}'
+
+      - name: custom_discount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__custom_discount") }}'
+
+      - name: ending_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__ending_on") }}'
+
+      - name: cancelled_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__cancelled_on") }}'
+
+      - name: store_and_reuse_stored_on
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_stored_on") }}'
+
+      - name: store_and_reuse_deliver_from_location
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_deliver_from_location") }}'
+
+      - name: store_and_reuse_is_child
+        description: '{{ doc("stg_deel_it_public__rental_contracts__store_and_reuse_is_child") }}'
+
+      - name: original_variant_id
+        description: '{{ doc("stg_deel_it_public__rental_contracts__original_variant_id") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__unit_price_currency") }}'
+
+      - name: payment_schema_discount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__payment_schema_discount") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__unit_price_amount") }}'
+
+      - name: end_of_contract_purchase_fee_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__end_of_contract_purchase_fee_amount") }}'
+
+      - name: end_of_contract_purchase_fee_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__end_of_contract_purchase_fee_currency") }}'
+
+      - name: end_of_contract_cancellation_fee_amount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__end_of_contract_cancellation_fee_amount") }}'
+
+      - name: end_of_contract_cancellation_fee_currency
+        description: '{{ doc("stg_deel_it_public__rental_contracts__end_of_contract_cancellation_fee_currency") }}'
+
+      - name: executed_contract_end_option
+        description: '{{ doc("stg_deel_it_public__rental_contracts__executed_contract_end_option") }}'
+
+      - name: cancellation_discount
+        description: '{{ doc("stg_deel_it_public__rental_contracts__cancellation_discount") }}' 

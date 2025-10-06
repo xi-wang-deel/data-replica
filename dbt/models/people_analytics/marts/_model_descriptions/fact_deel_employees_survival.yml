@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fact_deel_employees_survival
+    config:
+      group: people
+    description: |
+      Table containing multiple probability fields regarding departments.
+      Each row is a department aggregated by a different duration days field
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

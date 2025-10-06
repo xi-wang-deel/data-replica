@@ -1,0 +1,269 @@
+version: 2
+
+models:
+  - name: fact_ops_agent_activity_daily
+    config:
+      group: ops
+    description: |
+      Model to aggregate core Operations agent activity on an agent x daily level.
+      This bring metrics from Jira and Zendesk together
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_user_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__deel_user_id") }}
+
+      - name: jira_user_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_user_id") }}
+
+      - name: zendesk_user_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zendesk_user_id") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__reporting_date") }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__deel_work_email") }}
+
+      - name: agent_department
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__agent_department") }}
+
+      - name: jira_handlings
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_handlings") }}
+
+      - name: jira_issues_assigned
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_assigned") }}
+
+      - name: jira_issues_finally_resolved
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_finally_resolved") }}
+
+      - name: agent_job_title
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__agent_job_title") }}
+
+      - name: agent_name
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__agent_name") }}
+
+      - name: zd_avg_csat_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_avg_csat_score") }}
+
+      - name: zd_avg_qa_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_avg_qa_score") }}
+
+      - name: zd_csat_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_csat_total") }}
+
+      - name: zd_handlings
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_handlings") }}
+
+      - name: zd_qa_score_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_qa_score_total") }}
+
+      - name: zd_tickets_assigned
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_assigned") }}
+
+      - name: zd_tickets_handled
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_handled") }}
+
+      - name: zd_tickets_finally_solved
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_finally_solved") }}
+
+      - name: zd_tickets_with_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_csat") }}
+
+      - name: zd_tickets_with_passed_qa
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_passed_qa") }}
+
+      - name: zd_tickets_with_qa
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_qa") }}
+
+      - name: zd_frt_breaches
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_breaches") }}
+
+      - name: zd_nrt_breaches
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_next_reply_time_breaches") }}
+
+      - name: zd_tpt_breaches
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_requester_wait_time_breaches") }}
+
+      - name: zd_trt_breaches
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_breaches") }}
+
+      - name: zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach") }}
+
+      - name: zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach") }}
+
+      - name: zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach") }}
+
+      - name: zd_tickets_with_frt_still_unreplied
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied") }}
+
+      - name: zd_tickets_with_nrt_still_unreplied
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied") }}
+
+      - name: zd_tickets_with_tpt_still_unsolved
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_tpt_still_unsolved") }}
+
+      - name: zd_tickets_with_frt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_breach") }}
+
+      - name: zd_tickets_with_nrt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_breach") }}
+
+      - name: zd_tickets_with_tpt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_tpt_breach") }}
+
+      - name: zd_tickets_with_trt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_trt_breach") }}
+          
+      - name: zd_first_reply_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_fulfillments") }}
+
+      - name: zd_next_reply_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_next_reply_time_fulfillments") }}
+
+      - name: zd_requester_wait_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_requester_wait_time_fulfillments") }}
+
+      - name: zd_resolution_time_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_fulfillments") }}
+
+      - name: zd_first_reply_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_first_reply_time_breached_fulfillments") }}
+
+      - name: zd_next_reply_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_next_reply_time_breached_fulfillments") }}
+
+      - name: zd_requester_wait_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_requester_wait_time_breached_fulfillments") }}
+
+      - name: zd_resolution_time_breached_fulfillments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_breached_fulfillments") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_frt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_frt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_nrt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_tpt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_tpt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_trt
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_total_business_seconds_used_to_fulfill_trt") }}
+
+      - name: zd_public_comments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_public_comments") }}
+
+      - name: zd_internal_comments
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_internal_comments") }}
+
+      - name: zd_escalations_to_zd
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_escalations_to_zd") }}
+
+      - name: zd_escalations_to_jira
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_escalations_to_jira") }}
+
+      - name: zd_incorrect_escalations_to_zd
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_zd") }}
+
+      - name: zd_incorrect_escalations_to_zd
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_incorrect_escalations_to_jira") }}
+
+      - name: zd_avg_csat_score_sma28
+        description: |
+          {{ doc("fact_ops_agent_activity_daily__zd_avg_csat_score_sma28") }}
+
+      - name: jira_issues_with_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_csat") }}
+
+      - name: jira_issues_with_positive_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_positive_csat") }}
+
+      - name: jira_issues_with_negative_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_negative_csat") }}
+
+      - name: jira_issues_with_neutral_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_with_neutral_csat") }}
+
+      - name: jira_csat_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_csat_total") }}
+
+      - name: jira_avg_csat_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_avg_csat_score") }}
+
+      - name: jira_avg_csat_score_sma28
+        description: |
+          {{ doc("fact_ops_agent_activity_daily__jira_avg_csat_score_sma28") }}
+
+      - name: ops_formatted_department
+        description: |
+          {{ doc("fact_ops_agent_activity_daily__ops_formatted_department") }}

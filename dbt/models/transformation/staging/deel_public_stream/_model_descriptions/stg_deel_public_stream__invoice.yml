@@ -1,0 +1,420 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__invoice
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.INVOICE source for downstream data modeling.
+    columns:
+      - name: sender_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__sender_legal_entity_id") }}
+      
+      - name: proof_of_payment_file_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__proof_of_payment_file_id") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: moved_to_processing_by_user_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__moved_to_processing_by_user_id") }}
+      
+      - name: tx_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__tx_id") }}
+      
+      - name: organization_payment_terms_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__organization_payment_terms_id") }}
+      
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_method_id") }}
+      
+      - name: eor_team_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__eor_team_id") }}
+      
+      - name: is_individually_shown_fee
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_individually_shown_fee") }}
+      
+      - name: is_paid_to_contractor
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_paid_to_contractor") }}
+      
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__contractor_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__user_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__contract_id") }}
+      
+      - name: internal_tx_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__internal_tx_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__organization_id") }}
+      
+      - name: reactivated_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__reactivated_id") }}
+      
+      - name: autopay_rule_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__autopay_rule_id") }}
+      
+      - name: original_invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__original_invoice_id") }}
+      
+      - name: automation_rule_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__automation_rule_id") }}
+      
+      - name: contractor_tx_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__contractor_tx_id") }}
+      
+      - name: is_early_paid
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_early_paid") }}
+      
+      - name: root_invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__root_invoice_id") }}
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__team_id") }}
+      
+      - name: invoice_public_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__invoice_id") }}
+      
+      - name: actual_amount_paid
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__actual_amount_paid") }}
+      
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__recipient_legal_entity_id") }}
+      
+      - name: shield_msa_invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__shield_msa_invoice_id") }}
+      
+      - name: paid_before_due_by
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__paid_before_due_by") }}
+      
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__paid_at") }}
+      
+      - name: ref
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__ref") }}
+      
+      - name: skipped_reason
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__skipped_reason") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__source") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__status") }}
+      
+      - name: source_of_revenue
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__source_of_revenue") }}
+      
+      - name: shield_shielded_status
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__shield_shielded_status") }}
+      
+      - name: approval_required_reason
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__approval_required_reason") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__meta_op") }}
+      
+      - name: immutability_hash
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__immutability_hash") }}
+      
+      - name: cancellation_reason
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__cancellation_reason") }}
+      
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_currency") }}
+      
+      - name: reconciliation_status
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__reconciliation_status") }}
+      
+      - name: credit_reason
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__credit_reason") }}
+      
+      - name: filename
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__filename") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__description") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__type") }}
+      
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_method") }}
+      
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__domain") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__currency") }}
+      
+      - name: shield_exchange_fee
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__shield_exchange_fee") }}
+      
+      - name: refund_for
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__refund_for") }}
+      
+      - name: reconciled_amount
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__reconciled_amount") }}
+      
+      - name: fee_credit_applied
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__fee_credit_applied") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__amount") }}
+      
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_amount") }}
+      
+      - name: adjustment
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__adjustment") }}
+      
+      - name: payment_balance_amount
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_balance_amount") }}
+      
+      - name: payment_amount_due
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_amount_due") }}
+      
+      - name: sub_total
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__sub_total") }}
+      
+      - name: amount_refunded
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__amount_refunded") }}
+      
+      - name: deel_fee
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__deel_fee") }}
+      
+      - name: total_tax
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__total_tax") }}
+      
+      - name: exchange_fee
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__exchange_fee") }}
+      
+      - name: fee
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__fee") }}
+      
+      - name: is_sealed
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_sealed") }}
+      
+      - name: after_payment_actions_processed
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__after_payment_actions_processed") }}
+      
+      - name: skip_releasing_balance
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__skip_releasing_balance") }}
+      
+      - name: is_payable_off_platform
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_payable_off_platform") }}
+      
+      - name: is_organization_payment
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_organization_payment") }}
+      
+      - name: terminate_contract_after_payment
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__terminate_contract_after_payment") }}
+      
+      - name: shield_is_prepared
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__shield_is_prepared") }}
+      
+      - name: is_written_off
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_written_off") }}
+      
+      - name: sharing_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__sharing_enabled") }}
+      
+      - name: can_release_funds
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__can_release_funds") }}
+      
+      - name: is_net_x
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__is_net_x") }}
+      
+      - name: preserve
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__preserve") }}
+      
+      - name: pdf_data
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__pdf_data") }}
+      
+      - name: extra_data
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__extra_data") }}
+      
+      - name: payment_fees
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_fees") }}
+      
+      - name: beneficiary_details
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__beneficiary_details") }}
+      
+      - name: rates
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__rates") }}
+      
+      - name: user_rates
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__user_rates") }}
+      
+      - name: exchange_fees
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__exchange_fees") }}
+      
+      - name: line_item_rates
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__line_item_rates") }}
+      
+      - name: fx_fees_params
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__fx_fees_params") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__flow_document") }}
+      
+      - name: payment_method_fees
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_method_fees") }}
+      
+      - name: charge_back
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__charge_back") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__archived_at") }}
+      
+      - name: payment_processed_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__payment_processed_at") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__due_date") }}
+      
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__cancelled_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__created_at") }}
+      
+      - name: period_start
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__period_start") }}
+      
+      - name: money_received_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__money_received_at") }}
+      
+      - name: processed_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__processed_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__deleted_at") }}
+      
+      - name: locked_for_payment_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__locked_for_payment_at") }}
+      
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__issued_at") }}
+      
+      - name: released_by_date
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__released_by_date") }}
+      
+      - name: period_end
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__period_end") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__invoice__updated_at") }}
+      

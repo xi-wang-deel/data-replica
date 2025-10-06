@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_contracts_eligible_background_checks
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that contains the eligbility of contracts to all BGC feature types
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contracts_eligible_background_checks__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contracts_eligible_background_checks__contract_oid") }}
+
+      - name: bgc_type
+        description: |
+          {{ doc("int_contracts_eligible_background_checks__bgc_type") }}
+
+      - name: bgc_type_created_at
+        description: |
+          {{ doc("int_contracts_eligible_background_checks__bgc_type_created_at") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_contracts_eligible_background_checks__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+

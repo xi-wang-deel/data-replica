@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: rpt_payspace_monthly_revenue_per_customer_manual
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics
+      
+      The purpose of this model is to add as a seed the customer revenue information for payspace.
+      Those are not officially revenue once there is data for the period before the acquisition, so this model 
+      will be used as a source for queries/reports we'll run for Payspace NRR and Churn with the purpose to share with them
+      some insights about customer/revenue behavior. Once this should be a one time usage, it will live in seeds 
+      and we are skipping column documentations and tests.

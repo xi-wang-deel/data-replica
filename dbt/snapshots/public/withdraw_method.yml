@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: withdraw_method_snapshot
+    description: ""
+
+    columns:
+      - name: withdraw_method_id
+        description: ""
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

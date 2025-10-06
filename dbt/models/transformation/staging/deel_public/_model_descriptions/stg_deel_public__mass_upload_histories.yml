@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_public__mass_upload_histories
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Michael Dreikorn | Team Lead Engineering
+
+      Staging model for mass_upload_histories.
+
+    columns:
+      - name: mass_upload_history_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__mass_upload_history_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__public_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__profile_id") }}
+
+      - name: async_task_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__async_task_id") }}
+
+      - name: etl_job_id
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__etl_job_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__mass_upload_histories__updated_at") }}

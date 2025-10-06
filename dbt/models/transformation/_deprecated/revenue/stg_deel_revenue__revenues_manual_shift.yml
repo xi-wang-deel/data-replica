@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_revenue__revenues_manual_shift
+    config:
+      group: finance
+    description: |
+      The purpose of this model is to storage all the data revenue shifts requested by executive stakeholders
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("deel_revenue__invoice_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("deel_revenue__revenue_stream_id") }}
+        data_tests:
+          - not_null
+
+      - name: amount_usd
+        description: |
+          {{ doc("deel_revenue__amount_usd") }}
+        data_tests:
+          - not_null
+
+      - name: actual_revenue_date
+        description: |
+          {{ doc("deel_revenue__actual_revenue_date") }}
+
+      - name: shifted_revenue_date
+        description: |
+          {{ doc("deel_revenue__shifted_revenue_date") }}
+
+      - name: jira_ticket
+        description: |
+          {{ doc("deel_revenue__jira_ticket") }}

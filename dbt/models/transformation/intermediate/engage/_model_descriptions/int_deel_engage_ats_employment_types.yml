@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_deel_engage_ats_employment_types
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model combines all employment type data for ATS
+
+    columns:
+      - name: job_employment_type_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__job_employment_type_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: job_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__job_id") }}
+
+      - name: employment_type_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__employment_type_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ats__job_employment_types__organization_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_ats__employment_types__name") }}
+
+      - name: job_employment_type_created_at
+        description: |
+          {{ doc("int_deel_engage_ats_employment_types__job_employment_type_created_at") }}
+
+      - name: employment_type_created_at
+        description: |
+          {{ doc("int_deel_engage_ats_employment_types__employment_type_created_at") }}

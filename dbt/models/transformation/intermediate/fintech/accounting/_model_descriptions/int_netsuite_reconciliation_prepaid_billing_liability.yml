@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: int_netsuite_reconciliation_prepaid_billing_liability
+    config:
+      group: finance
+    description: |
+      Reconciles prepaid billing debit and credit invoices between the Netsuite accounting system and platform records
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__invoice_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__reconciliation_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_journal_entry_id") }}
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_transaction_id") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__source") }}
+
+      - name: ns_external_id_prefix
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_external_id_prefix") }}
+
+      - name: match_case_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__match_case_type") }}
+
+      - name: match_case_subtype
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__match_case_subtype") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__amount_usd") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_amount_usd") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_amount_lc") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__diff_usd") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_posting_date") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_transaction_date") }}
+
+      - name: tms_transaction_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__tms_transaction_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__paid_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__money_received_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__issued_at") }}
+
+      - name: ns_journal_entry_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_journal_entry_id_array") }}
+
+      - name: ns_reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_reconciliation_id_array") }}
+
+      - name: ns_transaction_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_prepaid_billing_liability__ns_transaction_id_array") }}

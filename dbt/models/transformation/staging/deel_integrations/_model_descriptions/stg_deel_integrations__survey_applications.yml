@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__survey_applications
+    config:
+      group: connectivity
+    description: |
+      This table returns the list of applications that can be submitted on the App Store survey.
+
+    columns:
+      - name: survey_application_id
+        description: |
+          {{ doc("stg_deel_integrations__survey_applications__survey_application_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: application_name
+        description: |
+          {{ doc("stg_deel_integrations__survey_applications__name") }}
+
+      - name: application_category
+        description: |
+          {{ doc("stg_deel_integrations__survey_applications__category") }}
+
+      - name: application_tier
+        description: |
+          {{ doc("stg_deel_integrations__survey_applications__tier") }}
+
+      - name: fivetran_synced_at
+        description: |
+          '{{ doc("common_fields__fivetran_synced_at") }}'

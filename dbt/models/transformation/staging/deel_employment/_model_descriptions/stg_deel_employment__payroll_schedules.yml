@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_schedules
+    config:
+      group: payroll
+    description: |
+
+      DEV Owner: N/A
+
+      This staging file is for preparing the payroll_schedules data for downstream data modeling.
+
+    columns:
+      - name: payroll_schedule_id
+        data_tests:
+          - unique
+          - not_null

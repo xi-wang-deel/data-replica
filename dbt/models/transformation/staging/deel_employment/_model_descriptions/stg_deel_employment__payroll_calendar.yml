@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_calendar
+    config:
+      group: payroll
+    description: |
+
+      This staging file is for preparing the payroll_calendar data for downstream data modeling.
+
+    columns:
+      - name: payroll_calendar_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_calendar_id") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_employment_payroll_calendar__updated_at") }}
+
+      - name: payroll_submission_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_submission_date") }}
+
+      - name: payroll_processing_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_processing_date") }}
+
+      - name: payroll_approval_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_approval_date") }}
+
+      - name: payroll_funding_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payroll_funding_date") }}
+
+      - name: payment_receipt_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payment_receipt_date") }}
+
+      - name: payslips_published_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__payslips_published_date") }}
+
+      - name: pay_date
+        description: |
+          {{ doc("deel_employment_payroll_calendar__pay_date") }}

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_gong_data_cloud__scorecard_answers
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for staging the data from the gong_data_cloud.scorecard_answers source.
+
+    columns:
+      - name: answer_id
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__conversation_key") }}
+        description: |
+          Identifier linking the answer to a specific conversation.
+      - name: received_scorecard_user_id
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__received_scorecard_user_id") }}
+      - name: gave_scorecard_user_id
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__gave_scorecard_user_id") }}
+      - name: question_text
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__question_text") }}
+      - name: answer_score
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_score") }}
+      - name: answer_text
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_text") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__updated_at") }}
+      - name: answer_created_at
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__answer_created_at") }}
+      - name: scorecard_name
+        description: |
+          {{ doc("stg_gong_data_cloud__scorecard_answers__scorecard_name") }}

@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: accounting_bills_snapshot
+    description: "Clean accounting.bills table on transformation DB"
+
+    columns:
+      - name: accounting_bill_id
+        description: Technical id for the accounting bill
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

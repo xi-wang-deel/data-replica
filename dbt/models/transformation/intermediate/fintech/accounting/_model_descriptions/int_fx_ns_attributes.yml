@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_fx_ns_attributes
+    config:
+      group: finance
+    description:  |
+
+      Contains attributes related to foreign exchange (FX) transactions in NetSuite,
+      including FX rate, transaction type, and subsidiary information.
+      It is needed for a report comparing Book 1 and Book 2 FX rates.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_fx_ns_attributes__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: base_currency
+        description: |
+          {{ doc("int_fx_ns_attributes__base_currency") }}
+        data_type: varchar
+
+      - name: source_currency
+        description: |
+          {{ doc("int_fx_ns_attributes__source_currency") }}
+        data_type: varchar
+
+      - name: period 
+        description: |
+          {{ doc("int_fx_ns_attributes__period") }}
+        data_type: date
+      
+      - name: granularity
+        description: |
+          {{ doc("int_fx_ns_attributes__granularity") }}
+        data_type: varchar
+
+      - name: avg_exchange_rate
+        description: |
+          {{ doc("int_fx_ns_attributes__avg_exchange_rate") }}
+        data_type: decimal
+      
+      - name: type
+        description: |
+          {{ doc("int_fx_ns_attributes__type") }}
+        data_type: varchar
+
+
+
+

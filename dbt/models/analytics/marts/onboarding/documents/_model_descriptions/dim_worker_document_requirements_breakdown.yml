@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: dim_worker_document_requirements_breakdown
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Breakdown table to avoid duplicates on the worker_document_requirements documents model
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_worker_document_requirements_breakdown__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: worker_document_requirement_id
+        description: |
+          {{ doc("deel_public_worker_document_requirements__worker_document_requirement_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__worker_document_requirement_locations__country") }}
+
+      - name: hiring_type
+        description: |
+          {{ doc("dim_worker_document_requirements_breakdown__hiring_type") }}
+

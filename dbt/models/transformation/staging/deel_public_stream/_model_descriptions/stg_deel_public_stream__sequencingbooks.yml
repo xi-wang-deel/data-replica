@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__sequencingbooks
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.SEQUENCINGBOOKS source for downstream data modeling.
+    columns:
+      - name: sequencingbook_id
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organizationid
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__organizationid") }}
+      
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__client_balance_transaction_id") }}
+      
+      - name: profileid
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__profileid") }}
+      
+      - name: invoiceid
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__invoiceid") }}
+      
+      - name: deelinvoiceid
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__deelinvoiceid") }}
+      
+      - name: prefix
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__prefix") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__meta_op") }}
+      
+      - name: outputprefix
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__outputprefix") }}
+      
+      - name: year
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__year") }}
+      
+      - name: index
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__index") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__flow_published_at") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__createdat") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__deletedat") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__sequencingbooks__updatedat") }}
+      

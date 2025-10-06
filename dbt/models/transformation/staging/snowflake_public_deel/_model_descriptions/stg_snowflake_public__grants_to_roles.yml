@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_snowflake_public__grants_to_roles
+    config:
+      group: data_platform
+    description: |
+      This table contains information about Snowflake grants from roles to roles on Snowflake.
+
+    columns:
+      - name: unique_key
+        description: |
+          A unique hash key defined by the fields role_name and grantee_name.
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+
+      - name: role_name
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_roles__role_name") }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: grantee_name
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_roles__grantee_name") }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: granted_by
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_roles__granted_by") }}
+        data_type: varchar
+
+      - name: granted_on
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_roles__granted_on") }}
+        data_type: timestamp
+        data_tests:
+          - not_null
+
+      - name: is_active
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_roles__is_active") }}
+        data_type: boolean
+        data_tests:
+          - not_null
+
+      - name: revoked_on
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_roles__revoked_on") }}
+        data_type: boolean

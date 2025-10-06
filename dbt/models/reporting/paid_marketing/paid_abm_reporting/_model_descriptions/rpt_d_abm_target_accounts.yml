@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_d_abm_target_accounts
+    config:
+      group: marketing
+    description: |
+      Data Owner: Max Schlafli
+
+      This model serves as a dimension table of all accounts which are being targeted by abm efforts.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

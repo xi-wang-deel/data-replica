@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__notes_assignments
+    config:
+      group: deel_it
+
+    description: Staging model for notes_assignments from the deel_it_public source. This model cleans and prepares the notes_assignments data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__notes_assignments__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: note_id
+        description: '{{ doc("stg_deel_it_public__notes_assignments__note_id") }}'
+
+      - name: assignment_id
+        description: '{{ doc("stg_deel_it_public__notes_assignments__assignment_id") }}'

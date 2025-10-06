@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_test_profiles
+    config:
+      group: data_platform
+    description:  |
+
+      Model to track test profiles in deel databases
+
+    columns:
+      - name: test_profile_id
+        description: |
+          {{ doc("stg_test_profiles__test_profile_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source
+        description: |
+          {{ doc("stg_test_profiles__source") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_test_profiles__updated_at") }}

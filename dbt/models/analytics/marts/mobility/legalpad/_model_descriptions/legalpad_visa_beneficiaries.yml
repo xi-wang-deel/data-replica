@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: legalpad_visa_beneficiaries
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains Legalpad data around visa applicants

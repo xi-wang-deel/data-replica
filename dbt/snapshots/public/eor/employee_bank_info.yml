@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: employee_bank_info_snapshot
+    description: ""
+
+    columns:
+      - name: employee_bank_info_id
+        description: ""
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

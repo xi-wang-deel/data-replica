@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: dim_gp_employments
+    config:
+      group: payroll
+    description: |
+
+      Employment level table storing current state of all gp employments (ie a contract)
+
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("deel_employment_employments__contract_oid") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__payroll_legal_entity_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("deel_employment_employments__gp_contract_id") }}
+
+      - name: contractor_profile_id
+        description: Employee`s profile ID
+
+      - name: contract_status
+        description: Original status in the global_payroll contract
+
+      - name: name
+        description: |
+          Contract(or) Name
+
+      - name: employee_number
+        description: |
+          {{ doc("deel_employment_employments__employee_number") }}
+
+      - name: is_payroll_entity_active
+        description: |
+          {{ doc("deel_employment_payroll_settings__is_active") }}
+
+      - name: contract_created_at
+        description: Contract creation date
+
+      - name: starter_cycle_start_date
+        description: Start date of employee's payroll cycle with starter label
+
+      - name: leaver_cycle_start_date
+        description: Start date of employee's first payroll cycle with leaver label
+
+      - name: completion_date
+        description: End date of GP employee's contract
+
+      - name: user_created_at
+        description: Timestamp for when GP user account was created
+
+      - name: compliance_docs_completed_at
+        description: Timestamp for when compliance document onboarding step was completed
+
+      - name: additional_details_completed_at
+        description: Timestamp for when additional details document onboarding step was completed
+
+      - name: bank_details_completed_at
+        description: Timestamp for when bank details onboarding step was completed
+
+      - name: onboarding_method
+        description: Type of onboarding method...integration, mass_upload, manual
+
+      - name: integration_type
+        description: Type of integration used to create employee
+
+      - name: was_created_via_integration
+        description: Boolean flag for if employment was created via integration
+
+      - name: was_created_via_mass_upload
+        description: Boolean flag for if employment was created via the mass upload tool
+
+      - name: is_profiles_first_gp_contract
+        description: Boolean flag for if this is a profiles first GP contract
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_settings_id") }}        
+
+      - name: employment_payroll_settings_effective_date
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_payroll_settings_effective_date") }}
+
+      - name: payroll_settings_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("dim_gp_employments__creator_profile_id") }}
+
+      - name: is_creator_deel_employee
+        description: |
+          {{ doc("dim_gp_employments__is_creator_deel_employee") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("dim_gp_employments__creator_email") }}
+
+      - name: creator_name
+        description: |
+          {{ doc("dim_gp_employments__creator_name") }}
+
+      - name: first_regular_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__first_regular_cycle_start_date") }}
+
+      - name: first_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__first_cycle_start_date") }}
+
+      - name: last_cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_enriched__last_cycle_start_date") }}
+
+      - name: payroll_organization_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_organization_id") }}

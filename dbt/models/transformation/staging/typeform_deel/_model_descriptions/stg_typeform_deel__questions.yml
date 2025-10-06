@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_typeform_deel__questions
+    config:
+      group: sales
+    description: |
+      This model is for staging the Sales typeform data for further downstream transformations.
+
+    columns:
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_questions__survey_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: survey_title
+        description: |
+          {{ doc("stg_typeform_deel_questions__survey_title") }}
+
+      - name: survey_type
+        description: |
+          {{ doc("stg_typeform_deel_questions__survey_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_typeform_deel_questions__created_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_typeform_deel_questions__published_at") }}
+
+      - name: parsed_survey_fields
+        description: |
+          {{ doc("stg_typeform_deel_questions__parsed_survey_fields") }}

@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: rev_deel_cards_interchange
+    config:
+      group: finance
+    description: |
+      Input model where we bring together the revenue stream 3 - Card Interchange. This revenue happens when contractors loads the Deel card with their earnings and Deel collect a fee for that transaction.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__invoice_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_deel_cards_interchange__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_deel_cards_interchange__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_deel_cards_interchange__payment_method") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_deel_cards_interchange__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("rev_deel_cards_interchange__amount_in_local_currency") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_deel_cards_interchange__revenue_in_usd") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_deel_cards_interchange__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_deel_cards_interchange__sales_revenue_date") }}

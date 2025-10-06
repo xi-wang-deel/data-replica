@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_payroll_calendar_change_requests
+    config:
+      group: payroll
+    description:  |
+
+      Model that contains the request submitted for changes on the payroll calendar of a certain client
+
+    columns:
+      - name: payroll_calendar_change_request_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__payroll_calendar_change_request_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__organization_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__payroll_settings_id") }}
+
+      - name: requested_by_user_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__requested_by_user_id") }}
+
+      - name: is_super_user
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__is_super_user") }}
+
+      - name: request_review_status
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__request_review_status") }}
+
+      - name: tax_year
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__tax_year") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__updated_at") }}

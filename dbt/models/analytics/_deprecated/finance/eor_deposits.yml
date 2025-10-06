@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: eor_deposits
+    config:
+      group: finance
+    description: |
+      
+      This model is an un-aggregated table of deposits around EOR - line by line at the invoice id granularity
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contractor_withdrawals_fintech_margin__contractor_profile_id") }}
+        data_tests:
+          - not_null

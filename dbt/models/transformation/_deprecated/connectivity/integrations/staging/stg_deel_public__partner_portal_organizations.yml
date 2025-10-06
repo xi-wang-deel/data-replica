@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__partner_portal_organizations
+    config:
+      group: connectivity
+    description: |
+      This models shows Partner Portal events, including portal activations and partner-client relationships between organizations.
+
+    columns:
+      - name: partner_portal_relationship_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__partner_portal_relationship_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__partner_organization_id") }}
+    
+      - name: client_organization_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__client_organization_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__client_profile_id") }}
+    
+      - name: client_user_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__client_profile_user_id") }}
+
+      - name: partnership_created_by_user_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__partnership_created_by_user_id") }}
+    
+      - name: partner_type
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__partner_type") }}
+
+      - name: is_partner_portal_enabled
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__is_partner_portal_enabled") }}
+    
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+    
+      - name: partner_portal_enabled_at
+        description: |
+          {{ doc("stg_deel_public__partner_portal_organizations__partner_portal_enabled_at") }}

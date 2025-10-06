@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_misclassification_assessments
+    config:
+      group: connectivity
+    description: |
+      This model contains worker misclassification assessments for contractors, based on a classification quiz [here](https://lab.deel.com/misclassification-assessment).
+
+    columns:
+      - name: misclassification_assessment_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__public_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__organization_id") }}
+
+      - name: assessment_questionnaire_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
+
+      - name: misclassification_assessment_result
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
+        data_tests: 
+          - accepted_values:
+              values: ['Employee', 'Independent Contractor', 'Ambiguous']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: assessment_status
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_status") }}
+        data_tests: 
+          - accepted_values:
+              values: ['COMPLETED', 'PENDING']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+      
+      - name: assessment_risk
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_risk") }}
+
+      - name: assessment_version
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_updated_at") }}
+
+      - name: ai_server_response
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__ai_server_response") }}
+
+      - name: questionnaire_answers
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}

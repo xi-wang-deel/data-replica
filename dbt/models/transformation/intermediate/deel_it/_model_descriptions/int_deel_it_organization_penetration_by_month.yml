@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_penetration_by_month
+    config:
+      group: deel_it
+
+    description: |
+      Monthly organization penetration metrics showing employee counts and platform adoption rates.
+      This model tracks HRIS adoption, platform usage, and equipment distribution across organizations over time.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_month
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__date_month") }}
+        data_tests:
+          - not_null
+
+      - name: hofy_quarter_start_date
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__hofy_quarter_start_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: was_hris_enabled
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__was_hris_enabled") }}
+
+      - name: hris_active_employees
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__hris_active_employees") }}
+
+      - name: salesforce_active_employees
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__salesforce_active_employees") }}
+
+      - name: linkedin_active_employees
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__linkedin_active_employees") }}
+
+      - name: hris_employees_on_hofy
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__hris_employees_on_hofy") }}
+
+      - name: platform_employees_on_hofy
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__platform_employees_on_hofy") }}
+
+      - name: platform_employees_with_laptop
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__platform_employees_with_laptop") }}
+
+      - name: frac_employees_equipped_with_laptop
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__frac_employees_equipped_with_laptop") }}
+
+      - name: active_employees
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__active_employees") }}
+
+      - name: employees_on_hofy
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__employees_on_hofy") }}
+
+      - name: headcounts_source
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__headcounts_source") }}
+
+      - name: frac_penetration
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__frac_penetration") }}
+
+      - name: penetration_50th_ptile
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__penetration_50th_ptile") }}
+
+      - name: penetration_80th_ptile
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__penetration_80th_ptile") }}
+
+      - name: is_latest_org_month
+        description: |
+          {{ doc("int_deel_it_organization_penetration_by_month__is_latest_org_month") }}

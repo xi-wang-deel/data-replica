@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: fact_connectivity_org_monthly_activity
+    config:
+      group: connectivity
+    description: |
+      This table returns active months of organizations using Connectivity products with one row per organization per month.
+      One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__product_name") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__product_category") }}
+
+      - name: product_segment
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__product_segment") }}
+
+      - name: number_of_products_used
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__number_of_products_used") }}
+
+      - name: has_active_connectivity_usage
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_connectivity_usage") }}
+
+      - name: has_active_api_usage
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_api_usage") }}
+
+      - name: has_active_deel_integration
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_deel_integration") }}
+
+      - name: has_active_partner_integration
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_partner_integration") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__gmv_usd") }}
+
+      - name: api_gmv_usd
+        description: |
+          {{ doc("fact_api_gmv__gmv_amount_usd") }}
+
+      - name: gp_integration_gmv_usd
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__gp_integration_gmv_usd") }}
+
+      - name: is_new_client_this_month
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__is_new_client_this_month") }}
+
+      - name: is_new_client_last_3m
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__is_new_client_last_3m") }}
+
+      - name: org_first_invoice_due_month
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__org_first_invoice_due_month") }}
+
+      - name: has_ever_activated_accounting_integration
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_ever_activated_accounting_integration") }}

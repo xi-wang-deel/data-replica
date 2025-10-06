@@ -1,0 +1,1 @@
+## stg_sorted_dbutils__database_model_details

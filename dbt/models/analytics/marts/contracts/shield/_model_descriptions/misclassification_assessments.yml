@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: misclassification_assessments
+    config:
+      group: connectivity
+    description: |
+      This model provides details on worker misclassification assessments, including their status, results, and related contract upgrades.
+
+    columns:
+      - name: misclassification_assessment_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__public_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__organization_id") }}
+
+      - name: assessment_questionnaire_id
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_questionnaire_id") }}
+
+      - name: misclassification_assessment_result
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
+
+      - name: assessment_risk
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_risk") }}
+
+      - name: assessment_status
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_status") }}
+
+      - name: assessment_version
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_updated_at") }}
+
+      - name: ai_server_response
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__ai_server_response") }}
+
+      - name: questionnaire_answers
+        description: |
+          {{ doc("stg_deel_public__worker_misclassification_assessments__questionnaire_answers") }}
+
+      - name: previous_contract_group
+        description: |
+          {{ doc("int_contract_movements__contract_type_group") }}
+
+      - name: previous_contract_type
+        description: |
+          {{ doc("int_contract_movements__contract_type_main") }}
+
+      - name: new_contract_group
+        description: |
+          {{ doc("int_contract_movements__contract_type_group_next") }}
+
+      - name: new_contract_type
+        description: |
+          {{ doc("int_contract_movements__contract_type_main_next") }}
+
+      - name: contract_change_path
+        description: |
+          {{ doc("misclassification_assessments__contract_change_path") }}
+
+      - name: previous_contract_start_date
+        description: |
+          {{ doc("misclassification_assessments__previous_contract_start_date") }}
+
+      - name: previous_contract_end_date
+        description: |
+          {{ doc("misclassification_assessments__previous_contract_end_date") }}
+
+      - name: new_contract_start_date
+        description: |
+          {{ doc("misclassification_assessments__new_contract_start_date") }}
+
+      - name: new_contract_end_date
+        description: |
+          {{ doc("misclassification_assessments__new_contract_end_date") }}
+
+      - name: previous_contract_active_days
+        description: |
+          {{ doc("int_contract_movements__active_duration") }}
+
+      - name: new_contract_active_days
+        description: |
+          {{ doc("int_contract_movements__active_duration_next") }}
+
+      - name: previous_contract_mrr
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue") }}
+
+      - name: new_contract_mrr
+        description: |
+          {{ doc("int_contract_movements__avg_monthly_revenue_next") }}
+
+      - name: days_to_contract_change_from_assessment
+        description: |
+          {{ doc("misclassification_assessments__days_to_contract_change_from_assessment") }}
+
+      - name: is_contract_upgraded_within_90_days
+        description: |
+          {{ doc("misclassification_assessments__is_contract_upgraded_within_90_days") }}

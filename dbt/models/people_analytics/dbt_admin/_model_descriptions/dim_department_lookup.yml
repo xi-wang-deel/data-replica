@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: dim_department_lookup
+    config:
+      group: people
+    description: |
+      Temporary look up table of Department x Control Mapping 
+
+    columns:
+      - name: department_hr
+        description: |
+          {{ doc('dim_department_lookup__department_hr')}}
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: control_mapping
+        description: |
+          {{ doc('dim_department_lookup__control_mapping')}}
+
+      - name: parent_department
+        description: |
+          {{ doc('dim_department_lookup__parent_department')}}
+
+      - name: dept_head
+        description: |
+          {{ doc('dim_department_lookup__dept_head')}}
+
+      - name: hr_business_partner
+        description: |
+          {{ doc('dim_department_lookup__hr_business_partner')}}
+
+      - name: hrbp_email
+        description: |
+          {{ doc('dim_department_lookup__hrbp_email')}}

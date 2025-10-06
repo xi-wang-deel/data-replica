@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_benefits__open_enrollments
+    config:
+      group: eor
+    description:  |
+
+      This table stores the open enrollment configuration for a benefit provider.
+
+    columns:
+      - name: open_enrollment_id
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__open_enrollment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: benefit_provider_id
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__benefit_provider_id") }}
+        data_tests:
+          - unique
+
+      - name: email_reminder_custom_message
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__email_reminder_custom_message") }}
+
+      - name: should_send_email_reminders
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__should_send_email_reminders") }}
+
+      - name: is_processed
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__is_processed") }}
+
+      - name: starts_at
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__starts_at") }}
+
+      - name: ends_at
+        description: |
+          {{ doc("stg_deel_benefits__open_enrollments__ends_at") }}

@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: stg_deel_verifications_stream__background_checks
+    config:
+      group: eor
+    description:  |
+
+      Table description
+
+    columns:
+      - name: applicant_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__applicant_id") }}
+
+      - name: background_check_account_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__background_check_account_id") }}
+
+      - name: background_check_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__background_check_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: check_individual_item_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__check_individual_item_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__contract_oid") }}
+
+      - name: invoicing_legal_entity_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__invoicing_legal_entity_id") }}
+
+      - name: invoicing_team_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__invoicing_team_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__organization_id") }}
+
+      - name: package_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__package_id") }}
+
+      - name: price_paid
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__price_paid") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__public_id") }}
+
+      - name: requester_id
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__requester_id") }}
+
+      - name: candidate_country
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__candidate_country") }}
+
+      - name: candidate_email
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__candidate_email") }}
+
+      - name: candidate_full_name
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__candidate_full_name") }}
+
+      - name: invitation_url
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__invitation_url") }}
+
+      - name: kind
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__kind") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__name") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__provider") }}
+
+      - name: request_identifier
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__request_identifier") }}
+
+      - name: result
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__result") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__status") }}
+
+      - name: third_party_status
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__third_party_status") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__approved_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__created_at") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__requested_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications_stream__background_checks__updated_at") }}

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_employee_onboarding_state_logs
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.eor_employee_onboarding_state_logs
+
+    columns:
+      - name: id
+        description: ""
+        data_tests:
+          - unique
+          - not_null

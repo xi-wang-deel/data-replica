@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__conversation_tags
+    config:
+      group: connectivity
+    description: |
+      This table stores tags of the conversation contents on Deel AI.
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 190 else 900 end
+          max_value: 35000
+          row_condition: "created_at >= current_date - interval '1 day'
+          and created_at < current_date"
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: conversation_content_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: country_codes
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__country_codes") }}
+
+      - name: items_in_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__items_in_interest") }}
+
+      - name: is_product_interest
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__is_product_interest") }}
+
+      - name: business_lines
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__business_lines") }}
+
+      - name: is_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_tags__is_tagged") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

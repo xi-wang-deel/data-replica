@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: eor_contract_entity_movements
+    config:
+      group: eor
+    description: |
+
+      Table containing data about entity movements and the contracts impacted.
+      One row per contract per entity movement
+
+    columns:
+      - name: contract_entity_movement_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__contract_entity_movement_id") }}
+
+      - name: contract_entity_movement_item_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__contract_entity_movement_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: destination_legal_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__destination_legal_entity_id") }}
+
+      - name: entity_agreement_template_instance_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__entity_agreement_template_instance_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__eor_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__organization_id") }}
+
+      - name: origin_legal_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__origin_legal_entity_id") }}
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__requester_profile_id") }}
+
+      - name: contract_entity_movement_status
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__status") }}
+
+      - name: destination_legal_entity_country
+        description: |
+          {{ doc("eor_contract_entity_movements__destination_legal_entity_country") }}
+
+      - name: destination_legal_entity_name
+        description: |
+          {{ doc("eor_contract_entity_movements__destination_legal_entity_name") }}
+
+      - name: origin_legal_entity_country
+        description: |
+          {{ doc("eor_contract_entity_movements__origin_legal_entity_country") }}
+
+      - name: origin_legal_entity_name
+        description: |
+          {{ doc("eor_contract_entity_movements__origin_legal_entity_name") }}
+
+      - name: requester_email
+        description: |
+          {{ doc("eor_contract_entity_movements__requester_email") }}
+
+      - name: requester_name
+        description: |
+          {{ doc("eor_contract_entity_movements__requester_name") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__updated_at") }}

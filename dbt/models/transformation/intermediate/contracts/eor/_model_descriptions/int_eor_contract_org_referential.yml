@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_eor_contract_org_referential
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model mapping EOR contracts with their respective contract ID's and organizations
+
+    columns:
+      - name: eor_contract_id
+        data_tests:
+          - unique
+          - not_null

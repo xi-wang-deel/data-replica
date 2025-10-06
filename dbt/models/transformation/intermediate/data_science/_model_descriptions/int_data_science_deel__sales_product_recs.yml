@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_data_science_deel__sales_product_recs
+    config:
+      group: data_science
+    description: |
+      Daily product recommendations generated for each organization using Product Data Hub
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__unique_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__organization_id") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__product") }}
+
+      - name: adoption_status
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__adoption_status") }}
+
+      - name: explanation
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__explanation") }}
+
+      - name: recommendation_score
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__recommendation_score") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__saved_at") }}
+
+      - name: is_purchased
+        description: |
+          {{ doc("int_data_science_deel__sales_product_recs__is_purchased") }}
+
+      - name: recommendation_rank
+        description: |
+          {{ doc("int_data_science_deel__sales_product_recs__recommendation_rank") }}
+
+      - name: popularity_score
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__popularity_score") }}
+
+      - name: days_since_available
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__days_since_available") }}
+
+      - name: recency_boost_factor
+        description: |
+          {{ doc("stg_data_science_deel__sales_product_recs__recency_boost_factor") }}

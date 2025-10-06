@@ -1,0 +1,12 @@
+version: 2
+
+seeds:
+  - name: invalid_tech_stack_inputs
+    config:
+      group: customer_success
+    description: |
+      This seed contains all the inputs we want to filter out from tech stack provider columns.
+    columns:
+      - name: invalid_input
+        description: |
+          {{ doc("invalid_tech_stack_inputs__invalid_input") }}

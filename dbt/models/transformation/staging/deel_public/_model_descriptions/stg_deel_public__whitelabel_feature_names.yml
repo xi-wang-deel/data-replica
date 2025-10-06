@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__whitelabel_feature_names
+    config:
+      group: connectivity
+    description: |
+      This table holds Whitelabel feature names.
+
+    columns:
+      - name: feature_id
+        description: |
+          {{ doc("stg_deel_public__whitelabel_feature_names__feature_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: feature_name
+        description: |
+          {{ doc("stg_deel_public__whitelabel_feature_names__feature_name") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_deel_public__whitelabel_feature_names__product_name") }}
+    
+      - name: is_hidden
+        description: |
+          {{ doc("stg_deel_public__whitelabel_feature_names__is_hidden") }}
+      
+      - name: feature_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

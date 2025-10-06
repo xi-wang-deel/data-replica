@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_calendar_change_log
+    config:
+      group: payroll
+    description: |
+
+      Staging file touching the data source to track the recording of changes in the payroll calendar
+
+    columns:
+      - name: payroll_calendar_change_log_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__payroll_calendar_change_log_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__payroll_settings_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__uploader_id") }}
+
+      - name: tax_year
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__tax_year") }}
+
+      - name: calendar_uploaded_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__calendar_uploaded_at") }}
+

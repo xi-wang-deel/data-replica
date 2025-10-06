@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: cards_expense_cards
+    database: RAW
+    tables:
+      - name: employees
+      - name: employee_budget_history
+      - name: expense_events
+      - name: legal_entities
+      - name: monthly_invoices
+      - name: transactions

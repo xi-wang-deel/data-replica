@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: im_gap_chart
+    config:
+      group: people
+    description: |
+      Placeholder
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: opening_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_created_at') }}
+
+      - name: hc_type
+        description: |
+          {{ doc('int_ashby_openings_history__hc_type') }}
+
+      - name: identifier
+        description: |
+          {{ doc('int_ashby_openings_history__identifier') }}

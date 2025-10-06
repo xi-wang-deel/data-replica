@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_deel_it_add_working_days_calculation
+    config:
+      group: deel_it
+
+    description: |
+      Calculates target dates by adding working days to order dates, excluding weekends.
+      This model replaces the add_working_days macro and provides working day calculations
+      for SLA target date determination. Each row represents a single assignment with
+      its calculated target dates based on working days.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_add_working_days_calculation__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_date
+        description: |
+          {{ doc("int_deel_it_add_working_days_calculation__order_date") }}
+
+      - name: sla_target_days_v2
+        description: |
+          {{ doc("int_deel_it_add_working_days_calculation__sla_target_days_v2") }}
+
+      - name: sla_target_days_v3
+        description: |
+          {{ doc("int_deel_it_add_working_days_calculation__sla_target_days_v3") }}
+
+      - name: date_plus_working_days
+        description: |
+          {{ doc("int_deel_it_add_working_days_calculation__date_plus_working_days") }} 

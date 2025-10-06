@@ -1,0 +1,179 @@
+version: 2
+
+models:
+  - name: int_deel_it_subscriptions_organization_contracts
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that consolidates subscription data with organization contracts and subscription options.
+      This model provides a comprehensive view of subscription billing, contract terms, and seat allocations
+      for organizations, including both subscriptions linked to contracts and standalone subscriptions.
+      Uses coalesce logic to ensure consistent organization context for both contract-linked and standalone subscriptions.
+      Designed to support event modeling and analytics for subscription lifecycle management.
+      Each row represents a subscription with its associated organization context, contract details (if applicable),
+      and subscription options.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_id") }}
+        tests:
+          - not_null
+
+      - name: deel_organization_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__deel_organization_id") }}
+
+      - name: subscription_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_id") }}
+
+      - name: organization_contract_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: subscription_option_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_option_id") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__billing_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_name") }}
+        tests:
+          - not_null
+
+      - name: organization_status
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_status") }}
+
+      - name: organization_size
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_size") }}
+
+      - name: billing_frequency
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__billing_frequency") }}
+
+      - name: billing_type
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__billing_type") }}
+
+      - name: subscription_price_currency
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_price_currency") }}
+
+      - name: subscription_unit_price_currency
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_unit_price_currency") }}
+
+      - name: subscription_billed_amount
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_billed_amount") }}
+
+      - name: subscription_price_amount
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_price_amount") }}
+
+      - name: subscription_quantity
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_quantity") }}
+
+      - name: subscription_unit_price_amount
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_unit_price_amount") }}
+
+      - name: subscription_start_date
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_start_date") }}
+
+      - name: subscription_end_date
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_end_date") }}
+
+      - name: subscription_version
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_version") }}
+
+      - name: addon_id
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__addon_id") }}
+
+      - name: organization_contract_status
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_status") }}
+
+      - name: organization_contract_type
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_type") }}
+
+      - name: organization_contract_start_on
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_start_on") }}
+
+      - name: organization_contract_end_on
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_end_on") }}
+
+      - name: organization_contract_term
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_term") }}
+
+      - name: paid_seats
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__paid_seats") }}
+
+      - name: monthly_seat_price_currency
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__monthly_seat_price_currency") }}
+
+      - name: monthly_seat_price_amount
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__monthly_seat_price_amount") }}
+
+      - name: do_not_renew
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__do_not_renew") }}
+
+      - name: subscription_created_at
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_created_at") }}
+
+      - name: subscription_updated_at
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_updated_at") }}
+
+      - name: subscription_option_created_at
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_option_created_at") }}
+
+      - name: subscription_option_updated_at
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_option_updated_at") }}
+
+      - name: organization_contract_created_at
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_created_at") }}
+
+      - name: organization_contract_updated_at
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__organization_contract_updated_at") }}
+
+      - name: is_it_service_desk_with_contract
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__is_it_service_desk_with_contract") }}
+
+      - name: subscription_without_organization_contract_billing_types
+        description: |
+          {{ doc("int_deel_it_subscriptions_organization_contracts__subscription_without_organization_contract_billing_types") }}

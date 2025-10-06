@@ -1,0 +1,34 @@
+name: authenticate dbt to snowflake
+description: Sets up the dbt profile.
+inputs:
+  environment:
+    description: The environment to prepare the profile for. prod | dev | ci
+    type: string
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set profile for PR dbt tests
+      id: dbt-set-profile
+      shell: bash
+      run: |
+        if [ "${{ inputs.environment }}" == "ci" ]; then
+          export DB_PREFIX="PR${{ github.event.number }}"
+          echo "DB_PREFIX=$DB_PREFIX" >> $GITHUB_ENV
+          echo "ENVIRONMENT=ci" >> $GITHUB_ENV
+        elif [ "${{ inputs.environment }}" == "dev" ]; then
+          echo "ENVIRONMENT=dev" >> $GITHUB_ENV
+          echo "DB_PREFIX=DEV" >> $GITHUB_ENV
+        elif [ "${{ inputs.environment }}" == "prod" ]; then
+          echo "ENVIRONMENT=prod" >> $GITHUB_ENV
+        fi
+        echo "The value of DB_PREFIX is $DB_PREFIX and ENVIRONMENT is $ENVIRONMENT"
+
+    - name: dbt-sf-conn-setup
+      id: dbt-sf-conn-setup
+      shell: bash
+      run: |
+        echo "The value of DB_PREFIX is $DB_PREFIX and ENVIRONMENT is $ENVIRONMENT"
+        uv pip install --no-build-isolation -r orchestration/dbt_config/requirements.txt
+        python3 orchestration/dbt_config/dbt_project_and_profile_config.py

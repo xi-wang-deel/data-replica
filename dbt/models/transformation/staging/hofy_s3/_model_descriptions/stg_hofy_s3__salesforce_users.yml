@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__salesforce_users
+    config:
+      group: deel_it
+    description: |
+
+      Stale export of Hofy S3 Salesforce user data with last update on 2024-11-11. This model is needed to have historical Salesforce user data.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: name
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__name") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__title") }}
+
+      - name: department
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__department") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__email") }}
+
+      - name: owned_accounts
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__owned_accounts") }}
+
+      - name: sales_team
+        description: |
+          {{ doc("stg_hofy_s3__salesforce_users__sales_team") }} 

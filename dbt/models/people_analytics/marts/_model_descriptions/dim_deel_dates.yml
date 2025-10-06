@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: dim_deel_dates
+    config:
+      group: people
+    description: |
+      Date dimension table. Each row is a calendar date
+
+    columns:
+      - name: calendar_date
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: legalpad_product_full_user_questionnaires
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that contains Legalpad data around questionnaires sent to visa applicants.
+
+    columns:
+      - name: unique_id
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: alert_csm_outstanding_errors
+    config:
+      group: connectivity
+    description: |
+      Generates Slack alerts for CSMs on outstanding client-preventable integration errors from the last five days.

@@ -1,0 +1,314 @@
+version: 2
+
+models:
+  - name: fintech_margin_refund_payin
+    config:
+      group: finance
+    description: |
+      
+      Capturing cost margins for refund
+
+    columns:
+      - name: payin_refund_id
+        description: |
+          {{ doc("int_fintech_refund_payin__payin_refund_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: invoice_id
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
+
+      - name: client_profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("int_treasury_account__financial_account_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
+
+      - name: netsuite_journal_entry_id
+        description: |
+          {{ doc("int_treasury_reconciliations__netsuite_journal_entry_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_treasury_reconciliations__reconciliation_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_treasury_transactions__financial_transaction_id") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}
+
+      - name: deel_platform_type
+        description: |
+          {{ doc("int_treasury_reconciliations__deel_platform_type") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: type
+        description: |
+          {{ doc("int_fintech_parent_invoices__type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__invoice__currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_currency") }}
+
+      - name: name
+        description: |
+          {{ doc("int_treasury_account__name") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_treasury_transactions__provider") }}
+
+      - name: account_currency
+        description: |
+          {{ doc("int_treasury_account__currency_code") }}
+
+      - name: tms_currency
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_currency") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__transactions__transaction_type") }}
+
+      - name: refund_source
+        description: |
+          {{ doc("int_fintech_refund_payin__refund_source") }}
+
+      - name: client_balance_currency
+        description: |
+          {{ doc("int_fintech_refund_payin__client_balance_currency") }}
+
+      - name: tms_fx_rate
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_fx_rate") }}
+
+      - name: settlement_amount
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_amount") }}
+
+      - name: settlement_amount_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__settlement_amount_usd") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("base_invoices__amount_usd") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("base_invoices__payment_amount_usd") }}
+
+      - name: fee
+        description: |
+          {{ doc("stg_deel_public__invoice__fee") }}   
+
+      - name: fee_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fee_usd") }}              
+
+      - name: fx_payin_spread
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_payin_spread") }}
+
+      - name: fx_payin_spread_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_payin_spread_usd") }}
+
+      - name: fintech_revenue
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_revenue") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_revenue_usd") }}
+
+      - name: fintech_revenue_reconciliation
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_revenue_reconciliation") }}
+
+      - name: fintech_revenue_reconciliation_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_revenue_reconciliation_usd") }}
+
+      - name: deposit_refund_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__deposit_refund_from_client_balance_usd") }}
+
+      - name: deposit_refund_from_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__deposit_refund_from_client_balance") }}
+
+      - name: refund_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__refund_from_client_balance_usd") }}
+
+      - name: refund_from_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__refund_from_client_balance") }}
+
+      - name: adjustment_from_client_balance_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__adjustment_from_client_balance_usd") }}
+
+      - name: adjustment_from_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__adjustment_from_client_balance") }}
+
+      - name: net_payment_amount
+        description: |
+          {{ doc("int_fintech_refund_payin__net_payment_amount") }}
+
+      - name: net_payment_amount_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__net_payment_amount_usd") }}
+
+      - name: total_fees
+        description: |
+          {{ doc("int_fintech_refund_payin__total_fees") }}
+
+      - name: total_fees_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__total_fees_usd") }}
+
+      - name: tms_cashin
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_cashin") }}
+
+      - name: tms_cashin_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_cashin_usd") }}
+
+      - name: tms_cashout
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_cashout") }}
+
+      - name: tms_cashout_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__tms_cashout_usd") }}
+
+      - name: net_tms_cashout
+        description: |
+          {{ doc("int_fintech_refund_payin__net_tms_cashout") }}
+
+      - name: net_tms_cashout_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__net_tms_cashout_usd") }}
+
+      - name: fintech_margin
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_margin") }}
+
+      - name: fintech_margin_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_margin_usd") }}
+
+      - name: fintech_cost_reconciliation
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_cost_reconciliation") }}
+
+      - name: fintech_cost_reconciliation_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fintech_cost_reconciliation_usd") }}
+      
+      - name: credit_note_amount_diff_lc
+        description: |
+          {{ doc("int_fintech_refund_payin__credit_note_amount_diff_lc") }}
+
+      - name: credit_note_amount_diff_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__credit_note_amount_diff_usd") }}
+
+      - name: is_paired_tms_transaction
+        description: |
+          {{ doc("int_fintech_refund_payin__is_paired_tms_transaction") }}
+
+      - name: is_paired_client_balance
+        description: |
+          {{ doc("int_fintech_refund_payin__is_paired_client_balance") }}
+
+      - name: is_paired
+        description: |
+          {{ doc("int_fintech_refund_payin__is_paired") }}          
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_fintech_refund_payin__is_currency_consistent") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_fintech_refund_payin__is_amount_consistent") }}
+
+      - name: is_credit_note_amount_lc_consistent
+        description: |
+          {{ doc("int_fintech_refund_payin__is_credit_note_amount_lc_consistent") }}
+
+      - name: has_incoming_transaction
+        description: |
+          {{ doc("int_fintech_refund_payin__has_incoming_transaction") }}
+
+      - name: is_possible_double_refund
+        description: |
+          {{ doc("int_fintech_refund_payin__is_possible_double_refund") }}
+
+      - name: unique_invoice_filter
+        description: |
+          {{ doc("int_fintech_refund_payin__unique_invoice_filter") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_fintech_refund_payin___fivetran_synced") }}
+      
+      - name: fx_impact_payment_diff_currency_2prc_lc
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_lc") }}
+
+      - name: fx_impact_payment_diff_currency_2prc_usd
+        description: |
+          {{ doc("int_fintech_refund_payin__fx_impact_payment_diff_currency_2prc_usd") }}
+      

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: alert_payroll_fr_cycles_rejected
+    config:
+      group: payroll
+    description:  |
+
+      Slack alert model to send slack message with payroll cycle versions REJECTED in the last day in FRANCE  
+
+    columns:
+      - name: payroll_event_id
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__payroll_legal_entity_id") }}
+
+      - name: rejected_by_user_id
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__rejected_by_user_id") }}
+
+      - name: cycle_link
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__cycle_link") }}
+
+      - name: email
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__email") }}
+
+      - name: job_title
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__job_title") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__legal_entity_name") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__payroll_legal_entity_country_code") }}
+
+      - name: rejected_by_name
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__rejected_by_name") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__rejection_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__status") }}
+
+      - name: version
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__version") }}
+
+      - name: was_rejected_by_deel
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__was_rejected_by_deel") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__cycle_start_date") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("alert_payroll_fr_cycles_rejected__rejected_at") }}

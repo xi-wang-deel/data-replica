@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: eor_product_signals
+    config:
+      group: eor
+    description:  |
+      This model outputs EOR specific product signals.
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null

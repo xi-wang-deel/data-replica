@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: new_business_attribution
+    config:
+      group: marketing
+    description: |
+
+      Fact table to be used for attribution analysis of opportunities. The grain here is opportunity product + touchpoint; 
+      an event triggered by a user interacting with one of our advertising elements (ads/on-site content, emails, banners etc). 
+      We assign a weight (multiplier) to each touchpoint given the strength of each campaign's influence according to an even 
+      touch attribution model.
+
+      This table also includes conversion metrics and expected ARR (repeated for all touchpoints under each opportunity) that 
+      the opportunity multiplier can be applied to. For analysing non-additive opportunity metrics (e.g. SQO) on product level we can
+      sum relevant metric * opportunity multiplier. For analysing without product level we have to apply a product_multiplier,
+      e.g. sum(opportunity_multiplier * product_multiplier * sales_qualified), as an opportunity can be split between multiple products.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_tmp_attribution__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: utm_place
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_place") }}
+
+      - name: salesforce_campaign_name
+        description: |
+          {{ doc("stg_salesforce_deel_campaigns__campaign_name") }}  
+
+      - name: touchpoint_source
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_source") }} 
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_tmp_attribution__qualifying_source_category") }} 
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }} 
+
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}   
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }} 
+
+      - name: opportunity_owner_sub_region
+        description: |
+          {{ doc("int_tmp_attribution__opportunity_owner_sub_region") }}
+
+      - name: opportunity_owner_segment
+        description: |
+          {{ doc("int_tmp_attribution__opportunity_owner_segment") }}
+
+      - name: opportunity_owner_region
+        description: |
+          {{ doc("int_tmp_attribution__opportunity_owner_region") }}
+
+      - name: pipeline_arr_generated
+        description: |
+          {{ doc("int_tmp_attribution__pipeline_arr_generated") }}
+
+      - name: estimated_arr_forecast
+        description: |
+          {{ doc("int_tmp_attribution__estimated_arr_forecast") }}
+
+      - name: won_arr
+        description: |
+          {{ doc("int_new_business_attribution__won_arr") }}
+
+      - name: touched_at
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("int_tmp_attribution__sales_qualified_date") }}
+
+      - name: opportunity_multiplier
+        description: |
+          {{ doc("int_tmp_attribution__opportunity_multiplier") }}
+
+      - name: product_opportunity_multiplier
+        description: |
+          {{ doc("int_tmp_attribution__product_opportunity_multiplier") }}
+
+      - name: sales_qualified
+        description: |
+          {{ doc("int_tmp_attribution__sales_qualified") }}
+
+      - name: won
+        description: |
+          {{ doc("int_tmp_attribution__won") }}
+
+      - name: pipeline_arr_generated
+        description: |
+          {{ doc("int_tmp_attribution__pipeline_arr_generated") }}
+
+      - name: estimated_arr_forecast
+        description: |
+          {{ doc("int_tmp_attribution__estimated_arr_forecast") }}
+
+      - name: won_arr
+        description: |
+          {{ doc("int_tmp_attribution__won_arr") }}
+
+      - name: is_marketing_direct
+        description: |
+          {{ doc("int_tmp_attribution__is_marketing_direct") }}
+
+      - name: is_marketing_influenced
+        description: |
+          {{ doc("int_tmp_attribution__is_marketing_influenced") }}
+
+      - name: opportunity_won_date
+        description: |
+          {{ doc("int_tmp_attribution__opportunity_won_date") }}
+
+      - name: marketing_team
+        description: |
+          {{ doc("int_tmp_attribution__marketing_team") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("int_tmp_attribution__marketing_program") }}
+
+      - name: funnel_stage
+        description: |
+          {{ doc("int_tmp_attribution__funnel_stage") }}

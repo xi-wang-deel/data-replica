@@ -1,0 +1,62 @@
+version: 2
+
+snapshots:
+  - name: export_deel_snowflake__sales_crediting_bookings_live_snapshot
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      DEV Owner: Rev-Ops
+
+      This snapshot is for tracking updated records for the bookings credits
+
+      This table utilizes a snapshot to track the timestamp of the latest change per credit. Using this timestamp - we can incrmentally import records to MySales that uses the table.
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_bookings_union__uid") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: crediting_month
+        description: |
+            {{ doc("int_sales_crediting_bookings_live__crediting_month") }}
+
+      - name: crediting_owner_type
+        description: |
+            {{ doc("int_sales_crediting_bookings_union__crediting_owner_type") }}
+
+      - name: crediting_owner_id
+        description: |
+            {{ doc("int_sales_crediting_bookings_union__crediting_owner_id") }}
+
+      - name: opportunity_id
+        description: |
+            {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: signed_date
+        description: |
+            {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
+      - name: first_contract_created_date
+        description: |
+            {{ doc("int_order_forms__first_contract_created_date") }}
+
+      - name: crediting_date
+        description: |
+            {{ doc("int_sales_crediting_bookings_live__crediting_date") }}
+
+      - name: year_1
+        description: |
+            {{ doc("int_sales_crediting_bookings_union__year_1") }}
+
+      - name: crediting_owner_name
+        description: |
+            {{ doc("int_sales_crediting_bookings_pre_audit__crediting_owner_name") }}
+
+      - name: crediting_owner_email
+        description: |
+            {{ doc("int_sales_crediting_bookings_pre_audit__crediting_owner_email") }}

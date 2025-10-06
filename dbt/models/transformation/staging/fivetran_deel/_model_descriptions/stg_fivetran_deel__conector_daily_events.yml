@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_fivetran_deel__conector_daily_events
+    config:
+      group: data_platform
+    description: |
+      This table contains snowflake connector events in a daily grain.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__unique_key") }}
+        data_type: VARCHAR
+        data_tests:
+          - unique
+          - not_null
+
+      - name: usage_date
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__usage_date") }}
+        data_type: DATE
+        data_tests:
+          - not_null
+
+      - name: connector_id
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__connector_id") }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+
+      - name: connector_name
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__connector_name") }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+
+      - name: connector_type
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__connector_type") }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+
+      - name: destination_id
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__destination_id") }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+
+      - name: destination_name
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__destination_name") }}
+        data_type: VARCHAR
+        data_tests:
+          - not_null
+      
+      - name: count_record_modifications
+        description: |
+          {{ doc("stg_fivetran_deel__conector_daily_events__count_record_modifications") }}
+        data_type: INTEGER
+        data_tests:
+          - not_null

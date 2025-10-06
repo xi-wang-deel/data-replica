@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_eor_management_commissions
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model consolidating management commissions for EOR contracts
+
+    columns:
+      - name: eor_contract_id
+        data_tests:
+          - unique
+          - not_null

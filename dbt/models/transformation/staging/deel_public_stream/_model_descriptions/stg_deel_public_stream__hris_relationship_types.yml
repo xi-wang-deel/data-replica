@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_relationship_types
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HRIS_RELATIONSHIP_TYPES source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__public_id") }}
+      
+      - name: hris_relationship_type_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__external_id") }}
+      
+      - name: role_public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__role_public_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__organization_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__name") }}
+      
+      - name: parent_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__parent_name") }}
+      
+      - name: child_name
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__child_name") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__meta_op") }}
+      
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__is_mandatory") }}
+      
+      - name: is_default
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__is_default") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationship_types__created_at") }}
+      

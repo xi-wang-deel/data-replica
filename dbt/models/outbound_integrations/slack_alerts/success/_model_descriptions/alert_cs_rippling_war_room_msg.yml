@@ -1,0 +1,9 @@
+models:
+  - name: alert_cs_rippling_war_room_msg
+    description: |
+      This alert runs every friday and generates a message in the #temp-rippling-war-room channel
+
+    columns:
+      - name: slack_message
+        description: |
+          {{ doc("alert_cs_rippling_war_room_msg__slack_message") }}

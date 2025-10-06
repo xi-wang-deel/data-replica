@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__sync_entities
+    config:
+      group: payroll
+    description:  |
+
+      Defines the resources and the status of a single employment synchronization.
+      Dev owner: Anshul Jain 
+
+    columns:
+      - name: sync_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__sync_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__contract_oid") }}
+
+      - name: sync_run_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__sync_run_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__sync_entities__updated_at") }}

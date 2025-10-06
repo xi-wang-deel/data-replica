@@ -1,0 +1,5 @@
+version: 2
+
+snapshots:
+  - name: test_active_contracts_monthly_count_snapshot
+

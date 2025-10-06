@@ -1,0 +1,265 @@
+version: 2
+
+models:
+  - name: fact_payment_requests
+    config:
+      group: payments
+    description: |
+
+      Table for payment requests from payments schema.
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_payments__payment__provider_ref") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_id") }}
+
+      - name: beneficiary_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__client_ref") }}
+
+      - name: beneficiary_profile_id
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__profile_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_package_id") }}
+
+      - name: method_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment__method_uuid") }}
+
+      - name: method_chain_id
+        description: |
+          {{ doc("stg_deel_payments_method__payment_method_chain_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_payment_requests__payroll_event_id") }}
+
+      - name: treasury_id
+        description: |
+          {{ doc("int_payment_requests__treasury_id") }}
+
+      - name: assignee_per_country_user_id
+        description: |
+          {{ doc("int_payment_requests__assignee_per_country_user_id") }}
+
+      - name: assignee_id
+        description: |
+          {{ doc("int_payment_requests__assignee_id") }}
+
+      - name: manual_psp
+        description: |
+          {{ doc("stg_deel_payments__payment__manual_provider") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_name") }}
+
+      - name: beneficiary_name
+        description: |
+          {{ doc("stg_deel_payments__beneficiaries__beneficiary_name") }}
+
+      - name: purpose_code
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__purpose_code") }}
+
+      - name: product
+        description: |
+          {{ doc("int_payment_requests__product") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__status") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__source_country") }}
+
+      - name: beneficiary_bank_name
+        description: |
+          {{ doc("stg_deel_payments_method__beneficiary_bank_name") }}
+
+      - name: beneficiary_account_number
+        description: |
+          {{ doc("stg_deel_payments_method__beneficiary_account_number") }}
+
+      - name: payment_reference
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_reference") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__currency") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payout_type") }}
+
+      - name: payer
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payer") }}
+
+      - name: package_name
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__name") }}
+
+      - name: automation_status
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__status") }}
+
+      - name: automation_result_message
+        description: |
+          {{ doc("stg_deel_payments__automation_result_message") }}
+
+      - name: automation_result_name
+        description: |
+          {{ doc("stg_deel_payments__automation_result_name") }}
+
+      - name: automation_result_reason
+        description: |
+          {{ doc("stg_deel_payments__automation_result_reason") }}
+
+      - name: automation_result
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__result") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_payment_requests__amount_usd") }}
+
+      - name: number_of_retries
+        description: |
+          {{ doc("int_payment_requests__number_of_retries") }}
+
+      - name: payroll_is_offcycle
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__is_payroll_offcycle") }}
+
+      - name: is_ocp
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__automated_flow") }}
+
+      - name: is_payment_retried
+        description: |
+          {{ doc("int_payment_requests__is_payment_retried") }}
+
+      - name: is_payment_executed_via_api
+        description: |
+          {{ doc("int_payment_requests__is_payment_executed_via_api") }}
+
+      - name: payroll_cycle_start
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_start") }}
+
+      - name: payroll_cycle_end
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payroll_cycle_end") }}
+
+      - name: payout_package_due_date
+        description: |
+          {{ doc("stg_deel_employment__payout_packages__due_date") }}
+
+      - name: max_arrival_time
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__due_date") }}
+
+      - name: request_initiated_at
+        description: |
+          {{ doc("stg_deel_payments__payment__initiated_at") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__created_at") }}
+
+      - name: request_updated_at
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__updated_at") }}
+
+      - name: request_deleted_at
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__deleted_at") }}
+
+      - name: request_first_retried_at
+        description: |
+          {{ doc("int_payment_requests__request_first_retried_at") }}
+
+      - name: request_last_retried_at
+        description: |
+          {{ doc("int_payment_requests__request_last_retried_at") }}
+
+      - name: execution_date
+        description: |
+          {{ doc("stg_deel_payments__payment_automations__initiation_date") }}
+
+      - name: psp_response_payload
+        description: |
+          {{ doc("stg_deel_payments__payment__result") }}
+
+      - name: beneficiary_details
+        description: |
+          {{ doc("stg_deel_payments_method__data") }}
+
+      - name: debtor_details
+        description: |
+          {{ doc("stg_deel_payments__payment__debtor_details") }}
+
+      - name: debit_confirmed_at
+        description: |
+          {{ doc("int_payment_requests__debit_confirmed_at") }}
+
+      - name: is_debit_confirmed
+        description: |
+          {{ doc("int_payment_requests__is_debit_confirmed") }}
+
+      - name: is_automation_triggered
+        description: |
+          {{ doc("int_payment_requests__is_automation_triggered") }}
+
+      - name: is_earned_wage_access
+        description: |
+          {{ doc("int_payment_requests__is_earned_wage_access") }}
+
+      - name: automation_result_error_code
+        description: |
+          {{ doc("stg_deel_payments__automation_result_error_code") }}
+
+      - name: last_credit_control_check
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__last_credit_control_check") }}
+
+      - name: last_credit_control_criteria_check
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__last_credit_control_criteria_check") }}
+
+      - name: is_payment_request_blocked
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__is_payment_request_blocked") }}
+
+      - name: cc_status
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__cc_status") }}
+
+      - name: checks_passed
+        description: |
+          {{ doc("int_payment_requests__checks_passed") }}
+
+      - name: checks_failed
+        description: |
+          {{ doc("int_payment_requests__checks_failed") }}

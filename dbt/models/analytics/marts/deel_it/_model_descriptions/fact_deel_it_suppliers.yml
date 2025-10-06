@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: fact_deel_it_suppliers
+    config:
+      group: deel_it
+    description:  |
+
+      Master list of all Deel ITs suppliers including where they operate, their credit and payment terms.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_suppliers__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: allowed_currencies
+        description: |
+          {{ doc("fact_deel_it_suppliers__allowed_currencies") }}
+
+      - name: countries
+        description: |
+          {{ doc("fact_deel_it_suppliers__countries") }}
+
+      - name: credit_limit_amount
+        description: |
+          {{ doc("fact_deel_it_suppliers__credit_limit_amount") }}
+
+      - name: legal_name
+        description: |
+          {{ doc("fact_deel_it_suppliers__legal_name") }}
+
+      - name: payment_term
+        description: |
+          {{ doc("fact_deel_it_suppliers__payment_term") }}
+
+      - name: primary_currency
+        description: |
+          {{ doc("fact_deel_it_suppliers__primary_currency") }}
+
+      - name: supplier_billing_country_code
+        description: |
+          {{ doc("fact_deel_it_suppliers__supplier_billing_country_code") }}
+
+      - name: supplier_billing_country_name
+        description: |
+          {{ doc("fact_deel_it_suppliers__supplier_billing_country_name") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("fact_deel_it_suppliers__supplier_name") }}
+
+      - name: supplier_type
+        description: |
+          {{ doc("fact_deel_it_suppliers__supplier_type") }}
+
+      - name: unlimited_credit
+        description: |
+          {{ doc("fact_deel_it_suppliers__unlimited_credit") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_suppliers__created_at") }}
+

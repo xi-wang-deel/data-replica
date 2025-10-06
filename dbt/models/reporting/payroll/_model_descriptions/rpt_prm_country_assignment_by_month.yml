@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: rpt_prm_country_assignment_by_month
+    config:
+      group: payroll
+    description:  |
+
+      Table description
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: admin_profile_id
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__admin_profile_id") }}
+
+      - name: assigned_email
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__assigned_email") }}
+
+      - name: assigned_full_name
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__assigned_full_name") }}
+
+      - name: country
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__country") }}
+
+      - name: count_country_assigned
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__count_country_assigned") }}
+
+      - name: month_of
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__month_of") }}
+
+      - name: prm_capacity_per_country
+        description: |
+          {{ doc("rpt_prm_country_assignment_by_month__prm_capacity_per_country") }}

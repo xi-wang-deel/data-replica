@@ -1,0 +1,277 @@
+version: 2
+
+models:
+  - name: int_netsuite_transaction_lines
+    config:
+      group: finance
+    description: |
+
+      Data Owner: Finance
+
+      NetSuite transaction lines enriched with transaction and account data.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+        data_type: varchar
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reconciliation_id") }}
+        data_type: number
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_type: number
+
+      - name: internal_org_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__internal_org_id") }}
+        data_type: number
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+        data_type: varchar
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+        data_type: number
+
+      - name: transaction_line_invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__invoice_id") }}
+        data_type: varchar
+
+      - name: account_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
+
+      - name: account_subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_full_name") }}
+
+      - name: transaction_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_name") }}
+
+      - name: transaction_subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_full_name") }}
+
+      - name: account_description
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_description") }}
+        data_type: varchar
+
+      - name: account_name
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_name") }}
+        data_type: varchar
+
+      - name: account_type
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_type") }}
+        data_type: varchar
+
+      - name: currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+        data_type: varchar
+      
+      - name: subsidiary_currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+        data_type: varchar
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__entity_id") }}
+        data_type: varchar
+
+      - name: external_id_prefix
+        description: |
+          {{ doc("int_netsuite_transaction_lines__external_id_prefix") }}
+        data_type: varchar
+
+      - name: external_id_suffix
+        description: |
+          {{ doc("int_netsuite_transaction_lines__external_id_suffix") }}
+        data_type: varchar
+
+      - name: created_by_email
+        description: |
+          {{ doc("stg_netsuite_deel__employee__email") }}
+        data_type: varchar
+
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
+        data_type: float
+
+      - name: usd_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+        data_type: float
+
+      - name: subsidiary_currency_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__subsidiary_currency_amount") }}
+        data_type: float
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_netsuite_transaction_lines__fx_rate") }}
+        data_type: float
+
+      - name: lc_fx_rate
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_fx_rate") }}
+        data_type: float
+
+      - name: subsidiary_currency_fx_rate
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__exchange_rate") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__external_id") }}
+        data_type: varchar
+
+      - name: link_to_inv
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__link_to_inv") }}
+        data_type: varchar
+
+      - name: transaction_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+        data_type: date
+
+      - name: reversal_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
+        data_type: date
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines___fivetran_synced") }}
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__profile_id") }}
+
+      - name: unified_profile_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__unified_profile_id") }}
+
+      - name: legacy_profile_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__legacy_profile_id") }}
+
+      - name: customer_external_id_type
+        description: |
+          {{ doc("int_netsuite_transaction_lines__customer_external_id_type") }}
+
+      - name: customer_external_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__customer_external_id") }}
+
+      - name: employee_external_id_type
+        description: |
+          {{ doc("int_netsuite_transaction_lines__employee_external_id_type") }}
+
+      - name: employee_external_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__employee_external_id") }}
+
+      - name: vendor_external_id_type
+        description: |
+          {{ doc("int_netsuite_transaction_lines__vendor_external_id_type") }}
+
+      - name: vendor_external_id
+        description: |
+          {{ doc("int_netsuite_transaction_lines__vendor_external_id") }}
+
+      - name: subsidiary_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__subsidiary_id") }}
+
+      - name: is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_transaction_lines__is_ns_automated_creation") }}          
+
+      - name: transaction_entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__entity_id") }}
+
+      - name: transaction_entity_name
+        description: |
+          {{ doc("stg_netsuite_deel__vendor__entity_name") }}
+
+      - name: vendor_entity_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__vendor_entity_name") }}          
+
+      - name: approval_status_name
+        description: |
+          {{ doc("stg_netsuite_deel__approval_status__approval_status_name") }}
+
+      - name: transaction_created_at
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_at") }}
+      
+      - name: account_category
+        description: |
+          {{ doc("int_netsuite_accounts__account_category") }}
+      
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+        data_type: number
+      
+      - name: parent_account_number
+        description: |
+          {{ doc("int_netsuite_accounts__parent_account_number") }}
+
+      - name: is_manual_transaction_matching
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__is_manual_transaction_matching") }}
+      
+      - name: manual_transaction_pair_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__manual_transaction_pair_id") }}
+        
+      - name: original_credited_invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__original_credited_invoice_id") }}
+
+      - name: transaction_line_memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+
+      - name: transaction_memo
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__memo") }}
+
+      - name: transaction_line_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__transaction_line_id") }}

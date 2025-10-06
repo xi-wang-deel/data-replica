@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_public__abandoned_contracts
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Kiril Chasnakou, Contracts Team
+
+      Staging model of the abandoned contracts table. Shows the contracts that are terminated or to be terminated (if client doesn't pay)
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_abandoned_contracts__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: did_client_opt_out
+        description: |
+          {{ doc("deel_public_abandoned_contracts__did_client_opt_out") }}
+
+      - name: is_postgres_deleted
+        description: |
+          {{ doc("deel_public_abandoned_contracts__is_postgres_deleted") }}
+
+      - name: terminated_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__terminated_at") }}
+
+      - name: email_sent_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__email_sent_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_abandoned_contracts__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("deel_public_abandoned_contracts__fivetran_synced") }}

@@ -1,0 +1,48 @@
+version: 2
+models:
+  - name: dim_account_country_enriched
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+         {{ doc("int_account_country_enriched__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_iso_2
+        description: |
+          {{ doc("int_account_country_enriched__country_iso_2") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_account_country_enriched__country_name") }}
+
+      - name: employee_count
+        description: |
+          {{ doc("int_account_country_enriched__estimated_employee_count") }}
+
+      - name: account_id
+        description: |
+          {{ doc("int_account_country_enriched__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_account_country_enriched__organization_id") }}
+
+      - name: last_2_months_revenue
+        description: |
+          {{ doc("int_account_country_enriched__last_2_months_revenue") }}
+
+      - name: active_contracts
+        description: |
+          {{ doc("int_account_country_enriched__active_contracts") }}
+
+      - name: contract_product_list
+        description: |
+          {{ doc("int_account_country_enriched__contract_product_list") }}
+
+      - name: country_source_list
+        description: |
+          {{ doc("int_account_country_enriched__country_source_list") }}

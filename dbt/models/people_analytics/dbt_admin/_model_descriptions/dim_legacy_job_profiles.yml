@@ -1,0 +1,20 @@
+version: 2
+
+models:
+
+  - name: dim_legacy_job_profiles
+    config:
+      group: people
+    description: |
+      Table containing legacy job titles and their respectives job profiles.
+
+    columns:
+      - name: legacy_job_title
+        description: |
+          {{ doc('dim_legacy_job_profiles__legacy_job_title')}}
+        data_tests:
+          - not_null
+
+      - name: job_profile
+        description: |
+          {{ doc('dim_legacy_job_profiles__job_profile')}}

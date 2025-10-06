@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__disabled
+    config:
+      group: data_platform
+    description: |
+      A table of resources (models, snapshots, etc.) that have been marked as enabled: false. These resources will not be included in dbt runs, but their metadata is still preserved in the manifest for reference.
+
+    columns:
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__node_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__invocation_id") }}
+        
+      - name: group_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__group_name") }}
+
+      - name: node_file_path
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__node_file_path") }}
+
+      - name: node_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__node_name") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__resource_type") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__is_enabled") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__created_at") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__tags") }}
+
+      - name: config
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__config") }}
+
+      - name: meta
+        description: |
+          {{ doc("stg_dbt_manifest_deel__disabled__meta") }}

@@ -1,0 +1,51 @@
+models:
+  - name: stg_deel_payroll_data_sync_hub__synced_entities
+    config:
+      group: payroll
+    description:  |
+
+      Staging model replicating deel.payroll_data_sync_hub.synced_entities postgres table with payroll vendor sync data
+
+    columns:
+      - name: synced_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__synced_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__contract_oid") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__entity_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__icp_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__legal_entity_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__country") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__entity_type") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__vendor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__synced_entities__updated_at") }}

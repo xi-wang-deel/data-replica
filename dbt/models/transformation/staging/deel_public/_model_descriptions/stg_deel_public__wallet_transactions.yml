@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_public__wallet_transactions
+    config:
+      group: payments
+    description: |
+      
+      Data collected on wallet transactions
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__transaction_id") }}
+
+      - name: wallet_id
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__wallet_id") }}
+
+      - name: wallet_transaction_id
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__wallet_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: provider_ref
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__provider_ref") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__status") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__transaction_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__wallet_transactions__updated_at") }}

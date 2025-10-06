@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__cdd_core
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.cdd_core source for downstream data modeling.
+    columns:
+      - name: cdd_core_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__cdd_core_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__organization_id") }}
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__legal_entity_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__status") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__cdd_core__created_at") }}
+      

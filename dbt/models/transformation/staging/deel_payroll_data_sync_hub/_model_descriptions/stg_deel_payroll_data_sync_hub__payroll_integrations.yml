@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_data_sync_hub__payroll_integrations
+    config:
+      group: payroll
+    description:  |
+
+      Central reference for active payroll vendor integrations
+
+    columns:
+      - name: payroll_integration_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__payroll_integration_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: integration_maturity_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__integration_maturity_id") }}
+
+      - name: integration_owner_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__integration_owner_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__country_code") }}
+
+      - name: has_self_serve_mapping
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__has_self_serve_mapping") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__vendor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__payroll_integrations__updated_at") }}

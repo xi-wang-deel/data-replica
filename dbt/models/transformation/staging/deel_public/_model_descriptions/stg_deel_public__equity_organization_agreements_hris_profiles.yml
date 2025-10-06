@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_public__equity_organization_agreements_hris_profiles
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Staging model to link the organization agreements for eor equity service and hris profiles
+
+    columns:
+      - name: equity_organization_agreement_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__equity_organization_agreement_id") }}
+        data_tests:
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id") }}
+
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

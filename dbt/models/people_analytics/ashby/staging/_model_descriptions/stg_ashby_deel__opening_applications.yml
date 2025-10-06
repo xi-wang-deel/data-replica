@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__opening_applications
+    config:
+      group: people
+    description: |
+      When an application is at offer stage or hired, the association to a specific Opening is made. This is a join table that stores specific openings to applications.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__organization_id') }}
+
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__opening_id') }}
+        tests:
+          - not_null
+
+      - name: application_id
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__application_id') }}
+        tests:
+          - not_null
+
+      - name: opening_applications_id
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__opening_applications_id') }}
+
+      - name: opening_applications_type
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__opening_applications_type') }}
+
+      - name: opening_applications_created_at
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__opening_applications_created_at') }}
+
+      - name: opening_applications_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications__opening_applications_updated_at') }}
+
+      - name: ___extracted_at
+        description: |
+          {{ doc('stg_ashby_deel__opening_applications___extracted_at') }}

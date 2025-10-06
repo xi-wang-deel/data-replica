@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fact_anon_report_replies
+    config:
+      group: eor
+    description:  |
+
+      Table to store report replies for Anon Report
+
+    columns:
+      - name: anon_report_reply_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__anon_report_reply_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: anon_report_case_manager_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__anon_report_case_manager_id") }}
+
+      - name: anon_report_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__anon_report_id") }}
+
+      - name: anon_report_organization_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__anon_report_organization_id") }}
+
+      - name: message_kind
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__message_kind") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_anon_report__anon_report_report_replies__updated_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}

@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fact_looker_explore_views
+    config:
+      group: ops
+    description: |
+      This model stores the mapping between active explores & the views its using.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: model_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__model_name") }}
+
+      - name: explore_name
+        description: |
+          {{ doc("stg_looker_deel__model_explores__explore_name") }}
+
+      - name: view_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_name") }}
+
+      - name: view_original_name
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__original_view") }}
+
+      - name: view_label
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__view_label") }}
+
+      - name: view_category
+        description: |
+          {{ doc("int_looker_model_explores_views_fields__view_category") }}
+
+      - name: relationship
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__relationship") }}
+
+      - name: sql_on
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__sql_on") }}
+
+      - name: join_type
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__join_type") }}
+
+      - name: filtered_fields
+        description: |
+          {{ doc("stg_data_observability__looker_model_explore_joins__filtered_fields") }}
+
+      - name: field_view_lookml_directory
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_link") }}
+
+      - name: field_view_lookml_link
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_directory") }}
+
+      - name: is_view_unused_last_90_days
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_unused_last_90_days") }}

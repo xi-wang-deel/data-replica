@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__cases
+    config:
+      group: marketing
+    description: |
+      Cases from Salesforce, which can be used to track customer issues or requests.
+    
+    columns:
+      - name: case_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_id") }}
+
+      - name: case_number
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_number") }}
+
+      - name: case_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_owner_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel__cases__account_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel__cases__contact_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel__cases__opportunity_id") }}
+
+      - name: case_creator_id
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_creator_id") }}
+
+      - name: case_record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_record_type_id") }}
+
+      - name: case_status
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_status") }}
+
+      - name: case_subject
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_subject") }}
+
+      - name: case_priority
+        description: |
+          {{ doc("stg_salesforce_deel__cases__case_priority") }}
+
+      - name: is_escalated
+        description: |
+          {{ doc("stg_salesforce_deel__cases__is_escalated") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_salesforce_deel__cases__is_closed") }}
+
+      - name: is_evidence_approved
+        description: |
+          {{ doc("stg_salesforce_deel__cases__is_evidence_approved") }}
+
+      - name: is_manually_adjustmented
+        description: |
+          {{ doc("stg_salesforce_deel__cases__is_manually_adjustmented") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_salesforce_deel__cases__created_at") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("stg_salesforce_deel__cases__closed_at") }}

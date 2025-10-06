@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_procurement_tax
+    config:
+      group: deel_it
+
+    description: Intermediate model that calculates item procurement tax amounts. This model joins purchase orders, items, suppliers, and addresses to calculate pro-rata tax amounts per item, considering country-specific tax rules and exchange rates.
+
+    columns:
+      - name: item_id
+        description: '{{ doc("int_deel_it_item_procurement_tax__item_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: item_created_at
+        description: '{{ doc("int_deel_it_item_procurement_tax__item_created_at") }}'
+
+      - name: item_ordered_on
+        description: '{{ doc("int_deel_it_item_procurement_tax__item_ordered_on") }}'
+
+      - name: purchase_order_id
+        description: '{{ doc("int_deel_it_item_procurement_tax__purchase_order_id") }}'
+
+      - name: purchase_order_item_id
+        description: '{{ doc("int_deel_it_item_procurement_tax__purchase_order_item_id") }}'
+
+      - name: supplier_id
+        description: '{{ doc("int_deel_it_item_procurement_tax__supplier_id") }}'
+
+      - name: country_code
+        description: '{{ doc("int_deel_it_item_procurement_tax__country_code") }}'
+
+      - name: price_amount
+        description: '{{ doc("int_deel_it_item_procurement_tax__price_amount") }}'
+
+      - name: price_currency
+        description: '{{ doc("int_deel_it_item_procurement_tax__price_currency") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("int_deel_it_item_procurement_tax__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("int_deel_it_item_procurement_tax__unit_price_currency") }}'
+
+      - name: quantity
+        description: '{{ doc("int_deel_it_item_procurement_tax__quantity") }}'
+
+      - name: total_net_price_amount
+        description: '{{ doc("int_deel_it_item_procurement_tax__total_net_price_amount") }}'
+
+      - name: total_net_price_currency
+        description: '{{ doc("int_deel_it_item_procurement_tax__total_net_price_currency") }}'
+
+      - name: total_tax_amount
+        description: '{{ doc("int_deel_it_item_procurement_tax__total_tax_amount") }}'
+
+      - name: total_tax_currency
+        description: '{{ doc("int_deel_it_item_procurement_tax__total_tax_currency") }}'
+
+      - name: pro_rata_item_tax_amount
+        description: '{{ doc("int_deel_it_item_procurement_tax__pro_rata_item_tax_amount") }}'
+
+      - name: valuation_initial_cost_exchange_rate
+        description: '{{ doc("int_deel_it_item_procurement_tax__valuation_initial_cost_exchange_rate") }}'
+
+      - name: item_procurement_tax_currency
+        description: '{{ doc("int_deel_it_item_procurement_tax__item_procurement_tax_currency") }}'
+
+      - name: item_procurement_tax_amount
+        description: '{{ doc("int_deel_it_item_procurement_tax__item_procurement_tax_amount") }}' 

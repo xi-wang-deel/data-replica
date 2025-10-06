@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: payment_cycle_snapshot
+    description: ""
+
+    columns:
+      - name: payment_cycle_id
+        description: ""
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

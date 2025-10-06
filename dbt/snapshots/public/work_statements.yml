@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: work_statements_snapshot
+    description: ""
+
+    columns:
+      - name: work_statement_id
+        description: ""
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

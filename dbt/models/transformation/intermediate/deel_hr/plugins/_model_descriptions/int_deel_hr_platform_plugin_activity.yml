@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: int_deel_hr_platform_plugin_activity
+    description: |
+      Intermediate table that contains information about Deel HR Platform plugin installations, 
+      including their statuses, integration types, and associated apps. The model includes historical billing data and tracks changes to the installation status over time.
+    config:
+      group: deelhr_engage_onboarding
+    columns:
+      - name: unique_key
+        data_tests:
+        - unique
+        - not_null
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__unique_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__organization_id") }}
+
+      - name: app_id
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__app_id") }}
+
+      - name: app_name
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__app_name") }}
+
+      - name: app_status
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__app_status") }}
+        data_tests:
+        - accepted_values:
+            values: ["ACTIVE", "INACTIVE"]
+
+      - name: is_app_active
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__is_app_active") }}
+
+      - name: plugin_end_date
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__plugin_end_date") }}
+
+      - name: parent_app_id
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__parent_app_id") }}
+
+      - name: slack_integration_status
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_status") }}
+
+      - name: is_slack_integration_installed
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__is_slack_integration_installed") }}
+
+      - name: slack_integration_deactivated_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_deactivated_at") }}
+
+      - name: app_installation_created_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__app_installation_created_at") }}
+
+      - name: app_installation_updated_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__app_installation_updated_at") }}
+
+      - name: app_installation_last_permission_update_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__app_installation_last_permission_update_at") }}
+
+      - name: slack_integration_created_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_created_at") }}
+
+      - name: slack_integration_updated_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_updated_at") }}
+
+      - name: slack_integration_activated_at
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_activated_at") }}
+
+      - name: orgapp_valid_from
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__orgapp_valid_from") }}
+
+      - name: orgapp_valid_to
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__orgapp_valid_to") }}
+
+      - name: slack_integration_valid_from
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_valid_from") }}
+
+      - name: slack_integration_valid_to
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__slack_integration_valid_to") }}
+
+      - name: is_current_record
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__is_current_record") }}
+
+      - name: row_combination_valid_from
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__row_combination_valid_from") }}
+
+      - name: row_combination_valid_to
+        description: |
+          {{ doc("int_deel_hr_platform_plugin_activity__row_combination_valid_to") }}

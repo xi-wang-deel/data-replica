@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: fact_eor_employee_documents
+    config:
+      group: eor
+    description:  |
+
+      Additional EOR employee documents from Admin
+
+    columns:
+
+      - name: employee_document_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__employee_document_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approver_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__approver_id") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__employee_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__eor_contract_id") }}
+
+      - name: s3_file_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__s3_file_id") }}
+
+      - name: signer_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__signer_id") }}
+
+      - name: template_instance_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__template_instance_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__uploader_id") }}
+
+      - name: approval_request_details
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__approval_request_details") }}
+
+      - name: requested_changes
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__requested_changes") }}
+
+      - name: sharing_details
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__sharing_details") }}
+
+      - name: signature
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__signature") }}
+
+      - name: signer_type
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__signer_type") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__state") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__status") }}
+
+      - name: visibility
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__visibility") }}
+
+      - name: approval_requested_at
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__approval_requested_at") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__created_at") }}
+
+      - name: email_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__email_sent_at") }}
+
+      - name: signed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__signed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__employee_documents__updated_at") }}
+
+      - name: file_name
+        description: |
+          {{ doc("stg_deel_eor_experience__s3_files__name") }}

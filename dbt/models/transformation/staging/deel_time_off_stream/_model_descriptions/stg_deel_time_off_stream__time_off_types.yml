@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_time_off_stream__time_off_types
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_OFF_STREAM.TIME_OFF_TYPES source for downstream data modeling.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_time_off_stream__time_off__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: policy_id
+        description: |
+          {{ doc("deel_time_off_stream__time_off__policy_id") }}
+
+      - name: uid
+        description: |
+          {{ doc("deel_time_off_stream__time_off__uid") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_time_off_stream__time_off__name") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_time_off_stream__time_off__description") }}
+
+      - name: allow_half_day
+        description: |
+          {{ doc("deel_time_off_stream__time_off__allow_half_day") }}
+
+      - name: allow_unpaid_time_off
+        description: |
+          {{ doc("deel_time_off_stream__time_off__allow_unpaid_time_off") }}
+
+      - name: require_description
+        description: |
+          {{ doc("deel_time_off_stream__time_off__require_description") }}
+
+      - name: require_attachment
+        description: |
+          {{ doc("deel_time_off_stream__time_off__require_attachment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_time_off_stream__time_off__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_time_off_stream__time_off__updated_at") }}

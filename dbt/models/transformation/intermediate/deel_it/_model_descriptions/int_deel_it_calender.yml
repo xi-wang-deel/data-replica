@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: int_deel_it_calender
+    config:
+      group: deel_it
+    description: |
+      Calendar spine with date dimensions, working days, and Hofy-specific period calculations for deel_it domain
+    columns:
+      - name: date_day
+        description: |
+          {{ doc("int_deel_it_calender__date_day") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_week
+        description: |
+          {{ doc("int_deel_it_calender__date_week") }}
+
+      - name: date_day_month_end
+        description: |
+          {{ doc("int_deel_it_calender__date_day_month_end") }}
+
+      - name: day_of_month
+        description: |
+          {{ doc("int_deel_it_calender__day_of_month") }}
+
+      - name: days_in_current_month
+        description: |
+          {{ doc("int_deel_it_calender__days_in_current_month") }}
+
+      - name: days_in_prior_month
+        description: |
+          {{ doc("int_deel_it_calender__days_in_prior_month") }}
+
+      - name: is_future
+        description: |
+          {{ doc("int_deel_it_calender__is_future") }}
+
+      - name: is_monday
+        description: |
+          {{ doc("int_deel_it_calender__is_monday") }}
+
+      - name: is_yesterday
+        description: |
+          {{ doc("int_deel_it_calender__is_yesterday") }}
+
+      - name: is_last_day_of_month
+        description: |
+          {{ doc("int_deel_it_calender__is_last_day_of_month") }}
+
+      - name: is_last_day_of_week
+        description: |
+          {{ doc("int_deel_it_calender__is_last_day_of_week") }}
+
+      - name: date_week_starts_monday
+        description: |
+          {{ doc("int_deel_it_calender__date_week_starts_monday") }}
+
+      - name: date_month
+        description: |
+          {{ doc("int_deel_it_calender__date_month") }}
+
+      - name: hofy_month_name
+        description: |
+          {{ doc("int_deel_it_calender__hofy_month_name") }}
+
+      - name: is_week_day
+        description: |
+          {{ doc("int_deel_it_calender__is_week_day") }}
+
+      - name: idx_calendar_days
+        description: |
+          {{ doc("int_deel_it_calender__idx_calendar_days") }}
+
+      - name: idx_week_days
+        description: |
+          {{ doc("int_deel_it_calender__idx_week_days") }}
+
+      - name: hofy_quarter_start_date
+        description: |
+          {{ doc("int_deel_it_calender__hofy_quarter_start_date") }}
+
+      - name: hofy_year_start_date
+        description: |
+          {{ doc("int_deel_it_calender__hofy_year_start_date") }}
+
+      - name: hofy_quarter_end_date
+        description: |
+          {{ doc("int_deel_it_calender__hofy_quarter_end_date") }}
+
+      - name: hofy_quarter_name
+        description: |
+          {{ doc("int_deel_it_calender__hofy_quarter_name") }}
+
+      - name: hofy_year_name
+        description: |
+          {{ doc("int_deel_it_calender__hofy_year_name") }}
+
+      - name: is_current_month
+        description: |
+          {{ doc("int_deel_it_calender__is_current_month") }}
+
+      - name: is_current_quarter
+        description: |
+          {{ doc("int_deel_it_calender__is_current_quarter") }}
+
+      - name: hofy_quarter_reverse_age_sequence
+        description: |
+          {{ doc("int_deel_it_calender__hofy_quarter_reverse_age_sequence") }}
+
+      - name: is_current_year
+        description: |
+          {{ doc("int_deel_it_calender__is_current_year") }} 

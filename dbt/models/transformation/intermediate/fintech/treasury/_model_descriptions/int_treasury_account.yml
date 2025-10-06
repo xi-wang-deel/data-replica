@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: int_treasury_account
+    config:
+      group: finance
+    description: |
+      
+      TMS financial accounts
+
+    columns:
+      - name: financial_account_id
+        description: |
+          {{ doc("int_treasury_account__financial_account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("int_treasury_account__created_at") }}
+
+      - name: financial_institution_id
+        description: |
+          {{ doc("int_treasury_account__financial_institution_id") }}
+
+      - name: treasury_legal_entity_id
+        description: |
+          {{ doc("int_treasury_account__treasury_legal_entity_id") }}
+
+      - name: netsuite_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__netsuite_account_id") }}
+
+      - name: master_financial_account_id
+        description: |
+          {{ doc("deel_treasury__accounts__master_financial_account_id") }}          
+
+      - name: currency_code
+        description: |
+          {{ doc("int_treasury_account__currency_code") }}
+
+      - name: currency_name
+        description: |
+          {{ doc("int_treasury_account__currency_name") }}
+
+      - name: currency_type
+        description: |
+          {{ doc("int_treasury_account__currency_type") }}
+        data_tests:
+          - accepted_values:
+              values: ["Fiat", "Crypto"]
+
+      - name: iban
+        description: |
+          {{ doc("int_treasury_account__iban") }}
+
+      - name: account_use
+        description: |
+          {{ doc("int_treasury_account__account_use") }}
+
+      - name: account_type
+        description: |
+          {{ doc("int_treasury_account__account_type") }}
+
+      - name: account_status
+        description: |
+          {{ doc("deel_treasury__accounts__account_status") }}
+
+      - name: swift
+        description: |
+          {{ doc("int_treasury_account__swift") }}
+
+      - name: account_number
+        description: |
+          {{ doc("int_treasury_account__account_number") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_treasury_account__is_active") }}
+
+      - name: is_subledger_account
+        description: |
+          {{ doc("int_treasury_account__is_subledger_account") }}          
+
+      - name: routing_number
+        description: |
+          {{ doc("int_treasury_account__routing_number") }}
+
+      - name: name
+        description: |
+          {{ doc("int_treasury_account__name") }}
+
+      - name: account_deel_group
+        description: |
+          {{ doc("int_treasury_account__account_deel_group") }}                    
+
+      - name: opening_date
+        description: |
+          {{ doc("int_treasury_account__opening_date") }}
+
+      - name: closing_date
+        description: |
+          {{ doc("int_treasury_account__closing_date") }}
+
+      - name: total_transactions
+        description: |
+          {{ doc("int_treasury_account__total_transactions") }}
+
+      - name: total_transactions_before_opening_date
+        description: |
+          {{ doc("int_treasury_account__total_transactions_before_opening_date") }}
+
+      - name: total_transactions_after_closing_date
+        description: |
+          {{ doc("int_treasury_account__total_transactions_after_closing_date") }}

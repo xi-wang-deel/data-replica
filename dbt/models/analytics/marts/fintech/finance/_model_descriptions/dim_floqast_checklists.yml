@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dim_floqast_checklists
+    config:
+      group: finance
+    description: |
+            The Month-End Close involves a series of tasks that the Finance team executes within FloQast. We pull checklist data from this software in this model 
+
+    columns:
+      - name: floqast_checklist_id
+        description: |
+          {{ doc("stg_api__floqast_checklists__floqast_checklist_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_api__floqast_checklists__entity_id") }}
+
+      - name: folder_id
+        description: |
+          {{ doc("int_floqast_checklists__folder_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("int_floqast_checklists__template_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_api__floqast_checklists__description") }}
+
+      - name: folder_json
+        description: |
+          {{ doc("stg_api__floqast_checklists__folder") }}
+
+      - name: folder_name
+        description: |
+          {{ doc("int_floqast_checklists__folder_name") }}
+
+      - name: period_json
+        description: |
+          {{ doc("stg_api__floqast_checklists__period") }}
+
+      - name: signatures_json
+        description: |
+          {{ doc("stg_api__floqast_checklists__signatures") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_api__floqast_checklists__tags") }}
+
+      - name: _audit_created_date
+        description: |
+          {{ doc("stg_api__floqast_checklists___audit_created_date") }}
+
+      - name: period_date
+        description: |
+          {{ doc("int_floqast_checklists__period_date") }}
+
+      - name: _audit_created_by
+        description: |
+          {{ doc("stg_api__floqast_checklists___audit_created_by") }}
+
+      - name: has_both_signature
+        description: |
+          {{ doc("int_floqast_checklists__has_both_signature") }}
+
+      - name: has_preparer_signature
+        description: |
+          {{ doc("int_floqast_checklists__has_preparer_signature") }}
+
+      - name: has_reviewer_signature
+        description: |
+          {{ doc("int_floqast_checklists__has_reviewer_signature") }}
+
+      - name: has_reviewer_assigned
+        description: |
+          {{ doc("int_floqast_checklists__has_reviewer_assigned") }}
+
+      - name: has_preparer_assigned
+        description: |
+          {{ doc("int_floqast_checklists__has_preparer_assigned") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("int_floqast_checklists__entity_name") }}
+
+      - name: workflow_name
+        description: |
+          {{ doc("int_floqast_checklists__workflow_name") }}
+
+      - name: signature_status
+        description: |
+          {{ doc("int_floqast_checklists__signature_status") }}

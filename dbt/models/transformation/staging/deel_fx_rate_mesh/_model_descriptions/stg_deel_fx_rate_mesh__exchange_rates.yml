@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_fx_rate_mesh__exchange_rates
+    config:
+      group: finance
+    description: |
+
+        Exchange rate for a source/destination currency pair for a date (day)
+        It has a date | currency | provider granularity
+        The source of this data is treasury
+
+    columns:
+      - name: exchange_rates_id
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__exchange_rates_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: source_currency
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__source_currency") }}
+
+      - name: destination_currency
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__destination_currency") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__provider") }}       
+
+      - name: rate
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__rate") }}
+
+      - name: date
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__updated_at") }}  
+
+      - name: created_at
+        description: |
+          {{ doc("deel_fx_rate__exchange_rates__created_at") }}            

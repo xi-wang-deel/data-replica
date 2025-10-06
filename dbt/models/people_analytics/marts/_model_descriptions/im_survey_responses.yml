@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: im_survey_responses
+    config:
+      group: people
+    description: |
+      Table containing cleaned and structured individual responses to Deel HR Suite surveys, including multiple choice and text-based answers.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: worker_id
+        description: |
+          {{ doc("deel_hr__hris_profiles__worker_id") }}
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_id") }}
+
+      - name: survey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__surveys__survey_title") }}
+
+      - name: submission_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submission_id") }}
+
+      - name: answer_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__answer_id") }}
+
+      - name: question_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__question_id") }}
+
+      - name: question_text
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__text") }}
+
+      - name: rich_text_answer
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__rich_text_answer") }}
+
+      - name: selected_option_label
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__label") }}
+
+      - name: selected_option_value
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_options__value") }}
+
+      - name: respondent_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submitted_by_hris_organization_user_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assignment_id") }}
+
+      - name: answer_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_option_answers__created_at") }}
+
+      - name: submitted_date
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submitted_date") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("im_survey_responses__answer_type") }}
+
+      - name: response_length
+        description: |
+          {{ doc("im_survey_responses__response_length") }}

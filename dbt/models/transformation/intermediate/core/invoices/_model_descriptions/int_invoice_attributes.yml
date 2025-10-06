@@ -1,0 +1,308 @@
+version: 2
+
+models:
+  - name: int_invoice_attributes
+    config:
+      group: payments
+    description: |
+      
+      This model creates invoice attributes that are relevant for invoices, keeping the logic separate to keep main models light.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: transformed_contract_oid
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: saas_fees_contract_id
+        description: |
+          {{ doc("int_invoice_attributes__saas_fees_contract_id") }}
+
+      - name: invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: internal_invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: final_invoice_contract_type
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_child_invoices__invoice_id") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_deel_payments__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("stg_deel_payments__invoice_category") }}
+
+      - name: pro_rata
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata") }}
+
+      - name: pro_rata_percentage
+        description: |
+          {{ doc("int_invoice_attributes__pro_rata_percentage") }}
+
+      - name: early_payout_fee
+        description: |
+          {{ doc("int_invoice_attributes__early_payout_fee") }}
+
+      - name: is_eor_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_eor_invoice") }}
+
+      - name: is_alviere_transaction
+        description: |
+          {{ doc("int_invoice_attributes__is_alviere_transaction") }}
+
+      - name: is_management_fee
+        description: |
+          {{ doc("int_invoice_attributes__is_management_fee") }}
+
+      - name: transformed_contractor_profile_id
+        description: |
+          {{ doc("int_invoice_attributes__transformed_contractor_profile_id") }}
+
+      - name: transformed_client_profile_id
+        description: |
+          {{ doc("int_invoice_attributes__transformed_client_profile_id") }}
+
+      - name: client_balance_transactions_amount
+        description: |
+          {{ doc("int_invoice_attributes__client_balance_transactions_amount") }}
+
+      - name: days_since_due_date
+        description: |
+          {{ doc("int_invoice_attributes__days_since_due_date") }}
+
+      - name: days_paid_before_due
+        description: |
+          {{ doc("int_invoice_attributes__days_paid_before_due") }}
+
+      - name: is_net_payment_terms
+        description: |
+          {{ doc("int_invoice_attributes__is_net_payment_terms") }}
+
+      - name: is_paid_with_correct_amount
+        description: |
+          {{ doc("int_invoice_attributes__is_paid_with_correct_amount") }}
+
+      - name: is_perfectly_paid_parent_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_perfectly_paid_parent_invoice") }}
+
+      - name: receivable_status
+        description: |
+          {{ doc("int_invoice_attributes__receivable_status") }}
+
+      - name: initial_receivable_status
+        description: |
+          {{ doc("int_invoice_attributes__initial_receivable_status") }}
+
+      - name: po_number
+        description: |
+          {{ doc("int_invoice_attributes__po_number") }}
+
+      - name: gp_one_off_invoice_reason
+        description: |
+          {{ doc("int_invoice_attributes__gp_one_off_invoice_reason") }}
+
+      - name: billing_type
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__billing_type") }}
+
+      - name: billing_service_cycle_identifier
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__cycle_identifier") }}
+
+      - name: billing_service_scope
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__scope") }}
+
+      - name: management_fee_amount
+        description: |
+          {{ doc("int_invoice_attributes__management_fee_amount") }}
+
+      - name: is_one_off_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_one_off_invoice") }}
+
+      - name: is_gp_one_off_invoice
+        description: |
+          {{ doc("int_invoice_attributes__is_gp_one_off_invoice") }}
+
+      - name: is_issued_via_billing_service
+        description: |
+          {{ doc("int_invoice_attributes__is_issued_via_billing_service") }}
+
+      - name: one_off_tool_invoice_service_period_date
+        description: |
+          {{ doc("int_invoice_attributes__one_off_tool_invoice_service_period_date") }}
+
+      - name: has_payment_adjustment
+        description: |
+          {{ doc("int_invoice_attributes__has_payment_adjustment") }}
+
+      - name: product_categories
+        description: |
+          {{ doc("int_invoice_attributes__product_categories") }}
+
+      - name: payout_status
+        description: |
+          {{ doc("int_invoice_attributes__payout_status") }}
+
+      - name: prepaid_billing_credits_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__prepaid_billing_credits_amount_usd") }}
+
+      - name: invoice_categories
+        description: |
+          {{ doc("int_invoice_attributes__invoice_categories") }}
+
+      - name: is_paid_on_time
+        description: |
+          {{ doc("int_invoice_attributes__is_paid_on_time") }}
+
+      - name: is_paid_on_time
+        description: |
+          {{ doc("int_invoice_attributes__is_paid_on_time") }}
+
+      - name: is_ic_auto_approved
+        description: |
+          {{ doc("int_invoice_attributes__is_ic_auto_approved") }}
+
+      - name: days_received_before_estimated
+        description: |
+          {{ doc("int_invoice_attributes__days_received_before_estimated") }}
+
+      - name: estimated_settlement_at
+        description: |
+          {{ doc("int_invoice_attributes__estimated_settlement_at") }}
+      - name: credit_balance_type
+        description: |
+          {{ doc("int_billing_credits_attribution__credit_type") }}
+
+      - name: credit_source
+        description: |
+          {{ doc("int_billing_credits_attribution__source") }}
+
+      - name: credits_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__credits_amount_usd") }}
+
+      - name: invoice_credit_amount_dif
+        description: |
+          {{ doc("int_invoice_attributes__invoice_credit_amount_dif") }}
+
+      - name: is_fully_paid_with_credits
+        description: |
+          {{ doc("int_invoice_attributes__is_fully_paid_with_credits") }}
+
+      - name: is_partially_paid_with_credits
+        description: |
+          {{ doc("int_invoice_attributes__is_partially_paid_with_credits") }}
+
+      - name: original_invoice_amount_usd
+        description: |
+          {{ doc("int_invoice_attributes__original_invoice_amount_usd") }}
+
+      - name: original_invoice_amount_lc
+        description: |
+          {{ doc("int_invoice_attributes__original_invoice_amount_lc") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload") }}
+
+      - name: failure_description
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__failure_description") }}
+
+      - name: payment_method_custom
+        description: |
+          {{ doc("int_invoice_attributes__payment_method_custom") }}
+
+      - name: invoice_oid
+        description: |
+          {{ doc("int_child_invoices__invoice_oid") }}
+
+      - name: prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__prepaid_billing_client_contract_id") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__created_at") }}
+
+      - name: failure_code
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__failure_code") }}
+
+      - name: saas_fees_service_report_period
+        description: |
+          {{ doc("int_invoice_attributes__saas_fees_service_report_period") }}
+
+      - name: billing_frequency
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__billing_frequency") }}
+
+      - name: payload_type
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload_type") }}
+
+      - name: installment_period
+        description: |
+          {{ doc("int_invoice_attributes__installment_period") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("int_child_invoices__is_parent_invoice") }}
+
+      - name: payload_action
+        description: |
+          {{ doc("stg_deel_public__payment_provider_webhooks__payload_action") }}
+
+      - name: contract_length_years
+        description: |
+          {{ doc("int_invoice_attributes__contract_length_years") }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
+
+      - name: contract_end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}
+
+      - name: installment_start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__start_date") }}
+
+      - name: installment_year
+        description: |
+          {{ doc("int_invoice_attributes__installment_year") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: installment_end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__end_date") }}

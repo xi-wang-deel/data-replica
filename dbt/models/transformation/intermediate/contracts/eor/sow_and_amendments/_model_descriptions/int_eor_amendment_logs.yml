@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_eor_amendment_logs
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: EOR
+
+      Intermediate file containing Amendment transition logs and corresponding data
+
+    columns:
+      - name: transition_log_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_transition_logs__transition_log_id") }}
+        data_tests:
+          - unique
+          - not_null

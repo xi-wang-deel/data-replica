@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_legalpad_product__google_drive_directories
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table containing the drive token for legalpad case documents
+
+    columns:
+      - name: directory_id
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__directory_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__case_id") }}
+
+      - name: petitioner_id
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__petitioner_id") }}
+
+      - name: section_id
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__section_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__user_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__name") }}
+
+      - name: parent_token
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__parent_token") }}
+
+      - name: token
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__token") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_legalpad_product__google_drive_directories___fivetran_synced") }}

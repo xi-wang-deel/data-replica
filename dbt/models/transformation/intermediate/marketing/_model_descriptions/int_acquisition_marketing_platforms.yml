@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_acquisition_marketing_platforms
+    config:
+      group: marketing
+    description: |
+
+      This model unifies platform data with a granularity of date, marketing program, marketing team, campaign join key (name or ID), ad name, sub-region, segment, country, and product.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_acquisition_marketing_platforms__unique_key') }}
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__termination_support_thread_messages
+    config:
+      group: eor
+    description:  |
+
+      Store messages synced with the termination zendesk ticket
+
+    columns:
+      - name: termination_support_thread_message_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__termination_support_thread_message_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: consolidation_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__consolidation_id") }}
+
+      - name: created_by_organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__created_by_organization_id") }}
+
+      - name: created_by_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__created_by_profile_id") }}
+
+      - name: outgoing_sync_job_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__outgoing_sync_job_id") }}
+
+      - name: termination_flow_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__termination_flow_id") }}
+
+      - name: content
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__content") }}
+
+      - name: is_created_by_deel
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__is_created_by_deel") }}
+
+      - name: created_by_name
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__created_by_name") }}
+
+      - name: created_by_type
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__created_by_type") }}
+
+      - name: is_synced_to_zendesk
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__is_synced_to_zendesk") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__deleted_at") }}
+
+      - name: seen_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__seen_at") }}
+
+      - name: sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__sent_at") }}
+
+      - name: sent_to_integration_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__sent_to_integration_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_support_thread_messages__updated_at") }}

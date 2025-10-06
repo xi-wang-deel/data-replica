@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_gainsight_task
+    config:
+      group: customer_success
+    description: |
+      This table is for enriching our cs_task data with gainsight objects. On rows in this table will represent a CS Task.
+    columns:
+      - name: task_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: csm_pulse
+        description: |
+          {{ doc("stg_gainsight_deel__company___csm_pulse") }}

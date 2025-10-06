@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: fact_user_activity
+    config:
+      group: data_platform
+    columns:
+      - name: reporting_date
+        data_tests:
+          - unique
+          - not_null

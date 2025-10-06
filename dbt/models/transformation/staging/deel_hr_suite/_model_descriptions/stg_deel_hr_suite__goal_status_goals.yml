@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__goal_status_goals
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.goal_status_goals source for downstream data modeling.
+      The model contains goal status for an associated goal - used in the Performacnce model, Deel Engage
+    columns:
+      - name: goal_status_goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_status_goals__goal_status_goal_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: goal_status_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_status_goals__goal_status_id") }}
+      
+      - name: goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_status_goals__goal_id") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_status_goals__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_status_goals__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_status_goals___fivetran_synced") }}
+      

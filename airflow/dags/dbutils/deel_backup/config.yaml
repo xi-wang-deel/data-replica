@@ -1,0 +1,308 @@
+- name: daily_deel
+  schedule: "0 1 * * *"
+  description: Daily backup for deel database
+  cronjob_name: daily-backup-clone-prod-deel-pg16
+  type: daily
+  triggers:
+    - anonym_deel_allfull
+    - anonym_deel_all3m
+    - anonym_deel_empty
+  poke_interval: 180
+  timeout: 86400
+
+- name: anonym_deel_allfull
+  description: anonymization backup for deel allfull database
+  cronjob_name: anonym-sf-cronjob-prod-deel-allfull-pg16
+  type: anonym
+  poke_interval: 180
+  timeout: 432000
+
+- name: anonym_deel_all3m
+  description: anonymization backup for deel all3m database
+  cronjob_name: anonym-sf-cronjob-prod-deel-all3m-pg16
+  type: anonym
+  poke_interval: 180
+  timeout: 432000
+
+- name: anonym_deel_empty
+  description: anonymization backup for deel empty database
+  cronjob_name: anonym-sf-cronjob-prod-deel-empty-pg16
+  type: anonym
+  poke_interval: 180
+  timeout: 172800
+
+- name: daily_sorted
+  schedule: "0 2 * * *"
+  description: Daily backup for sorted database
+  cronjob_name: daily-backup-prod-sorted-pg16
+  type: daily
+  triggers:
+    - anonym_sorted_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_sorted_allfull
+  description: Anonymization backup for sorted database
+  cronjob_name: anonym-sf-cronjob-prod-sorted-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_cards
+  schedule: "0 2 * * *"
+  description: Daily backup for cards database
+  cronjob_name: daily-backup-prod-cards-pg16
+  type: daily
+  triggers:
+    - anonym_cards_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_cards_allfull
+  description: Anonymization backup for cards database
+  cronjob_name: anonym-sf-cronjob-prod-cards-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_compensation_management
+  schedule: "0 2 * * *"
+  description: Daily backup for compensation management database
+  cronjob_name: daily-backup-prod-compensation-management-pg16
+  type: daily
+  triggers:
+    - anonym_compensation_management_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_compensation_management_allfull
+  description: Anonymization backup for compensation management database
+  cronjob_name: anonym-sf-cronjob-prod-comp-mgmt-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_mail
+  schedule: "0 2 * * *"
+  description: Daily backup for mail database
+  cronjob_name: daily-backup-prod-mail-pg16
+  type: daily
+  triggers:
+    - anonym_mail_empty
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_mail_empty
+  description: Anonymization backup for mail database
+  cronjob_name: anonym-sf-cronjob-prod-mail-empty-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_payments_orchestrator
+  schedule: "0 2 * * *"
+  description: Daily backup for payments orchestrator database
+  cronjob_name: daily-backup-prod-payments-orchestrator-pg16
+  type: daily
+  triggers:
+    - anonym_payments_orchestrator_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_payments_orchestrator_allfull
+  description: Anonymization backup for payments orchestrator database
+  cronjob_name: anonym-sf-cronjob-prod-pay-orch-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_spicedb
+  schedule: "0 2 * * *"
+  description: Daily backup for spicedb database
+  cronjob_name: daily-backup-prod-spicedb-pg16
+  type: daily
+  triggers:
+    - anonym_spicedb_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_spicedb_allfull
+  description: Anonymization backup for spicedb database
+  cronjob_name: anonym-sf-cronjob-prod-spicedb-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_time_and_attendance
+  schedule: "0 2 * * *"
+  description: Daily backup for time and attendance database
+  cronjob_name: daily-backup-prod-time-and-attendance-pg16
+  type: daily
+  triggers:
+    - anonym_time_and_attendance_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_time_and_attendance_allfull
+  description: Anonymization backup for time and attendance database
+  cronjob_name: anonym-sf-cronjob-prod-taa-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_it
+  schedule: "0 2 * * *"
+  description: Daily backup for deel_it database
+  cronjob_name: daily-backup-prod-deel-it-pg16
+  type: daily
+  triggers:
+    - anonym_deel_it_allfull
+    - anonym_deel_it_empty
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_deel_it_allfull
+  description: Anonymization backup for deel_it allfull database
+  cronjob_name: anonym-sf-cronjob-prod-deel-it-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_deel_it_empty
+  description: Anonymization backup for deel_it empty database
+  cronjob_name: anonym-sf-cronjob-prod-deel-it-empty-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_engage_plugins
+  schedule: "0 2 * * *"
+  description: Daily backup for engage plugins database
+  cronjob_name: daily-backup-prod-engage-plugins-pg16
+  type: daily
+  triggers:
+    - anonym_engage_plugins_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_engage_plugins_allfull
+  description: Anonymization backup for engage plugins database
+  cronjob_name: anonym-sf-cronjob-prod-engage-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_general_ledger
+  schedule: "0 2 * * *"
+  description: Daily backup for general ledger database
+  cronjob_name: daily-backup-prod-general-ledger-pg16
+  type: daily
+  triggers:
+    - anonym_general_ledger_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_general_ledger_allfull
+  description: Anonymization backup for general ledger database
+  cronjob_name: anonym-sf-cronjob-prod-general-ledger-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_wikijs
+  schedule: "0 2 * * *"
+  description: Daily backup for wikijs database
+  cronjob_name: daily-backup-prod-wikijs-pg16
+  type: daily
+  triggers:
+    - anonym_wikijs_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_wikijs_allfull
+  description: Anonymization backup for wikijs database
+  cronjob_name: anonym-sf-cronjob-prod-wikijs-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_netsuite
+  schedule: "0 2 * * *"
+  description: Daily backup for netsuite database
+  cronjob_name: daily-backup-prod-netsuite-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_giger
+  schedule: "0 2 * * *"
+  description: Daily backup for giger database
+  cronjob_name: daily-backup-prod-giger-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_filedb
+  schedule: "0 2 * * *"
+  description: Daily backup for filedb database
+  cronjob_name: daily-backup-prod-filedb-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_it_svix
+  schedule: "0 2 * * *"
+  description: Daily backup for deel IT svix database
+  cronjob_name: daily-backup-prod-deel-it-svix-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_it_metabase
+  schedule: "0 2 * * *"
+  description: Daily backup for deel IT metabase database
+  cronjob_name: daily-backup-prod-deel-it-metabase-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_background_checks
+  schedule: "0 2 * * *"
+  description: Daily backup for background checks database
+  cronjob_name: daily-backup-prod-background-checks-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_audit
+  schedule: "0 2 * * *"
+  description: Daily backup for audit database
+  cronjob_name: daily-backup-prod-audit-pg15
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_anon_report
+  schedule: "0 2 * * *"
+  description: Daily backup for anonymous report database
+  cronjob_name: daily-backup-prod-anon-report-pg16
+  type: daily
+  poke_interval: 120
+  timeout: 43200
+
+- name: daily_deel_ai
+  schedule: "0 2 * * *"
+  description: Daily backup for deel_ai database
+  cronjob_name: daily-backup-prod-deel-ai-pg16
+  type: daily
+  triggers:
+    - anonym_deel_ai_allfull
+  poke_interval: 120
+  timeout: 43200
+
+- name: anonym_deel_ai_allfull
+  description: Anonymization backup for deel_ai database
+  cronjob_name: anonym-sf-cronjob-prod-deel-ai-allfull-pg16
+  type: anonym
+  poke_interval: 120
+  timeout: 43200

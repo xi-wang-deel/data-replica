@@ -1,0 +1,34 @@
+version: 2
+
+models:
+    - name: mobile_app_ratings
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table that unions both the ratings from the App Store and the Google Play Store
+
+      columns:
+        - name: review_id
+          description: |
+            {{ doc("int_mobile_app__ratings__review_id") }}
+
+        - name: rating
+          description: |
+            {{ doc("int_mobile_app__ratings__rating") }}
+
+        - name: review
+          description: |
+            {{ doc("int_mobile_app__ratings__review") }}
+
+        - name: store
+          description: |
+            {{ doc("int_mobile_app__ratings__store") }}
+
+        - name: unique_key
+          description: |
+            {{ doc("int_mobile_app__ratings__unique_key") }}
+
+        - name: last_modified_at
+          description: |
+            {{ doc("int_mobile_app__ratings__last_modified_at") }}

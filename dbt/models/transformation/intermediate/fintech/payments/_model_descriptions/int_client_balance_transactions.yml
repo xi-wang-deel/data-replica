@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: int_client_balance_transactions
+    config:
+      group: payments
+    description: |
+
+      The table stores client balances. Each row is a contribution (either negative or positive) to the clients balance.
+
+    columns:
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__organization_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__item_id") }}
+
+      - name: adjusted_item_id
+        description: |
+          {{ doc("int_client_balance_transactions__adjusted_item_id") }}          
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__payments_transaction_id") }}
+
+      - name: client_balance_transaction_oid
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_oid") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__idempotency_key") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__currency") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__type") }}
+
+      - name: adjusted_type
+        description: |
+          {{ doc("int_client_balance_transactions__adjusted_type") }}          
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions__amount_usd") }}
+
+      - name: notional_credit_base_rate
+        description: |
+          {{ doc("stg_api__notional_interest_rates__credit_base_rate") }}
+
+      - name: notional_debit_base_rate
+        description: |
+          {{ doc("stg_api__notional_interest_rates__debit_base_rate") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__created_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}
+
+      - name: available_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}

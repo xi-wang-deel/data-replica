@@ -1,0 +1,134 @@
+view: dim_signup_and_onboarding_organization_steps {
+  sql_table_name:
+   -- if dev -- dev_analytics.onboarding.dim_signup_and_onboarding_organization_steps
+   -- if prod -- analytics.onboarding.dim_signup_and_onboarding_organization_steps
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JAVIER_DIEZ' ;;
+## Created date:01/16/25;;
+## Updated date:01/16/25;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: onboarding_step_id {
+    type: string
+    sql: ${TABLE}.onboarding_step_id ;;
+    primary_key: yes
+    description: "Primary key for the onboarding step"
+  }
+
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Unique key"
+  }
+
+  dimension: current_step {
+    type: string
+    sql: ${TABLE}.current_step ;;
+    description: "Indicates the current step in the onboarding process"
+  }
+
+  dimension: is_dismissible {
+    type: yesno
+    sql: ${TABLE}.is_dismissible ;;
+    description: "Boolean for the step not being mandatory"
+  }
+
+  dimension: checklist_type {
+    type: string
+    sql: ${TABLE}.checklist_type ;;
+    description: "Type of the checklist associated with the onboarding step"
+  }
+
+  dimension_group: current_step_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.current_step_completed_at ;;
+    description: "Timestamp of when the current step was completed"
+  }
+
+  dimension_group: organization_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.organization_created_at ;;
+    description: "Timestamp of when the organization was created"
+  }
+
+  dimension: profile_type {
+    type: string
+    sql: ${TABLE}.profile_type ;;
+    description: "The profile type - organization"
+  }
+
+  dimension: previous_step {
+    type: string
+    sql: ${TABLE}.previous_step ;;
+    description: "The previous step in the onboarding process"
+  }
+
+  dimension_group: previous_step_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.previous_step_completed_at ;;
+    description: "Timestamp of when the previous step was completed"
+  }
+
+  dimension: seconds_spent_at_each_step {
+    type: number
+    sql: ${TABLE}.seconds_spent_at_each_step ;;
+    description: "Seconds spent at each step"
+  }
+
+  dimension: minutes_spent_at_each_step {
+    type: number
+    sql: ${TABLE}.minutes_spent_at_each_step ;;
+    description: "Minutes spent at each step"
+  }
+
+  dimension: total_time_spent_on_all_steps {
+    type: number
+    sql: ${TABLE}.total_time_spent_on_all_steps ;;
+    description: "Total time spent on all steps in seconds (per organization)"
+  }
+
+#}
+
+}

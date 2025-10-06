@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__lead_history
+    config:
+      group: marketing
+    description: |
+
+      Slack Channel ID: C04SEHYPA85
+
+      Lead History from Salesforce, keeping track of property info over time of for certain fields (e.g. lead Status)
+
+    columns:
+      - name: lead_history_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_lead_history__lead_history_id") }}
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: field_changed
+        description: |
+          {{ doc("stg_salesforce_deel_lead_history__field_changed") }}
+
+      - name: old_value
+        description: |
+          {{ doc("stg_salesforce_deel_lead_history__old_value") }}
+
+      - name: new_value
+        description: |
+          {{ doc("stg_salesforce_deel_lead_history__new_value") }}
+
+      - name: changed_at
+        description: |
+          {{ doc("stg_salesforce_deel_lead_history__changed_at") }}

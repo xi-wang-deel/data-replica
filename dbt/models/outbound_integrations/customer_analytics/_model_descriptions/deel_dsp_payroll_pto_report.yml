@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: data_platform
+    config:
+      group: customer_analytics
+    description: |
+      Payroll and paid time off (PTO) report for Amazon DSP employees. This report contains 
+      information about employee payroll cycles and PTO data.
+    columns:
+      - name: dsp_country
+        description: |
+          {{ doc("amazon_dsp_report_base__dsp_country") }}
+        data_tests:
+          - not_null
+        
+      - name: company_name
+        description: |
+          {{ doc("amazon_dsp_report_base__company_name") }}
+        
+      - name: business_unit_code
+        description: |
+          {{ doc("amazon_dsp_report_base__business_unit_code") }}
+        
+      - name: dsp_short_code
+        description: |
+          {{ doc("amazon_dsp_report_base__dsp_short_code") }}
+        
+      - name: delivery_station
+        description: |
+          {{ doc("amazon_dsp_report_base__delivery_station") }}
+        
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - not_null
+        
+      - name: transporter_id
+        description: |
+          {{ doc("amazon_dsp_report_base__transporter_id") }}
+        
+      - name: legal_last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+        
+      - name: legal_first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+        
+      - name: job_title
+        description: |
+          {{ doc("int_contracts__job_title") }}
+        
+      - name: city
+        description: |
+          {{ doc("amazon_dsp_report_base__city") }}
+        
+      - name: start_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
+        
+      - name: years_of_service
+        description: |
+          {{ doc("amazon_dsp_report_base__years_of_service") }}
+        
+      - name: position_status
+        description: |
+          {{ doc("amazon_dsp_report_base__position_status") }}
+        
+      - name: payslip_id
+        description: |
+          {{ doc("deel_dsp_payroll_pto_report__payslip_id") }}
+        data_tests:
+          - unique
+          - not_null
+        
+      - name: cycle_start_date
+        description: |
+          {{ doc("deel_dsp_payroll_pto_report__cycle_start_date") }}
+        
+      - name: cycle_end_date
+        description: |
+          {{ doc("deel_dsp_payroll_pto_report__cycle_end_date") }}

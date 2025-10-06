@@ -1,0 +1,167 @@
+version: 2
+
+models:
+  - name: int_monthly_employee_benefits_healthcare
+    config:
+      group: finance
+    description: |
+
+      Data Owner: Finance
+
+      Data for employee healthcare benefits reconciliation.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_name") }}
+
+      - name: health_insurance_provider_name
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__health_insurance_provider_name") }}
+
+      - name: health_insurance_plan_name
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__health_insurance_plan_name") }}
+
+      - name: country_prefix
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__country_prefix") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__country") }}
+
+      - name: eor_legal_name
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__eor_legal_name") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__match_case_description") }}
+
+      - name: reconciliation_case_description
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__reconciliation_case_description") }}
+
+      - name: group_description
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__group_description") }}
+
+      - name: number_of_dependents_on_plan
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__number_of_dependents_on_plan") }}
+
+      - name: number_of_adult_dependents_on_plan
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__number_of_adult_dependents_on_plan") }}
+
+      - name: number_of_child_dependents_on_plan
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__number_of_child_dependents_on_plan") }}
+
+      - name: employee_coverage_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__employee_coverage_cost_usd") }}
+
+      - name: adult_dependent_coverage_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__adult_dependent_coverage_cost_usd") }}
+
+      - name: child_dependent_coverage_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__child_dependent_coverage_cost_usd") }}
+
+      - name: full_contract_coverage_cost_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__full_contract_coverage_cost_usd") }}
+
+      - name: allianz_total_cost_usd
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__allianz_total_cost_usd") }}
+
+      - name: allianz_fee_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__allianz_fee_usd") }}
+
+      - name: allianz_net_amount_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__allianz_net_amount_usd") }}
+
+      - name: number_of_duplicate_records
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__number_of_duplicate_records") }}
+
+      - name: invoice_health_allowance_plan_cost
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost") }}
+
+      - name: invoice_health_allowance_markup
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup") }}
+
+      - name: invoice_net_amount
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_net_amount") }}
+
+      - name: invoice_health_allowance_plan_cost_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_plan_cost_usd") }}
+
+      - name: invoice_health_allowance_markup_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_health_allowance_markup_usd") }}
+
+      - name: invoice_net_amount_usd
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__invoice_net_amount_usd") }}
+
+      - name: private_medical_insurance
+        description: |
+          {{ doc("int_g2n_report_items_flattened__private_medical_insurance") }}
+
+      - name: health__wellness_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance") }}
+
+      - name: health__wellness_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance_allowance") }}
+
+      - name: is_valid_contract_oid
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_valid_contract_oid") }}
+
+      - name: is_allianz_contract_reconciled
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_allianz_contract_reconciled") }}
+
+      - name: is_invoice_contract_reconciled
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_invoice_contract_reconciled") }}
+
+      - name: is_invoice_allianz_reconciled
+        description: |
+          {{ doc("int_monthly_employee_benefits_healthcare__is_invoice_allianz_reconciled") }}
+
+      - name: reported_month
+        description: |
+          {{ doc("stg_google_sheets_deel__monthly_employee_benefits_healthcare__reported_month") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

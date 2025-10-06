@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: legal_entities__us_west
+    config:
+      group: data_platform
+    description: |
+      This table shows legal entities and their corresponding details
+
+    columns:
+      - name: legal_entity_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc('dim_customer_legal_entities_source__legal_entity_id') }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_customer_legal_entities_source__organization_uuid") }}          
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("dim_customer_legal_entities_source__name") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("dim_customer_legal_entities_source__entity_type") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("dim_customer_legal_entities_source__legal_entity_country") }}
+
+      - name: country_code
+        description: |
+          {{ doc("dim_customer_legal_entities_source__country_code") }}
+
+      - name: province
+        description: |
+          {{ doc("dim_customer_legal_entities_source__province") }}
+
+      - name: city
+        description: |
+          {{ doc("dim_customer_legal_entities_source__city") }}
+
+      - name: street
+        description: |
+          {{ doc("dim_customer_legal_entities_source__street") }}
+
+      - name: zip
+        description: |
+          {{ doc("dim_customer_legal_entities_source__zip") }}
+
+      - name: address
+        description: |
+          {{ doc("dim_customer_legal_entities_source__address") }}
+
+      - name: registration_address
+        description: |
+          {{ doc("dim_customer_legal_entities_source__registration_address") }}
+
+      - name: postal_address
+        description: |
+          {{ doc("dim_customer_legal_entities_source__postal_address") }}
+
+      - name: postal_address_country
+        description: |
+          {{ doc("dim_customer_legal_entities_source__postal_address_country") }}
+
+      - name: postal_address_province
+        description: |
+          {{ doc("dim_customer_legal_entities_source__postal_address_province") }}
+
+      - name: postal_address_city
+        description: |
+          {{ doc("dim_customer_legal_entities_source__postal_address_city") }}
+
+      - name: postal_address_street
+        description: |
+          {{ doc("dim_customer_legal_entities_source__postal_address_street") }}
+
+      - name: postal_address_zip
+        description: |
+          {{ doc("dim_customer_legal_entities_source__postal_address_zip") }}
+
+      - name: phone
+        description: |
+          {{ doc("dim_customer_legal_entities_source__phone") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_customer_legal_entities_source__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_customer_legal_entities_source__updated_at") }}

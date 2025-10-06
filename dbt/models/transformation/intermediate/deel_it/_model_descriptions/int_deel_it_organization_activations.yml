@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_activations
+    config:
+      group: deel_it
+
+    description: |
+      Organization activation status tracking monthly, identifying when organizations become active or inactive based on booking activity
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("common_fields__unique_key") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_month
+        description: '{{ doc("int_deel_it_organization_activations__date_month") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_activations__organization_id") }}'
+ 
+      - name: was_active
+        description: '{{ doc("int_deel_it_organization_activations__was_active") }}'
+
+      - name: was_active_prior_month
+        description: '{{ doc("int_deel_it_organization_activations__was_active_prior_month") }}'
+
+      - name: has_become_inactive
+        description: '{{ doc("int_deel_it_organization_activations__has_become_inactive") }}'
+
+      - name: has_become_active
+        description: '{{ doc("int_deel_it_organization_activations__has_become_active") }}'
+
+      - name: latest_inactive_date
+        description: '{{ doc("int_deel_it_organization_activations__latest_inactive_date") }}'
+
+      - name: latest_activation_date
+        description: '{{ doc("int_deel_it_organization_activations__latest_activation_date") }}'
+
+      - name: is_currently_inactive
+        description: '{{ doc("int_deel_it_organization_activations__is_currently_inactive") }}'
+
+      - name: is_latest_date_month
+        description: '{{ doc("int_deel_it_organization_activations__is_latest_date_month") }}'

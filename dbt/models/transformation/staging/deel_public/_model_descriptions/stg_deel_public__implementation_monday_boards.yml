@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel_public__implementation_monday_boards
+    config:
+      group: payroll
+    description:  |
+
+      Stg model surfacing the data from table public.implementation_monday_boards that have data for integrated monday.com boards
+
+    columns:
+      - name: monday_board_id
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__monday_board_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: board_id
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__board_id") }}
+
+      - name: board_name
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__board_name") }}
+
+      - name: board_status
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__board_status") }}
+
+      - name: board_permissions
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__board_permissions") }}
+
+      - name: synced_by
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__synced_by") }}
+
+      - name: last_sync_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__last_sync_at") }}
+
+      - name: items_count
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__items_count") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__implementation_monday_boards__created_at") }}
+

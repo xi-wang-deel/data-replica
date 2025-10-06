@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_revenue_streams_map
+    config:
+      group: deel_it
+    description: |
+
+      Staging model for Deel IT revenue stream mapping data.
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("stg_seeds__deel_it_revenue_streams_map__unique_key") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: revenue_stream_id
+        description: '{{ doc("stg_seeds__deel_it_revenue_streams_map__revenue_stream_id") }}'
+
+      - name: invoice_entry_type
+        description: '{{ doc("stg_seeds__deel_it_revenue_streams_map__invoice_entry_type") }}'
+
+      - name: revenue_stream_name
+        description: '{{ doc("stg_seeds__deel_it_revenue_streams_map__revenue_stream_name") }}' 

@@ -1,0 +1,99 @@
+groups:
+  # 'name' or 'email' is required; additional 'owner' properties allowed
+
+  - name: data_platform
+    owner:
+      name: Data Platform
+      slack_group_id: S07T0112Q5U
+
+  - name: contracts
+    owner:
+      name: Contracts Analytics
+      slack_group_id: S07JJP2LWUB
+
+  - name: contractors
+    owner:
+      name: Contractors Analytics
+      slack_group_id: S0585MTS18A
+
+  - name: connectivity
+    owner:
+      name: Connectivity Analytics
+      slack_group_id: S0585H9K1QB
+
+  - name: eor
+    owner:
+      name: EOR Analytics
+      slack_group_id: S05886EF2E8
+
+  - name: finance
+    owner:
+      name: Finance Analytics
+      slack_group_id: S06BV5PJZ55
+
+  - name: payments
+    owner:
+      name: Payments Analytics
+      slack_group_id: S0585H3FYSF
+
+  - name: deelhr_engage_onboarding
+    owner:
+      name: Deel HR Engage & Onboarding Analytics
+      slack_group_id: S0585GWCPM1
+
+  - name: payroll
+    owner:
+      name: Payroll Analytics
+      slack_group_id: S058869LEKE
+
+  - name: revenue
+    owner:
+      name: Revenue Analytics
+      slack_group_id: S058VBDJGQG
+
+  - name: marketing
+    owner:
+      name: Marketing Analytics
+      slack_group_id: S07J11LA9L3
+
+  - name: sales
+    owner:
+      name: Sales Analytics
+      slack_group_id: S07J0SCKYDA
+
+  - name: customer_success
+    owner:
+      name: Customer Success Analytics
+      slack_group_id: S07FXJ5D6QY
+
+  - name: ops
+    owner:
+      name: Ops Analytics
+      slack_group_id: S077LMHE6UT
+
+  - name: people
+    owner:
+      name: People Analytics
+      slack_group_id: S07JHP57AQJ
+
+  - name: data_science
+    owner:
+      name: Data Science
+      slack_group_id: S057Z4R67V4
+
+  - name: deel_it
+    owner:
+      name: Deel IT
+      slack_group_id: S07K3ALA142
+
+  - name: fintech_ic_forecast
+    owner:
+      name: Data Fintech IC Forecast Monitoring
+      slack_group_id: S0913BWH813
+      channel: C08HAM1GFBJ # data-fintech-ic-forecast-monitoring
+
+  - name: dba
+    owner:
+      name: DBA
+      slack_group_id: S060C3EQ29L
+      channel: C029AJ6Q6KC #dev-processes

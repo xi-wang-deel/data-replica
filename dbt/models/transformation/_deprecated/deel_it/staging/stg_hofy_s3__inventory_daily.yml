@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__inventory_daily
+    config:
+      group: deel_it
+    description:  |
+
+      Daily view of Deel IT's inventory. Inventory is all the items we currently hold in our warehouses, irrespective of whether we own them or not (indicated by the ownership field). We do not include items that we own but are currently out on lease (for all hofy owner items see fixed assets mart). This table allows to understand the value of the items we are currently hold to say This is how much cash we have locked up in inventory right now.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: assigned_warehouse_id
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__assigned_warehouse_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__hofy_subsidiary_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__item_id") }}
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__product_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__variant_id") }}
+
+      - name: current_value_amount
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__current_value_amount") }}
+
+      - name: current_value_amount_gbp
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__current_value_amount_gbp") }}
+
+      - name: current_value_currency
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__current_value_currency") }}
+
+      - name: date_day
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__date_day") }}
+        data_tests:
+          - not_null
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__hofy_subsidiary_name") }}
+
+      - name: hofy_warehouse_type
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__hofy_warehouse_type") }}
+
+      - name: initial_cost_amount
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__initial_cost_amount") }}
+
+      - name: initial_cost_amount_gbp
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__initial_cost_amount_gbp") }}
+
+      - name: initial_cost_currency
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__initial_cost_currency") }}
+
+      - name: is_last_day_of_month
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__is_last_day_of_month") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__is_main_hofy_warehouse") }}
+
+      - name: item_event_type
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__item_event_type") }}
+
+      - name: item_status
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__item_status") }}
+
+      - name: latest_item_grade_on_inspection
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__latest_item_grade_on_inspection") }}
+
+      - name: location
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__location") }}
+
+      - name: new_vs_used
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__new_vs_used") }}
+
+      - name: ownership
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__ownership") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__parent_product_category") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__product_brand") }}
+
+      - name: product_brand_top_20
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__product_brand_top_20") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__status") }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__warehouse_country_code") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__warehouse_country_region") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__warehouse_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__created_at") }}
+
+      - name: first_shipped_date
+        description: |
+          {{ doc("stg_hofy_s3__inventory_daily__first_shipped_date") }}
+

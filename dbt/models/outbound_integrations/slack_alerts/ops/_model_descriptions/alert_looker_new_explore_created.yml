@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: alert_looker_new_explore_created
+    config:
+      group: ops
+    description: |
+      This model identifies newly created Looker explores that do not have corresponding documentation in the 'stg_google_sheets_deel__looker_explores_documentation' table.
+    columns:
+      - name: explore_name
+        description: |
+          {{ doc("alert_looker_new_explore_created__explore_name") }}
+
+      - name: explore_label
+        description: |
+          {{ doc("alert_looker_new_explore_created__explore_label") }}
+
+      - name: explore_model
+        description: |
+          {{ doc("alert_looker_new_explore_created__explore_model") }}

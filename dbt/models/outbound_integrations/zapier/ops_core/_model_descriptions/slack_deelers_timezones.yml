@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: slack_deelers_timezones
+    config:
+      group: ops
+    description: |
+      Slack Deelers timezone information for outbound integrations. Combines active Deeler information with their Slack timezone data, including custom SLA timezone categorization based on UTC offset hours for Americas, EMEA, and APAC regions.
+    columns:
+      - name: slack_deelers_timezones_id
+        description: |
+          {{ doc("slack_deelers_timezones__slack_deelers_timezones_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }}
+
+      - name: work_email
+        description: |
+          {{ doc("ddd_int_workers__work_email") }}
+
+      - name: parent_department
+        description: |
+          {{ doc("dim_department_lookup__parent_department") }}
+
+      - name: department_head
+        description: |
+          {{ doc("dim_department_lookup__dept_head") }}
+
+      - name: residence_country_code
+        description: |
+          {{ doc("ddd_int_workers__residence_country_code") }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc("ddd_int_workers__manager_work_email") }}
+
+      - name: slack_time_zone
+        description: |
+          {{ doc("stg_slack_deel__users__time_zone") }}
+
+      - name: slack_time_zone_label
+        description: |
+          {{ doc("stg_slack_deel__users__time_zone_label") }}
+
+      - name: slack_sla_timezone
+        description: |
+          {{ doc("slack_deelers_timezones__slack_sla_timezone") }}
+
+      - name: slack_utc_offset_hours
+        description: |
+          {{ doc("stg_slack_deel__users__utc_offset_hours") }}

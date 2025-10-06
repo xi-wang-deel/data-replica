@@ -1,0 +1,117 @@
+version: 2
+
+models:
+  - name: int_gp_deposit_liabilities
+    config:
+      group: finance
+    description: |
+
+      Captures both deposits and refunds for global payroll
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_deposit_liabilities__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_gp_deposit_liabilities__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_gp_deposit_liabilities__contract_oid") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_gp_deposit_liabilities__invoice_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_gp_deposit_liabilities__amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_gp_deposit_liabilities__currency") }}
+
+      - name: type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__type") }}
+
+      - name: transacted_date
+        description: |
+          {{ doc("int_gp_deposit_liabilities__transacted_date") }}
+
+      - name: refund_for_contract_termination_from_date
+        description: |
+          {{ doc("int_gp_deposit_liabilities__refund_for_contract_termination_from_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__organization_name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("int_shield_deposit_liabilities__legal_entity_name") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__payment_currency") }}
+
+      - name: deposit_currency
+        description: |
+          {{ doc("int_shield_deposit_liabilities__deposit_currency") }}
+
+      - name: is_money_received_at_missing
+        description: |
+          {{ doc("int_gp_deposit_liabilities__is_money_received_at_missing") }}
+
+      - name: deposit_type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__deposit_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_gp_deposit_liabilities__status") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("int_gp_deposit_liabilities__parent_invoice_id") }}
+
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__hourly_report_id") }}
+
+      - name: parent_invoice_status
+        description: |
+          {{ doc("int_gp_deposit_liabilities__parent_invoice_status") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("int_child_invoices__payment_amount") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_child_invoices__amount") }}
+
+      - name: invoice_amount_usd
+        description: |
+          {{ doc("int_deposit_liabilities__invoice_amount_usd") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_gp_deposit_liabilities__transaction_type") }}
+
+      - name: invoice_conversion_date
+        description: |
+          {{ doc("int_gp_deposit_liabilities__invoice_conversion_date") }}

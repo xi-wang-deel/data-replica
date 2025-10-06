@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_digest_email_template_events
+    config:
+      group: connectivity
+    description: |
+      This model contains one row per digest email and template, capturing how many notifications of each template were batched into each Daily Digest email.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: email_id
+        description: |
+          {{ doc("int_digest_email_template_events__email_id") }}
+    
+      - name: organization_id
+        description: |
+          {{ doc("int_digest_email_template_events__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_digest_email_template_events__profile_id") }}
+        data_tests:
+          - not_null
+
+      - name: email_address
+        description: |
+          {{ doc("int_digest_email_template_events__email_address") }}
+
+      - name: email_subject
+        description: |
+          {{ doc("int_digest_email_template_events__email_subject") }}
+
+      - name: template_name
+        description: |
+          {{ doc("int_digest_email_template_events__template_name") }}
+
+      - name: notification_count
+        description: |
+          {{ doc("int_digest_email_template_events__notification_count") }}
+
+      - name: template_first_digested_at
+        description: |
+          {{ doc("int_digest_email_template_events__template_first_digested_at") }}
+
+      - name: email_created_at
+        description: |
+          {{ doc("int_digest_email_template_events__email_created_at") }}
+
+      - name: email_updated_at
+        description: |
+          {{ doc("int_digest_email_template_events__email_updated_at") }}

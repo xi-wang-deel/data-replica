@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: sproutsocial
+    schema: funnel__nig9bo63rtl_nmjzfyy
+    database: FUNNEL_RAW_IMPORT
+    tables:
+      - name: sproutsocial_profile_analytics
+      - name: sproutsocial_post_analytics
+      - name: sproutsocial_tags

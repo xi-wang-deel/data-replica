@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profile_secure_vault_file_tags
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.hris_profile_secure_vault_file_tags source for downstream data modeling.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_secure_vault_file_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__hris_profile_secure_vault_file_id") }}
+      
+      - name: document_tag_id
+        description: |
+          {{ doc("stg_deel_public__document_tags__document_tag_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags__organization_id") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags__created_at") }}
+      

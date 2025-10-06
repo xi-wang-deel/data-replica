@@ -1,0 +1,44 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__sla_policy_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    This model is for storing the zendesk tickets SLAs applied to each ticket .
+    Table links many-to-many SLAs & tickets and therefore has no primary key.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
+      
+  - name: sla_policy_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__sla_policy_id") }}
+
+    # Strings
+
+  - name: title
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__title") }}
+
+  - name: description
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__description") }}
+
+    # Timestamps
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__updated_at") }}
+
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__sla_policy_history__created_at") }}

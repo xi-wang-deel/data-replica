@@ -1,0 +1,26 @@
+version: 2
+
+seeds:
+  - name: product_features_revenue_streams
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+
+    columns:
+      - name: feature_name
+        description: |
+          {{ doc("stg_data_team__product_features__feature_name") }}
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('product_features_attributes')
+              field: product_item_name
+
+      - name: revenue_stream_code
+        description: |
+          {{ doc("product_features_revenue_streams__revenue_stream_code") }}
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('revenue_streams')
+              field: revenue_stream_code

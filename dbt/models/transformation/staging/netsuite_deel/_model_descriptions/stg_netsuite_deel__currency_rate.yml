@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__currency_rate
+    description: |
+      Staging model for currency exchange rates between transaction and base currencies in NetSuite
+
+    config:
+      group: finance
+    columns:
+      - name: currency_rate_id
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__currency_rate_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__external_id") }}
+
+      - name: transaction_currency_id
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__transaction_currency_id") }}
+
+      - name: base_currency_id
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__base_currency_id") }}
+
+      - name: fx_source_method
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__fx_source_method") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__exchange_rate") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__effective_date") }}
+
+      - name: last_modifed_by
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__last_modifed_by") }}
+
+      - name: last_modified_date
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__last_modified_date") }}
+
+      - name: date_deleted
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate__date_deleted") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__currency_rate___fivetran_synced") }}

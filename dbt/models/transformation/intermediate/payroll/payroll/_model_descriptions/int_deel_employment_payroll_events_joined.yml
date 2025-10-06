@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: int_deel_employment_payroll_events_joined
+    config:
+      group: payroll
+    description: |
+      
+      Dev Owner: GP & EOR
+
+      This model is for storing transformed employment payroll events data that joins employments, employment_payroll_events and payroll_events.
+
+    columns:
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__employment_payroll_event_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: client_team_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__client_team_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__contract_oid") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__employment_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__gp_contract_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__icp_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_legal_entity_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_settings_id") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_state") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__employee_status") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__experience_type") }}
+
+      - name: is_created_by_admin
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__is_created_by_admin") }}
+
+      - name: is_migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__is_migrated_from_previous_payroll_provider") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_type") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_start_date") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__payroll_event_created_at") }}
+
+      - name: cycle_closed_at
+        description: |
+          {{ doc("int_deel_employment_payroll_events_joined__cycle_closed_at") }}

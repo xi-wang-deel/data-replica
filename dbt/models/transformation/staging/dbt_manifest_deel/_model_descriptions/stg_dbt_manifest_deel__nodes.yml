@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__nodes
+    config:
+      group: data_platform
+    description: |
+      A table that holds information about all dbt resources, such as analyses, models, seeds, snapshots, and tests. Each entry contains detailed metadata about the resource, including its SQL code, configuration, dependencies, and status.
+      
+      Example: Models might have attributes like database name, schema, materialization type, and dependencies on other models or sources.
+
+    columns:
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__unique_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__invocation_id") }}
+        
+      - name: node_file_path
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__node_file_path") }}
+
+      - name: node_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__name") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__resource_type") }}
+
+      - name: materialization_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__materialization_type") }}          
+
+      - name: group_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__group_name") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__description") }}
+
+      - name: database
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__database") }}
+
+      - name: schema
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__schema") }}
+
+      - name: compiled_sql
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__compiled_sql") }}
+
+      - name: is_described
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__is_described") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__created_at") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__tags") }}
+
+      - name: sources
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__sources") }}
+
+      - name: config
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__config") }}
+
+      - name: meta
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__meta") }}
+
+      - name: columns
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__columns") }}
+
+      - name: depends_on
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__depends_on") }}

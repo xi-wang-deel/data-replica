@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_deel_public__employee_onboarding_steps_durations
+    config:
+      group: eor
+    description: |
+      Data Owner: Charlie Verrell, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: 
+
+      Staging file for the deel_public.employee_onboarding_steps_durations source
+
+    columns:
+      - name: id
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+      - name: disable_tax_info_review
+        description: "Disable the necessity of manual review for tax info and automatically move to the next step when true"

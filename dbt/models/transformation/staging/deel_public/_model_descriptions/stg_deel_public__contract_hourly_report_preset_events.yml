@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_hourly_report_preset_events
+    config:
+      group: contractors
+    description: |    
+
+      DEV Owner: Aliaksei Shytkin, Contracts Core
+
+      Staging model of the deel_public.contract_hourly_report_preset_event source showing multirate contract events.
+
+    columns:
+      - name: contract_hourly_report_preset_events_id
+        description: |
+          {{ doc("deel_public_contract_hourly_report_preset_events__contract_hourly_report_preset_events_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_hourly_report_preset_events__contract_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public_contract_hourly_report_preset_events__profile_id") }}
+
+      - name: event_name
+        description: |
+          {{ doc("deel_public_contract_hourly_report_preset_events__event_name") }}
+
+      - name: event_created_at
+        description: |
+          {{ doc("deel_public_contract_hourly_report_preset_events__event_created_at") }}

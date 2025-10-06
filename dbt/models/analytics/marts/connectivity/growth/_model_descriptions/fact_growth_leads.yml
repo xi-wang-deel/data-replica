@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: fact_growth_leads
+    config:
+      group: connectivity
+    description: |
+      This model stores lead submissions from Growth Product tools, capturing the first form submission per email.
+
+    columns:
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hubspot_contact_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+
+      - name: lead_email
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_email") }}
+
+      - name: lead_source_detail
+        description: |
+          {{ doc("fact_growth_leads__lead_source_detail") }}
+
+      - name: lead_source_detail_v2
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_lead_source_detail_v2") }}
+
+      - name: lead_source_detail_filled
+        description: |
+          {{ doc("int_hubspot_form_submission_events_lead_source_detail_enriched") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("fact_growth_leads__lead_source") }}
+
+      - name: lead_category
+        description: |
+          {{ doc("fact_growth_leads__lead_category") }}
+      
+      - name: page_url
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_url") }}
+
+      - name: page_path
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_page_path") }}
+
+      - name: event_label
+        description: |
+          {{ doc("stg_hubspot_deel__forms_form_name") }}
+
+      - name: lead_status
+        description: |
+          {{ doc("fact_growth_leads__lead_status") }}
+      
+      - name: lead_submission_rank
+        description: |
+          {{ doc("fact_growth_leads__lead_submission_rank") }}
+
+      - name: form_submitted_at
+        description: |
+          {{ doc("stg_hubspot_deel__form_submissions_form_submitted_at") }}

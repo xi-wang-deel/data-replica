@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_repository_topic
+    config:
+      group: ops
+    description: Staging model for GitHub repository topics.
+
+    columns:
+      # IDs
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_repository_topic__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_repository_topic__repository_id") }}
+
+      # Strings
+      - name: name
+        description: |
+          {{ doc("stg_github_deel__github_repository_topic__name") }}
+
+      # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_repository_topic___fivetran_synced") }}
+

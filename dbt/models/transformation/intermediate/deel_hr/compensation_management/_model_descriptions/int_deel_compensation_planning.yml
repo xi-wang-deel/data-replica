@@ -1,0 +1,60 @@
+version: 2
+models:
+  - name: int_deel_compensation_planning
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      The model combines compensation cycle data with organization details, providing insights into compensation cycles, their configurations, and associated timestamps. It supports analysis of compensation planning processes within organizations.
+
+    columns:
+      - name: comp_cycle_id
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_compensation_planning__organization_id") }}
+
+      - name: allow_managers_to_edit_performance_scores
+        description: |
+          {{ doc("int_deel_compensation_planning__allow_managers_to_edit_performance_scores") }}
+
+      - name: allow_salary_market
+        description: |
+          {{ doc("int_deel_compensation_planning__allow_salary_market") }}
+
+      - name: allow_salary_merit
+        description: |
+          {{ doc("int_deel_compensation_planning__allow_salary_merit") }}
+
+      - name: comp_cycle_name
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_name") }}
+
+      - name: is_published
+        description: |
+          {{ doc("int_deel_compensation_planning__is_published") }}
+
+      - name: comp_cycle_created_at
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_created_at") }}
+
+      - name: comp_cycle_end_date
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_end_date") }}
+
+      - name: comp_cycle_ended_at
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_ended_at") }}
+
+      - name: comp_cycle_start_date
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_start_date") }}
+
+      - name: comp_cycle_updated_at
+        description: |
+          {{ doc("int_deel_compensation_planning__comp_cycle_updated_at") }}

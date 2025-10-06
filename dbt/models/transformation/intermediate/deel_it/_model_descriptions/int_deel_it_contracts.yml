@@ -1,0 +1,219 @@
+version: 2
+
+models:
+  - name: int_deel_it_contracts
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides comprehensive contract information including rental and purchase contract details,
+      variant information, acquisition channels, and expiry settings. This model consolidates contract data with
+      related entities to provide a complete view of agreements, their status, pricing, and associated business logic.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_contracts__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("int_deel_it_contracts__public_id") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("int_deel_it_contracts__contract_status") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_contracts__organization_id") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_contracts__billing_entity_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_contracts__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("int_deel_it_contracts__created_date") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deel_it_contracts__contract_type") }}
+
+      - name: main_item_id
+        description: |
+          {{ doc("int_deel_it_contracts__main_item_id") }}
+
+      - name: term_and_condition_id
+        description: |
+          {{ doc("int_deel_it_contracts__term_and_condition_id") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("int_deel_it_contracts__bundle_type") }}
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc("int_deel_it_contracts__customer_acquisition_channel_l1") }}
+
+      - name: budget_amount
+        description: |
+          {{ doc("int_deel_it_contracts__budget_amount") }}
+
+      - name: budget_currency
+        description: |
+          {{ doc("int_deel_it_contracts__budget_currency") }}
+
+      - name: budget_exchange_rate
+        description: |
+          {{ doc("int_deel_it_contracts__budget_exchange_rate") }}
+
+      - name: budget_used
+        description: |
+          {{ doc("int_deel_it_contracts__budget_used") }}
+
+      - name: budget_from_currency
+        description: |
+          {{ doc("int_deel_it_contracts__budget_from_currency") }}
+
+      - name: contract_end_option
+        description: |
+          {{ doc("int_deel_it_contracts__contract_end_option") }}
+
+      - name: contract_extend_option
+        description: |
+          {{ doc("int_deel_it_contracts__contract_extend_option") }}
+
+      - name: rollover_price
+        description: |
+          {{ doc("int_deel_it_contracts__rollover_price") }}
+
+      - name: rollover_price_currency
+        description: |
+          {{ doc("int_deel_it_contracts__rollover_price_currency") }}
+
+      - name: end_of_contract_purchase_fee_amount
+        description: |
+          {{ doc("int_deel_it_contracts__end_of_contract_purchase_fee_amount") }}
+
+      - name: end_of_contract_purchase_fee_currency
+        description: |
+          {{ doc("int_deel_it_contracts__end_of_contract_purchase_fee_currency") }}
+
+      - name: end_of_contract_cancellation_fee_amount
+        description: |
+          {{ doc("int_deel_it_contracts__end_of_contract_cancellation_fee_amount") }}
+
+      - name: end_of_contract_cancellation_fee_currency
+        description: |
+          {{ doc("int_deel_it_contracts__end_of_contract_cancellation_fee_currency") }}
+
+      - name: executed_contract_end_option
+        description: |
+          {{ doc("int_deel_it_contracts__executed_contract_end_option") }}
+
+      - name: initial_rental_term
+        description: |
+          {{ doc("int_deel_it_contracts__initial_rental_term") }}
+
+      - name: initial_term
+        description: |
+          {{ doc("int_deel_it_contracts__initial_term") }}
+
+      - name: rental_contract_started_on
+        description: |
+          {{ doc("int_deel_it_contracts__rental_contract_started_on") }}
+
+      - name: rental_contract_ended_on
+        description: |
+          {{ doc("int_deel_it_contracts__rental_contract_ended_on") }}
+
+      - name: rental_contract_length
+        description: |
+          {{ doc("int_deel_it_contracts__rental_contract_length") }}
+
+      - name: rental_lost_months
+        description: |
+          {{ doc("int_deel_it_contracts__rental_lost_months") }}
+
+      - name: rental_price_amount
+        description: |
+          {{ doc("int_deel_it_contracts__rental_price_amount") }}
+
+      - name: rental_price_currency
+        description: |
+          {{ doc("int_deel_it_contracts__rental_price_currency") }}
+
+      - name: rental_contract_active_on
+        description: |
+          {{ doc("int_deel_it_contracts__rental_contract_active_on") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_contracts__sku") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("int_deel_it_contracts__manufacturer_part_code") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_contracts__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_contracts__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_contracts__product_category") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_contracts__parent_product_category") }}
+
+      - name: parent_product_category_group
+        description: |
+          {{ doc("int_deel_it_contracts__parent_product_category_group") }}
+
+      - name: product_operating_system
+        description: |
+          {{ doc("int_deel_it_contracts__product_operating_system") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("int_deel_it_contracts__variant_style") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("int_deel_it_contracts__product_tier") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("int_deel_it_contracts__is_refurbished") }}
+
+      - name: variant_price_rrp_amount
+        description: |
+          {{ doc("int_deel_it_contracts__variant_price_rrp_amount") }}
+
+      - name: variant_price_rrp_currency
+        description: |
+          {{ doc("int_deel_it_contracts__variant_price_rrp_currency") }}
+
+      - name: variant_price_rrp_gbp
+        description: |
+          {{ doc("int_deel_it_contracts__variant_price_rrp_gbp") }}
+
+      - name: variant_price_rrp_usd
+        description: |
+          {{ doc("int_deel_it_contracts__variant_price_rrp_usd") }}
+
+      - name: variant_price_rrp_eur
+        description: |
+          {{ doc("int_deel_it_contracts__variant_price_rrp_eur") }} 

@@ -1,0 +1,50 @@
+version: 2
+
+snapshots:
+  - name: deel_public__engage_billing_snapshot
+    config:
+      group: deelhr_engage_onboarding
+    description: "Snapshot model for engage billing data from deel_public."
+    columns:
+      - name: id
+        description: "{{ doc('deel_public_engage_billing__engage_billing_id') }}"
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+      - name: organization_id
+        description: "{{ doc('deel_public_engage_billing__organization_id') }}"
+        data_tests:
+          - not_null
+      - name: status
+        description: "{{ doc('deel_public_engage_billing__status') }}"
+      - name: committed_billable_seats
+        description: "{{ doc('deel_public_engage_billing__committed_billable_seats') }}"
+      - name: legacy_enabled
+        description: "{{ doc('deel_public_engage_billing__legacy_enabled') }}"
+      - name: platform_enabled
+        description: "{{ doc('deel_public_engage_billing__platform_enabled') }}"
+      - name: has_used_trial
+        description: "{{ doc('deel_public_engage_billing__has_used_trial') }}"
+      - name: status_changed_at
+        description: "{{ doc('deel_public_engage_billing__status_changed_at') }}"
+      - name: planned_stop_on_cycle_at
+        description: "{{ doc('deel_public_engage_billing__planned_stop_on_cycle_at') }}"
+      - name: committed_until_cycle_at
+        description: "{{ doc('deel_public_engage_billing__committed_until_cycle_at') }}"
+      - name: package_type
+        description: "{{ doc('deel_public_engage_billing__package_type') }}"
+      - name: created_at
+        description: "{{ doc('deel_public_engage_billing__created_at') }}"
+      - name: updated_at
+        description: "{{ doc('deel_public_engage_billing__updated_at') }}"
+      - name: trial_start_date
+        description: "{{ doc('deel_public_engage_billing__trial_start_date') }}"
+      - name: trial_end_date
+        description: "{{ doc('deel_public_engage_billing__trial_end_date') }}"
+      - name: _fivetran_synced
+        description: "{{ doc('deel_public_engage_billing___fivetran_synced') }}"
+      - name: dbt_valid_from
+        description: "{{ doc('deel_public_engage_billing__dbt_valid_from') }}"
+      - name: dbt_valid_to
+        description: "{{ doc('deel_public_engage_billing__dbt_valid_to') }}"

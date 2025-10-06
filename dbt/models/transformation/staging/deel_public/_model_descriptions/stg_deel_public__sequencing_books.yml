@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_public__sequencing_books
+    config:
+      group: payments
+    description: |
+
+      This model is for storing sequencing books data used to create proper document labels for Invoices and Receipts.
+
+    columns:
+      - name: sequencing_book_id
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__sequencing_book_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__invoice_id") }}
+
+      - name: deel_invoice_id
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__deel_invoice_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__profile_id") }}
+
+      - name: prefix
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__prefix") }}
+
+      - name: output_prefix
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__output_prefix") }}
+
+      - name: sequencing_book_index
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__sequencing_book_index") }}
+
+      - name: year
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__year") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__sequencing_books__updated_at") }}

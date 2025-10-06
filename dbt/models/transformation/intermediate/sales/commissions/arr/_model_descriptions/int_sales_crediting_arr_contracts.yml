@@ -1,0 +1,80 @@
+version: 2
+models:
+  - name: int_sales_crediting_arr_contracts
+    config:
+      group: sales
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: netx_type
+        description: |
+          {{ doc("base_organization__netx_type") }}
+
+      - name: netx_status
+        description: |
+          {{ doc("base_organization__netx_status") }}
+
+      - name: has_early_invoice_processing
+        description: |
+          {{ doc("deel_public_organization__earlyinvoiceprocessing") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}
+
+      - name: ic_is_premium_active
+        description: |
+          {{ doc("int_contracts__ic_is_premium_active") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_sales_crediting_arr_contracts__contract_category") }}
+
+      - name: eor_exclusivity_end_date
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }}
+
+      - name: pricing_name
+        description: |
+          {{ doc("int_sales_crediting_arr_contracts__pricing_name") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("int_sales_crediting_arr_contracts__pricing_plan_fee") }}

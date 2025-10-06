@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_active_contracts
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that tracks active contracts for items, providing comprehensive information about 
+      item assignments, contract status, and organization details. This model identifies items currently 
+      on active contracts and provides historical context for contract assignments.
+
+    columns:
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_active_contracts__item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_on_active_contract
+        description: |
+          {{ doc("int_deel_it_item_active_contracts__is_on_active_contract") }}
+
+      - name: latest_active_contract_id
+        description: |
+          {{ doc("int_deel_it_item_active_contracts__latest_active_contract_id") }}
+
+      - name: latest_active_contract_type
+        description: |
+          {{ doc("int_deel_it_item_active_contracts__latest_active_contract_type") }}
+
+      - name: latest_contract_id
+        description: |
+          {{ doc("int_deel_it_item_active_contracts__latest_contract_id") }}
+
+      - name: latest_contract_type
+        description: |
+          {{ doc("int_deel_it_item_active_contracts__latest_contract_type") }}

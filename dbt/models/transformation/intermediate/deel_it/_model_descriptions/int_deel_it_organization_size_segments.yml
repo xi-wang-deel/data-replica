@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_size_segments
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that maps organizations to their company size segments by combining data from organizations table and accounts, with size remapping logic applied
+
+    columns:
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_size_segments__organization_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_size_segment
+        description: '{{ doc("int_deel_it_organization_size_segments__company_size_segment") }}' 

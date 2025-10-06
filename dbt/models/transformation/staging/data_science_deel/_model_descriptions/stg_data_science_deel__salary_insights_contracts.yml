@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__salary_insights_contracts
+    config:
+      group: data_science
+    description: |
+      Salary contracts after processing has happened
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_data_science_deel__salary_insights_contracts__contract_id") }}
+        data_tests:
+          - not_null
+          - unique

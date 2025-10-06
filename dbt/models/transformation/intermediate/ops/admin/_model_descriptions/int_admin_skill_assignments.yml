@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_admin_skill_assignments
+    config:
+      group: connectivity
+    description: |
+      This model provides skills assigned to admin profiles, including skill options, groups, and assignment timestamps.
+
+    columns:
+      - name: admin_profile_skill_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__admin_profile_skill_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__admin_profile_id") }}
+
+      - name: skill_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_id") }}
+
+      - name: skill_option_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_option_id") }}
+
+      - name: skill_name
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_name") }}
+
+      - name: skill_type
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_type") }}
+
+      - name: skill_description
+        description: |
+          {{ doc("stg_deel_public__admin_profile_skills__skill_description") }}
+
+      - name: skill_group_name
+        description: |
+          {{ doc("stg_deel_public__skill_groups__skill_group_name") }}
+
+      - name: skill_option_name
+        description: |
+          {{ doc("stg_deel_public__skill_options__skill_option_name") }}
+      
+      - name: profile_skill_assigned_at
+        description: |
+          {{ doc("int_admin_skill_assignments__profile_skill_assigned_at") }}
+
+      - name: profile_skill_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_compensation_management_public_stream__currencies
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.compensation_management_public_stream.currencies source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__organization_id") }}
+      
+      - name: author_id
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__author_id") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__meta") }}
+      
+      - name: code
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__code") }}
+      
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__exchange_rate") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_compensation_management_public_stream__currencies__flow_published_at") }}
+      

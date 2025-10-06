@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_account_countries
+    config:
+      group: marketing
+    description:  |
+      Outbound Table to send data to Salesforce in the object account country insights.
+
+    columns:
+      - name: account_country_key
+        description: |
+            {{ doc("outbound_salesforce_account_countries__account_country_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: salesforce_account_country_id
+        description: |
+          {{ doc("outbound_salesforce_account_countries__salesforce_account_country_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("outbound_salesforce_account_countries__account_id") }}
+
+      - name: active_contracts
+        description: |
+          {{ doc("outbound_salesforce_account_countries__active_contracts") }}
+
+      - name: contract_product_list
+        description: |
+          {{ doc("outbound_salesforce_account_countries__contract_product_list") }}
+
+      - name: country_name
+        description: |
+          {{ doc("outbound_salesforce_account_countries__country_name") }}
+
+      - name: estimated_employee_count
+        description: |
+          {{ doc("outbound_salesforce_account_countries__estimated_employee_count") }}
+
+      - name: last_2_months_revenue
+        description: |
+          {{ doc("outbound_salesforce_account_countries__last_2_months_revenue") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_account_countries__updated_at") }}

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_fivetran_deel__mar_table_history
+    config:
+      group: data_platform
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is for storing data coming from our fivetran_log_fivetran_platform.fivetran_platform__mar_table_history source.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null

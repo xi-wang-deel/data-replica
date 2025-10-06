@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__purchase_orders
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deelit_public_stream.purchase_orders source for downstream data modeling.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__updated_at") }}
+
+      - name: ordered_on
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__ordered_on") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__approved_at") }}
+
+      - name: supplier_id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__supplier_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__status") }}
+
+      - name: total_net_price_amount
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__total_net_price_amount") }}
+
+      - name: total_net_price_currency
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__total_net_price_currency") }}
+
+      - name: total_tax_amount
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__total_tax_amount") }}
+
+      - name: total_tax_currency
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__total_tax_currency") }}
+
+      - name: total_price_currency
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__total_price_currency") }}
+
+      - name: total_price_amount
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__total_price_amount") }}
+
+      - name: handling_cost_amount
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__handling_cost_amount") }}
+
+      - name: handling_cost_currency
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__handling_cost_currency") }}
+
+      - name: to_address_id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__to_address_id") }}
+
+      - name: to_warehouse_id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__to_warehouse_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__hofy_subsidiary_id") }}
+
+      - name: is_dropship
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__is_dropship") }}
+
+      - name: purchase_order_reference
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__purchase_order_reference") }}
+
+      - name: pending_receipt_on
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__pending_receipt_on") }}
+
+      - name: pending_billing_at
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__pending_billing_at") }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__estimated_receive_on") }}
+
+      - name: purchase_order_supplier_reference
+        description: |
+          {{ doc("stg_deel_it_public__purchase_orders__purchase_order_supplier_reference") }} 

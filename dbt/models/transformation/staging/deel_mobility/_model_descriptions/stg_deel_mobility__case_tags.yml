@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__case_tags
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Staging model for the tags mobility feature, connecting to the case object
+
+    columns:
+      - name: case_tag_id
+        description: |
+          {{ doc("stg_deel_mobility__case_tags__case_tag_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__case_id") }}
+
+      - name: tag_id
+        description: |
+          {{ doc("stg_deel_mobility__tags__tag_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__case_tags__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__case_tags__updated_at") }}

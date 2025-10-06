@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_payment_cycle_enriched
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Represents all the active due payments for ICs, with enrichment from fact_work_statements. 
+
+    columns:
+      - name: payment_cycle_id
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__payment_cycle_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__contract_id") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__payment_cycle_scale") }}
+
+      - name: cycle_end_type
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__cycle_end_type") }}
+
+      - name: first_cycle_day
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__first_cycle_day") }}
+
+      - name: second_cycle_day
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__second_cycle_day") }}
+
+      - name: payment_due_days
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__payment_due_days") }}
+
+      - name: status
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__status") }}
+
+      - name: is_pay_before_weekends
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__is_pay_before_weekends") }}
+
+      - name: start_at
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__start_at") }}
+
+      - name: end_at
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__end_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("ic_forecast_model_input_payment_cycle_enriched__due_at") }}

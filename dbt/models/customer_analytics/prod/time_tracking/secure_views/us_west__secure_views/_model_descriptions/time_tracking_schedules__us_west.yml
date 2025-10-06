@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: time_tracking_schedules__us_west
+    config:
+      group: data_platform
+    description:  |
+
+      Table containing daily work schedules per contract
+
+    columns:
+
+      - name: contract_id
+        description: |
+          {{ doc("int_employment_terms__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("ddd_int_worker_contracts__status") }}
+
+      - name: daily_break_hours
+        description: |
+          {{ doc("dim_time_tracking_schedules_source__daily_break_hours") }}
+
+      - name: schedule_name
+        description: |
+          {{ doc("dim_time_tracking_schedules_source__schedule_name") }}
+
+      - name: schedule_details
+        description: |
+          {{ doc("dim_time_tracking_schedules_source__schedule_details") }}
+
+      - name: work_hours_per_week
+        description: |
+          {{ doc("dim_time_tracking_schedules_source__work_hours_per_week") }}
+
+      - name: worker_status
+        description: |
+          {{ doc("ddd_int_employment_terms__worker_status") }}

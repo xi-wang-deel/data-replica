@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: peo_document_reviews_task
+    config:
+      group: ops
+    description: |
+      This model identifies PEO organizations with documents awaiting review. 
+      It filters for recent document submissions requiring review and provides direct links to the admin workbench for task completion.
+      All document types are included for maximum flexibility.
+
+    columns:
+      - name: peo_document_reviews_task_id
+        description: |
+          {{ doc("peo_document_reviews_task__peo_document_reviews_task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: file_id
+        description: |
+          {{ doc("dim_organization_document_status__file_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_organization_document_status__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: legal_entity_document_requirements_product_type
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_product_type") }}
+
+      - name: legal_entity_document_requirements_name
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_name") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_organization_document_status__status") }}
+
+      - name: peo_hrx_manager_email
+        description: |
+          {{ doc("int_organization_assignments__assigned_email") }}
+
+      - name: is_checked
+        description: |
+          {{ doc("dim_organization_document_status__is_checked") }}
+
+      - name: is_approval_required
+        description: |
+          {{ doc("dim_organization_document_status__is_approval_required") }}
+
+      - name: legal_entity_document_submission_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_submission_created_at") }}
+
+      - name: legal_entity_document_requirements_created_at
+        description: |
+          {{ doc("dim_organization_document_status__legal_entity_document_requirements_created_at") }}
+
+      - name: first_peo_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_cycle_start_date") }}
+
+      - name: workbench_task_link
+        description: |
+          {{ doc("peo_document_reviews_task__workbench_task_link") }}

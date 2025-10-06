@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__prepaid_billing_order_cost
+    config:
+      group: payments
+    description: |
+
+      This table stores the billing costs of the prepaid agreement 
+    columns:
+      - name: prepaid_billing_order_cost_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__prepaid_billing_order_cost_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__prepaid_billing_client_contract_id") }}
+
+      - name: cost_amount_eor
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_eor") }}
+
+      - name: cost_amount_contractor
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_contractor") }}
+
+      - name: cost_amount_shield
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_shield") }}
+
+      - name: cost_amount_peo
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_peo") }}
+
+      - name: cost_amount_us_payroll
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_us_payroll") }}
+
+      - name: cost_amount_global_payroll
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_global_payroll") }}
+
+      - name: cost_amount_premium
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_premium") }}
+
+      - name: cost_amount_other
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__cost_amount_other") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_order_cost__created_at") }}

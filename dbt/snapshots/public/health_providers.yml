@@ -1,0 +1,11 @@
+version: 2
+
+snapshots:
+  - name: health_providers_snapshot
+    description: ""
+
+    columns:
+      - name: health_provider_id
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

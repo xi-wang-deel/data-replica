@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_organization_product_metrics_utilization
+    config:
+      group: data_platform
+    description: |
+      This model is a dimension table with one row per Organization and Feature. It contains metrics at that granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_organization_product_metrics_utilization__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_pdh_daily__organization_id") }}
+
+      - name: feature_category
+        description: |
+          {{ doc("int_pdh_daily__feature_category") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("int_pdh_daily__feature_name") }}
+
+      - name: platform_created_date
+        description: |
+          {{ doc("dim_organization_product_metrics_utilization__platform_created_date") }}
+
+      - name: platform_created_date
+        description: |
+          {{ doc("dim_organization_product_metrics_utilization__feature_created_date") }}
+
+      - name: first_adopted_date
+        description: |
+          {{ doc("dim_organization_product_metrics_utilization__first_adopted_date") }}
+
+      - name: days_to_value
+        description: |
+          {{ doc("dim_organization_product_metrics_utilization__days_to_value") }}

@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_terminations
+    config:
+      group: people
+    description:  |
+      Table containing data on Contract Terminations for all contract types, for Deel internal workers.
+
+    columns:
+      - name: termination_id
+        description: | 
+          {{ doc("ddd_int_terminations__termination_id") }}
+        data_tests:
+          - not_null
+          - unique
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: contract_id
+        description: | 
+          {{ doc("ddd_int_employment_terms__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+        config:
+          severity: warn
+          meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: termination_impact
+        description: |
+          {{ doc("ddd_int_terminations__termination_impact") }}
+
+      - name: deel_people_id
+        description: |
+          {{ doc("ddd_int_employment_terms__deel_people_id") }}
+
+      - name: termination_executed_by_deel_people_id
+        description: |
+          {{ doc("ddd_int_terminations__termination_executed_by_deel_people_id") }}
+
+      - name: termination_executed_by_name
+        description: |
+          {{ doc("ddd_int_terminations__termination_executed_by_name") }}
+
+      - name: termination_initiated_by
+        description: |
+          {{ doc("ddd_int_terminations__termination_initiated_by") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__termination_reason") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("dim_terminations__termination_type") }}
+
+      - name: severance_amount
+        description: |
+          {{ doc("ddd_int_terminations__severance_amount") }}
+
+      - name: deposit_refund_amount
+        description: |
+          {{ doc("ddd_int_terminations__deposit_refund_amount") }}
+
+      - name: is_eligible_for_rehire
+        description: |
+          {{ doc("ddd_int_terminations__is_eligible_for_rehire") }}
+
+      - name: is_termination_executed
+        description: |
+          {{ doc("ddd_int_terminations__is_termination_executed") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("ddd_int_terminations__termination_created_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("ddd_int_terminations__termination_end_date") }}
+
+      - name: custom_termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__custom_termination_reason") }}
+
+      - name: last_date_of_work
+        description: |
+          {{ doc("stg_deel_public__hris_profile_static__worker_termination_last_date_of_work") }}

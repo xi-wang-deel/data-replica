@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: int_deel_it_services_tcv
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides Total Contract Value (TCV) information for services including MDM, SaaS, 
+      non-Hofy device charges, shipping, and store and reuse fees. This model consolidates service invoice 
+      data with organization, billing entity, cohort, and quarter information to provide a comprehensive 
+      view of service revenue and associated business metrics.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_services_tcv__invoice_entry_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: invoice_entry_type
+        description: |
+          {{ doc("int_deel_it_services_tcv__invoice_entry_type") }}
+
+      - name: reporting_type
+        description: |
+          {{ doc("int_deel_it_services_tcv__reporting_type") }}
+
+      - name: billing_entity_region
+        description: |
+          {{ doc("int_deel_it_services_tcv__billing_entity_region") }}
+
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("int_deel_it_services_tcv__billing_entity_country_name") }}
+
+      - name: billing_entity_default_country_name
+        description: |
+          {{ doc("int_deel_it_services_tcv__billing_entity_default_country_name") }}
+
+      - name: billing_entity_default_country_region
+        description: |
+          {{ doc("int_deel_it_services_tcv__billing_entity_default_country_region") }}
+
+      - name: invoice_time
+        description: |
+          {{ doc("int_deel_it_services_tcv__invoice_time") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_services_tcv__reporting_date") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_deel_it_services_tcv__reporting_month") }}
+
+      - name: reporting_quarter
+        description: |
+          {{ doc("int_deel_it_services_tcv__reporting_quarter") }}
+
+      - name: reporting_quarter_reverse_age
+        description: |
+          {{ doc("int_deel_it_services_tcv__reporting_quarter_reverse_age") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_services_tcv__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_services_tcv__organization_name") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("int_deel_it_services_tcv__cohort_start_date") }}
+
+      - name: cohort_name
+        description: |
+          {{ doc("int_deel_it_services_tcv__cohort_name") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("int_deel_it_services_tcv__is_deel") }}
+
+      - name: quantity
+        description: |
+          {{ doc("int_deel_it_services_tcv__quantity") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_services_tcv__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_services_tcv__price_currency") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_services_tcv__payment_schema") }}
+
+      - name: fx_rate_date
+        description: |
+          {{ doc("int_deel_it_services_tcv__fx_rate_date") }}
+
+      - name: tcv
+        description: |
+          {{ doc("int_deel_it_services_tcv__tcv") }}
+
+      - name: fx_rate_to_gbp
+        description: |
+          {{ doc("int_deel_it_services_tcv__fx_rate_to_gbp") }}
+
+      - name: tcv_gbp
+        description: |
+          {{ doc("int_deel_it_services_tcv__tcv_gbp") }}
+
+      - name: fx_rate_to_usd
+        description: |
+          {{ doc("int_deel_it_services_tcv__fx_rate_to_usd") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("int_deel_it_services_tcv__tcv_usd") }}
+
+      - name: fx_rate_to_eur
+        description: |
+          {{ doc("int_deel_it_services_tcv__fx_rate_to_eur") }}
+
+      - name: tcv_eur
+        description: |
+          {{ doc("int_deel_it_services_tcv__tcv_eur") }}
+
+      - name: attainment_multiplier
+        description: |
+          {{ doc("int_deel_it_services_tcv__attainment_multiplier") }}
+
+      - name: attainment_gbp
+        description: |
+          {{ doc("int_deel_it_services_tcv__attainment_gbp") }}
+
+      - name: attainment_usd
+        description: |
+          {{ doc("int_deel_it_services_tcv__attainment_usd") }} 

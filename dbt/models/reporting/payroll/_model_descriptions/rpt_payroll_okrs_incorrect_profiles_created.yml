@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: rpt_payroll_okrs_incorrect_profiles_created
+    config:
+      group: payroll
+    description:  |
+
+      This table provides interim reporting on incorrect HRIS profiles created in place of Payroll Connect profiles, in support of the Payroll Lifecycle Q2 OKRs
+
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("rpt_payroll_okrs_incorrect_profiles_created__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_okrs_incorrect_profiles_created__client_legal_entity_id") }}
+
+      - name: is_contract_deleted
+        description: |
+          {{ doc("rpt_payroll_okrs_incorrect_profiles_created__is_contract_deleted") }}
+
+      - name: is_contract_deleted
+        description: |
+          {{ doc("rpt_payroll_okrs_incorrect_profiles_created__contract_deleted_at") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("rpt_payroll_okrs_incorrect_profiles_created__contract_created_at") }}

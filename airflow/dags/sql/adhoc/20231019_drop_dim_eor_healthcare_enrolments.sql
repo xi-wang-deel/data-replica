@@ -1,0 +1,1 @@
+drop table if exists analytics.dbt_eor.dim_eor_healthcare_enrolments;

@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_products_of_interests
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
+      Slack Channel ID: C05B5SLE8CX
+      Dev Owner: None
+
+      This model is for staging the records from the deel_public.organization_products_of_interests source
+
+    columns:
+      - name: product_of_interest_id
+        description: |
+          {{ doc("stg_deel_public__organization_products_of_interests__product_of_interest_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_public__organization_products_of_interests__created_by_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_products_of_interests__organization_id") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_deel_public__organization_products_of_interests__product_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__organization_products_of_interests__created_at") }}
+

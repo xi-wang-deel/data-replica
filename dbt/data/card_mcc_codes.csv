@@ -1,0 +1,982 @@
+mcc,combined_description,edited_description,irs_description,irs_reportable,usda_description
+742.0,Veterinary Services,Veterinary Services,Veterinary Services,Yes,Veterinary Services
+763.0,Agricultural Co-operatives,Agricultural Co-operatives,Agricultural Cooperative,Yes,Agricultural Co-operatives
+780.0,"Horticultural Services, Landscaping Services","Horticultural Services, Landscaping Services",Landscaping Services,Yes,Horticultural Services
+1520.0,General Contractors-Residential and Commercial,General Contractors-Residential and Commercial,General Contractors,Yes,General Contractors-Residential and Commercial
+1711.0,"Air Conditioning Contractors – Sales and Installation, Heating Contractors – Sales, Service, Installation","Air Conditioning Contractors – Sales and Installation, Heating Contractors – Sales, Service, Installation","Heating, Plumbing, A/C",Yes,Air Conditioning Contractors – Sales and Installation
+1731.0,Electrical Contractors,Electrical Contractors,Electrical Contractors,Yes,Electrical Contractors
+1740.0,"Insulation – Contractors, Masonry, Stonework Contractors, Plastering Contractors, Stonework and Masonry Contractors, Tile Settings Contractors","Insulation – Contractors, Masonry, Stonework Contractors, Plastering Contractors, Stonework and Masonry Contractors, Tile Settings Contractors","Masonry, Stonework, and Plaster",Yes,Insulation – Contractors
+1750.0,Carpentry Contractors,Carpentry Contractors,Carpentry Contractors,Yes,Carpentry Contractors
+1761.0,"Roofing – Contractors, Sheet Metal Work – Contractors, Siding – Contractors","Roofing – Contractors, Sheet Metal Work – Contractors, Siding – Contractors","Roofing/Siding, Sheet Metal",Yes,Roofing - Contractors
+1771.0,Contractors – Concrete Work,Contractors – Concrete Work,Concrete Work Contractors,Yes,Contractors – Concrete Work
+1799.0,"Contractors – Special Trade, Not Elsewhere Classified","Contractors – Special Trade, Not Elsewhere Classified",Special Trade Contractors,Yes,"Contractors – Special Trade, Not Elsewhere Classified"
+2741.0,Miscellaneous Publishing and Printing,Miscellaneous Publishing and Printing,Miscellaneous Publishing and Printing,Yes,Miscellaneous Publishing and Printing
+2791.0,"Typesetting, Plate Making, & Related Services","Typesetting, Plate Making, & Related Services","Typesetting, Plate Making, and Related Services",Yes,"Typesetting, Plate Making, & Related Services"
+2842.0,"Specialty Cleaning, Polishing, and Sanitation Preparations","Specialty Cleaning, Polishing, and Sanitation Preparations",Specialty Cleaning,Yes,"Specialty Cleaning, Polishing, and Sanitation Preparations"
+3000.0,UNITED AIRLINES,UNITED AIRLINES,Airlines,Yes,UNITED AIRLINES
+3001.0,AMERICAN AIRLINES,AMERICAN AIRLINES,Airlines,Yes,AMERICAN AIRLINES
+3002.0,PAN AMERICAN,PAN AMERICAN,Airlines,Yes,PAN AMERICAN
+3003.0,Airlines,Airlines,Airlines,Yes,
+3004.0,TRANS WORLD AIRLINES,TRANS WORLD AIRLINES,Airlines,Yes,TRANS WORLD AIRLINES
+3005.0,BRITISH AIRWAYS,BRITISH AIRWAYS,Airlines,Yes,BRITISH AIRWAYS
+3006.0,JAPAN AIRLINES,JAPAN AIRLINES,Airlines,Yes,JAPAN AIRLINES
+3007.0,AIR FRANCE,AIR FRANCE,Airlines,Yes,AIR FRANCE
+3008.0,LUFTHANSA,LUFTHANSA,Airlines,Yes,LUFTHANSA
+3009.0,AIR CANADA,AIR CANADA,Airlines,Yes,AIR CANADA
+3010.0,KLM (ROYAL DUTCH AIRLINES),KLM (ROYAL DUTCH AIRLINES),Airlines,Yes,KLM (ROYAL DUTCH AIRLINES)
+3011.0,AEORFLOT,AEORFLOT,Airlines,Yes,AEORFLOT
+3012.0,QANTAS,QANTAS,Airlines,Yes,QANTAS
+3013.0,ALITALIA,ALITALIA,Airlines,Yes,ALITALIA
+3014.0,SAUDIA ARABIAN AIRLINES,SAUDIA ARABIAN AIRLINES,Airlines,Yes,SAUDIA ARABIAN AIRLINES
+3015.0,SWISSAIR,SWISSAIR,Airlines,Yes,SWISSAIR
+3016.0,SAS,SAS,Airlines,Yes,SAS
+3017.0,SOUTH AFRICAN AIRWAYS,SOUTH AFRICAN AIRWAYS,Airlines,Yes,SOUTH AFRICAN AIRWAYS
+3018.0,VARIG (BRAZIL),VARIG (BRAZIL),Airlines,Yes,VARIG (BRAZIL)
+3019.0,Airlines,Airlines,Airlines,Yes,
+3020.0,AIR-INDIA,AIR-INDIA,Airlines,Yes,AIR-INDIA
+3021.0,AIR ALGERIE,AIR ALGERIE,Airlines,Yes,AIR ALGERIE
+3022.0,PHILIPPINE AIRLINES,PHILIPPINE AIRLINES,Airlines,Yes,PHILIPPINE AIRLINES
+3023.0,MEXICANA,MEXICANA,Airlines,Yes,MEXICANA
+3024.0,PAKISTAN INTERNATIONAL,PAKISTAN INTERNATIONAL,Airlines,Yes,PAKISTAN INTERNATIONAL
+3025.0,AIR NEW ZEALAND,AIR NEW ZEALAND,Airlines,Yes,AIR NEW ZEALAND
+3026.0,Airlines,Airlines,Airlines,Yes,
+3027.0,UTA/INTERAIR,UTA/INTERAIR,Airlines,Yes,UTA/INTERAIR
+3028.0,AIR MALTA,AIR MALTA,Airlines,Yes,AIR MALTA
+3029.0,SABENA,SABENA,Airlines,Yes,SABENA
+3030.0,AEROLINEAS ARGENTINAS,AEROLINEAS ARGENTINAS,Airlines,Yes,AEROLINEAS ARGENTINAS
+3031.0,OLYMPIC AIRWAYS,OLYMPIC AIRWAYS,Airlines,Yes,OLYMPIC AIRWAYS
+3032.0,EL AL,EL AL,Airlines,Yes,EL AL
+3033.0,ANSETT AIRLINES,ANSETT AIRLINES,Airlines,Yes,ANSETT AIRLINES
+3034.0,AUSTRAINLIAN AIRLINES,AUSTRAINLIAN AIRLINES,Airlines,Yes,AUSTRAINLIAN AIRLINES
+3035.0,TAP (PORTUGAL),TAP (PORTUGAL),Airlines,Yes,TAP (PORTUGAL)
+3036.0,VASP (BRAZIL),VASP (BRAZIL),Airlines,Yes,VASP (BRAZIL)
+3037.0,EGYPTAIR,EGYPTAIR,Airlines,Yes,EGYPTAIR
+3038.0,KUWAIT AIRLINES,KUWAIT AIRLINES,Airlines,Yes,KUWAIT AIRLINES
+3039.0,AVIANCA,AVIANCA,Airlines,Yes,AVIANCA
+3040.0,GULF AIR (BAHRAIN),GULF AIR (BAHRAIN),Airlines,Yes,GULF AIR (BAHRAIN)
+3041.0,BALKAN-BULGARIAN AIRLINES,BALKAN-BULGARIAN AIRLINES,Airlines,Yes,BALKAN-BULGARIAN AIRLINES
+3042.0,FINNAIR,FINNAIR,Airlines,Yes,FINNAIR
+3043.0,AER LINGUS,AER LINGUS,Airlines,Yes,AER LINGUS
+3044.0,AIR LANKA,AIR LANKA,Airlines,Yes,AIR LANKA
+3045.0,NIGERIA AIRWAYS,NIGERIA AIRWAYS,Airlines,Yes,NIGERIA AIRWAYS
+3046.0,CRUZEIRO DO SUL (BRAZIJ),CRUZEIRO DO SUL (BRAZIJ),Airlines,Yes,CRUZEIRO DO SUL (BRAZIJ)
+3047.0,THY (TURKEY),THY (TURKEY),Airlines,Yes,THY (TURKEY)
+3048.0,ROYAL AIR MAROC,ROYAL AIR MAROC,Airlines,Yes,ROYAL AIR MAROC
+3049.0,TUNIS AIR,TUNIS AIR,Airlines,Yes,TUNIS AIR
+3050.0,ICELANDAIR,ICELANDAIR,Airlines,Yes,ICELANDAIR
+3051.0,AUSTRIAN AIRLINES,AUSTRIAN AIRLINES,Airlines,Yes,AUSTRIAN AIRLINES
+3052.0,LANCHILE,LANCHILE,Airlines,Yes,LANCHILE
+3053.0,AVIACO (SPAIN),AVIACO (SPAIN),Airlines,Yes,AVIACO (SPAIN)
+3054.0,LADECO (CHILE),LADECO (CHILE),Airlines,Yes,LADECO (CHILE)
+3055.0,LAB (BOLIVIA),LAB (BOLIVIA),Airlines,Yes,LAB (BOLIVIA)
+3056.0,QUEBECAIRE,QUEBECAIRE,Airlines,Yes,QUEBECAIRE
+3057.0,EASTWEST AIRLINES (AUSTRALIA),EASTWEST AIRLINES (AUSTRALIA),Airlines,Yes,EASTWEST AIRLINES (AUSTRALIA)
+3058.0,DELTA,DELTA,Airlines,Yes,DELTA
+3059.0,Airlines,Airlines,Airlines,Yes,
+3060.0,NORTHWEST,NORTHWEST,Airlines,Yes,NORTHWEST
+3061.0,CONTINENTAL,CONTINENTAL,Airlines,Yes,CONTINENTAL
+3062.0,WESTERN,WESTERN,Airlines,Yes,WESTERN
+3063.0,US AIR,US AIR,Airlines,Yes,US AIR
+3064.0,Airlines,Airlines,Airlines,Yes,
+3065.0,AIRINTER,AIRINTER,Airlines,Yes,AIRINTER
+3066.0,SOUTHWEST,SOUTHWEST,Airlines,Yes,SOUTHWEST
+3067.0,Airlines,Airlines,Airlines,Yes,
+3068.0,Airlines,Airlines,Airlines,Yes,
+3069.0,SUN COUNTRY AIRLINES,SUN COUNTRY AIRLINES,Airlines,Yes,SUN COUNTRY AIRLINES
+3070.0,Airlines,Airlines,Airlines,Yes,
+3071.0,AIR BRITISH COLUBIA,AIR BRITISH COLUBIA,Airlines,Yes,AIR BRITISH COLUBIA
+3072.0,Airlines,Airlines,Airlines,Yes,
+3073.0,Airlines,Airlines,Airlines,Yes,
+3074.0,Airlines,Airlines,Airlines,Yes,
+3075.0,SINGAPORE AIRLINES,SINGAPORE AIRLINES,Airlines,Yes,SINGAPORE AIRLINES
+3076.0,AEROMEXICO,AEROMEXICO,Airlines,Yes,AEROMEXICO
+3077.0,THAI AIRWAYS,THAI AIRWAYS,Airlines,Yes,THAI AIRWAYS
+3078.0,CHINA AIRLINES,CHINA AIRLINES,Airlines,Yes,CHINA AIRLINES
+3079.0,Airlines,Airlines,Airlines,Yes,
+3080.0,Airlines,Airlines,Airlines,Yes,
+3081.0,NORDAIR,NORDAIR,Airlines,Yes,NORDAIR
+3082.0,KOREAN AIRLINES,KOREAN AIRLINES,Airlines,Yes,KOREAN AIRLINES
+3083.0,AIR AFRIGUE,AIR AFRIGUE,Airlines,Yes,AIR AFRIGUE
+3084.0,EVA AIRLINES,EVA AIRLINES,Airlines,Yes,EVA AIRLINES
+3085.0,"MIDWEST EXPRESS AIRLINES, INC.","MIDWEST EXPRESS AIRLINES, INC.",Airlines,Yes,"MIDWEST EXPRESS AIRLINES, INC."
+3086.0,Airlines,Airlines,Airlines,Yes,
+3087.0,METRO AIRLINES,METRO AIRLINES,Airlines,Yes,METRO AIRLINES
+3088.0,CROATIA AIRLINES,CROATIA AIRLINES,Airlines,Yes,CROATIA AIRLINES
+3089.0,TRANSAERO,TRANSAERO,Airlines,Yes,TRANSAERO
+3090.0,Airlines,Airlines,Airlines,Yes,
+3091.0,Airlines,Airlines,Airlines,Yes,
+3092.0,Airlines,Airlines,Airlines,Yes,
+3093.0,Airlines,Airlines,Airlines,Yes,
+3094.0,ZAMBIA AIRWAYS,ZAMBIA AIRWAYS,Airlines,Yes,ZAMBIA AIRWAYS
+3095.0,Airlines,Airlines,Airlines,Yes,
+3096.0,AIR ZIMBABWE,AIR ZIMBABWE,Airlines,Yes,AIR ZIMBABWE
+3097.0,Airlines,Airlines,Airlines,Yes,
+3098.0,Airlines,Airlines,Airlines,Yes,
+3099.0,CATHAY PACIFIC,CATHAY PACIFIC,Airlines,Yes,CATHAY PACIFIC
+3100.0,MALAYSIAN AIRLINE SYSTEM,MALAYSIAN AIRLINE SYSTEM,Airlines,Yes,MALAYSIAN AIRLINE SYSTEM
+3101.0,Airlines,Airlines,Airlines,Yes,
+3102.0,IBERIA,IBERIA,Airlines,Yes,IBERIA
+3103.0,GARUDA (INDONESIA),GARUDA (INDONESIA),Airlines,Yes,GARUDA (INDONESIA)
+3104.0,Airlines,Airlines,Airlines,Yes,
+3105.0,Airlines,Airlines,Airlines,Yes,
+3106.0,BRAATHENS S.A.F.E. (NORWAY),BRAATHENS S.A.F.E. (NORWAY),Airlines,Yes,BRAATHENS S.A.F.E. (NORWAY)
+3107.0,Airlines,Airlines,Airlines,Yes,
+3108.0,Airlines,Airlines,Airlines,Yes,
+3109.0,Airlines,Airlines,Airlines,Yes,
+3110.0,WINGS AIRWAYS,WINGS AIRWAYS,Airlines,Yes,WINGS AIRWAYS
+3111.0,BRITISH MIDLAND,BRITISH MIDLAND,Airlines,Yes,BRITISH MIDLAND
+3112.0,WINDWARD ISLAND,WINDWARD ISLAND,Airlines,Yes,WINDWARD ISLAND
+3113.0,Airlines,Airlines,Airlines,Yes,
+3114.0,Airlines,Airlines,Airlines,Yes,
+3115.0,Airlines,Airlines,Airlines,Yes,
+3116.0,Airlines,Airlines,Airlines,Yes,
+3117.0,VIASA,VIASA,Airlines,Yes,VIASA
+3118.0,VALLEY AIRLINES,VALLEY AIRLINES,Airlines,Yes,VALLEY AIRLINES
+3119.0,Airlines,Airlines,Airlines,Yes,
+3120.0,Airlines,Airlines,Airlines,Yes,
+3121.0,Airlines,Airlines,Airlines,Yes,
+3122.0,Airlines,Airlines,Airlines,Yes,
+3123.0,Airlines,Airlines,Airlines,Yes,
+3124.0,Airlines,Airlines,Airlines,Yes,
+3125.0,TAN,TAN,Airlines,Yes,TAN
+3126.0,TALAIR,TALAIR,Airlines,Yes,TALAIR
+3127.0,TACA INTERNATIONAL,TACA INTERNATIONAL,Airlines,Yes,TACA INTERNATIONAL
+3128.0,Airlines,Airlines,Airlines,Yes,
+3129.0,SURINAM AIRWAYS,SURINAM AIRWAYS,Airlines,Yes,SURINAM AIRWAYS
+3130.0,SUN WORLD INTERNATIONAL,SUN WORLD INTERNATIONAL,Airlines,Yes,SUN WORLD INTERNATIONAL
+3131.0,Airlines,Airlines,Airlines,Yes,
+3132.0,Airlines,Airlines,Airlines,Yes,
+3133.0,SUNBELT AIRLINES,SUNBELT AIRLINES,Airlines,Yes,SUNBELT AIRLINES
+3134.0,Airlines,Airlines,Airlines,Yes,
+3135.0,SUDAN AIRWAYS,SUDAN AIRWAYS,Airlines,Yes,SUDAN AIRWAYS
+3136.0,Airlines,Airlines,Airlines,Yes,
+3137.0,SINGLETON,SINGLETON,Airlines,Yes,SINGLETON
+3138.0,SIMMONS AIRLINES,SIMMONS AIRLINES,Airlines,Yes,SIMMONS AIRLINES
+3139.0,Airlines,Airlines,Airlines,Yes,
+3140.0,Airlines,Airlines,Airlines,Yes,
+3141.0,Airlines,Airlines,Airlines,Yes,
+3142.0,Airlines,Airlines,Airlines,Yes,
+3143.0,SCENIC AIRLINES,SCENIC AIRLINES,Airlines,Yes,SCENIC AIRLINES
+3144.0,VIRGIN ATLANTIC,VIRGIN ATLANTIC,Airlines,Yes,VIRGIN ATLANTIC
+3145.0,SAN JUAN AIRLINES,SAN JUAN AIRLINES,Airlines,Yes,SAN JUAN AIRLINES
+3146.0,LUXAIR,LUXAIR,Airlines,Yes,LUXAIR
+3147.0,Airlines,Airlines,Airlines,Yes,
+3148.0,Airlines,Airlines,Airlines,Yes,
+3149.0,Airlines,Airlines,Airlines,Yes,
+3150.0,Airlines,Airlines,Airlines,Yes,
+3151.0,AIR ZAIRE,AIR ZAIRE,Airlines,Yes,AIR ZAIRE
+3152.0,Airlines,Airlines,Airlines,Yes,
+3153.0,Airlines,Airlines,Airlines,Yes,
+3154.0,PRINCEVILLE,PRINCEVILLE,Airlines,Yes,PRINCEVILLE
+3155.0,Airlines,Airlines,Airlines,Yes,
+3156.0,Airlines,Airlines,Airlines,Yes,
+3157.0,Airlines,Airlines,Airlines,Yes,
+3158.0,Airlines,Airlines,Airlines,Yes,
+3159.0,PBA,PBA,Airlines,Yes,PBA
+3160.0,Airlines,Airlines,Airlines,Yes,
+3161.0,ALL NIPPON AIRWAYS,ALL NIPPON AIRWAYS,Airlines,Yes,ALL NIPPON AIRWAYS
+3162.0,Airlines,Airlines,Airlines,Yes,
+3163.0,Airlines,Airlines,Airlines,Yes,
+3164.0,NORONTAIR,NORONTAIR,Airlines,Yes,NORONTAIR
+3165.0,NEW YORK HELICOPTER,NEW YORK HELICOPTER,Airlines,Yes,NEW YORK HELICOPTER
+3166.0,Airlines,Airlines,Airlines,Yes,
+3167.0,Airlines,Airlines,Airlines,Yes,
+3168.0,Airlines,Airlines,Airlines,Yes,
+3169.0,Airlines,Airlines,Airlines,Yes,
+3170.0,NOUNT COOK,NOUNT COOK,Airlines,Yes,NOUNT COOK
+3171.0,CANADIAN AIRLINES INTERNATIONAL,CANADIAN AIRLINES INTERNATIONAL,Airlines,Yes,CANADIAN AIRLINES INTERNATIONAL
+3172.0,NATIONAIR,NATIONAIR,Airlines,Yes,NATIONAIR
+3173.0,Airlines,Airlines,Airlines,Yes,
+3174.0,Airlines,Airlines,Airlines,Yes,
+3175.0,Airlines,Airlines,Airlines,Yes,
+3176.0,METROFLIGHT AIRLINES,METROFLIGHT AIRLINES,Airlines,Yes,METROFLIGHT AIRLINES
+3177.0,Airlines,Airlines,Airlines,Yes,
+3178.0,MESA AIR,MESA AIR,Airlines,Yes,MESA AIR
+3179.0,Airlines,Airlines,Airlines,Yes,
+3180.0,Airlines,Airlines,Airlines,Yes,
+3181.0,MALEV,MALEV,Airlines,Yes,MALEV
+3182.0,LOT (POLAND),LOT (POLAND),Airlines,Yes,LOT (POLAND)
+3183.0,Airlines,Airlines,Airlines,Yes,
+3184.0,LIAT,LIAT,Airlines,Yes,LIAT
+3185.0,LAV (VENEZUELA),LAV (VENEZUELA),Airlines,Yes,LAV (VENEZUELA)
+3186.0,LAP (PARAGUAY),LAP (PARAGUAY),Airlines,Yes,LAP (PARAGUAY)
+3187.0,LACSA (COSTA RICA),LACSA (COSTA RICA),Airlines,Yes,LACSA (COSTA RICA)
+3188.0,Airlines,Airlines,Airlines,Yes,
+3189.0,Airlines,Airlines,Airlines,Yes,
+3190.0,JUGOSLAV AIR,JUGOSLAV AIR,Airlines,Yes,JUGOSLAV AIR
+3191.0,ISLAND AIRLINES,ISLAND AIRLINES,Airlines,Yes,ISLAND AIRLINES
+3192.0,IRAN AIR,IRAN AIR,Airlines,Yes,IRAN AIR
+3193.0,INDIAN AIRLINES,INDIAN AIRLINES,Airlines,Yes,INDIAN AIRLINES
+3194.0,Airlines,Airlines,Airlines,Yes,
+3195.0,Airlines,Airlines,Airlines,Yes,
+3196.0,HAWAIIAN AIR,HAWAIIAN AIR,Airlines,Yes,HAWAIIAN AIR
+3197.0,HAVASU AIRLINES,HAVASU AIRLINES,Airlines,Yes,HAVASU AIRLINES
+3198.0,Airlines,Airlines,Airlines,Yes,
+3199.0,Airlines,Airlines,Airlines,Yes,
+3200.0,FUYANA AIRWAYS,FUYANA AIRWAYS,Airlines,Yes,FUYANA AIRWAYS
+3201.0,Airlines,Airlines,Airlines,Yes,
+3202.0,Airlines,Airlines,Airlines,Yes,
+3203.0,GOLDEN PACIFIC AIR,GOLDEN PACIFIC AIR,Airlines,Yes,GOLDEN PACIFIC AIR
+3204.0,FREEDOM AIR,FREEDOM AIR,Airlines,Yes,FREEDOM AIR
+3205.0,Airlines,Airlines,Airlines,Yes,
+3206.0,Airlines,Airlines,Airlines,Yes,
+3207.0,Airlines,Airlines,Airlines,Yes,
+3208.0,Airlines,Airlines,Airlines,Yes,
+3209.0,Airlines,Airlines,Airlines,Yes,
+3210.0,Airlines,Airlines,Airlines,Yes,
+3211.0,Airlines,Airlines,Airlines,Yes,
+3212.0,DOMINICANA,DOMINICANA,Airlines,Yes,DOMINICANA
+3213.0,Airlines,Airlines,Airlines,Yes,
+3214.0,Airlines,Airlines,Airlines,Yes,
+3215.0,DAN AIR SERVICES,DAN AIR SERVICES,Airlines,Yes,DAN AIR SERVICES
+3216.0,CUMBERLAND AIRLINES,CUMBERLAND AIRLINES,Airlines,Yes,CUMBERLAND AIRLINES
+3217.0,CSA,CSA,Airlines,Yes,CSA
+3218.0,CROWN AIR,CROWN AIR,Airlines,Yes,CROWN AIR
+3219.0,COPA,COPA,Airlines,Yes,COPA
+3220.0,COMPANIA FAUCETT,COMPANIA FAUCETT,Airlines,Yes,COMPANIA FAUCETT
+3221.0,TRANSPORTES AEROS MILITARES ECCUATORANOS,TRANSPORTES AEROS MILITARES ECCUATORANOS,Airlines,Yes,TRANSPORTES AEROS MILITARES ECCUATORANOS
+3222.0,COMMAND AIRWAYS,COMMAND AIRWAYS,Airlines,Yes,COMMAND AIRWAYS
+3223.0,COMAIR,COMAIR,Airlines,Yes,COMAIR
+3224.0,Airlines,Airlines,Airlines,Yes,
+3225.0,Airlines,Airlines,Airlines,Yes,
+3226.0,Airlines,Airlines,Airlines,Yes,
+3227.0,Airlines,Airlines,Airlines,Yes,
+3228.0,CAYMAN AIRWAYS,CAYMAN AIRWAYS,Airlines,Yes,CAYMAN AIRWAYS
+3229.0,SAETA SOCIAEDAD ECUATORIANOS DE TRANSPORTES AEREOS,SAETA SOCIAEDAD ECUATORIANOS DE TRANSPORTES AEREOS,Airlines,Yes,SAETA SOCIAEDAD ECUATORIANOS DE TRANSPORTES AEREOS
+3230.0,Airlines,Airlines,Airlines,Yes,
+3231.0,SASHA SERVICIO AERO DE HONDURAS,SASHA SERVICIO AERO DE HONDURAS,Airlines,Yes,SASHA SERVICIO AERO DE HONDURAS
+3232.0,Airlines,Airlines,Airlines,Yes,
+3233.0,CAPITOL AIR,CAPITOL AIR,Airlines,Yes,CAPITOL AIR
+3234.0,BWIA,BWIA,Airlines,Yes,BWIA
+3235.0,BROKWAY AIR,BROKWAY AIR,Airlines,Yes,BROKWAY AIR
+3236.0,Airlines,Airlines,Airlines,Yes,
+3237.0,Airlines,Airlines,Airlines,Yes,
+3238.0,BEMIDJI AIRLINES,BEMIDJI AIRLINES,Airlines,Yes,BEMIDJI AIRLINES
+3239.0,BAR HARBOR AIRLINES,BAR HARBOR AIRLINES,Airlines,Yes,BAR HARBOR AIRLINES
+3240.0,BAHAMASAIR,BAHAMASAIR,Airlines,Yes,BAHAMASAIR
+3241.0,AVIATECA (GUATEMALA),AVIATECA (GUATEMALA),Airlines,Yes,AVIATECA (GUATEMALA)
+3242.0,AVENSA,AVENSA,Airlines,Yes,AVENSA
+3243.0,AUSTRIAN AIR SERVICE,AUSTRIAN AIR SERVICE,Airlines,Yes,AUSTRIAN AIR SERVICE
+3244.0,Airlines,Airlines,Airlines,Yes,
+3245.0,Airlines,Airlines,Airlines,Yes,
+3246.0,Airlines,Airlines,Airlines,Yes,
+3247.0,Airlines,Airlines,Airlines,Yes,
+3248.0,Airlines,Airlines,Airlines,Yes,
+3249.0,Airlines,Airlines,Airlines,Yes,
+3250.0,Airlines,Airlines,Airlines,Yes,
+3251.0,ALOHA AIRLINES,ALOHA AIRLINES,Airlines,Yes,ALOHA AIRLINES
+3252.0,ALM,ALM,Airlines,Yes,ALM
+3253.0,AMERICA WEST,AMERICA WEST,Airlines,Yes,AMERICA WEST
+3254.0,TRUMP AIRLINE,TRUMP AIRLINE,Airlines,Yes,TRUMP AIRLINE
+3255.0,Airlines,Airlines,Airlines,Yes,
+3256.0,ALASKA AIRLINES,ALASKA AIRLINES,Airlines,Yes,ALASKA AIRLINES
+3257.0,Airlines,Airlines,Airlines,Yes,
+3258.0,Airlines,Airlines,Airlines,Yes,
+3259.0,AMERICAN TRANS AIR,AMERICAN TRANS AIR,Airlines,Yes,AMERICAN TRANS AIR
+3260.0,Airlines,Airlines,Airlines,Yes,
+3261.0,AIR CHINA,AIR CHINA,Airlines,Yes,AIR CHINA
+3262.0,"RENO AIR, INC.","RENO AIR, INC.",Airlines,Yes,"RENO AIR, INC."
+3263.0,Airlines,Airlines,Airlines,Yes,
+3264.0,Airlines,Airlines,Airlines,Yes,
+3265.0,Airlines,Airlines,Airlines,Yes,
+3266.0,AIR SEYCHELLES,AIR SEYCHELLES,Airlines,Yes,AIR SEYCHELLES
+3267.0,AIR PANAMA,AIR PANAMA,Airlines,Yes,AIR PANAMA
+3268.0,Airlines,Airlines,Airlines,Yes,
+3269.0,Airlines,Airlines,Airlines,Yes,
+3270.0,Airlines,Airlines,Airlines,Yes,
+3271.0,Airlines,Airlines,Airlines,Yes,
+3272.0,Airlines,Airlines,Airlines,Yes,
+3273.0,Airlines,Airlines,Airlines,Yes,
+3274.0,Airlines,Airlines,Airlines,Yes,
+3275.0,Airlines,Airlines,Airlines,Yes,
+3276.0,Airlines,Airlines,Airlines,Yes,
+3277.0,Airlines,Airlines,Airlines,Yes,
+3278.0,Airlines,Airlines,Airlines,Yes,
+3279.0,Airlines,Airlines,Airlines,Yes,
+3280.0,AIR JAMAICA,AIR JAMAICA,Airlines,Yes,AIR JAMAICA
+3281.0,Airlines,Airlines,Airlines,Yes,
+3282.0,AIR DJIBOUTI,AIR DJIBOUTI,Airlines,Yes,AIR DJIBOUTI
+3283.0,Airlines,Airlines,Airlines,Yes,
+3284.0,AERO VIRGIN ISLANDS,AERO VIRGIN ISLANDS,Airlines,Yes,AERO VIRGIN ISLANDS
+3285.0,AERO PERU,AERO PERU,Airlines,Yes,AERO PERU
+3286.0,AEROLINEAS NICARAGUENSIS,AEROLINEAS NICARAGUENSIS,Airlines,Yes,AEROLINEAS NICARAGUENSIS
+3287.0,AERO COACH AVAIATION,AERO COACH AVAIATION,Airlines,Yes,AERO COACH AVAIATION
+3288.0,Airlines,Airlines,Airlines,Yes,
+3289.0,Airlines,Airlines,Airlines,Yes,
+3290.0,Airlines,Airlines,Airlines,Yes,
+3291.0,ARIANA AFGHAN,ARIANA AFGHAN,Airlines,Yes,ARIANA AFGHAN
+3292.0,CYPRUS AIRWAYS,CYPRUS AIRWAYS,Airlines,Yes,CYPRUS AIRWAYS
+3293.0,ECUATORIANA,ECUATORIANA,Airlines,Yes,ECUATORIANA
+3294.0,ETHIOPIAN AIRLINES,ETHIOPIAN AIRLINES,Airlines,Yes,ETHIOPIAN AIRLINES
+3295.0,KENYA AIRLINES,KENYA AIRLINES,Airlines,Yes,KENYA AIRLINES
+3296.0,Airlines,Airlines,Airlines,Yes,
+3297.0,Airlines,Airlines,Airlines,Yes,
+3298.0,AIR MAURITIUS,AIR MAURITIUS,Airlines,Yes,AIR MAURITIUS
+3299.0,WIDERO’S FLYVESELSKAP,WIDERO’S FLYVESELSKAP,Airlines,Yes,WIDERO’S FLYVESELSKAP
+3351.0,AFFILIATED AUTO RENTAL,AFFILIATED AUTO RENTAL,Car Rental,Yes,AFFILIATED AUTO RENTAL
+3352.0,AMERICAN INTL RENT-A-CAR,AMERICAN INTL RENT-A-CAR,Car Rental,Yes,AMERICAN INTL RENT-A-CAR
+3353.0,BROOKS RENT-A-CAR,BROOKS RENT-A-CAR,Car Rental,Yes,BROOKS RENT-A-CAR
+3354.0,ACTION AUTO RENTAL,ACTION AUTO RENTAL,Car Rental,Yes,ACTION AUTO RENTAL
+3355.0,Car Rental,Car Rental,Car Rental,Yes,
+3356.0,Car Rental,Car Rental,Car Rental,Yes,
+3357.0,HERTZ RENT-A-CAR,HERTZ RENT-A-CAR,Car Rental,Yes,HERTZ RENT-A-CAR
+3358.0,Car Rental,Car Rental,Car Rental,Yes,
+3359.0,PAYLESS CAR RENTAL,PAYLESS CAR RENTAL,Car Rental,Yes,PAYLESS CAR RENTAL
+3360.0,SNAPPY CAR RENTAL,SNAPPY CAR RENTAL,Car Rental,Yes,SNAPPY CAR RENTAL
+3361.0,AIRWAYS RENT-A-CAR,AIRWAYS RENT-A-CAR,Car Rental,Yes,AIRWAYS RENT-A-CAR
+3362.0,ALTRA AUTO RENTAL,ALTRA AUTO RENTAL,Car Rental,Yes,ALTRA AUTO RENTAL
+3363.0,Car Rental,Car Rental,Car Rental,Yes,
+3364.0,AGENCY RENT-A-CAR,AGENCY RENT-A-CAR,Car Rental,Yes,AGENCY RENT-A-CAR
+3365.0,Car Rental,Car Rental,Car Rental,Yes,
+3366.0,BUDGET RENT-A-CAR,BUDGET RENT-A-CAR,Car Rental,Yes,BUDGET RENT-A-CAR
+3367.0,Car Rental,Car Rental,Car Rental,Yes,
+3368.0,HOLIDAY RENT-A-WRECK,HOLIDAY RENT-A-WRECK,Car Rental,Yes,HOLIDAY RENT-A-WRECK
+3369.0,Car Rental,Car Rental,Car Rental,Yes,
+3370.0,RENT-A-WRECK,RENT-A-WRECK,Car Rental,Yes,RENT-A-WRECK
+3371.0,Car Rental,Car Rental,Car Rental,Yes,
+3372.0,Car Rental,Car Rental,Car Rental,Yes,
+3373.0,Car Rental,Car Rental,Car Rental,Yes,
+3374.0,Car Rental,Car Rental,Car Rental,Yes,
+3375.0,Car Rental,Car Rental,Car Rental,Yes,
+3376.0,AJAX RENT-A-CAR,AJAX RENT-A-CAR,Car Rental,Yes,AJAX RENT-A-CAR
+3377.0,Car Rental,Car Rental,Car Rental,Yes,
+3378.0,Car Rental,Car Rental,Car Rental,Yes,
+3379.0,Car Rental,Car Rental,Car Rental,Yes,
+3380.0,Car Rental,Car Rental,Car Rental,Yes,
+3381.0,EUROP CAR,EUROP CAR,Car Rental,Yes,EUROP CAR
+3382.0,Car Rental,Car Rental,Car Rental,Yes,
+3383.0,Car Rental,Car Rental,Car Rental,Yes,
+3384.0,Car Rental,Car Rental,Car Rental,Yes,
+3385.0,TROPICAL RENT-A-CAR,TROPICAL RENT-A-CAR,Car Rental,Yes,TROPICAL RENT-A-CAR
+3386.0,SHOWCASE RENTAL CARS,SHOWCASE RENTAL CARS,Car Rental,Yes,SHOWCASE RENTAL CARS
+3387.0,ALAMO RENT-A-CAR,ALAMO RENT-A-CAR,Car Rental,Yes,ALAMO RENT-A-CAR
+3388.0,Car Rental,Car Rental,Car Rental,Yes,
+3389.0,AVIS RENT-A-CAR,AVIS RENT-A-CAR,Car Rental,Yes,AVIS RENT-A-CAR
+3390.0,DOLLAR RENT-A-CAR,DOLLAR RENT-A-CAR,Car Rental,Yes,DOLLAR RENT-A-CAR
+3391.0,EUROPE BY CAR,EUROPE BY CAR,Car Rental,Yes,EUROPE BY CAR
+3392.0,Car Rental,Car Rental,Car Rental,Yes,
+3393.0,NATIONAL CAR RENTAL,NATIONAL CAR RENTAL,Car Rental,Yes,NATIONAL CAR RENTAL
+3394.0,KEMWELL GROUP RENT-A-CAR,KEMWELL GROUP RENT-A-CAR,Car Rental,Yes,KEMWELL GROUP RENT-A-CAR
+3395.0,THRIFTY RENT-A-CAR,THRIFTY RENT-A-CAR,Car Rental,Yes,THRIFTY RENT-A-CAR
+3396.0,TILDEN TENT-A-CAR,TILDEN TENT-A-CAR,Car Rental,Yes,TILDEN TENT-A-CAR
+3397.0,Car Rental,Car Rental,Car Rental,Yes,
+3398.0,ECONO-CAR RENT-A-CAR,ECONO-CAR RENT-A-CAR,Car Rental,Yes,ECONO-CAR RENT-A-CAR
+3399.0,Car Rental,Car Rental,Car Rental,Yes,
+3400.0,AUTO HOST COST CAR RENTALS,AUTO HOST COST CAR RENTALS,Car Rental,Yes,AUTO HOST COST CAR RENTALS
+3401.0,Car Rental,Car Rental,Car Rental,Yes,
+3402.0,Car Rental,Car Rental,Car Rental,Yes,
+3403.0,Car Rental,Car Rental,Car Rental,Yes,
+3404.0,Car Rental,Car Rental,Car Rental,Yes,
+3405.0,ENTERPRISE RENT-A-CAR,ENTERPRISE RENT-A-CAR,Car Rental,Yes,ENTERPRISE RENT-A-CAR
+3406.0,Car Rental,Car Rental,Car Rental,Yes,
+3407.0,Car Rental,Car Rental,Car Rental,Yes,
+3408.0,Car Rental,Car Rental,Car Rental,Yes,
+3409.0,GENERAL RENT-A-CAR,GENERAL RENT-A-CAR,Car Rental,Yes,GENERAL RENT-A-CAR
+3410.0,Car Rental,Car Rental,Car Rental,Yes,
+3411.0,Car Rental,Car Rental,Car Rental,Yes,
+3412.0,A-1 RENT-A-CAR,A-1 RENT-A-CAR,Car Rental,Yes,A-1 RENT-A-CAR
+3413.0,Car Rental,Car Rental,Car Rental,Yes,
+3414.0,GODFREY NATL RENT-A-CAR,GODFREY NATL RENT-A-CAR,Car Rental,Yes,GODFREY NATL RENT-A-CAR
+3415.0,Car Rental,Car Rental,Car Rental,Yes,
+3416.0,Car Rental,Car Rental,Car Rental,Yes,
+3417.0,Car Rental,Car Rental,Car Rental,Yes,
+3418.0,Car Rental,Car Rental,Car Rental,Yes,
+3419.0,ALPHA RENT-A-CAR,ALPHA RENT-A-CAR,Car Rental,Yes,ALPHA RENT-A-CAR
+3420.0,ANSA INTL RENT-A-CAR,ANSA INTL RENT-A-CAR,Car Rental,Yes,ANSA INTL RENT-A-CAR
+3421.0,ALLSTAE RENT-A-CAR,ALLSTAE RENT-A-CAR,Car Rental,Yes,ALLSTAE RENT-A-CAR
+3422.0,Car Rental,Car Rental,Car Rental,Yes,
+3423.0,AVCAR RENT-A-CAR,AVCAR RENT-A-CAR,Car Rental,Yes,AVCAR RENT-A-CAR
+3424.0,Car Rental,Car Rental,Car Rental,Yes,
+3425.0,AUTOMATE RENT-A-CAR,AUTOMATE RENT-A-CAR,Car Rental,Yes,AUTOMATE RENT-A-CAR
+3426.0,Car Rental,Car Rental,Car Rental,Yes,
+3427.0,AVON RENT-A-CAR,AVON RENT-A-CAR,Car Rental,Yes,AVON RENT-A-CAR
+3428.0,CAREY RENT-A-CAR,CAREY RENT-A-CAR,Car Rental,Yes,CAREY RENT-A-CAR
+3429.0,INSURANCE RENT-A-CAR,INSURANCE RENT-A-CAR,Car Rental,Yes,INSURANCE RENT-A-CAR
+3430.0,MAJOR RENT-A-CAR,MAJOR RENT-A-CAR,Car Rental,Yes,MAJOR RENT-A-CAR
+3431.0,REPLACEMENT RENT-A-CAR,REPLACEMENT RENT-A-CAR,Car Rental,Yes,REPLACEMENT RENT-A-CAR
+3432.0,RESERVE RENT-A-CAR,RESERVE RENT-A-CAR,Car Rental,Yes,RESERVE RENT-A-CAR
+3433.0,UGLY DUCKLING RENT-A-CAR,UGLY DUCKLING RENT-A-CAR,Car Rental,Yes,UGLY DUCKLING RENT-A-CAR
+3434.0,USA RENT-A-CAR,USA RENT-A-CAR,Car Rental,Yes,USA RENT-A-CAR
+3435.0,VALUE RENT-A-CAR,VALUE RENT-A-CAR,Car Rental,Yes,VALUE RENT-A-CAR
+3436.0,AUTOHANSA RENT-A-CAR,AUTOHANSA RENT-A-CAR,Car Rental,Yes,AUTOHANSA RENT-A-CAR
+3437.0,CITE RENT-A-CAR,CITE RENT-A-CAR,Car Rental,Yes,CITE RENT-A-CAR
+3438.0,INTERENT RENT-A-CAR,INTERENT RENT-A-CAR,Car Rental,Yes,INTERENT RENT-A-CAR
+3439.0,MILLEVILLE RENT-A-CAR,MILLEVILLE RENT-A-CAR,Car Rental,Yes,MILLEVILLE RENT-A-CAR
+3440.0,VIA ROUTE RENT-A-CAR,VIA ROUTE RENT-A-CAR,Car Rental,Yes,VIA ROUTE RENT-A-CAR
+3441.0,Car Rental,Car Rental,Car Rental,Yes,
+3501.0,"HOLIDAY INNS, HOLIDAY INN EXPRESS","HOLIDAY INNS, HOLIDAY INN EXPRESS",Hotels/Motels/Inns/Resorts,Yes,HOLIDAY INNS
+3502.0,BEST WESTERN HOTELS,BEST WESTERN HOTELS,Hotels/Motels/Inns/Resorts,Yes,BEST WESTERN HOTELS
+3503.0,SHERATON HOTELS,SHERATON HOTELS,Hotels/Motels/Inns/Resorts,Yes,SHERATON HOTELS
+3504.0,HILTON HOTELS,HILTON HOTELS,Hotels/Motels/Inns/Resorts,Yes,HILTON HOTELS
+3505.0,FORTE HOTELS,FORTE HOTELS,Hotels/Motels/Inns/Resorts,Yes,FORTE HOTELS
+3506.0,GOLDEN TULIP HOTELS,GOLDEN TULIP HOTELS,Hotels/Motels/Inns/Resorts,Yes,GOLDEN TULIP HOTELS
+3507.0,FRIENDSHIP INNS,FRIENDSHIP INNS,Hotels/Motels/Inns/Resorts,Yes,FRIENDSHIP INNS
+3508.0,"QUALITY INNS, QUALITY SUITES","QUALITY INNS, QUALITY SUITES",Hotels/Motels/Inns/Resorts,Yes,QUALITY INNS
+3509.0,MARRIOTT HOTELS,MARRIOTT HOTELS,Hotels/Motels/Inns/Resorts,Yes,MARRIOTT HOTELS
+3510.0,"DAYS INN, DAYSTOP","DAYS INN, DAYSTOP",Hotels/Motels/Inns/Resorts,Yes,DAYS INN
+3511.0,ARABELLA HOTELS,ARABELLA HOTELS,Hotels/Motels/Inns/Resorts,Yes,ARABELLA HOTELS
+3512.0,INTER-CONTINENTAL HOTELS,INTER-CONTINENTAL HOTELS,Hotels/Motels/Inns/Resorts,Yes,INTER-CONTINENTAL HOTELS
+3513.0,WESTIN HOTELS,WESTIN HOTELS,Hotels/Motels/Inns/Resorts,Yes,WESTIN HOTELS
+3514.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3515.0,RODEWAY INNS,RODEWAY INNS,Hotels/Motels/Inns/Resorts,Yes,RODEWAY INNS
+3516.0,LA QUINTA MOTOR INNS,LA QUINTA MOTOR INNS,Hotels/Motels/Inns/Resorts,Yes,LA QUINTA MOTOR INNS
+3517.0,AMERICANA HOTELS,AMERICANA HOTELS,Hotels/Motels/Inns/Resorts,Yes,AMERICANA HOTELS
+3518.0,SOL HOTELS,SOL HOTELS,Hotels/Motels/Inns/Resorts,Yes,SOL HOTELS
+3519.0,PULLMAN INTERNATIONAL HOTELS,PULLMAN INTERNATIONAL HOTELS,Hotels/Motels/Inns/Resorts,Yes,PULLMAN INTERNATIONAL HOTELS
+3520.0,MERIDIEN HOTELS,MERIDIEN HOTELS,Hotels/Motels/Inns/Resorts,Yes,MERIDIEN HOTELS
+3521.0,CREST HOTELS (see FORTE HOTELS),CREST HOTELS (see FORTE HOTELS),Hotels/Motels/Inns/Resorts,Yes,CREST HOTELS (see FORTE HOTELS)
+3522.0,TOKYO HOTEL,TOKYO HOTEL,Hotels/Motels/Inns/Resorts,Yes,TOKYO HOTEL
+3523.0,PENNSULA HOTEL,PENNSULA HOTEL,Hotels/Motels/Inns/Resorts,Yes,PENNSULA HOTEL
+3524.0,WELCOMGROUP HOTELS,WELCOMGROUP HOTELS,Hotels/Motels/Inns/Resorts,Yes,WELCOMGROUP HOTELS
+3525.0,DUNFEY HOTELS,DUNFEY HOTELS,Hotels/Motels/Inns/Resorts,Yes,DUNFEY HOTELS
+3526.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3527.0,DOWNTOWNER-PASSPORT HOTEL,DOWNTOWNER-PASSPORT HOTEL,Hotels/Motels/Inns/Resorts,Yes,DOWNTOWNER-PASSPORT HOTEL
+3528.0,"RED LION HOTELS, RED LION INNS","RED LION HOTELS, RED LION INNS",Hotels/Motels/Inns/Resorts,Yes,RED LION HOTELS
+3529.0,CP HOTELS,CP HOTELS,Hotels/Motels/Inns/Resorts,Yes,CP HOTELS
+3530.0,"RENAISSANCE HOTELS, STOUFFER HOTELS","RENAISSANCE HOTELS, STOUFFER HOTELS",Hotels/Motels/Inns/Resorts,Yes,RENAISSANCE HOTELS
+3531.0,ASTIR HOTELS,ASTIR HOTELS,Hotels/Motels/Inns/Resorts,Yes,ASTIR HOTELS
+3532.0,SUN ROUTE HOTELS,SUN ROUTE HOTELS,Hotels/Motels/Inns/Resorts,Yes,SUN ROUTE HOTELS
+3533.0,HOTEL IBIS,HOTEL IBIS,Hotels/Motels/Inns/Resorts,Yes,HOTEL IBIS
+3534.0,SOUTHERN PACIFIC HOTELS,SOUTHERN PACIFIC HOTELS,Hotels/Motels/Inns/Resorts,Yes,SOUTHERN PACIFIC HOTELS
+3535.0,HILTON INTERNATIONAL,HILTON INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,HILTON INTERNATIONAL
+3536.0,AMFAC HOTELS,AMFAC HOTELS,Hotels/Motels/Inns/Resorts,Yes,AMFAC HOTELS
+3537.0,ANA HOTEL,ANA HOTEL,Hotels/Motels/Inns/Resorts,Yes,ANA HOTEL
+3538.0,CONCORDE HOTELS,CONCORDE HOTELS,Hotels/Motels/Inns/Resorts,Yes,CONCORDE HOTELS
+3539.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3540.0,IBEROTEL HOTELS,IBEROTEL HOTELS,Hotels/Motels/Inns/Resorts,Yes,IBEROTEL HOTELS
+3541.0,HOTEL OKURA,HOTEL OKURA,Hotels/Motels/Inns/Resorts,Yes,HOTEL OKURA
+3542.0,ROYAL HOTELS,ROYAL HOTELS,Hotels/Motels/Inns/Resorts,Yes,ROYAL HOTELS
+3543.0,FOUR SEASONS HOTELS,FOUR SEASONS HOTELS,Hotels/Motels/Inns/Resorts,Yes,FOUR SEASONS HOTELS
+3544.0,CIGA HOTELS,CIGA HOTELS,Hotels/Motels/Inns/Resorts,Yes,CIGA HOTELS
+3545.0,SHANGRI-LA INTERNATIONAL,SHANGRI-LA INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,SHANGRI-LA INTERNATIONAL
+3546.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3547.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3548.0,HOTELES MELIA,HOTELES MELIA,Hotels/Motels/Inns/Resorts,Yes,HOTELES MELIA
+3549.0,AUBERGE DES GOVERNEURS,AUBERGE DES GOVERNEURS,Hotels/Motels/Inns/Resorts,Yes,AUBERGE DES GOVERNEURS
+3550.0,REGAL 8 INNS,REGAL 8 INNS,Hotels/Motels/Inns/Resorts,Yes,REGAL 8 INNS
+3551.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3552.0,COAST HOTELS,COAST HOTELS,Hotels/Motels/Inns/Resorts,Yes,COAST HOTELS
+3553.0,PARK INNS INTERNATIONAL,PARK INNS INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,PARK INNS INTERNATIONAL
+3554.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3555.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3556.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3557.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3558.0,JOLLY HOTELS,JOLLY HOTELS,Hotels/Motels/Inns/Resorts,Yes,JOLLY HOTELS
+3559.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3560.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3561.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3562.0,COMFORT INNS,COMFORT INNS,Hotels/Motels/Inns/Resorts,Yes,COMFORT INNS
+3563.0,JOURNEY’S END MOTLS,JOURNEY’S END MOTLS,Hotels/Motels/Inns/Resorts,Yes,JOURNEY’S END MOTLS
+3564.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3565.0,RELAX INNS,RELAX INNS,Hotels/Motels/Inns/Resorts,Yes,RELAX INNS
+3566.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3567.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3568.0,LADBROKE HOTELS,LADBROKE HOTELS,Hotels/Motels/Inns/Resorts,Yes,LADBROKE HOTELS
+3569.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3570.0,FORUM HOTELS,FORUM HOTELS,Hotels/Motels/Inns/Resorts,Yes,FORUM HOTELS
+3571.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3572.0,MIYAKO HOTELS,MIYAKO HOTELS,Hotels/Motels/Inns/Resorts,Yes,MIYAKO HOTELS
+3573.0,SANDMAN HOTELS,SANDMAN HOTELS,Hotels/Motels/Inns/Resorts,Yes,SANDMAN HOTELS
+3574.0,VENTURE INNS,VENTURE INNS,Hotels/Motels/Inns/Resorts,Yes,VENTURE INNS
+3575.0,VAGABOND HOTELS,VAGABOND HOTELS,Hotels/Motels/Inns/Resorts,Yes,VAGABOND HOTELS
+3576.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3577.0,MANDARIN ORIENTAL HOTEL,MANDARIN ORIENTAL HOTEL,Hotels/Motels/Inns/Resorts,Yes,MANDARIN ORIENTAL HOTEL
+3578.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3579.0,HOTEL MERCURE,HOTEL MERCURE,Hotels/Motels/Inns/Resorts,Yes,HOTEL MERCURE
+3580.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3581.0,DELTA HOTEL,DELTA HOTEL,Hotels/Motels/Inns/Resorts,Yes,DELTA HOTEL
+3582.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3583.0,SAS HOTELS,SAS HOTELS,Hotels/Motels/Inns/Resorts,Yes,SAS HOTELS
+3584.0,PRINCESS HOTELS INTERNATIONAL,PRINCESS HOTELS INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,PRINCESS HOTELS INTERNATIONAL
+3585.0,HUNGAR HOTELS,HUNGAR HOTELS,Hotels/Motels/Inns/Resorts,Yes,HUNGAR HOTELS
+3586.0,SOKOS HOTELS,SOKOS HOTELS,Hotels/Motels/Inns/Resorts,Yes,SOKOS HOTELS
+3587.0,DORAL HOTELS,DORAL HOTELS,Hotels/Motels/Inns/Resorts,Yes,DORAL HOTELS
+3588.0,HELMSLEY HOTELS,HELMSLEY HOTELS,Hotels/Motels/Inns/Resorts,Yes,HELMSLEY HOTELS
+3589.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3590.0,FAIRMONT HOTELS,FAIRMONT HOTELS,Hotels/Motels/Inns/Resorts,Yes,FAIRMONT HOTELS
+3591.0,SONESTA HOTELS,SONESTA HOTELS,Hotels/Motels/Inns/Resorts,Yes,SONESTA HOTELS
+3592.0,OMNI HOTELS,OMNI HOTELS,Hotels/Motels/Inns/Resorts,Yes,OMNI HOTELS
+3593.0,CUNARD HOTELS,CUNARD HOTELS,Hotels/Motels/Inns/Resorts,Yes,CUNARD HOTELS
+3594.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3595.0,HOSPITALITY INTERNATIONAL,HOSPITALITY INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,HOSPITALITY INTERNATIONAL
+3596.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3597.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3598.0,REGENT INTERNATIONAL HOTELS,REGENT INTERNATIONAL HOTELS,Hotels/Motels/Inns/Resorts,Yes,REGENT INTERNATIONAL HOTELS
+3599.0,PANNONIA HOTELS,PANNONIA HOTELS,Hotels/Motels/Inns/Resorts,Yes,PANNONIA HOTELS
+3600.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3601.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3602.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3603.0,NOAH’S HOTELS,NOAH’S HOTELS,Hotels/Motels/Inns/Resorts,Yes,NOAH’S HOTELS
+3604.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3605.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3606.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3607.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3608.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3609.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3610.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3611.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3612.0,MOVENPICK HOTELS,MOVENPICK HOTELS,Hotels/Motels/Inns/Resorts,Yes,MOVENPICK HOTELS
+3613.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3614.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3615.0,TRAVELODGE,TRAVELODGE,Hotels/Motels/Inns/Resorts,Yes,TRAVELODGE
+3616.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3617.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3618.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3619.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3620.0,TELFORD INTERNATIONAL,TELFORD INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,TELFORD INTERNATIONAL
+3621.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3622.0,MERLIN HOTELS,MERLIN HOTELS,Hotels/Motels/Inns/Resorts,Yes,MERLIN HOTELS
+3623.0,DORINT HOTELS,DORINT HOTELS,Hotels/Motels/Inns/Resorts,Yes,DORINT HOTELS
+3624.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3625.0,HOTLE UNIVERSALE,HOTLE UNIVERSALE,Hotels/Motels/Inns/Resorts,Yes,HOTLE UNIVERSALE
+3626.0,PRINCE HOTELS,PRINCE HOTELS,Hotels/Motels/Inns/Resorts,Yes,PRINCE HOTELS
+3627.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3628.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3629.0,DAN HOTELS,DAN HOTELS,Hotels/Motels/Inns/Resorts,Yes,DAN HOTELS
+3630.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3631.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3632.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3633.0,RANK HOTELS,RANK HOTELS,Hotels/Motels/Inns/Resorts,Yes,RANK HOTELS
+3634.0,SWISSOTEL,SWISSOTEL,Hotels/Motels/Inns/Resorts,Yes,SWISSOTEL
+3635.0,RESO HOTELS,RESO HOTELS,Hotels/Motels/Inns/Resorts,Yes,RESO HOTELS
+3636.0,SAROVA HOTELS,SAROVA HOTELS,Hotels/Motels/Inns/Resorts,Yes,SAROVA HOTELS
+3637.0,"RAMADA INNS, RAMADA LIMITED","RAMADA INNS, RAMADA LIMITED",Hotels/Motels/Inns/Resorts,Yes,RAMADA INNS
+3638.0,"HO JO INN, HOWARD JOHNSON","HO JO INN, HOWARD JOHNSON",Hotels/Motels/Inns/Resorts,Yes,HO JO INN
+3639.0,MOUNT CHARLOTTE THISTLE,MOUNT CHARLOTTE THISTLE,Hotels/Motels/Inns/Resorts,Yes,MOUNT CHARLOTTE THISTLE
+3640.0,HYATT HOTEL,HYATT HOTEL,Hotels/Motels/Inns/Resorts,Yes,HYATT HOTEL
+3641.0,SOFITEL HOTELS,SOFITEL HOTELS,Hotels/Motels/Inns/Resorts,Yes,SOFITEL HOTELS
+3642.0,NOVOTEL HOTELS,NOVOTEL HOTELS,Hotels/Motels/Inns/Resorts,Yes,NOVOTEL HOTELS
+3643.0,STEIGENBERGER HOTELS,STEIGENBERGER HOTELS,Hotels/Motels/Inns/Resorts,Yes,STEIGENBERGER HOTELS
+3644.0,ECONO LODGES,ECONO LODGES,Hotels/Motels/Inns/Resorts,Yes,ECONO LODGES
+3645.0,QUEENS MOAT HOUSES,QUEENS MOAT HOUSES,Hotels/Motels/Inns/Resorts,Yes,QUEENS MOAT HOUSES
+3646.0,SWALLOW HOTELS,SWALLOW HOTELS,Hotels/Motels/Inns/Resorts,Yes,SWALLOW HOTELS
+3647.0,HUSA HOTELS,HUSA HOTELS,Hotels/Motels/Inns/Resorts,Yes,HUSA HOTELS
+3648.0,DE VERE HOTELS,DE VERE HOTELS,Hotels/Motels/Inns/Resorts,Yes,DE VERE HOTELS
+3649.0,RADISSON HOTELS,RADISSON HOTELS,Hotels/Motels/Inns/Resorts,Yes,RADISSON HOTELS
+3650.0,RED ROOK INNS,RED ROOK INNS,Hotels/Motels/Inns/Resorts,Yes,RED ROOK INNS
+3651.0,IMPERIAL LONDON HOTEL,IMPERIAL LONDON HOTEL,Hotels/Motels/Inns/Resorts,Yes,IMPERIAL LONDON HOTEL
+3652.0,EMBASSY HOTELS,EMBASSY HOTELS,Hotels/Motels/Inns/Resorts,Yes,EMBASSY HOTELS
+3653.0,PENTA HOTELS,PENTA HOTELS,Hotels/Motels/Inns/Resorts,Yes,PENTA HOTELS
+3654.0,LOEWS HOTELS,LOEWS HOTELS,Hotels/Motels/Inns/Resorts,Yes,LOEWS HOTELS
+3655.0,SCANDIC HOTELS,SCANDIC HOTELS,Hotels/Motels/Inns/Resorts,Yes,SCANDIC HOTELS
+3656.0,SARA HOTELS,SARA HOTELS,Hotels/Motels/Inns/Resorts,Yes,SARA HOTELS
+3657.0,OBEROI HOTELS,OBEROI HOTELS,Hotels/Motels/Inns/Resorts,Yes,OBEROI HOTELS
+3658.0,OTANI HOTELS,OTANI HOTELS,Hotels/Motels/Inns/Resorts,Yes,OTANI HOTELS
+3659.0,TAJ HOTELS INTERNATIONAL,TAJ HOTELS INTERNATIONAL,Hotels/Motels/Inns/Resorts,Yes,TAJ HOTELS INTERNATIONAL
+3660.0,KNIGHTS INNS,KNIGHTS INNS,Hotels/Motels/Inns/Resorts,Yes,KNIGHTS INNS
+3661.0,METROPOLE HOTELS,METROPOLE HOTELS,Hotels/Motels/Inns/Resorts,Yes,METROPOLE HOTELS
+3662.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3663.0,HOTELES EL PRESIDENTS,HOTELES EL PRESIDENTS,Hotels/Motels/Inns/Resorts,Yes,HOTELES EL PRESIDENTS
+3664.0,FLAG INN,FLAG INN,Hotels/Motels/Inns/Resorts,Yes,FLAG INN
+3665.0,HAMPTON INNS,HAMPTON INNS,Hotels/Motels/Inns/Resorts,Yes,HAMPTON INNS
+3666.0,STAKIS HOTELS,STAKIS HOTELS,Hotels/Motels/Inns/Resorts,Yes,STAKIS HOTELS
+3667.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3668.0,MARITIM HOTELS,MARITIM HOTELS,Hotels/Motels/Inns/Resorts,Yes,MARITIM HOTELS
+3669.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3670.0,ARCARD HOTELS,ARCARD HOTELS,Hotels/Motels/Inns/Resorts,Yes,ARCARD HOTELS
+3671.0,ARCTIA HOTELS,ARCTIA HOTELS,Hotels/Motels/Inns/Resorts,Yes,ARCTIA HOTELS
+3672.0,CAMPANIEL HOTELS,CAMPANIEL HOTELS,Hotels/Motels/Inns/Resorts,Yes,CAMPANIEL HOTELS
+3673.0,IBUSZ HOTELS,IBUSZ HOTELS,Hotels/Motels/Inns/Resorts,Yes,IBUSZ HOTELS
+3674.0,RANTASIPI HOTELS,RANTASIPI HOTELS,Hotels/Motels/Inns/Resorts,Yes,RANTASIPI HOTELS
+3675.0,INTERHOTEL CEDOK,INTERHOTEL CEDOK,Hotels/Motels/Inns/Resorts,Yes,INTERHOTEL CEDOK
+3676.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3677.0,CLIMAT DE FRANCE HOTELS,CLIMAT DE FRANCE HOTELS,Hotels/Motels/Inns/Resorts,Yes,CLIMAT DE FRANCE HOTELS
+3678.0,CUMULUS HOTELS,CUMULUS HOTELS,Hotels/Motels/Inns/Resorts,Yes,CUMULUS HOTELS
+3679.0,DANUBIUS HOTEL,DANUBIUS HOTEL,Hotels/Motels/Inns/Resorts,Yes,DANUBIUS HOTEL
+3680.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3681.0,ADAMS MARK HOTELS,ADAMS MARK HOTELS,Hotels/Motels/Inns/Resorts,Yes,ADAMS MARK HOTELS
+3682.0,ALLSTAR INNS,ALLSTAR INNS,Hotels/Motels/Inns/Resorts,Yes,ALLSTAR INNS
+3683.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3684.0,BUDGET HOST INNS,BUDGET HOST INNS,Hotels/Motels/Inns/Resorts,Yes,BUDGET HOST INNS
+3685.0,BUDGETEL HOTELS,BUDGETEL HOTELS,Hotels/Motels/Inns/Resorts,Yes,BUDGETEL HOTELS
+3686.0,SUISSE CHALETS,SUISSE CHALETS,Hotels/Motels/Inns/Resorts,Yes,SUISSE CHALETS
+3687.0,CLARION HOTELS,CLARION HOTELS,Hotels/Motels/Inns/Resorts,Yes,CLARION HOTELS
+3688.0,COMPRI HOTELS,COMPRI HOTELS,Hotels/Motels/Inns/Resorts,Yes,COMPRI HOTELS
+3689.0,CONSORT HOTELS,CONSORT HOTELS,Hotels/Motels/Inns/Resorts,Yes,CONSORT HOTELS
+3690.0,COURTYARD BY MARRIOTT,COURTYARD BY MARRIOTT,Hotels/Motels/Inns/Resorts,Yes,COURTYARD BY MARRIOTT
+3691.0,DILLION INNS,DILLION INNS,Hotels/Motels/Inns/Resorts,Yes,DILLION INNS
+3692.0,DOUBLETREE HOTELS,DOUBLETREE HOTELS,Hotels/Motels/Inns/Resorts,Yes,DOUBLETREE HOTELS
+3693.0,DRURY INNS,DRURY INNS,Hotels/Motels/Inns/Resorts,Yes,DRURY INNS
+3694.0,ECONOMY INNS OF AMERICA,ECONOMY INNS OF AMERICA,Hotels/Motels/Inns/Resorts,Yes,ECONOMY INNS OF AMERICA
+3695.0,EMBASSY SUITES,EMBASSY SUITES,Hotels/Motels/Inns/Resorts,Yes,EMBASSY SUITES
+3696.0,EXEL INNS,EXEL INNS,Hotels/Motels/Inns/Resorts,Yes,EXEL INNS
+3697.0,FARFIELD HOTELS,FARFIELD HOTELS,Hotels/Motels/Inns/Resorts,Yes,FARFIELD HOTELS
+3698.0,HARLEY HOTELS,HARLEY HOTELS,Hotels/Motels/Inns/Resorts,Yes,HARLEY HOTELS
+3699.0,MIDWAY MOTOR LODGE,MIDWAY MOTOR LODGE,Hotels/Motels/Inns/Resorts,Yes,MIDWAY MOTOR LODGE
+3700.0,MOTEL 6,MOTEL 6,Hotels/Motels/Inns/Resorts,Yes,MOTEL 6
+3701.0,GUEST QUARTERS (Formally PICKETT SUITE HOTELS),GUEST QUARTERS (Formally PICKETT SUITE HOTELS),Hotels/Motels/Inns/Resorts,Yes,GUEST QUARTERS (Formally PICKETT SUITE HOTELS)
+3702.0,THE REGISTRY HOTELS,THE REGISTRY HOTELS,Hotels/Motels/Inns/Resorts,Yes,THE REGISTRY HOTELS
+3703.0,RESIDENCE INNS,RESIDENCE INNS,Hotels/Motels/Inns/Resorts,Yes,RESIDENCE INNS
+3704.0,ROYCE HOTELS,ROYCE HOTELS,Hotels/Motels/Inns/Resorts,Yes,ROYCE HOTELS
+3705.0,SANDMAN INNS,SANDMAN INNS,Hotels/Motels/Inns/Resorts,Yes,SANDMAN INNS
+3706.0,SHILO INNS,SHILO INNS,Hotels/Motels/Inns/Resorts,Yes,SHILO INNS
+3707.0,SHONEY’S INNS,SHONEY’S INNS,Hotels/Motels/Inns/Resorts,Yes,SHONEY’S INNS
+3708.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3709.0,SUPER8 MOTELS,SUPER8 MOTELS,Hotels/Motels/Inns/Resorts,Yes,SUPER8 MOTELS
+3710.0,THE RITZ CARLTON HOTELS,THE RITZ CARLTON HOTELS,Hotels/Motels/Inns/Resorts,Yes,THE RITZ CARLTON HOTELS
+3711.0,FLAG INNS (AUSRALIA),FLAG INNS (AUSRALIA),Hotels/Motels/Inns/Resorts,Yes,FLAG INNS (AUSRALIA)
+3712.0,GOLDEN CHAIN HOTEL,GOLDEN CHAIN HOTEL,Hotels/Motels/Inns/Resorts,Yes,GOLDEN CHAIN HOTEL
+3713.0,QUALITY PACIFIC HOTEL,QUALITY PACIFIC HOTEL,Hotels/Motels/Inns/Resorts,Yes,QUALITY PACIFIC HOTEL
+3714.0,FOUR SEASONS HOTEL (AUSTRALIA),FOUR SEASONS HOTEL (AUSTRALIA),Hotels/Motels/Inns/Resorts,Yes,FOUR SEASONS HOTEL (AUSTRALIA)
+3715.0,FARIFIELD INN,FARIFIELD INN,Hotels/Motels/Inns/Resorts,Yes,FARIFIELD INN
+3716.0,CARLTON HOTELS,CARLTON HOTELS,Hotels/Motels/Inns/Resorts,Yes,CARLTON HOTELS
+3717.0,CITY LODGE HOTELS,CITY LODGE HOTELS,Hotels/Motels/Inns/Resorts,Yes,CITY LODGE HOTELS
+3718.0,KAROS HOTELS,KAROS HOTELS,Hotels/Motels/Inns/Resorts,Yes,KAROS HOTELS
+3719.0,PROTEA HOTELS,PROTEA HOTELS,Hotels/Motels/Inns/Resorts,Yes,PROTEA HOTELS
+3720.0,SOUTHERN SUN HOTELS,SOUTHERN SUN HOTELS,Hotels/Motels/Inns/Resorts,Yes,SOUTHERN SUN HOTELS
+3721.0,HILTON CONRAD,HILTON CONRAD,Hotels/Motels/Inns/Resorts,Yes,HILTON CONRAD
+3722.0,WYNDHAM HOTEL AND RESORTS,WYNDHAM HOTEL AND RESORTS,Hotels/Motels/Inns/Resorts,Yes,WYNDHAM HOTEL AND RESORTS
+3723.0,RICA HOTELS,RICA HOTELS,Hotels/Motels/Inns/Resorts,Yes,RICA HOTELS
+3724.0,INER NOR HOTELS,INER NOR HOTELS,Hotels/Motels/Inns/Resorts,Yes,INER NOR HOTELS
+3725.0,SEAINES PLANATION,SEAINES PLANATION,Hotels/Motels/Inns/Resorts,Yes,SEAINES PLANATION
+3726.0,RIO SUITES,RIO SUITES,Hotels/Motels/Inns/Resorts,Yes,RIO SUITES
+3727.0,BROADMOOR HOTEL,BROADMOOR HOTEL,Hotels/Motels/Inns/Resorts,Yes,BROADMOOR HOTEL
+3728.0,BALLY’S HOTEL AND CASINO,BALLY’S HOTEL AND CASINO,Hotels/Motels/Inns/Resorts,Yes,BALLY’S HOTEL AND CASINO
+3729.0,JOHN ASCUAGA’S NUGGET,JOHN ASCUAGA’S NUGGET,Hotels/Motels/Inns/Resorts,Yes,JOHN ASCUAGA’S NUGGET
+3730.0,MGM GRAND HOTEL,MGM GRAND HOTEL,Hotels/Motels/Inns/Resorts,Yes,MGM GRAND HOTEL
+3731.0,HARRAH’S HOTELS AND CASINOS,HARRAH’S HOTELS AND CASINOS,Hotels/Motels/Inns/Resorts,Yes,HARRAH’S HOTELS AND CASINOS
+3732.0,OPRYLAND HOTEL,OPRYLAND HOTEL,Hotels/Motels/Inns/Resorts,Yes,OPRYLAND HOTEL
+3733.0,BOCA RATON RESORT,BOCA RATON RESORT,Hotels/Motels/Inns/Resorts,Yes,BOCA RATON RESORT
+3734.0,HARVEY/BRISTOL HOTELS,HARVEY/BRISTOL HOTELS,Hotels/Motels/Inns/Resorts,Yes,HARVEY/BRISTOL HOTELS
+3735.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3736.0,COLORADO BELLE/EDGEWATER RESORT,COLORADO BELLE/EDGEWATER RESORT,Hotels/Motels/Inns/Resorts,Yes,COLORADO BELLE/EDGEWATER RESORT
+3737.0,RIVIERA HOTEL AND CASINO,RIVIERA HOTEL AND CASINO,Hotels/Motels/Inns/Resorts,Yes,RIVIERA HOTEL AND CASINO
+3738.0,TROPICANA RESORT AND CASINO,TROPICANA RESORT AND CASINO,Hotels/Motels/Inns/Resorts,Yes,TROPICANA RESORT AND CASINO
+3739.0,WOODSIDE HOTELS AND RESORTS,WOODSIDE HOTELS AND RESORTS,Hotels/Motels/Inns/Resorts,Yes,WOODSIDE HOTELS AND RESORTS
+3740.0,TOWNPLACE SUITES,TOWNPLACE SUITES,Hotels/Motels/Inns/Resorts,Yes,TOWNPLACE SUITES
+3741.0,MILLENIUM BROADWAY HOTEL,MILLENIUM BROADWAY HOTEL,Hotels/Motels/Inns/Resorts,Yes,MILLENIUM BROADWAY HOTEL
+3742.0,CLUB MED,CLUB MED,Hotels/Motels/Inns/Resorts,Yes,CLUB MED
+3743.0,BILTMORE HOTEL AND SUITES,BILTMORE HOTEL AND SUITES,Hotels/Motels/Inns/Resorts,Yes,BILTMORE HOTEL AND SUITES
+3744.0,CAREFREE RESORTS,CAREFREE RESORTS,Hotels/Motels/Inns/Resorts,Yes,CAREFREE RESORTS
+3745.0,ST. REGIS HOTEL,ST. REGIS HOTEL,Hotels/Motels/Inns/Resorts,Yes,ST. REGIS HOTEL
+3746.0,THE ELIOT HOTEL,THE ELIOT HOTEL,Hotels/Motels/Inns/Resorts,Yes,THE ELIOT HOTEL
+3747.0,CLUBCORP/CLUB RESORTS,CLUBCORP/CLUB RESORTS,Hotels/Motels/Inns/Resorts,Yes,CLUBCORP/CLUB RESORTS
+3748.0,WELESLEY INNS,WELESLEY INNS,Hotels/Motels/Inns/Resorts,Yes,WELESLEY INNS
+3749.0,THE BEVERLY HILLS HOTEL,THE BEVERLY HILLS HOTEL,Hotels/Motels/Inns/Resorts,Yes,THE BEVERLY HILLS HOTEL
+3750.0,CROWNE PLAZA HOTELS,CROWNE PLAZA HOTELS,Hotels/Motels/Inns/Resorts,Yes,CROWNE PLAZA HOTELS
+3751.0,HOMEWOOD SUITES,HOMEWOOD SUITES,Hotels/Motels/Inns/Resorts,Yes,HOMEWOOD SUITES
+3752.0,PEABODY HOTELS,PEABODY HOTELS,Hotels/Motels/Inns/Resorts,Yes,PEABODY HOTELS
+3753.0,GREENBRIAH RESORTS,GREENBRIAH RESORTS,Hotels/Motels/Inns/Resorts,Yes,GREENBRIAH RESORTS
+3754.0,AMELIA ISLAND PLANATION,AMELIA ISLAND PLANATION,Hotels/Motels/Inns/Resorts,Yes,AMELIA ISLAND PLANATION
+3755.0,THE HOMESTEAD,THE HOMESTEAD,Hotels/Motels/Inns/Resorts,Yes,THE HOMESTEAD
+3756.0,SOUTH SEAS RESORTS,SOUTH SEAS RESORTS,Hotels/Motels/Inns/Resorts,Yes,SOUTH SEAS RESORTS
+3757.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3758.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3759.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3760.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3761.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3762.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3763.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3764.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3765.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3766.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3767.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3768.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3769.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3770.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3771.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3772.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3773.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3774.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3775.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3776.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3777.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3778.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3779.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3780.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3781.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3782.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3783.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3784.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3785.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3786.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3787.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3788.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3789.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3790.0,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Hotels/Motels/Inns/Resorts,Yes,
+3816.0,,Home2Suites,,,
+3835.0,* MASTERS ECONOMY INNS,* MASTERS ECONOMY INNS,,,* MASTERS ECONOMY INNS
+4011.0,Railroads,Railroads,Railroads,No1.6041-3(c),
+4111.0,"Local/Suburban Commuter Passenger Transportation – Railroads, Feries, Local Water Transportation.","Local/Suburban Commuter Passenger Transportation – Railroads, Feries, Local Water Transportation.","Commuter Transport, Ferries",Yes,"Local/Suburban Commuter Passenger Transportation – Railroads, Feries, Local Water Transportation."
+4112.0,Passenger Railways,Passenger Railways,Passenger Railways,Yes,Passenger Railways
+4119.0,Ambulance Services,Ambulance Services,Ambulance Services,Yes,Ambulance Services
+4121.0,Taxicabs and Limousines,Taxicabs and Limousines,Taxicabs/Limousines,Yes,Taxicabs and Limousines
+4131.0,"Bus Lines, Including Charters, Tour Buses","Bus Lines, Including Charters, Tour Buses",Bus Lines,Yes,"Bus Lines, Including Charters, Tour Buses"
+4214.0,"Motor Freight Carriers, Moving and Storage Companies, Trucking – Local/Long Distance, Delivery Services – Local","Motor Freight Carriers, Moving and Storage Companies, Trucking – Local/Long Distance, Delivery Services – Local","Motor Freight Carriers and Trucking - Local and Long Distance, Moving and Storage Companies, and Local Delivery Services ",No1.6041-3(c),Motor Freight Carriers
+4215.0,"Courier Services – Air or Ground, Freight forwarders","Courier Services – Air or Ground, Freight forwarders",Courier Services,Yes,Courier Services – Air or Ground
+4225.0,"Public warehousing, Storage","Public warehousing, Storage","Public Warehousing and Storage - Farm Products, Refrigerated Goods, Household Goods, and Storage ",No1.6041-3(c),"Warehousing, Public"
+4411.0,Cruise and Steamship Lines,Cruise and Steamship Lines,Cruise Lines,Yes,Cruise Lines
+4457.0,Boat Rentals and Leases,Boat Rentals and Leases,Boat Rentals and Leases,Yes,Boat Rentals and Leases
+4468.0,"Marinas, Marine Service, and Supplies","Marinas, Marine Service, and Supplies","Marinas, Service and Supplies",Yes,"Marinas, Marine Service, and Supplies"
+4511.0,"Airlines, Air Carriers ( not listed elsewhere)","Airlines, Air Carriers ( not listed elsewhere)","Airlines, Air Carriers",Yes,"Airlines, Air Carriers ( not listed elsewhere)"
+4582.0,"Airports, Airport Terminals, Flying Fields","Airports, Airport Terminals, Flying Fields","Airports, Flying Fields",Yes,"Airports, Airport Terminals"
+4722.0,Travel Agencies and Tour Operations,Travel Agencies and Tour Operations,"Travel Agencies, Tour Operators",Yes,Travel Agencies and Tour Operations
+4723.0,Package Tour Operators (For use in Germany only),Package Tour Operators (For use in Germany only),TUI Travel - Germany,Yes,Package Tour Operators (For use in Germany only)
+4784.0,Toll and Bridge Fees,Toll and Bridge Fees,Tolls/Bridge Fees,No1.6041-3(c),Toll and Bridge Fees
+4789.0,"Transportation Services, Not elsewhere classified)","Transportation Services, Not elsewhere classified)",Transportation Services (Not Elsewhere Classified),Yes,"Transportation Services, Not elsewhere classified)"
+4812.0,Telecommunications Equipment including telephone sales,Telecommunications Equipment including telephone sales,Telecommunication Equipment and Telephone Sales,No1.6041-3(c),Telecommunications Equipment including telephone sales
+4814.0,"Fax services, Telecommunication Services","Fax services, Telecommunication Services",Telecommunication Services,No1.6041-3(c),Fax services
+4815.0,VisaPhone,VisaPhone,,,VisaPhone
+4816.0,Computer Network Services,Computer Network Services,Computer Network Services,No1.6041-3(c),
+4821.0,Telegraph services,Telegraph services,Telegraph Services,No1.6041-3(c),Telegraph services
+4829.0,Money Orders – Wire Transfer,Money Orders – Wire Transfer,"Wires, Money Orders",No1.6041-3(c),Money Orders – Wire Transfer
+4899.0,Cable and other pay television (previously Cable Services),Cable and other pay television (previously Cable Services),"Cable, Satellite, and Other Pay Television and Radio",No1.6041-3(c),Cable and other pay television (previously Cable Services)
+4900.0,"Electric, Gas, Sanitary and Water Utilities","Electric, Gas, Sanitary and Water Utilities",Utilities,No1.6041-3(c),"Electric, Gas, Sanitary and Water Utilities"
+5013.0,Motor vehicle supplies and new parts,Motor vehicle supplies and new parts,Motor Vehicle Supplies and New Parts,No1.6041-3(c),Motor vehicle supplies and new parts
+5021.0,Office and Commercial Furniture,Office and Commercial Furniture,Office and Commercial Furniture,No1.6041-3(c),Office and Commercial Furniture
+5039.0,"Construction Materials, Not Elsewhere Classified","Construction Materials, Not Elsewhere Classified",Construction Materials (Not Elsewhere Classified),No1.6041-3(c),"Construction Materials, Not Elsewhere Classified"
+5044.0,"Office, Photographic, Photocopy, and Microfilm Equipment","Office, Photographic, Photocopy, and Microfilm Equipment","Photographic, Photocopy, Microfilm Equipment, and Supplies",No1.6041-3(c),"Office, Photographic, Photocopy, and Microfilm Equipment"
+5045.0,"Computers, Computer Peripheral Equipment, Software","Computers, Computer Peripheral Equipment, Software","Computers, Peripherals, and Software",No1.6041-3(c),"Computers, Computer Peripheral Equipment, Software"
+5046.0,"Commercial Equipment, Not Elsewhere Classified","Commercial Equipment, Not Elsewhere Classified",Commercial Equipment (Not Elsewhere Classified),No1.6041-3(c),"Commercial Equipment, Not Elsewhere Classified"
+5047.0,"Medical, Dental Ophthalmic, Hospital Equipment and Supplies","Medical, Dental Ophthalmic, Hospital Equipment and Supplies","Medical, Dental, Ophthalmic, and Hospital Equipment and Supplies",No1.6041-3(c),"Medical, Dental Ophthalmic, Hospital Equipment and Supplies"
+5051.0,Metal Service Centers and Offices,Metal Service Centers and Offices,Metal Service Centers,No1.6041-3(c),Metal Service Centers and Offices
+5065.0,Electrical Parts and Equipment,Electrical Parts and Equipment,Electrical Parts and Equipment,No1.6041-3(c),Electrical Parts and Equipment
+5072.0,Hardware Equipment and Supplies,Hardware Equipment and Supplies,"Hardware, Equipment, and Supplies",No1.6041-3(c),Hardware Equipment and Supplies
+5074.0,Plumbing and Heating Equipment and Supplies,Plumbing and Heating Equipment and Supplies,"Plumbing, Heating Equipment, and Supplies",No1.6041-3(c),Plumbing and Heating Equipment and Supplies
+5085.0,"Industrial Supplies, Not Elsewhere Classified","Industrial Supplies, Not Elsewhere Classified",Industrial Supplies (Not Elsewhere Classified),No1.6041-3(c),"Industrial Supplies, Not Elsewhere Classified"
+5094.0,"Precious Stones and Metals, Watches and Jewelry","Precious Stones and Metals, Watches and Jewelry","Precious Stones and Metals, Watches and Jewelry",No1.6041-3(c),"Precious Stones and Metals, Watches and Jewelry"
+5099.0,"Durable Goods, Not Elsewhere Classified","Durable Goods, Not Elsewhere Classified",Durable Goods (Not Elsewhere Classified),No1.6041-3(c),"Durable Goods, Not Elsewhere Classified"
+5111.0,"Stationery, Office Supplies, Printing, and Writing Paper","Stationery, Office Supplies, Printing, and Writing Paper","Stationary, Office Supplies, Printing and Writing Paper",No1.6041-3(c),"Stationery, Office Supplies, Printing, and Writing Paper"
+5122.0,"Drugs, Drug Proprietors, and Druggist’s Sundries","Drugs, Drug Proprietors, and Druggist’s Sundries","Drugs, Drug Proprietaries, and Druggist Sundries",No1.6041-3(c),"Drugs, Drug Proprietors, and Druggist’s Sundries"
+5131.0,"Piece Goods, Notions, and Other Dry Goods","Piece Goods, Notions, and Other Dry Goods","Piece Goods, Notions, and Other Dry Goods",No1.6041-3(c),"Piece Goods, Notions, and Other Dry Goods"
+5137.0,Men’s Women’s and Children’s Uniforms and Commercial Clothing,Men’s Women’s and Children’s Uniforms and Commercial Clothing,"Uniforms, Commercial Clothing",No1.6041-3(c),Men’s Women’s and Children’s Uniforms and Commercial Clothing
+5139.0,Commercial Footwear,Commercial Footwear,Commercial Footwear,No1.6041-3(c),Commercial Footwear
+5169.0,"Chemicals and Allied Products, Not Elsewhere Classified","Chemicals and Allied Products, Not Elsewhere Classified",Chemicals and Allied Products (Not Elsewhere Classified),No1.6041-3(c),"Chemicals and Allied Products, Not Elsewhere Classified"
+5172.0,Petroleum and Petroleum Products,Petroleum and Petroleum Products,Petroleum and Petroleum Products,No1.6041-3(c),Petroleum and Petroleum Products
+5192.0,"Books, Periodicals, and Newspapers","Books, Periodicals, and Newspapers","Books, Periodicals, and Newspapers",No1.6041-3(c),"Books, Periodicals, and Newspapers"
+5193.0,"Florists’ Supplies, Nursery Stock and Flowers","Florists’ Supplies, Nursery Stock and Flowers","Florists Supplies, Nursery Stock, and Flowers",No1.6041-3(c),"Florists’ Supplies, Nursery Stock and Flowers"
+5198.0,"Paints, Varnishes, and Supplies","Paints, Varnishes, and Supplies","Paints, Varnishes, and Supplies",No1.6041-3(c),"Paints, Varnishes, and Supplies"
+5199.0,"Non-durable Goods, Not Elsewhere Classified","Non-durable Goods, Not Elsewhere Classified",Nondurable Goods (Not Elsewhere Classified),No1.6041-3(c),"Non-durable Goods, Not Elsewhere Classified"
+5200.0,Home Supply Warehouse Stores,Home Supply Warehouse Stores,Home Supply Warehouse Stores,No1.6041-3(c),Home Supply Warehouse Stores
+5211.0,Lumber and Building Materials Stores,Lumber and Building Materials Stores,"Lumber, Building Materials Stores",No1.6041-3(c),Lumber and Building Materials Stores
+5231.0,"Glass, Paint, and Wallpaper Stores","Glass, Paint, and Wallpaper Stores","Glass, Paint, and Wallpaper Stores",No1.6041-3(c),Wallpaper Stores
+5251.0,Hardware Stores,Hardware Stores,Hardware Stores,No1.6041-3(c),Hardware Stores
+5261.0,Nurseries – Lawn and Garden Supply Store,Nurseries – Lawn and Garden Supply Store,"Nurseries, Lawn and Garden Supply Stores",No1.6041-3(c),Nurseries – Lawn and Garden Supply Store
+5271.0,Mobile Home Dealers,Mobile Home Dealers,Mobile Home Dealers,No1.6041-3(c),Mobile Home Dealers
+5300.0,Wholesale Clubs,Wholesale Clubs,Wholesale Clubs,No1.6041-3(c),Wholesale Clubs
+5309.0,Duty Free Store,Duty Free Store,Duty Free Stores,No1.6041-3(c),Duty Free Store
+5310.0,Discount Stores,Discount Stores,Discount Stores,No1.6041-3(c),Discount Stores
+5311.0,Department Stores,Department Stores,Department Stores,No1.6041-3(c),Department Stores
+5331.0,Variety Stores,Variety Stores,Variety Stores,No1.6041-3(c),Variety Stores
+5399.0,Misc. General Merchandise,Misc. General Merchandise,Miscellaneous General Merchandise,No1.6041-3(c),Misc. General Merchandise
+5411.0,"Grocery Stores, Supermarkets","Grocery Stores, Supermarkets","Grocery Stores, Supermarkets",No1.6041-3(c),Grocery Stores
+5422.0,Meat Provisioners – Freezer and Locker,Meat Provisioners – Freezer and Locker,Freezer and Locker Meat Provisioners,No1.6041-3(c),Meat Provisioners – Freezer and Locker
+5441.0,"Candy, Nut, and Confectionery Stores","Candy, Nut, and Confectionery Stores","Candy, Nut, and Confectionery Stores",No1.6041-3(c),Candy Stores
+5451.0,Dairy Products Stores,Dairy Products Stores,Dairy Products Stores,No1.6041-3(c),Dairy Products Stores
+5462.0,Bakeries,Bakeries,Bakeries,No1.6041-3(c),Bakeries
+5499.0,Misc. Food Stores – Convenience Stores and Specialty Markets,Misc. Food Stores – Convenience Stores and Specialty Markets,Miscellaneous Food Stores - Convenience Stores and Specialty Markets,No1.6041-3(c),Misc. Food Stores – Convenience Stores and Specialty Markets
+5511.0,"Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing","Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing","Car and Truck Dealers (New & Used) Sales, Service, Repairs Parts and Leasing ",No1.6041-3(c),"Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing"
+5521.0,Automobile and Truck Dealers (Used Only),Automobile and Truck Dealers (Used Only),"Car and Truck Dealers (Used Only) Sales, Service, Repairs Parts and Leasing ",No1.6041-3(c),Automobile and Truck Dealers (Used Only)
+5531.0,Automobile Supply Stores,Automobile Supply Stores,Auto and Home Supply Stores,No1.6041-3(c),Automobile Supply Stores
+5532.0,Automotive Tire Stores,Automotive Tire Stores,Automotive Tire Stores,No1.6041-3(c),Automotive Tire Stores
+5533.0,"Automotive Parts, Accessories Stores","Automotive Parts, Accessories Stores",Automotive Parts and Accessories Stores,No1.6041-3(c),"Automotive Parts, Accessories Stores"
+5541.0,Service Stations ( with or without ancillary services),Service Stations ( with or without ancillary services),Service Stations,No1.6041-3(c),Service Stations ( with or without ancillary services)
+5542.0,Automated Fuel Dispensers,Automated Fuel Dispensers,Automated Fuel Dispensers,No1.6041-3(c),Automated Fuel Dispensers
+5551.0,Boat Dealers,Boat Dealers,Boat Dealers,No1.6041-3(c),Boat Dealers
+5561.0,"Recreational and Utility Trailers, Camp Dealers","Recreational and Utility Trailers, Camp Dealers","Motorcycle Shops, Dealers",No1.6041-3(c),"Recreational and Utility Trailers, Camp Dealers"
+5571.0,Motorcycle Dealers,Motorcycle Dealers,Motorcycle Shops and Dealers,No1.6041-3(c),Motorcycle Dealers
+5592.0,Motor Home Dealers,Motor Home Dealers,Motor Homes Dealers,No1.6041-3(c),Motor Home Dealers
+5598.0,Snowmobile Dealers,Snowmobile Dealers,Snowmobile Dealers,No1.6041-3(c),Snowmobile Dealers
+5599.0,Miscellaneous Auto Dealers,Miscellaneous Auto Dealers,Miscellaneous Auto Dealers,No1.6041-3(c),
+5611.0,Men’s and Boy’s Clothing and Accessories Stores,Men’s and Boy’s Clothing and Accessories Stores,Men’s and Boy’s Clothing and Accessories Stores,No1.6041-3(c),Men’s and Boy’s Clothing and Accessories Stores
+5621.0,Women’s Ready-to-Wear Stores,Women’s Ready-to-Wear Stores,Women’s Ready-To-Wear Stores,No1.6041-3(c),Women’s Ready-to-Wear Stores
+5631.0,Women’s Accessory and Specialty Shops,Women’s Accessory and Specialty Shops,Women’s Accessory and Specialty Shops,No1.6041-3(c),Women’s Accessory and Specialty Shops
+5641.0,Children’s and Infant’s Wear Stores,Children’s and Infant’s Wear Stores,Children’s and Infant’s Wear Stores,No1.6041-3(c),Children’s and Infant’s Wear Stores
+5651.0,Family Clothing Stores,Family Clothing Stores,Family Clothing Stores,No1.6041-3(c),Family Clothing Stores
+5655.0,"Sports Apparel, Riding Apparel Stores","Sports Apparel, Riding Apparel Stores",Sports and Riding Apparel Stores,No1.6041-3(c),"Sports Apparel, Riding Apparel Stores"
+5661.0,Shoe Stores,Shoe Stores,Shoe Stores,No1.6041-3(c),Shoe Stores
+5681.0,Furriers and Fur Shops,Furriers and Fur Shops,Furriers and Fur Shops,No1.6041-3(c),Furriers and Fur Shops
+5691.0,Men’s and Women’s Clothing Stores,Men’s and Women’s Clothing Stores,"Men’s, Women’s Clothing Stores",No1.6041-3(c),Men’s and Women’s Clothing Stores
+5697.0,"Tailors, Seamstress, Mending, and Alterations","Tailors, Seamstress, Mending, and Alterations","Tailors, Alterations",Yes,"Tailors, Seamstress, Mending, and Alterations"
+5698.0,Wig and Toupee Stores,Wig and Toupee Stores,Wig and Toupee Stores,No1.6041-3(c),Wig and Toupee Stores
+5699.0,Miscellaneous Apparel and Accessory Shops,Miscellaneous Apparel and Accessory Shops,Miscellaneous Apparel and Accessory Shops,No1.6041-3(c),Miscellaneous Apparel and Accessory Shops
+5712.0,"Furniture, Home Furnishings, and Equipment Stores, ExceptAppliances","Furniture, Home Furnishings, and Equipment Stores, ExceptAppliances","Furniture, Home Furnishings, and Equipment Stores, Except Appliances",No1.6041-3(c),"Furniture, Home Furnishings, and Equipment Stores, ExceptAppliances"
+5713.0,Floor Covering Stores,Floor Covering Stores,Floor Covering Stores,No1.6041-3(c),Floor Covering Stores
+5714.0,"Drapery, Window Covering and Upholstery Stores","Drapery, Window Covering and Upholstery Stores","Drapery, Window Covering, and Upholstery Stores",No1.6041-3(c),"Drapery, Window Covering and Upholstery Stores"
+5718.0,"Fireplace, Fireplace Screens, and Accessories Stores","Fireplace, Fireplace Screens, and Accessories Stores","Fireplace, Fireplace Screens, and Accessories Stores",No1.6041-3(c),"Fireplace, Fireplace Screens, and Accessories Stores"
+5719.0,Miscellaneous Home Furnishing Specialty Stores,Miscellaneous Home Furnishing Specialty Stores,Miscellaneous Home Furnishing Specialty Stores,No1.6041-3(c),Miscellaneous Home Furnishing Specialty Stores
+5722.0,Household Appliance Stores,Household Appliance Stores,Household Appliance Stores,No1.6041-3(c),Household Appliance Stores
+5732.0,Electronic Sales,Electronic Sales,Electronics Stores,No1.6041-3(c),Electronic Sales
+5733.0,"Music Stores, Musical Instruments, Piano Sheet Music","Music Stores, Musical Instruments, Piano Sheet Music","Music Stores-Musical Instruments, Pianos, and Sheet Music",No1.6041-3(c),"Music Stores, Musical Instruments, Piano Sheet Music"
+5734.0,Computer Software Stores,Computer Software Stores,Computer Software Stores,No1.6041-3(c),Computer Software Stores
+5735.0,Record Shops,Record Shops,Record Stores,No1.6041-3(c),Record Shops
+5811.0,Caterers,Caterers,Caterers,Yes,Caterers
+5812.0,Eating places and Restaurants,Eating places and Restaurants,"Eating Places, Restaurants",No1.6041-3(c),Eating places and Restaurants
+5813.0,"Drinking Places (Alcoholic Beverages), Bars, Taverns, Cocktail lounges, Nightclubs and Discotheques","Drinking Places (Alcoholic Beverages), Bars, Taverns, Cocktail lounges, Nightclubs and Discotheques",Drinking Places,No1.6041-3(c),"Drinking Places (Alcoholic Beverages), Bars, Taverns, Cocktail lounges, Nightclubs and Discotheques"
+5814.0,Fast Food Restaurants,Fast Food Restaurants,Fast Food Restaurants,No1.6041-3(c),Fast Food Restaurants
+5815.0,,"Digital Goods: Media, Books, Movies, Music",,,
+5816.0,,Digital Goods: Games,,,
+5817.0,,Digital Goods: Applications (Excludes Games),,,
+5818.0,,Digital Goods: Large Digital Goods Merchant,,,
+5832.0,"Antique Shops – Sales, Repairs, and Restoration Services","Antique Shops – Sales, Repairs, and Restoration Services",,,"Antique Shops – Sales, Repairs, and Restoration Services"
+5912.0,Drug Stores and Pharmacies,Drug Stores and Pharmacies,Drug Stores and Pharmacies,No1.6041-3(c),Drug Stores and Pharmacies
+5921.0,"Package Stores – Beer, Wine, and Liquor","Package Stores – Beer, Wine, and Liquor","Package Stores-Beer, Wine, and Liquor",No1.6041-3(c),"Package Stores – Beer, Wine, and Liquor"
+5931.0,Used Merchandise and Secondhand Stores,Used Merchandise and Secondhand Stores,Used Merchandise and Secondhand Stores,No1.6041-3(c),Used Merchandise and Secondhand Stores
+5932.0,Antique Shops,Antique Shops,Antique Shops,No1.6041-3(c),
+5933.0,Pawn Shops and Salvage Yards,Pawn Shops and Salvage Yards,Pawn Shops,No1.6041-3(c),Pawn Shops and Salvage Yards
+5935.0,Wrecking and Salvage Yards,Wrecking and Salvage Yards,Wrecking and Salvage Yards,Yes,Wrecking and Salvage Yards
+5937.0,Antique Reproductions,Antique Reproductions,Antique Reproductions,No1.6041-3(c),Antique Reproductions
+5940.0,Bicycle Shops – Sales and Service,Bicycle Shops – Sales and Service,Bicycle Shops,No1.6041-3(c),Bicycle Shops – Sales and Service
+5941.0,Sporting Goods Stores,Sporting Goods Stores,Sporting Goods Stores,No1.6041-3(c),Sporting Goods Stores
+5942.0,Book Stores,Book Stores,Book Stores,No1.6041-3(c),Book Stores
+5943.0,"Stationery Stores, Office and School Supply Stores","Stationery Stores, Office and School Supply Stores","Stationery Stores, Office, and School Supply Stores",No1.6041-3(c),"Stationery Stores, Office and School Supply Stores"
+5944.0,"Watch, Clock, Jewelry, and Silverware Stores","Watch, Clock, Jewelry, and Silverware Stores","Jewelry Stores, Watches, Clocks, and Silverware Stores",No1.6041-3(c),"Watch, Clock, Jewelry, and Silverware Stores"
+5945.0,"Hobby, Toy, and Game Shops","Hobby, Toy, and Game Shops","Hobby, Toy, and Game Shops",No1.6041-3(c),"Hobby, Toy, and Game Shops"
+5946.0,Camera and Photographic Supply Stores,Camera and Photographic Supply Stores,Camera and Photographic Supply Stores,No1.6041-3(c),Camera and Photographic Supply Stores
+5947.0,"Card Shops, Gift, Novelty, and Souvenir Shops","Card Shops, Gift, Novelty, and Souvenir Shops","Gift, Card, Novelty, and Souvenir Shops",No1.6041-3(c),"Card Shops, Gift, Novelty, and Souvenir Shops"
+5948.0,Leather Goods Stores,Leather Goods Stores,Luggage and Leather Goods Stores,No1.6041-3(c),Leather Goods Stores
+5949.0,"Sewing, Needle, Fabric, and Price Goods Stores","Sewing, Needle, Fabric, and Price Goods Stores","Sewing, Needlework, Fabric, and Piece Goods Stores",No1.6041-3(c),"Sewing, Needle, Fabric, and Price Goods Stores"
+5950.0,Glassware/Crystal Stores,Glassware/Crystal Stores,"Glassware, Crystal Stores",No1.6041-3(c),Glassware/Crystal Stores
+5960.0,Direct Marketing- Insurance Service,Direct Marketing- Insurance Service,Direct Marketing - Insurance Services,Yes,Direct Marketing- Insurance Service
+5961.0,"Mail Order Houses Including Catalog Order Stores, Book/Record Clubs (No longer permitted for U.S. original presentments)","Mail Order Houses Including Catalog Order Stores, Book/Record Clubs (No longer permitted for U.S. original presentments)",,,"Mail Order Houses Including Catalog Order Stores, Book/Record Clubs (No longer permitted for U.S. original presentments)"
+5962.0,Direct Marketing – Travel Related Arrangements Services,Direct Marketing – Travel Related Arrangements Services,Direct Marketing - Travel,Yes,Direct Marketing – Travel Related Arrangements Services
+5963.0,Door-to-Door Sales,Door-to-Door Sales,Door-To-Door Sales,No1.6041-3(c),Door-to-Door Sales
+5964.0,Direct Marketing – Catalog Merchant,Direct Marketing – Catalog Merchant,Direct Marketing - Catalog Merchant,No1.6041-3(c),Direct Marketing – Catalog Merchant
+5965.0,Direct Marketing – Catalog and Catalog and Retail Merchant,Direct Marketing – Catalog and Catalog and Retail Merchant,Direct Marketing - Combination Catalog and Retail Merchant,No1.6041-3(c),Direct Marketing – Catalog and Catalog and Retail Merchant
+5966.0,Direct Marketing- Outbound Telemarketing Merchant,Direct Marketing- Outbound Telemarketing Merchant,Direct Marketing - Outbound Tele,No1.6041-3(c),Direct Marketing- Outbound Telemarketing Merchant
+5967.0,Direct Marketing – Inbound Teleservices Merchant,Direct Marketing – Inbound Teleservices Merchant,Direct Marketing - Inbound Tele,No1.6041-3(c),Direct Marketing – Inbound Teleservices Merchant
+5968.0,Direct Marketing – Continuity/Subscription Merchant,Direct Marketing – Continuity/Subscription Merchant,Direct Marketing - Subscription,No1.6041-3(c),Direct Marketing – Continuity/Subscription Merchant
+5969.0,Direct Marketing – Not Elsewhere Classified,Direct Marketing – Not Elsewhere Classified,Direct Marketing - Other,No1.6041-3(c),Direct Marketing – Not Elsewhere Classified
+5970.0,Artist’s Supply and Craft Shops,Artist’s Supply and Craft Shops,Artist’s Supply and Craft Shops,No1.6041-3(c),Artist’s Supply and Craft Shops
+5971.0,Art Dealers and Galleries,Art Dealers and Galleries,Art Dealers and Galleries,No1.6041-3(c),Art Dealers and Galleries
+5972.0,Stamp and Coin Stores – Philatelic and Numismatic Supplies,Stamp and Coin Stores – Philatelic and Numismatic Supplies,Stamp and Coin Stores,No1.6041-3(c),Stamp and Coin Stores – Philatelic and Numismatic Supplies
+5973.0,Religious Goods Stores,Religious Goods Stores,Religious Goods Stores,No1.6041-3(c),Religious Goods Stores
+5975.0,"Hearing Aids – Sales, Service, and Supply Stores","Hearing Aids – Sales, Service, and Supply Stores",Hearing Aids Sales and Supplies,No1.6041-3(c),"Hearing Aids – Sales, Service, and Supply Stores"
+5976.0,Orthopedic Goods Prosthetic Devices,Orthopedic Goods Prosthetic Devices,Orthopedic Goods - Prosthetic Devices,No1.6041-3(c),Orthopedic Goods Prosthetic Devices
+5977.0,Cosmetic Stores,Cosmetic Stores,Cosmetic Stores,No1.6041-3(c),Cosmetic Stores
+5978.0,"Typewriter Stores – Sales, Rental, Service","Typewriter Stores – Sales, Rental, Service",Typewriter Stores,No1.6041-3(c),"Typewriter Stores – Sales, Rental, Service"
+5983.0,"Fuel – Fuel Oil, Wood, Coal, Liquefied Petroleum","Fuel – Fuel Oil, Wood, Coal, Liquefied Petroleum",Fuel Dealers (Non Automotive),No1.6041-3(c),"Fuel – Fuel Oil, Wood, Coal, Liquefied Petroleum"
+5992.0,Florists,Florists,Florists,No1.6041-3(c),Florists
+5993.0,Cigar Stores and Stands,Cigar Stores and Stands,Cigar Stores and Stands,No1.6041-3(c),Cigar Stores and Stands
+5994.0,News Dealers and Newsstands,News Dealers and Newsstands,News Dealers and Newsstands,No1.6041-3(c),News Dealers and Newsstands
+5995.0,"Pet Shops, Pet Foods, and Supplies Stores","Pet Shops, Pet Foods, and Supplies Stores","Pet Shops, Pet Food, and Supplies",No1.6041-3(c),"Pet Shops, Pet Foods, and Supplies Stores"
+5996.0,"Swimming Pools – Sales, Service, and Supplies","Swimming Pools – Sales, Service, and Supplies",Swimming Pools Sales,No1.6041-3(c),"Swimming Pools – Sales, Service, and Supplies"
+5997.0,Electric Razor Stores – Sales and Service,Electric Razor Stores – Sales and Service,Electric Razor Stores,No1.6041-3(c),Electric Razor Stores – Sales and Service
+5998.0,Tent and Awning Shops,Tent and Awning Shops,Tent and Awning Shops,No1.6041-3(c),Tent and Awning Shops
+5999.0,Miscellaneous and Specialty Retail Stores,Miscellaneous and Specialty Retail Stores,Miscellaneous Specialty Retail,No1.6041-3(c),Miscellaneous and Specialty Retail Stores
+6010.0,Financial Institutions – Manual Cash Disbursements,Financial Institutions – Manual Cash Disbursements,Manual Cash Disburse,No1.6041-3(c),Financial Institutions – Manual Cash Disbursements
+6011.0,Financial Institutions – Manual Cash Disbursements,Financial Institutions – Manual Cash Disbursements,Automated Cash Disburse,No1.6041-3(c),Financial Institutions – Manual Cash Disbursements
+6012.0,Financial Institutions – Merchandise and Services,Financial Institutions – Merchandise and Services,Financial Institutions,Yes,Financial Institutions – Merchandise and Services
+6051.0,"Non-Financial Institutions – Foreign Currency, Money Orders (not wire transfer) and Travelers Cheques","Non-Financial Institutions – Foreign Currency, Money Orders (not wire transfer) and Travelers Cheques","Non-FI, Money Orders",No1.6041-3(c),"Non-Financial Institutions – Foreign Currency, Money Orders (not wire transfer) and Travelers Cheques"
+6211.0,Security Brokers/Dealers,Security Brokers/Dealers,Security Brokers/Dealers,Yes,Security Brokers/Dealers
+6300.0,"Insurance Sales, Underwriting, and Premiums","Insurance Sales, Underwriting, and Premiums","Insurance Underwriting, Premiums",No1.6041-3(c),"Insurance Sales, Underwriting, and Premiums"
+6381.0,"Insurance Premiums, (no longer valid for first presentment work)","Insurance Premiums, (no longer valid for first presentment work)",,,"Insurance Premiums, (no longer valid for first presentment work)"
+6399.0,"Insurance, Not Elsewhere Classified ( no longer valid forfirst presentment work)","Insurance, Not Elsewhere Classified ( no longer valid forfirst presentment work)",Insurance - Default,No1.6041-3(c),"Insurance, Not Elsewhere Classified ( no longer valid forfirst presentment work)"
+6513.0,Real Estate Agents and Managers - Rentals,Real Estate Agents and Managers - Rentals,Real Estate Agents and Managers - Rentals,Yes,
+7011.0,"Lodging – Hotels, Motels, Resorts, Central Reservation Services (not elsewhere classified)","Lodging – Hotels, Motels, Resorts, Central Reservation Services (not elsewhere classified)","Hotels, Motels, and Resorts",Yes,"Lodging – Hotels, Motels, Resorts, Central Reservation Services (not elsewhere classified)"
+7012.0,Timeshares,Timeshares,Timeshares,Yes,Timeshares
+7032.0,Sporting and Recreational Camps,Sporting and Recreational Camps,Sporting/Recreation Camps,Yes,Sporting and Recreational Camps
+7033.0,Trailer Parks and Camp Grounds,Trailer Parks and Camp Grounds,"Trailer Parks, Campgrounds",Yes,Trailer Parks and Camp Grounds
+7210.0,"Laundry, Cleaning, and Garment Services","Laundry, Cleaning, and Garment Services","Laundry, Cleaning Services",Yes,"Laundry, Cleaning, and Garment Services"
+7211.0,Laundry – Family and Commercial,Laundry – Family and Commercial,Laundries,Yes,Laundry – Family and Commercial
+7216.0,Dry Cleaners,Dry Cleaners,Dry Cleaners,Yes,Dry Cleaners
+7217.0,Carpet and Upholstery Cleaning,Carpet and Upholstery Cleaning,Carpet/Upholstery Cleaning,Yes,Carpet and Upholstery Cleaning
+7221.0,Photographic Studios,Photographic Studios,Photographic Studios,Yes,Photographic Studios
+7230.0,Barber and Beauty Shops,Barber and Beauty Shops,Barber and Beauty Shops,Yes,Barber and Beauty Shops
+7251.0,"Shop Repair Shops and Shoe Shine Parlors, and Hat Cleaning Shops","Shop Repair Shops and Shoe Shine Parlors, and Hat Cleaning Shops",Shoe Repair/Hat Cleaning,Yes,"Shop Repair Shops and Shoe Shine Parlors, and Hat Cleaning Shops"
+7261.0,Funeral Service and Crematories,Funeral Service and Crematories,"Funeral Services, Crematories",Yes,Funeral Service and Crematories
+7273.0,Dating and Escort Services,Dating and Escort Services,Dating/Escort Services,Yes,Dating and Escort Services
+7276.0,Tax Preparation Service,Tax Preparation Service,Tax Preparation Services,Yes,Tax Preparation Service
+7277.0,"Counseling Service – Debt, Marriage, Personal","Counseling Service – Debt, Marriage, Personal",Counseling Services,Yes,"Counseling Service – Debt, Marriage, Personal"
+7278.0,"Buying/Shopping Services, Clubs","Buying/Shopping Services, Clubs",Buying/Shopping Services,Yes,"Buying/Shopping Services, Clubs"
+7296.0,"Clothing Rental – Costumes, Formal Wear, Uniforms","Clothing Rental – Costumes, Formal Wear, Uniforms",Clothing Rental,Yes,"Clothing Rental – Costumes, Formal Wear, Uniforms"
+7297.0,Massage Parlors,Massage Parlors,Massage Parlors,Yes,Massage Parlors
+7298.0,Health and Beauty Shops,Health and Beauty Shops,Health and Beauty Spas,Yes,Health and Beauty Shops
+7299.0,Miscellaneous Personal Services ( not elsewhere classifies),Miscellaneous Personal Services ( not elsewhere classifies),Miscellaneous General Services,Yes,Miscellaneous Personal Services ( not elsewhere classifies)
+7311.0,Advertising Services,Advertising Services,Advertising Services,Yes,Advertising Services
+7321.0,Consumer Credit Reporting Agencies,Consumer Credit Reporting Agencies,Credit Reporting Agencies,Yes,Consumer Credit Reporting Agencies
+7332.0,Blueprinting and Photocopying Services,Blueprinting and Photocopying Services,,,Blueprinting and Photocopying Services
+7333.0,"Commercial Photography, Art and Graphics","Commercial Photography, Art and Graphics","Commercial Photography, Art and Graphics",Yes,"Commercial Photography, Art and Graphics"
+7338.0,"Quick Copy, Reproduction and Blueprinting Services","Quick Copy, Reproduction and Blueprinting Services","Quick Copy, Repro, and Blueprint",Yes,"Quick Copy, Reproduction and Blueprinting Services"
+7339.0,Stenographic and Secretarial Support Services,Stenographic and Secretarial Support Services,Secretarial Support Services,Yes,Stenographic and Secretarial Support Services
+7342.0,Exterminating and Disinfecting Services,Exterminating and Disinfecting Services,Exterminating Services,Yes,Exterminating and Disinfecting Services
+7349.0,"Cleaning and Maintenance, Janitorial Services","Cleaning and Maintenance, Janitorial Services",Cleaning and Maintenance,Yes,"Cleaning and Maintenance, Janitorial Services"
+7361.0,"Employment Agencies, Temporary Help Services","Employment Agencies, Temporary Help Services",Employment/Temp Agencies,Yes,"Employment Agencies, Temporary Help Services"
+7372.0,"Computer Programming, Integrated Systems Design and Data Processing Services","Computer Programming, Integrated Systems Design and Data Processing Services",Computer Programming,Yes,"Computer Programming, Integrated Systems Design and Data Processing Services"
+7375.0,Information Retrieval Services,Information Retrieval Services,Information Retrieval Services,Yes,Information Retrieval Services
+7379.0,"Computer Maintenance and Repair Services, Not Elsewhere Classified","Computer Maintenance and Repair Services, Not Elsewhere Classified",Computer Repair,Yes,"Computer Maintenance and Repair Services, Not Elsewhere Classified"
+7392.0,"Management, Consulting, and Public Relations Services","Management, Consulting, and Public Relations Services","Consulting, Public Relations",Yes,"Management, Consulting, and Public Relations Services"
+7393.0,Protective and Security Services – Including Armored Carsand Guard Dogs,Protective and Security Services – Including Armored Carsand Guard Dogs,Detective Agencies,Yes,Protective and Security Services – Including Armored Carsand Guard Dogs
+7394.0,"Equipment Rental and Leasing Services, Tool Rental, Furniture Rental, and Appliance Rental","Equipment Rental and Leasing Services, Tool Rental, Furniture Rental, and Appliance Rental",Equipment Rental,Yes,"Equipment Rental and Leasing Services, Tool Rental, Furniture Rental, and Appliance Rental"
+7395.0,"Photofinishing Laboratories, Photo Developing","Photofinishing Laboratories, Photo Developing",Photo Developing,Yes,"Photofinishing Laboratories, Photo Developing"
+7399.0,"Business Services, Not Elsewhere Classified","Business Services, Not Elsewhere Classified",Miscellaneous Business Services,Yes,"Business Services, Not Elsewhere Classified"
+7511.0,Truck Stop,Truck Stop,Truck Stop,Yes,
+7512.0,Car Rental Companies ( Not Listed Below),Car Rental Companies ( Not Listed Below),Car Rental Agencies,Yes,Car Rental Companies ( Not Listed Below)
+7513.0,Truck and Utility Trailer Rentals,Truck and Utility Trailer Rentals,Truck/Utility Trailer Rentals,Yes,Truck and Utility Trailer Rentals
+7519.0,Motor Home and Recreational Vehicle Rentals,Motor Home and Recreational Vehicle Rentals,Recreational Vehicle Rentals,Yes,Motor Home and Recreational Vehicle Rentals
+7523.0,Automobile Parking Lots and Garages,Automobile Parking Lots and Garages,"Parking Lots, Garages",Yes,Automobile Parking Lots and Garages
+7531.0,Automotive Body Repair Shops,Automotive Body Repair Shops,Auto Body Repair Shops,Yes,Automotive Body Repair Shops
+7534.0,Tire Re-treading and Repair Shops,Tire Re-treading and Repair Shops,Tire Retreading and Repair,Yes,Tire Re-treading and Repair Shops
+7535.0,Paint Shops – Automotive,Paint Shops – Automotive,Auto Paint Shops,Yes,Paint Shops – Automotive
+7538.0,Automotive Service Shops,Automotive Service Shops,Auto Service Shops,Yes,Automotive Service Shops
+7542.0,Car Washes,Car Washes,Car Washes,Yes,Car Washes
+7549.0,Towing Services,Towing Services,Towing Services,Yes,Towing Services
+7622.0,Radio Repair Shops,Radio Repair Shops,Electronics Repair Shops,Yes,Radio Repair Shops
+7623.0,Air Conditioning and Refrigeration Repair Shops,Air Conditioning and Refrigeration Repair Shops,"A/C, Refrigeration Repair",Yes,Air Conditioning and Refrigeration Repair Shops
+7629.0,Electrical And Small Appliance Repair Shops,Electrical And Small Appliance Repair Shops,Small Appliance Repair,Yes,Electrical And Small Appliance Repair Shops
+7631.0,"Watch, Clock, and Jewelry Repair","Watch, Clock, and Jewelry Repair",Watch/Jewelry Repair,Yes,"Watch, Clock, and Jewelry Repair"
+7641.0,"Furniture, Furniture Repair, and Furniture Refinishing","Furniture, Furniture Repair, and Furniture Refinishing","Furniture Repair, Refinishing",Yes,"Furniture, Furniture Repair, and Furniture Refinishing"
+7692.0,Welding Repair,Welding Repair,Welding Repair,Yes,Welding Repair
+7699.0,Repair Shops and Related Services –Miscellaneous,Repair Shops and Related Services –Miscellaneous,Miscellaneous Repair Shops,Yes,Repair Shops and Related Services –Miscellaneous
+7800.0,,Government-Owned Lotteries,,,
+7801.0,,Government-Licensed On-Line Casinos (On-Line Gambling),,,
+7802.0,,Government-Licensed Horse/Dog Racing,,,
+7829.0,Motion Pictures and Video Tape Production and Distribution,Motion Pictures and Video Tape Production and Distribution,Picture/Video Production,Yes,Motion Pictures and Video Tape Production and Distribution
+7832.0,Motion Picture Theaters,Motion Picture Theaters,Motion Picture Theaters,Yes,Motion Picture Theaters
+7841.0,Video Tape Rental Stores,Video Tape Rental Stores,Video Tape Rental Stores,Yes,Video Tape Rental Stores
+7911.0,"Dance Halls, Studios and Schools","Dance Halls, Studios and Schools","Dance Hall, Studios, Schools",Yes,"Dance Halls, Studios and Schools"
+7922.0,"Theatrical Producers (Except Motion Pictures), Ticket Agencies","Theatrical Producers (Except Motion Pictures), Ticket Agencies",Theatrical Ticket Agencies,Yes,"Theatrical Producers (Except Motion Pictures), Ticket Agencies"
+7929.0,"Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)","Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)","Bands, Orchestras",Yes,"Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)"
+7932.0,Billiard and Pool Establishments,Billiard and Pool Establishments,Billiard/Pool Establishments,Yes,Billiard and Pool Establishments
+7933.0,Bowling Alleys,Bowling Alleys,Bowling Alleys,Yes,Bowling Alleys
+7941.0,"Commercial Sports, Athletic Fields, Professional Sport Clubs, and Sport Promoters","Commercial Sports, Athletic Fields, Professional Sport Clubs, and Sport Promoters",Sports Clubs/Fields,Yes,"Commercial Sports, Athletic Fields, Professional Sport Clubs, and Sport Promoters"
+7991.0,Tourist Attractions and Exhibits,Tourist Attractions and Exhibits,Tourist Attractions and Exhibits,Yes,Tourist Attractions and Exhibits
+7992.0,Golf Courses – Public,Golf Courses – Public,Golf Courses - Public,Yes,Golf Courses – Public
+7993.0,Video Amusement Game Supplies,Video Amusement Game Supplies,Video Amusement Game Supplies,No1.6041-3(c),Video Amusement Game Supplies
+7994.0,Video Game Arcades/Establishments,Video Game Arcades/Establishments,Video Game Arcades,Yes,Video Game Arcades/Establishments
+7995.0,"Betting (including Lottery Tickets, Casino Gaming Chips, Off-track Betting and Wagers at Race Tracks)","Betting (including Lottery Tickets, Casino Gaming Chips, Off-track Betting and Wagers at Race Tracks)",Betting/Casino Gambling,Yes,"Betting (including Lottery Tickets, Casino Gaming Chips, Off-track Betting and Wagers at Race Tracks)"
+7996.0,"Amusement Parks, Carnivals, Circuses, Fortune Tellers","Amusement Parks, Carnivals, Circuses, Fortune Tellers",Amusement Parks/Carnivals,Yes,"Amusement Parks, Carnivals, Circuses, Fortune Tellers"
+7997.0,"Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses","Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses",Country Clubs,Yes,"Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses"
+7998.0,"Aquariums, Sea-aquariums, Dolphinariums","Aquariums, Sea-aquariums, Dolphinariums",Aquariums,Yes,"Aquariums, Sea-aquariums, Dolphinariums"
+7999.0,Recreation Services (Not Elsewhere Classified),Recreation Services (Not Elsewhere Classified),Miscellaneous Recreation Services,Yes,Recreation Services (Not Elsewhere Classified)
+8011.0,Doctors and Physicians (Not Elsewhere Classified),Doctors and Physicians (Not Elsewhere Classified),Doctors,Yes,Doctors and Physicians (Not Elsewhere Classified)
+8021.0,Dentists and Orthodontists,Dentists and Orthodontists,"Dentists, Orthodontists",Yes,Dentists and Orthodontists
+8031.0,Osteopaths,Osteopaths,Osteopaths,Yes,Osteopaths
+8041.0,Chiropractors,Chiropractors,Chiropractors,Yes,Chiropractors
+8042.0,Optometrists and Ophthalmologists,Optometrists and Ophthalmologists,"Optometrists, Ophthalmologist",Yes,Optometrists and Ophthalmologists
+8043.0,"Opticians, Opticians Goods and Eyeglasses","Opticians, Opticians Goods and Eyeglasses","Opticians, Eyeglasses",Yes,"Opticians, Opticians Goods and Eyeglasses"
+8044.0,"Opticians, Optical Goods, and Eyeglasses (no longer validfor first presentments)","Opticians, Optical Goods, and Eyeglasses (no longer validfor first presentments)",,,"Opticians, Optical Goods, and Eyeglasses (no longer validfor first presentments)"
+8049.0,Podiatrists and Chiropodists,Podiatrists and Chiropodists,"Chiropodists, Podiatrists",Yes,Podiatrists and Chiropodists
+8050.0,Nursing and Personal Care Facilities,Nursing and Personal Care Facilities,Nursing/Personal Care,Yes,Nursing and Personal Care Facilities
+8062.0,Hospitals,Hospitals,Hospitals,Yes,Hospitals
+8071.0,Medical and Dental Laboratories,Medical and Dental Laboratories,Medical and Dental Labs,Yes,Medical and Dental Laboratories
+8099.0,Medical Services and Health Practitioners (Not Elsewhere Classified),Medical Services and Health Practitioners (Not Elsewhere Classified),Medical Services,Yes,Medical Services and Health Practitioners (Not Elsewhere Classified)
+8111.0,Legal Services and Attorneys,Legal Services and Attorneys,"Legal Services, Attorneys",Yes,Legal Services and Attorneys
+8211.0,Elementary and Secondary Schools,Elementary and Secondary Schools,"Elementary, Secondary Schools",No1.6041-3(p)(2),Elementary and Secondary Schools
+8220.0,"Colleges, Junior Colleges, Universities, and ProfessionalSchools","Colleges, Junior Colleges, Universities, and ProfessionalSchools","Colleges, Universities",No1.6041-3(p)(2),"Colleges, Junior Colleges, Universities, and ProfessionalSchools"
+8241.0,Correspondence Schools,Correspondence Schools,Correspondence Schools,No1.6041-3(p)(2),Correspondence Schools
+8244.0,Business and Secretarial Schools,Business and Secretarial Schools,Business/Secretarial Schools,No1.6041-3(p)(2),Business and Secretarial Schools
+8249.0,Vocational Schools and Trade Schools,Vocational Schools and Trade Schools,Vocational/Trade Schools,No1.6041-3(p)(2),Vocational Schools and Trade Schools
+8299.0,Schools and Educational Services ( Not Elsewhere Classified),Schools and Educational Services ( Not Elsewhere Classified),Educational Services,Yes,Schools and Educational Services ( Not Elsewhere Classified)
+8351.0,Child Care Services,Child Care Services,Child Care Services,Yes,Child Care Services
+8398.0,Charitable and Social Service Organizations,Charitable and Social Service Organizations,Charitable and Social Service Organizations - Fundraising,No1.6041-3(p)(2),Charitable and Social Service Organizations
+8641.0,"Civic, Fraternal, and Social Associations","Civic, Fraternal, and Social Associations","Civic, Social, Fraternal Associations",No1.6041-3(p)(2),"Civic, Fraternal, and Social Associations"
+8651.0,Political Organizations,Political Organizations,Political Organizations,Yes,Political Organizations
+8661.0,Religious Organizations,Religious Organizations,Religious Organizations,No1.6041-3(p)(2),Religious Organizations
+8675.0,Automobile Associations,Automobile Associations,Automobile Associations,Yes,Automobile Associations
+8699.0,Membership Organizations ( Not Elsewhere Classified),Membership Organizations ( Not Elsewhere Classified),Membership Organizations,Yes,Membership Organizations ( Not Elsewhere Classified)
+8734.0,Testing Laboratories ( non-medical),Testing Laboratories ( non-medical),Testing Laboratories,Yes,Testing Laboratories ( non-medical)
+8911.0,Architectural – Engineering and Surveying Services,Architectural – Engineering and Surveying Services,Architectural/Surveying Services,Yes,Architectural – Engineering and Surveying Services
+8931.0,"Accounting, Auditing, and Bookkeeping Services","Accounting, Auditing, and Bookkeeping Services",Accounting/Bookkeeping Services,Yes,"Accounting, Auditing, and Bookkeeping Services"
+8999.0,Professional Services ( Not Elsewhere Defined),Professional Services ( Not Elsewhere Defined),Professional Services,Yes,Professional Services ( Not Elsewhere Defined)
+9211.0,"Court Costs, including Alimony and Child Support","Court Costs, including Alimony and Child Support","Court Costs, Including Alimony and Child Support - Courts of Law",No1.6041-3(p)(4),"Court Costs, including Alimony and Child Support"
+9222.0,Fines,Fines,Fines - Government Administrative Entities,No1.6041-3(p)(4),Fines
+9223.0,Bail and Bond Payments,Bail and Bond Payments,"Bail and Bond Payments (payment to the surety for the bond, not the actual bond paid to the government agency) ",Yes,Bail and Bond Payments
+9311.0,Tax Payments,Tax Payments,Tax Payments - Government Agencies,No1.6041-3(p)(4),Tax Payments
+9399.0,Government Services ( Not Elsewhere Classified),Government Services ( Not Elsewhere Classified),Government Services (Not Elsewhere Classified),No1.6041-3(p)(4),Government Services ( Not Elsewhere Classified)
+9402.0,Postal Services – Government Only,Postal Services – Government Only,Postal Services - Government Only,No1.6041-3(p)(3),Postal Services – Government Only
+9405.0,Intra – Government Transactions,Intra – Government Transactions,U.S. Federal Government Agencies or Departments,No1.6041-3(p)(3),Intra – Government Transactions
+9700.0,Automated Referral Service ( For Visa Only),Automated Referral Service ( For Visa Only),,,Automated Referral Service ( For Visa Only)
+9701.0,Visa Credential Service ( For Visa Only),Visa Credential Service ( For Visa Only),,,Visa Credential Service ( For Visa Only)
+9702.0,GCAS Emergency Services ( For Visa Only),GCAS Emergency Services ( For Visa Only),,,GCAS Emergency Services ( For Visa Only)
+9950.0,Intra – Company Purchases ( For Visa Only),Intra – Company Purchases ( For Visa Only),Intra-Company Purchases,No1.6041-3(c),Intra – Company Purchases ( For Visa Only)

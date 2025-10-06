@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__store_and_reuse_contract_details
+    config:
+      group: deel_it
+    description: |
+      Staging model for store and reuse contract details. Contains contract details for store and reuse services, including fees, locations, and currencies for Deel IT.
+    columns:
+
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: management_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__management_contract_id") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__country") }}
+      
+      - name: collection_location
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__collection_location") }}
+      
+      - name: activation_fee_currency
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__activation_fee_currency") }}
+      
+      - name: storage_monthly_fee_currency
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__storage_monthly_fee_currency") }}
+      
+      - name: activation_fee_amount
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__activation_fee_amount") }}
+      
+      - name: storage_monthly_fee_amount
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__storage_monthly_fee_amount") }}
+      
+      - name: is_main
+        description: |
+          {{ doc("stg_deel_it_public__store_and_reuse_contract_details__is_main") }} 

@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: fact_offcycle_payroll_requests
+    config:
+      group: payroll
+    description: |
+
+      Fact model with off-cycle records for GP and PEO.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_team_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__client_team_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__contract_oid") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__employment_id") }}
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__employment_payroll_event_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__gp_contract_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__icp_id") }}
+
+      - name: payment_request_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payment_request_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payroll_legal_entity_id") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__cycle_state") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__employee_status") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__experience_type") }}
+
+      - name: hours_open_payment
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__hours_open_payment") }}
+
+      - name: hours_open_prm_calculation
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__hours_open_prm_calculation") }}
+
+      - name: hours_open_prm_processing
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__hours_open_prm_processing") }}
+
+      - name: hours_open_total
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__hours_open_total") }}
+
+      - name: is_created_by_admin
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__is_created_by_admin") }}
+
+      - name: is_payment_completed
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__is_payment_completed") }}
+
+      - name: is_payroll_cycle_closed
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__is_payroll_cycle_closed") }}
+
+      - name: payment_request_status
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payment_request_status") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payroll_cycle_reference") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__approved_at") }}
+
+      - name: cycle_closed_at
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__cycle_closed_at") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__cycle_start_date") }}
+
+      - name: payment_completed_at
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payment_completed_at") }}
+
+      - name: payment_created_at
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__payment_created_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__published_at") }}
+
+      - name: report_submitted_at
+        description: |
+          {{ doc("fact_offcycle_payroll_requests__report_submitted_at") }}
+

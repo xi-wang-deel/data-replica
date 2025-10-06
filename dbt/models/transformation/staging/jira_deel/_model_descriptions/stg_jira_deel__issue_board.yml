@@ -1,0 +1,45 @@
+version: 2
+
+models:
+- name: stg_jira_deel__issue_board
+  config:
+    group: ops
+  description: |
+
+    This model is for storing the active records for the JIRA's issue_board table from Deel's instance.
+    Bridge table between issue and board tables.
+  columns:
+    # IDs
+  - name: board_id
+    description: |
+      {{ doc("stg_jira_deel__issue_board__board_id") }}
+
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__issue_board__issue_id") }}
+
+  - name: unique_key
+    description: |
+      {{ doc("stg_jira_deel__issue_board__unique_key") }}
+    data_tests:
+    - not_null
+    - unique
+
+    # Strings
+
+    # Numerics
+
+    # Booleans
+
+    # Dates
+
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue_board___fivetran_synced") }}
+
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__issue_board___fivetran_deleted") }}
+
+    # Semi-structured data

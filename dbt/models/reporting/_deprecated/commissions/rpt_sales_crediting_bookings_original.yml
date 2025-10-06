@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: rpt_sales_crediting_bookings_original
+    config:
+      group: sales
+    columns:
+      - name: uid
+        data_tests:
+          - unique

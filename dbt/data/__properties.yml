@@ -1,0 +1,133 @@
+version: 2
+
+seeds:
+  - name: legalpad_opportunity_probabilities
+    config:
+      enabled: true
+      tags: legalpad
+      column_types:
+        stage: varchar(25)
+        probability: float
+
+  - name: inc_versions_golden_deel_history
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+      column_types:
+        version_id: varchar(25)
+        description: varchar(16777216)
+        ref_url: varchar(16777216)
+        is_valid: boolean
+        version_date: date
+    columns:
+      - name: version_id
+        description: |
+          {{ doc("dbt_seed__inc_versions__version_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("dbt_seed__inc_versions__description") }}
+
+      - name: ref_url
+        description: |
+          {{ doc("dbt_seed__inc_versions__ref_url") }}
+
+      - name: is_valid
+        description: |
+          {{ doc("dbt_seed__inc_versions__is_valid") }}
+
+      - name: version_date
+        description: |
+          {{ doc("dbt_seed__inc_versions__version_date") }}
+
+  - name: integration_categories
+    config:
+      group: connectivity
+    description: |
+      This seed maps integration names to integration categories.
+
+    columns:
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+
+  - name: bad_entities_data
+    config:
+      enabled: true
+      persist_docs: { "relation": true, "columns": true }
+      column_types:
+        entity_id: varchar(25)
+        reason: varchar(16777216)
+    columns:
+      - name: entity_id
+        description: |
+          Entity identification. FK for entity models
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reason
+        description: |
+          Reason for excluding entity id from dbt templates
+
+  - name: organization_access_entitlements
+    config:
+      database: DEV_CUSTOMER_ANALYTICS_REPORTING
+      schema: DDD_ADMIN
+
+  - name: workbench_source_types
+    config:
+      group: connectivity
+    description: |
+      A list of Workbench task configuration source types to exclude from analytics.
+
+    columns:
+      - name: source_type
+        description: '{{ doc("stg_deel_ops_workbench__task_configurations__source_type") }}'
+
+  - name: sic_codes
+    config:
+      group: connectivity
+      column_types:
+        division: varchar
+        sic_code: varchar(4)
+        industry: varchar
+    description: |
+      This seed maps SIC codes to industries. [Source](https://github.com/letsdeel/backend/blob/b6cec3ce73a15893068ffc7ff17bf3129bf30481/data/lookup/sic-numbers.json)
+
+    columns:
+      - name: division
+        description: '{{ doc("stg_deel_public__legal_entities__division") }}'
+
+      - name: sic_code
+        description: '{{ doc("stg_deel_public__legal_entities__sic_code") }}'
+
+      - name: industry
+        description: '{{ doc("stg_deel_public__legal_entities__industry") }}'
+
+  - name: gated_content_funnel_type_mapping
+    config:
+      group: marketing
+    description: |
+      A list of gated content pieces and their associated funnel types.
+
+    columns:
+      - name: page_path
+        description: '{{ doc("stg_hubspot_deel__form_submissions_page_path") }}'
+      - name: funnel_type
+        description: '{{ doc("stg_hubspot_deel__form_submissions_funnel_type") }}'
+
+  - name: templates_exclusion_from_alerts
+    config:
+      group: connectivity
+    description: |
+      A list of email template names that should be excluded from high send recipient alerts.
+    columns:
+      - name: template_name
+        description: |
+          Name of the email template to exclude from alert processing

@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: deel_hr_custom_field_usage
+    config:
+      group: deelhr_engage_onboarding
+    description:
+      Table used by Deel HR product team to measure the adoption and understand client usage of 
+      custom fields for Deel HR
+
+    columns:
+      - name: deel_hr_custom_usage_id
+        description: "Unique identifier of each row"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: custom_field_id
+        description: |
+          {{ doc("deel_public_custom_fields__custom_field_id") }}
+        data_tests:
+          - not_null
+
+      - name: default_value
+        description: |
+            {{ doc("deel_public_custom_fields__default_value") }}
+
+      - name: provided_by_client_or_worker
+        description: |
+          {{ doc("deel_public_custom_fields__provided_by_client_or_worker") }}
+
+      - name: is_required
+        description: |
+          {{ doc("deel_public_custom_fields__is_required") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("deel_public_custom_fields__is_enabled") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("deel_public_custom_fields__is_sensitive") }}
+
+      - name: only_for_worker_types
+        description: |
+          {{ doc("deel_public_custom_fields__only_for_worker_types") }}
+
+      - name: value_created_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__value_created_at") }}
+
+      - name: custom_field_created_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_created_at") }}
+
+      - name: custom_field_updated_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_updated_at") }}
+
+      - name: custom_field_deleted_at
+        description: |
+          {{ doc("int_deel_hr_custom_field_usage__custom_field_deleted_at") }}
+
+      - name: group_permission_set
+        description: |
+          {{ doc("deel_public_custom_fields__group_permission_set") }}
+
+      - name: data_change_approval_policy_id
+        description: |
+          {{ doc("deel_public_custom_fields__data_change_approval_policy_id") }}
+
+      - name: field_placement
+        description: |
+          {{ doc("deel_public_custom_fields__field_placement") }}
+
+      - name: description
+        description: |
+          {{ doc("deel_public_custom_fields__description") }}

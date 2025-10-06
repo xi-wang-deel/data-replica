@@ -1,0 +1,73 @@
+-- stg_deel_employments_stream__employment_terms
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_employments_stream',
+    tags = ['ddd_source', 'estuary_staging']
+  )
+}}
+
+with final as (
+    select
+
+        -- IDs
+        id as employment_terms_id,
+        employment_id,
+        work_location_id,
+
+        -- strings
+        status,
+        overtime_status,
+        product_area,
+        location,
+        case --matching the nomenclature from public.hris_employments database
+            when scale = 'WEEK' then 'weekly'
+            when scale = 'MONTH' then 'monthly'
+            when scale = 'TWO_WEEK' then 'biweekly'
+            when scale = 'BI_MONTHLY' then 'semimonthly'
+            when scale = 'HOUR' then 'hourly'
+            when scale = 'DAY' then 'daily'
+            when scale = 'YEAR' then 'annual'
+        end as scale,
+        type,
+        change_type,
+        pay_currency,
+        division,
+        change_reason,
+        scope,
+        pay_type,
+        department,
+        job_title,
+        first_payroll_reference,
+        last_payroll_reference,
+        comments,
+
+        -- numerics
+        rate,
+        overtime_rate,
+        full_time_percentage,
+        estimated_employer_cost,
+
+        -- booleans
+
+
+        -- dates
+        desired_start_date,
+        start_date,
+        end_date,
+        effective_date,
+
+        -- timestamps
+        created_at,
+        updated_at,
+
+        -- Semi-structured data
+        amended_items
+
+    from {{ source('deel_employment_stream', 'employment_terms_live') }}
+    where "_meta/op" != 'd'
+)
+
+select *
+from final

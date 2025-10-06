@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__organization_new_user_equip_rate_monthly
+    config:
+      group: deel_it
+    description:  |
+
+      Metric table to compute 2024Q4 OKR. To be deprecated once Deel IT platform source tables migrated.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_monthly__hofy_organization_id") }}
+
+      - name: count_employees_added
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_monthly__count_employees_added") }}
+
+      - name: count_first_laptops_issued
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_monthly__count_first_laptops_issued") }}
+
+      - name: date_month
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_monthly__date_month") }}
+
+      - name: frac_new_employees_issued_with_laptops
+        description: |
+          {{ doc("stg_hofy_s3__organization_new_user_equip_rate_monthly__frac_new_employees_issued_with_laptops") }}
+

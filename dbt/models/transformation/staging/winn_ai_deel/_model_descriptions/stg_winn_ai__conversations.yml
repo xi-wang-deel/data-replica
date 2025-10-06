@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_winn_ai__conversations
+    config:
+      group: sales
+    description: |
+      Data Owner: Miguel Chambel     
+      This model is for staging the data from the WINN AI calls.
+
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("stg_winn_ai__conversations__conversation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: crm_updated_objects
+        description: |
+          {{ doc("stg_winn_ai__conversations__crm_updated_objects") }}
+
+      - name: adoption
+        description: |
+          {{ doc("stg_winn_ai__conversations__adoption") }}
+

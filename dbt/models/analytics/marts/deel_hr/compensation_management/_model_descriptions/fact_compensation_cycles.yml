@@ -1,0 +1,62 @@
+
+version: 2
+
+models:
+  - name: fact_compensation_cycles
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      The model provides detailed information about compensation cycles, including their configurations, timelines, and whether they are the first cycle for an organization. It supports analysis of compensation cycle trends and organizational planning.
+
+    columns:
+      - name: cycle_id
+        description: |
+          {{ doc("fact_compensation_cycles__cycle_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_compensation_cycles__organization_id") }}
+
+      - name: allow_managers_to_edit_performance_scores
+        description: |
+          {{ doc("fact_compensation_cycles__allow_managers_to_edit_performance_scores") }}
+
+      - name: allow_salary_market
+        description: |
+          {{ doc("fact_compensation_cycles__allow_salary_market") }}
+
+      - name: allow_salary_merit
+        description: |
+          {{ doc("fact_compensation_cycles__allow_salary_merit") }}
+
+      - name: cycle_name
+        description: |
+          {{ doc("fact_compensation_cycles__cycle_name") }}
+
+      - name: is_org_first_cycle
+        description: |
+          {{ doc("fact_compensation_cycles__is_org_first_cycle") }}
+
+      - name: is_published
+        description: |
+          {{ doc("fact_compensation_cycles__is_published") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_compensation_cycles__cycle_end_date") }}
+
+      - name: cycle_ended_at
+        description: |
+          {{ doc("fact_compensation_cycles__cycle_ended_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_compensation_cycles__cycle_start_date") }}
+
+      - name: cycle_created_at
+        description: |
+          {{ doc("fact_compensation_cycles__cycle_created_at") }}

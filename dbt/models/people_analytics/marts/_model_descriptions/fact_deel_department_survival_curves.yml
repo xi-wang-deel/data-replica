@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fact_deel_department_survival_curves
+    config:
+      group: people
+    description: |
+      Table containing the worker's survival (activeness) probability.
+      Each row is a department and a month milestone (0, 3, 6, 12, 18, 24)
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

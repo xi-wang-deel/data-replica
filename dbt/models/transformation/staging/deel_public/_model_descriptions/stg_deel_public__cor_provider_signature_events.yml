@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_deel_public__cor_provider_signature_events
+    config:
+      group: contractors
+    description:  |
+        
+        Table storing the events related to a contract and by who did the action
+
+    columns:
+      - name: cor_provider_signature_event_id
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__cor_provider_signature_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approver_user_id
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__approver_user_id") }}
+
+      - name: approval_id
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__approval_id") }}
+
+      - name: work_statement_id
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__work_statement_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__contract_id") }}
+
+      - name: approval_type
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__approval_type") }}
+
+      - name: is_amendment
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__is_amendment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__cor_provider_signature_events__updated_at") }}
+

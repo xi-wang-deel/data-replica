@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__braze_campaign_sqo_projections
+    config:
+      group: marketing
+    description: |
+      Ingestion of Braze campaign SQO projections as defined in sheet: https://docs.google.com/spreadsheets/d/1yG04ZDYUHczNNkbJy8QJ7wfU-wSPXRGyMjFCHQ4es0g/edit?gid=662236285#gid=662236285
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_google_sheets_deel__braze_campaign_sqo_projections__record_unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: campaign_id
+        description: |
+          {{ doc("stg_google_sheets_deel__braze_campaign_sqo_projections__campaign_id") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("stg_google_sheets_deel__braze_campaign_sqo_projections__campaign_name") }}
+
+      - name: sqo_projection
+        description: |
+          {{ doc("stg_google_sheets_deel__braze_campaign_sqo_projections__sqo_projection") }}
+
+      - name: projection_month
+        description: |
+          {{ doc("stg_google_sheets_deel__braze_campaign_sqo_projections__projection_month") }}

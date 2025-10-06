@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: im_headcount_requests_clean
+    config:
+      group: people
+    description: |
+      Table containing headcount request data from Jira
+
+    columns:
+      - name: employee_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+

@@ -1,0 +1,137 @@
+version: 2
+
+models:
+  - name: int_ops_workbench_process_steps
+    config:
+      group: ops
+    description: |
+      This model provides details of Workbench processes and their steps, including task status, assignee, and SLA.  
+      Each process consists of multiple steps, with individual tasks assigned to internal teams or external users, such as clients or workers.
+
+    columns:
+      - name: process_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__processes_id") }}
+      
+      - name: ops_team_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_team_users__id") }}
+      
+      - name: ops_owner_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__owner_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__organization_id") }}
+
+      - name: worker_hris_profile_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__worker_hris_profile_id") }}
+
+      - name: process_template_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__process_template_name") }}
+
+      - name: process_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__processes_name") }}
+
+      - name: process_status
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_status") }}
+
+      - name: process_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_url") }}
+
+      - name: process_internal_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__internal_description") }}
+
+      - name: process_country
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_code") }}
+
+      - name: process_owner_email
+        description: |
+          {{ doc("int_ops_workbench_process_steps__process_owner_email") }}
+
+      - name: team_name
+        description: |
+          {{ doc("int_ops_workbench_process_templates__template_team_name") }}
+
+      - name: step_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__step_type") }}
+
+      - name: step_number
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__step_number") }}
+
+      - name: activation_delay_hours
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__activation_delay_hours") }}
+
+      - name: is_process_completed
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__is_process_completed") }}
+
+      - name: is_process_sla_breached
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__is_process_sla_breached") }}
+
+      - name: are_all_tasks_completed
+        description: |
+          {{ doc("int_ops_workbench_process_steps__are_all_tasks_completed") }}
+
+      - name: sla_breached_tasks_count
+        description: |
+          {{ doc("int_ops_workbench_process_steps__sla_breached_tasks_count") }}
+
+      - name: tasks_count
+        description: |
+          {{ doc("int_ops_workbench_process_steps__tasks_count") }}
+
+      - name: completed_tasks_count
+        description: |
+          {{ doc("int_ops_workbench_process_steps__completed_tasks_count") }}
+
+      - name: process_started_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__started_at") }}
+
+      - name: process_estimated_due_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__estimated_due_at") }}
+
+      - name: process_completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_completed_at") }}
+
+      - name: process_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__created_at") }}
+      
+      - name: process_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__updated_at") }}
+
+      - name: first_task_created_at
+        description: |
+          {{ doc("int_ops_workbench_process_steps__first_task_created_at") }}
+
+      - name: first_task_due_at
+        description: |
+          {{ doc("int_ops_workbench_process_steps__first_task_due_at") }}
+
+      - name: first_task_completed_at
+        description: |
+          {{ doc("int_ops_workbench_process_steps__first_task_completed") }}

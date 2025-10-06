@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_lifecycle_marketing_platforms
+    config:
+      group: marketing
+    description: |
+      
+      This model stores platforms data for lifecycle marketing efforts.
+      It is designed to be joined with the lifecycle marketing conversions data later to calculate ROI.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_lifecycle_marketing_platforms__unique_key') }}
+        data_tests:
+          - unique
+          - not_null

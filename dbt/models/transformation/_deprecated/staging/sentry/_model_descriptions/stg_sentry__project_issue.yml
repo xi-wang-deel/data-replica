@@ -1,0 +1,204 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_issue
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_issue source for downstream data modeling.
+    columns:
+      - name: short_id
+        description: |
+          {{ doc("stg_sentry__project_issue__short_id") }}
+      
+      - name: first_release_id
+        description: |
+          {{ doc("stg_sentry__project_issue__first_release_id") }}
+      
+      - name: project_issue_id
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_issue__project_id") }}
+      
+      - name: last_release_id
+        description: |
+          {{ doc("stg_sentry__project_issue__last_release_id") }}
+      
+      - name: project_issue_metadata_title
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_title") }}
+      
+      - name: project_issue_status
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_status") }}
+      
+      - name: project_issue_substatus
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_substatus") }}
+      
+      - name: project_issue_type
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_type") }}
+      
+      - name: project_issue_platform
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_platform") }}
+      
+      - name: project_issue_metadata_in_app_frame_mix
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_in_app_frame_mix") }}
+      
+      - name: project_issue_permalink
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_permalink") }}
+
+      - name: project_issue_sentry_link
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_sentry_link") }}
+      
+      - name: project_issue_metadata_filename
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_filename") }}
+      
+      - name: project_issue_level
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_level") }}
+      
+      - name: project_issue_issue_type
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_issue_type") }}
+      
+      - name: project_issue_title
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_title") }}
+      
+      - name: project_issue_culprit
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_culprit") }}
+      
+      - name: project_issue_issue_category
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_issue_category") }}
+      
+      - name: project_issue_metadata_type
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_type") }}
+      
+      - name: project_issue_metadata_value
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_value") }}
+      
+      - name: project_issue_priority
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_priority") }}
+      
+      - name: project_issue_metadata_function
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_function") }}
+      
+      - name: project_issue_organization_slug
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_organization_slug") }}
+      
+      - name: project_issue_user_count
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_user_count") }}
+      
+      - name: project_issue_count
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_count") }}
+      
+      - name: project_issue_num_comment
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_num_comment") }}
+      
+      - name: project_issue_metadata_initial_priority
+        description: |
+          {{ doc("stg_sentry__project_issue__project_issue_metadata_initial_priority") }}
+      
+      - name: is_subscribed
+        description: |
+          {{ doc("stg_sentry__project_issue__is_subscribed") }}
+      
+      - name: is_public
+        description: |
+          {{ doc("stg_sentry__project_issue__is_public") }}
+      
+      - name: is_bookmarked
+        description: |
+          {{ doc("stg_sentry__project_issue__is_bookmarked") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_issue___fivetran_deleted") }}
+      
+      - name: is_unhandled
+        description: |
+          {{ doc("stg_sentry__project_issue__is_unhandled") }}
+      
+      - name: has_seen
+        description: |
+          {{ doc("stg_sentry__project_issue__has_seen") }}
+      
+      - name: metadata_display_title_with_tree_label
+        description: |
+          {{ doc("stg_sentry__project_issue__metadata_display_title_with_tree_label") }}
+      
+      - name: last_seen_at
+        description: |
+          {{ doc("stg_sentry__project_issue__last_seen_at") }}
+      
+      - name: first_seen_at
+        description: |
+          {{ doc("stg_sentry__project_issue__first_seen_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_issue___fivetran_synced") }}
+      
+      - name: status_details
+        description: |
+          {{ doc("stg_sentry__project_issue__status_details") }}
+      
+      - name: plugin_issue
+        description: |
+          {{ doc("stg_sentry__project_issue__plugin_issue") }}
+      
+      - name: assigned_to
+        description: |
+          {{ doc("stg_sentry__project_issue__assigned_to") }}
+      
+      - name: participants
+        description: |
+          {{ doc("stg_sentry__project_issue__participants") }}
+      
+      - name: plugin_context
+        description: |
+          {{ doc("stg_sentry__project_issue__plugin_context") }}
+      
+      - name: metadata_sdk
+        description: |
+          {{ doc("stg_sentry__project_issue__metadata_sdk") }}
+      
+      - name: annotations
+        description: |
+          {{ doc("stg_sentry__project_issue__annotations") }}
+      
+      - name: plugin_action
+        description: |
+          {{ doc("stg_sentry__project_issue__plugin_action") }}
+      
+      - name: subscription_detail
+        description: |
+          {{ doc("stg_sentry__project_issue__subscription_detail") }}
+      
+      - name: metadata_seer_similarity
+        description: |
+          {{ doc("stg_sentry__project_issue__metadata_seer_similarity") }}
+      

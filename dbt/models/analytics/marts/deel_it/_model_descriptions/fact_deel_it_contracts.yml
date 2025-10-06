@@ -1,0 +1,529 @@
+version: 2
+
+models:
+  - name: fact_deel_it_contracts
+    config:
+      group: deel_it
+    description:  |
+
+      The primary table for information about the Deel IT equipment business. When a customer books a (1) rental, (2) purchase or (3) management contract we create a single contract record. We update this record over time to be the master representation of that contract in its present state. We add metadata and aggregation columns to this table to allow our account managers to support customer queries that cant be answered with the admin panel.
+
+    columns:
+      - name: billing_entity_id
+        description: |
+          {{ doc("fact_deel_it_contracts__billing_entity_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_contracts__hofy_subsidiary_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_contracts__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: latest_assignment_id
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_id") }}
+
+      - name: latest_assignment_item_id
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_item_id") }}
+
+      - name: latest_assignment_public_id
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_public_id") }}
+
+      - name: latest_assignment_user_id
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_user_id") }}
+
+      - name: main_item_id
+        description: |
+          {{ doc("fact_deel_it_contracts__main_item_id") }}
+
+      - name: main_rental_contract_id
+        description: |
+          {{ doc("fact_deel_it_contracts__main_rental_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_contracts__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("fact_deel_it_contracts__public_id") }}
+
+      - name: term_and_condition_id
+        description: |
+          {{ doc("fact_deel_it_contracts__term_and_condition_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("fact_deel_it_contracts__user_id") }}
+
+      - name: account_executive_owner
+        description: |
+          {{ doc("fact_deel_it_contracts__account_executive_owner") }}
+
+      - name: active_on
+        description: |
+          {{ doc("fact_deel_it_contracts__active_on") }}
+
+      - name: base_price_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__base_price_amount") }}
+
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("fact_deel_it_contracts__billing_entity_country_name") }}
+
+      - name: billing_entity_default_country_name
+        description: |
+          {{ doc("fact_deel_it_contracts__billing_entity_default_country_name") }}
+
+      - name: billing_entity_default_country_region
+        description: |
+          {{ doc("fact_deel_it_contracts__billing_entity_default_country_region") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("fact_deel_it_contracts__billing_entity_name") }}
+
+      - name: billing_entity_region
+        description: |
+          {{ doc("fact_deel_it_contracts__billing_entity_region") }}
+
+      - name: budget_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__budget_amount") }}
+
+      - name: budget_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__budget_currency") }}
+
+      - name: budget_exchange_rate
+        description: |
+          {{ doc("fact_deel_it_contracts__budget_exchange_rate") }}
+
+      - name: budget_from_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__budget_from_currency") }}
+
+      - name: budget_used
+        description: |
+          {{ doc("fact_deel_it_contracts__budget_used") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("fact_deel_it_contracts__bundle_type") }}
+
+      - name: contract_addons_tcv_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__contract_addons_tcv_currency") }}
+
+      - name: contract_end_option
+        description: |
+          {{ doc("fact_deel_it_contracts__contract_end_option") }}
+
+      - name: contract_extend_option
+        description: |
+          {{ doc("fact_deel_it_contracts__contract_extend_option") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("fact_deel_it_contracts__contract_status") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("fact_deel_it_contracts__contract_type") }}
+
+      - name: country_multiplier
+        description: |
+          {{ doc("fact_deel_it_contracts__country_multiplier") }}
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc("fact_deel_it_contracts__customer_acquisition_channel_l1") }}
+
+      - name: customer_success_owner
+        description: |
+          {{ doc("fact_deel_it_contracts__customer_success_owner") }}
+
+      - name: end_of_contract_cancellation_fee_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__end_of_contract_cancellation_fee_amount") }}
+
+      - name: end_of_contract_cancellation_fee_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__end_of_contract_cancellation_fee_currency") }}
+
+      - name: end_of_contract_purchase_fee_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__end_of_contract_purchase_fee_amount") }}
+
+      - name: end_of_contract_purchase_fee_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__end_of_contract_purchase_fee_currency") }}
+
+      - name: executed_contract_end_option
+        description: |
+          {{ doc("fact_deel_it_contracts__executed_contract_end_option") }}
+
+      - name: expected_early_cancellation_fee
+        description: |
+          {{ doc("fact_deel_it_contracts__expected_early_cancellation_fee") }}
+
+      - name: expected_end_of_contract_purchase_price
+        description: |
+          {{ doc("fact_deel_it_contracts__expected_end_of_contract_purchase_price") }}
+
+      - name: first_invoice_reference
+        description: |
+          {{ doc("fact_deel_it_contracts__first_invoice_reference") }}
+
+      - name: has_addon
+        description: |
+          {{ doc("fact_deel_it_contracts__has_addon") }}
+
+      - name: hofy_account_owner
+        description: |
+          {{ doc("fact_deel_it_contracts__hofy_account_owner") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_contracts__hofy_subsidiary_name") }}
+
+      - name: initial_rental_term
+        description: |
+          {{ doc("fact_deel_it_contracts__initial_rental_term") }}
+
+      - name: initial_term
+        description: |
+          {{ doc("fact_deel_it_contracts__initial_term") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("fact_deel_it_contracts__is_refurbished") }}
+
+      - name: is_shipment_from_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_contracts__is_shipment_from_hofy_warehouse") }}
+
+      - name: is_shipment_from_main_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_contracts__is_shipment_from_main_hofy_warehouse") }}
+
+      - name: is_shipment_warehouse_in_core_country
+        description: |
+          {{ doc("fact_deel_it_contracts__is_shipment_warehouse_in_core_country") }}
+
+      - name: is_user_country_in_core
+        description: |
+          {{ doc("fact_deel_it_contracts__is_user_country_in_core") }}
+
+      - name: latest_assignment_is_loaner
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_is_loaner") }}
+
+      - name: latest_assignment_is_replacement
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_is_replacement") }}
+
+      - name: latest_assignment_item_ownership
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_item_ownership") }}
+
+      - name: latest_assignment_item_serial_number
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_item_serial_number") }}
+
+      - name: latest_assignment_status
+        description: |
+          {{ doc("fact_deel_it_contracts__latest_assignment_status") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("fact_deel_it_contracts__manufacturer_part_code") }}
+
+      - name: onboarding_specialist_owner
+        description: |
+          {{ doc("fact_deel_it_contracts__onboarding_specialist_owner") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("fact_deel_it_contracts__onboarding_status") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_contracts__organization_name") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_contracts__parent_product_category") }}
+
+      - name: parent_product_category_group
+        description: |
+          {{ doc("fact_deel_it_contracts__parent_product_category_group") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("fact_deel_it_contracts__payment_schema") }}
+
+      - name: pending_on
+        description: |
+          {{ doc("fact_deel_it_contracts__pending_on") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__price_currency") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_contracts__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_contracts__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_contracts__product_name") }}
+
+      - name: product_operating_system
+        description: |
+          {{ doc("fact_deel_it_contracts__product_operating_system") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("fact_deel_it_contracts__product_tier") }}
+
+      - name: remaining_months
+        description: |
+          {{ doc("fact_deel_it_contracts__remaining_months") }}
+
+      - name: rental_contract_ended_on
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_contract_ended_on") }}
+
+      - name: rental_contract_length
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_contract_length") }}
+
+      - name: rental_contract_started_on
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_contract_started_on") }}
+
+      - name: rental_lost_months
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_lost_months") }}
+
+      - name: rental_price_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_price_amount") }}
+
+      - name: rental_price_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_price_currency") }}
+
+      - name: rollover_price
+        description: |
+          {{ doc("fact_deel_it_contracts__rollover_price") }}
+
+      - name: rollover_price_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__rollover_price_currency") }}
+
+      - name: service_addon_name
+        description: |
+          {{ doc("fact_deel_it_contracts__service_addon_name") }}
+
+      - name: service_contract_addons_current_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__service_contract_addons_current_tcv_amount") }}
+
+      - name: service_contract_addons_initial_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__service_contract_addons_initial_tcv_amount") }}
+
+      - name: service_contract_duration
+        description: |
+          {{ doc("fact_deel_it_contracts__service_contract_duration") }}
+
+      - name: service_is_premium
+        description: |
+          {{ doc("fact_deel_it_contracts__service_is_premium") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("fact_deel_it_contracts__shipment_type") }}
+
+      - name: shipment_warehouse_country_name
+        description: |
+          {{ doc("fact_deel_it_contracts__shipment_warehouse_country_name") }}
+
+      - name: shipment_warehouse_country_region
+        description: |
+          {{ doc("fact_deel_it_contracts__shipment_warehouse_country_region") }}
+
+      - name: shipment_warehouse_name
+        description: |
+          {{ doc("fact_deel_it_contracts__shipment_warehouse_name") }}
+
+      - name: shipment_warehouse_type
+        description: |
+          {{ doc("fact_deel_it_contracts__shipment_warehouse_type") }}
+
+      - name: sku
+        description: |
+          {{ doc("fact_deel_it_contracts__sku") }}
+
+      - name: storefront_fee
+        description: |
+          {{ doc("fact_deel_it_contracts__storefront_fee") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("fact_deel_it_contracts__supplier_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("fact_deel_it_contracts__supplier_name_top_20") }}
+
+      - name: term_and_condition_name
+        description: |
+          {{ doc("fact_deel_it_contracts__term_and_condition_name") }}
+
+      - name: total_contract_current_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__total_contract_current_tcv_amount") }}
+
+      - name: total_contract_current_tcv_gbp
+        description: |
+          {{ doc("fact_deel_it_contracts__total_contract_current_tcv_gbp") }}
+
+      - name: total_contract_initial_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__total_contract_initial_tcv_amount") }}
+
+      - name: total_contract_initial_tcv_gbp
+        description: |
+          {{ doc("fact_deel_it_contracts__total_contract_initial_tcv_gbp") }}
+
+      - name: total_contract_tcv_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__total_contract_tcv_currency") }}
+
+      - name: total_equipment_currenct_tcv_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__total_equipment_currenct_tcv_currency") }}
+
+      - name: total_equipment_current_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__total_equipment_current_tcv_amount") }}
+
+      - name: total_equipment_initial_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__total_equipment_initial_tcv_amount") }}
+
+      - name: total_equipment_initial_tcv_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__total_equipment_initial_tcv_currency") }}
+
+      - name: user_country_code
+        description: |
+          {{ doc("fact_deel_it_contracts__user_country_code") }}
+
+      - name: user_country_name
+        description: |
+          {{ doc("fact_deel_it_contracts__user_country_name") }}
+
+      - name: user_region
+        description: |
+          {{ doc("fact_deel_it_contracts__user_region") }}
+
+      - name: variant_price_rrp_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__variant_price_rrp_amount") }}
+
+      - name: variant_price_rrp_currency
+        description: |
+          {{ doc("fact_deel_it_contracts__variant_price_rrp_currency") }}
+
+      - name: variant_price_rrp_eur
+        description: |
+          {{ doc("fact_deel_it_contracts__variant_price_rrp_eur") }}
+
+      - name: variant_price_rrp_gbp
+        description: |
+          {{ doc("fact_deel_it_contracts__variant_price_rrp_gbp") }}
+
+      - name: variant_price_rrp_usd
+        description: |
+          {{ doc("fact_deel_it_contracts__variant_price_rrp_usd") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("fact_deel_it_contracts__variant_style") }}
+
+      - name: warranty_addon_name
+        description: |
+          {{ doc("fact_deel_it_contracts__warranty_addon_name") }}
+
+      - name: warranty_contract_addons_current_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__warranty_contract_addons_current_tcv_amount") }}
+
+      - name: warranty_contract_addons_initial_tcv_amount
+        description: |
+          {{ doc("fact_deel_it_contracts__warranty_contract_addons_initial_tcv_amount") }}
+
+      - name: warranty_contract_duration
+        description: |
+          {{ doc("fact_deel_it_contracts__warranty_contract_duration") }}
+
+      - name: warranty_is_premium
+        description: |
+          {{ doc("fact_deel_it_contracts__warranty_is_premium") }}
+
+      - name: was_ended_early
+        description: |
+          {{ doc("fact_deel_it_contracts__was_ended_early") }}
+
+      - name: was_ever_assigned
+        description: |
+          {{ doc("fact_deel_it_contracts__was_ever_assigned") }}
+
+      - name: was_ever_delivered
+        description: |
+          {{ doc("fact_deel_it_contracts__was_ever_delivered") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_contracts__created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("fact_deel_it_contracts__created_date") }}
+
+      - name: first_invoice_date
+        description: |
+          {{ doc("fact_deel_it_contracts__first_invoice_date") }}
+
+      - name: rental_billing_end_date
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_billing_end_date") }}
+
+      - name: rental_billing_start_date
+        description: |
+          {{ doc("fact_deel_it_contracts__rental_billing_start_date") }}
+
+      - name: service_billing_end_date
+        description: |
+          {{ doc("fact_deel_it_contracts__service_billing_end_date") }}
+
+      - name: warranty_billing_end_date
+        description: |
+          {{ doc("fact_deel_it_contracts__warranty_billing_end_date") }}

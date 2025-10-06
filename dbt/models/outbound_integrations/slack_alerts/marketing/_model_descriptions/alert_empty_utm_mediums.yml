@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: alert_empty_utm_mediums
+    config:
+      group: marketing
+    description: |
+      This alert sends a ping to #data_internal_gtm whenever the number of prospects with empty UTM medium values
+      was unexpectedly high
+    columns:
+      - name: is_anomaly
+        description: |
+          {{ doc("alert_empty_utm_mediums__is_anomaly") }}
+

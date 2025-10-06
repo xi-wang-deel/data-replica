@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_public__auto_withdrawals
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.auto_withdrawals source for downstream data modeling.
+    columns:
+      - name: invoice_tx_id
+        description: |
+          {{ doc("stg_deel_public__auto_withdrawals__invoice_tx_id") }}
+      
+      - name: auto_withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__auto_withdrawals__auto_withdrawal_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: retries_count
+        description: |
+          {{ doc("stg_deel_public__auto_withdrawals__retries_count") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__auto_withdrawals__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__auto_withdrawals__created_at") }}
+      
+      - name: withdrawn_at
+        description: |
+          {{ doc("stg_deel_public__auto_withdrawals__withdrawn_at") }}

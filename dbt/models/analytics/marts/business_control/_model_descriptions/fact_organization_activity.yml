@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fact_organization_activity
+    access: private
+    config:
+      group: data_platform
+    description: "fact table with grain of month and organization_id. Facts include contracts, contracts active, contracts payable, revenues, and invoices paid"
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("unique_key") }}
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("organization_id_sales") }}
+
+      - name: total_contracts_w_work_visa_active
+        description: |
+          {{ doc("total_contracts_w_work_visa_active") }}
+
+      - name: total_contracts_w_mob_mgmt_fee_subscription_active
+        description: |
+          {{ doc("total_contracts_w_mob_mgmt_fee_subscription_active") }}
+
+      - name: eor_contracts_w_work_visa_active
+        description: |
+          {{ doc("eor_contracts_w_work_visa_active") }}
+
+      - name: eor_contracts_w_mob_mgmt_fee_subscription_active
+        description: |
+          {{ doc("eor_contracts_w_mob_mgmt_fee_subscription_active") }}  

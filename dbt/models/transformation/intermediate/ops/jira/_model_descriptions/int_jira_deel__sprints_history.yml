@@ -1,0 +1,115 @@
+version: 2
+
+models:
+  - name: int_jira_deel__sprints_history
+    config:
+      group: ops
+    description: |
+
+      This model stores all Sprints History with their metrics.
+
+    columns:
+
+      ## IDs
+      - name: sprint_history_pk_id
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_history_pk_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: issue_id
+        description: |
+          {{ doc("stg_jira_deel__issue__issue_id") }}
+
+      - name: sprint_id
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_id") }}
+
+# -- Strings
+      - name: issue_type
+        description: |
+          {{ doc("stg_jira_deel__issue__issue_type") }}
+
+      - name: priority
+        description: |
+          {{ doc("stg_jira_deel__issue__priority") }}
+
+      - name: project_name
+        description: |
+          {{ doc("stg_jira_deel__project__name") }}
+
+      - name: issue_key
+        description: |
+          {{ doc("stg_jira_deel__issue__key") }}
+
+      - name: sprint_name
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_name") }}
+
+      - name: sprint_goal
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_goal") }}
+
+      - name: sprint_name_or_current
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_name_or_current") }}
+
+      - name: issue_sprint_status_closed
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_sprint_status_closed") }}
+
+      - name: issue_sprint_status_open
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_sprint_status_open") }}
+
+      - name: issue_sprint_status_created
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_sprint_status_created") }}
+
+      # -- Numerics
+      - name: diff_to_newest_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__diff_to_newest_sprint") }}
+
+      - name: max_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__max_sprint") }}
+
+      # -- Booleans
+      - name: issue_added_during_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__issue_added_during_sprint") }}
+
+      - name: is_last_sprint
+        description: |
+          {{ doc("int_jira_deel_sprints_history__is_last_sprint") }}
+
+      # -- Dates
+
+      # -- Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_jira_deel__issue__created_at") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("stg_jira_deel__issue__resolved") }}
+
+      - name: first_sprint_added_time
+        description: |
+          {{ doc("int_jira_deel_sprints_history__first_sprint_added_time") }}
+
+      - name: sprint_start_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_start_date") }}
+
+      - name: sprint_end_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_end_date") }}
+
+      - name: sprint_complete_date
+        description: |
+          {{ doc("int_jira_deel_sprints_history__sprint_complete_date") }}
+
+      # -- Semi-structured data

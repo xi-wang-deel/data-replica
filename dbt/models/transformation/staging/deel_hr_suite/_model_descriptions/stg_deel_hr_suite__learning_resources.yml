@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__learning_resources
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.learning_resources source for downstream data modeling.
+    columns:  
+      - name: learning_resources_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__learning_resources_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: id_from_provider
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__id_from_provider") }}
+      
+      - name: added_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__added_by_hris_organization_user_id") }}
+      
+      - name: provider_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__provider_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__organization_id") }}
+      
+      - name: is_paid
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__is_paid") }}
+      
+      - name: url
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__url") }}
+      
+      - name: affiliated_url
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__affiliated_url") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__source") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__description") }}
+      
+      - name: learning_resource_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__learning_resource_type_slug") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__title") }}
+      
+      - name: media_type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__media_type_slug") }}
+      
+      - name: image_url
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__image_url") }}
+      
+      - name: visibility_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__visibility_slug") }}
+      
+      - name: duration_in_minutes
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__duration_in_minutes") }}
+      
+      - name: should_be_shown_in_library
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__should_be_shown_in_library") }}
+      
+      - name: is_url_not_fetchable
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__is_url_not_fetchable") }}
+      
+      - name: should_use_reader_view
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__should_use_reader_view") }}
+      
+      - name: info_last_fetched_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__info_last_fetched_at") }}
+      
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_resources__created_at") }}
+

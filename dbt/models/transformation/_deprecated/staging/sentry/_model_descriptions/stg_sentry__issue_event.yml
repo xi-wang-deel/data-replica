@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_sentry__issue_event
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.issue_event source for downstream data modeling.
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__issue_event__project_id") }}
+      
+      - name: issue_event_id
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_sentry__issue_event__group_id") }}
+      
+      - name: issue_location
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_location") }}
+      
+      - name: issue_title
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_title") }}
+      
+      - name: issue_culprit
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_culprit") }}
+      
+      - name: issue_platform
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_platform") }}
+      
+      - name: issue_ip_address
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_ip_address") }}
+      
+      - name: issue_message
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_message") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__issue_event___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__issue_event___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_sentry__issue_event__created_at") }}
+      
+      - name: issue_user_data
+        description: |
+          {{ doc("stg_sentry__issue_event__issue_event_user_data") }}
+      

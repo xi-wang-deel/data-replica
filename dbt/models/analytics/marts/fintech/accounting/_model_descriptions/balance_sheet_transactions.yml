@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: balance_sheet_transactions
+    config:
+      group: finance
+    description:  |
+
+      List all JE that will impact the balance sheet
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_id") }}
+
+      - name: parent_account_number
+        description: |
+          {{ doc("int_netsuite_accounts__parent_account_number") }}
+
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}
+
+      - name: account_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_name") }}
+
+      - name: account_subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__account_subsidiary_full_name") }}
+    
+      - name : currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+
+      - name: account_category
+        description: |
+          {{ doc("int_netsuite_accounts__account_category") }}
+        data_type: varchar
+      
+      - name: subsidiary_currency
+        description: |
+          {{ doc("stg_netsuite_deel__currencies__symbol") }}
+      
+      - name: account_number
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_number") }}
+      
+      - name: transaction_line_memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+    
+      - name: transaction_subsidiary_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_name") }}
+
+      - name: transaction_subsidiary_full_name
+        description: |
+          {{ doc("int_netsuite_transaction_lines__transaction_subsidiary_full_name") }}
+
+      - name: account_description
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_description") }}
+        data_type: varchar
+
+      - name: account_name
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_name") }}
+        data_type: varchar
+
+      - name: account_type
+        description: |
+          {{ doc("stg_netsuite_deel__accounts__account_type") }}
+        data_type: varchar
+
+      - name: transaction_type
+        description: |
+          {{ doc("int_netsuite_balance_sheet_transactions__transaction_type") }}
+
+      - name: transaction_year
+        description: |
+          {{ doc("int_netsuite_balance_sheet_transactions__transaction_year") }}
+
+      - name: usd_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__usd_amount") }}
+      
+      - name: lc_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__lc_amount") }}
+
+      - name: subsidiary_currency_amount
+        description: |
+          {{ doc("int_netsuite_transaction_lines__subsidiary_currency_amount") }}
+
+      - name: posting_date
+        description: |
+          {{ doc("stg_netsuite_deel__accounting_period__posting_date") }}
+
+      - name: reversal_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
+
+      - name: transaction_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines___fivetran_synced") }}          

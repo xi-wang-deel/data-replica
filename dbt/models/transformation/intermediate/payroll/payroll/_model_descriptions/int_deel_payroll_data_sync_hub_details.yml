@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_deel_payroll_data_sync_hub_details
+    config:
+      group: payroll
+    description:  |
+
+      Intermediate model joining sync entities and errors data in case there are errors in the sync
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__contract_oid") }}
+
+      - name: sync_entity_id
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__sync_entity_id") }}
+
+      - name: sync_error_id
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__sync_error_id") }}
+
+      - name: sync_run_id
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__sync_run_id") }}
+
+      - name: entity_sync_status
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__entity_sync_status") }}
+
+      - name: error_message
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__error_message") }}
+
+      - name: error_type
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__error_type") }}
+
+      - name: is_error_resolved
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__is_error_resolved") }}
+
+      - name: entity_sync_created_at
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__entity_sync_created_at") }}
+
+      - name: issue_resolved_at
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__issue_resolved_at") }}
+
+      - name: entity_sync_updated_at
+        description: |
+          {{ doc("int_deel_payroll_data_sync_hub_details__entity_sync_updated_at") }}

@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__applications
+    config:
+      group: people
+    description: |
+      A candidate's Job Consideration in Ashby is stored in this table. One row represents one candidate's application for a specific job.
+    
+    columns:
+      - name: application_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__organization_id') }}
+
+      - name: job_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__job_id') }}
+
+      - name: candidate_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__candidate_id') }}
+
+      - name: interview_plan_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__interview_plan_id') }}
+
+      - name: current_interview_stage_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__current_interview_stage_id') }}
+
+      - name: process_instance_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__process_instance_id') }}
+
+      - name: source_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__source_id') }}
+
+      - name: archive_reason_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__archive_reason_id') }}
+
+      - name: resume_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__resume_id') }}
+
+      - name: applied_via_posting_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__applied_via_posting_id') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__imported_id') }}
+
+      - name: last_active_interview_stage_id
+        description: |
+          {{ doc('stg_ashby_deel__applications__last_active_interview_stage_id') }}
+
+      - name: application_status
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_status') }}
+
+      - name: process_status
+        description: |
+          {{ doc('stg_ashby_deel__applications__process_status') }}
+
+      - name: credited_to
+        description: |
+          {{ doc('stg_ashby_deel__applications__credited_to') }}
+
+      - name: submission_recaptcha_score
+        description: |
+          {{ doc('stg_ashby_deel__applications__submission_recaptcha_score') }}
+
+      - name: application_created_at
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_created_at') }}
+
+      - name: application_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_updated_at') }}
+
+      - name: process_status_due_at
+        description: |
+          {{ doc('stg_ashby_deel__applications__process_status_due_at') }}
+
+      - name: last_activity_at
+        description: |
+          {{ doc('stg_ashby_deel__applications__last_activity_at') }}
+
+      - name: custom_fields
+        description: |
+          {{ doc('stg_ashby_deel__applications__custom_fields') }}

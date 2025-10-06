@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: rpt_product_pipeline_stage_analysis
+    config:
+      group: customer_success
+    description: |
+      Owner: Alessandro Foa
+
+      Table that takes 6 months of Salesforce opportunities to analyse stage flow.
+      Analysis is at opportunity_type/opportunity_owner_region/product_code/stage_name grain.
+    columns:
+      - name: primary_key
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__primary_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+      - name: opportunity_owner_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}
+      - name: opportunity_owner_sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
+      - name: opportunity_owner_segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+      - name: num_products
+        description: |
+          {{ doc("int_salesforce_opportunities__num_products") }}     
+      - name: product_code_list
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+      - name: stage_index
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__stage_index") }}
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: is_reached_stage_date_interpolated
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__is_reached_stage_date_interpolated") }}
+      - name: reached_stage_date
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__reached_stage_date") }}
+      - name: days_to_next_stage
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_next_stage") }}
+      - name: days_to_onboarding
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_onboarding") }}
+      - name: days_to_closed_won
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_closed_won") }}
+      - name: days_to_activation
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_activation") }}
+      - name: days_to_go_live
+        description: |
+          {{ doc("rpt_product_pipeline_stage_analysis__days_to_go_live") }}

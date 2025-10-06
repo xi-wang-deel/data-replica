@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__candidates_tag
+    config:
+      group: people
+    description: |
+      Each row is a candidate tag, with a ID and a corresponding tag.
+    
+    columns:
+      - name: candidate_tag_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__candidate_tag_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__organization_id") }}
+      
+      - name: candidate_tag_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__candidate_tag_updated_at") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__imported_id") }}
+      
+      - name: candidate_tag_created_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__candidate_tag_created_at") }}
+      
+      - name: candidate_tag_title
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__candidate_tag_title") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("stg_ashby_deel__candidates_tag__is_archived") }}
+      

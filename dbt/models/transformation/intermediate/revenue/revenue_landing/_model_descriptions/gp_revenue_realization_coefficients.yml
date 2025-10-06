@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: gp_revenue_realization_coefficients
+    config:
+      group: revenue
+    description: |
+        Calculation of the coefficients for revenue realization over last 3 months
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fee_type
+        description: |
+          {{ doc("gp_revenue_realization_coefficients__fee_type") }}
+
+      - name: avg_coeff_last_3_months
+        description: |
+          {{ doc("gp_revenue_realization_coefficients__avg_coeff_last_3_months") }}

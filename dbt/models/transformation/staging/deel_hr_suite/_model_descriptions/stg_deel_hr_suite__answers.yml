@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__answers
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.answers source for downstream data modeling.
+      This model stores answers to survey questions - used in the Deel Engage Learning and Surveys models
+    columns:
+      - name: answer_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__answer_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__hris_organization_user_id") }}
+      
+      - name: question_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__question_id") }}
+      
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__assignment_id") }}
+      
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__form_submission_id") }}
+      
+      - name: calibrated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__calibrated_by_hris_organization_user_id") }}
+      
+      - name: rich_text_answer
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__rich_text_answer") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__answers___fivetran_synced") }}
+      
+      - name: calibrated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answers__calibrated_at") }}
+      

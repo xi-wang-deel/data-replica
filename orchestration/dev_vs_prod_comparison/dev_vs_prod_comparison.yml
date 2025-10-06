@@ -1,0 +1,20 @@
+# The database associated with the model (ie. transformation , analytics).
+database: transformation
+
+# SANDBOX database reference (must be sandbox e.g. sand_username_)
+dev_database: dev_transformation
+
+# The schema of the models (ie. fintech, revenue, payments, contracts).
+schema: fintech
+
+# Model name (e.g. int_rev_deel_talent).
+model: int_fintech_credit_notes
+
+# Array of fields for investigation (can be one or many).
+field: [is_child_credit_note_amount_consistent_usd]
+
+# desired measure (count, count_if, distinct_count, sum). Number of measures must match number of fields in argument above.
+measure: [count_if]
+
+# field to group by
+group: [year(refund_for_issued_at), is_child_credit_note_amount_consistent_usd]

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_field_history
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Ticket Field History table shows all changelogs for each ticket
+    Table links many-to-many fields & tickets and therefore has no primary key.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-field-options
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__unique_key") }}
+    data_tests:
+      - not_null
+      - unique
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__ticket_id") }}
+
+  - name: user_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__user_id") }}
+
+    # Strings
+  - name: field_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__field_name") }}
+
+  - name: value
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__value") }}
+
+    # Boolean
+  - name: is_update_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__is_update_active") }}
+
+    # Timestamps
+  - name: updated
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
+
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_history___fivetran_synced") }}

@@ -1,0 +1,1 @@
+alter table transformation.dbt_vitally.vitally_api_user rename to transformation.dbt_vitally.vitally_api_admins;

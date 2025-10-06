@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_organization_ops_support_cases_monthly
+    config:
+      group: ops
+    description: |
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__primary_product_code") }}
+
+      - name: total_ops_support_cases_created
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__total_ops_support_cases_created") }}
+
+      - name: total_ops_support_cases_created_payroll
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__total_ops_support_cases_created_payroll") }}
+
+      - name: is_top_1000_total_cases
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__is_top_1000_total_cases") }}
+
+      - name: is_top_1000_payroll_cases
+        description: |
+          {{ doc("int_organization_ops_support_cases_monthly__is_top_1000_payroll_cases") }}

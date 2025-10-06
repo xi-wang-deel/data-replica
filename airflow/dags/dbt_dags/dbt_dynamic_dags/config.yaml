@@ -1,0 +1,169 @@
+- name: weekly
+  owner: Data Platform
+  schedule_interval: "@weekly"
+  dbt_models_tags: weekly
+  description: "Runs models once a week"
+
+- name: deel_databases_quick_sync
+  owner: Finance Analytics
+  schedule_interval: "*/30 * * * *"
+  dbt_models_tags: quicksync
+  description: "Extract and load from deel databases quicksync tables"
+  sla_time_minutes: 30
+  connector_id: equip_severely
+
+- name: front
+  owner: Ops Analytics
+  schedule_interval: "0 5 * * *"
+  dbt_models_tags: front
+  description: "DAG for Front models, runs once a day at 5 am UTC"
+
+- name: gainsight
+  owner: Customer Success Analytics
+  schedule_interval: "0 */3 * * *"
+  dbt_models_tags: gainsight
+  description: "DAG for Gainsight models, runs once a hour"
+
+- name: github
+  owner: Ops Analytics
+  schedule_interval: "@daily"
+  dbt_models_tags: github
+  description: "Extract, load & Transform for github databases"
+  connector_id: civilisation_insignificant
+  fivetran_timeout: 54000 # 15 hours as the connector takes a long time to sync
+  fivetran_deferrable: true # deferrable to avoid blocking a worker for 15 hours
+
+- name: jira
+  owner: Ops Analytics
+  schedule_interval: "0 */1 * * *"
+  dbt_models_tags: jira
+  description: "Extract, load & Transform for jira databases"
+  connector_id: catch_magazine
+  fivetran_timeout: 150
+
+- name: mail_db
+  owner: Marketing Analytics
+  schedule_interval: "0 */1 * * *"
+  dbt_models_tags: mail_db
+  description: "Extract, load & Transform for email database"
+  connector_id: bullish_proclamation
+
+- name: ml
+  owner: Data Science
+  schedule_interval: "@monthly"
+  dbt_models_tags: ml
+  description: "Prepare transformed data for ml projects"
+
+- name: ds_daily
+  owner: Data Science
+  schedule_interval: "0 9 * * *"
+  dbt_models_tags: ds_daily
+  description: "Builds dbt models daily, intended only for Data Science team."
+
+- name: ds_monthly
+  owner: Data Science
+  schedule_interval: "0 0 2 * *"
+  dbt_models_tags: ds_monthly
+  description: "Run dbt models monthly, intended only for Data Science team."
+  dataset: 
+    - DBT_DS_MONTHLY__RUN_DBT_MODELS
+
+- name: monthly
+  owner: Data Platform
+  schedule_interval: "0 0 1 * *"
+  dbt_models_tags: monthly
+  description: "DAG for runs once a month"
+
+- name: ns_looker_diff_weekly
+  owner: Fintech Analytics
+  schedule_interval: "0 0 * * 1"
+  dbt_models_tags: weekly_ns_looker_diff
+  description: "Ingest rev difference for netsuite with looker"
+
+- name: people_analytics
+  owner: People Analytics
+  schedule_interval: "30 */3 * * *"
+  dbt_models_tags: people
+  description: "Runs models with People tag 1.5 hour after production database sync is triggered. This is for Deel People team internal HR analytics."
+
+- name: psps
+  owner: Data Science
+  schedule_interval: "0 */6 * * *"
+  dbt_models_tags: psps
+  description: "PSPs: stripe"
+  connector_id: lukewarm_physiognomy
+
+- name: quarterly
+  owner: Data Platform
+  schedule_interval: "0 0 1 */3 *"
+  dbt_models_tags: quarterly
+  description: "DAG for runs once a quarter"
+
+- name: sorted_databases
+  owner: Data Platform
+  schedule_interval: "0 */2 * * *"
+  dbt_models_tags: sorted
+  description: "Daily fivetran sync and dbt build for sorted db"
+  connector_id: misapprehension_decorated
+
+- name: temp_monthly
+  owner: Data Platform
+  schedule_interval: "0 6 1 * *"
+  dbt_models_tags: temp_monthly
+  description: "Temporary dag created for ML. Will be dropped in the near future. DO NOT ADD ANY TASKS!"
+
+- name: twice_a_day
+  owner: Data Science
+  schedule_interval: "0 */12 * * *"
+  dbt_models_tags: twice_a_day
+  description: "DAG for runs every 12 hours"
+
+- name: full_refresh
+  owner: Data Platform
+  schedule_interval: "20 0 25 * 0,3"
+  dbt_models_tags: weekly_full_refresh
+  description: "DAG to fully refresh dbt models tagged with weekly_full_refresh twice a week, and always on the 25th of the month. Runs on SUN and WED."
+  custom_dbt_command: "dbt --use-experimental-parser build --full-refresh -s tag:weekly_full_refresh"
+  start_date: "2024-06-18"
+
+- name: invoice_full_refresh
+  owner: Data Platform
+  schedule_interval: "0 12 1 * *"
+  dbt_models_tags: invoice_full_refresh
+  description: "DAG to fully refresh the main invoice dbt models. Runs on the last day of every month."
+  custom_dbt_command: "dbt --use-experimental-parser build --full-refresh -s tag:invoice_full_refresh"
+  start_date: "2024-07-16"
+
+- name: legalpad_models
+  owner: HR Engage & Onboarding Analytics
+  schedule_interval: "0 */4 * * *"
+  dbt_models_tags: legalpad
+  description: "DAG for legalpad models"
+  connector_id: unframed_conformity
+
+- name: fivetran
+  owner: Data Platform
+  schedule_interval: "@daily"
+  description: "DAG for fivetran log tables"
+  dbt_models_tags: fivetran
+  connector_id: standstill_excepting
+
+- name: accounting_snapshot_end_month
+  owner: Finance Analytics
+  schedule_interval: "40 10 L * *"
+  dbt_models_tags: netsuite_accounts
+  description: "DAG for snapshotting netsuite accounts models"
+  custom_dbt_command: "dbt --use-experimental-parser snapshot -s tag:netsuite_accounts"
+
+- name: accounting_snapshot_start_month
+  owner: Finance Analytics
+  schedule_interval: "10 0 1 * *"
+  dbt_models_tags: netsuite_accounts
+  description: "DAG for snapshotting netsuite accounts models"
+  custom_dbt_command: "dbt --use-experimental-parser snapshot -s tag:netsuite_accounts"
+
+- name: workbench_live
+  owner: Ops Analytics
+  schedule_interval: "*/30 * * * *"
+  dbt_models_tags: workbench_live
+  description: "DAG for workbench live models to run at every 30 minutes"

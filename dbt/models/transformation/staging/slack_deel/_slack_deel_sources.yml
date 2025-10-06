@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: knime_slack
+    database: RAW
+    tables:
+      - name: channel_messages
+  - name: slack
+    database: RAW
+    tables:
+      - name: users
+      - name: user_group
+      - name: channel
+  - name: slack_deel_external_stream
+    database: RAW
+    tables:
+      - name: channel_members
+      - name: channel_messages
+      - name: users
+      - name: threads
+      - name: channels
+      - name: messages
+
+
+
+
+
+

@@ -1,0 +1,158 @@
+version: 2
+
+models:
+  - name: int_deel_it_contributions_from_equipment
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that consolidates Total Contract Value (TCV) and Cost of Goods Sold (COGS) 
+      data for equipment contracts. This model combines rental and purchase contract data, 
+      filters out invalid contracts, and provides comprehensive financial metrics including 
+      TCV breakdowns by type and various COGS categories for margin analysis.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__reporting_date") }}
+        data_tests:
+          - not_null
+
+      - name: contract_item_type
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__contract_item_type") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__contract_id") }}
+  
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__rental_contract_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__purchase_contract_id") }}
+
+      - name: tcv_usd_rental
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_rental") }}
+
+      - name: tcv_usd_purchase
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_purchase") }}
+
+      - name: tcv_usd_service
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_service") }}
+
+      - name: tcv_usd_warranty
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_warranty") }}
+
+      - name: tcv_usd_end_of_contract_purchase
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_end_of_contract_purchase") }}
+
+      - name: tcv_usd_early_rental_end
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_early_rental_end") }}
+
+      - name: tcv_usd_credit_note
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_credit_note") }}
+
+      - name: tcv_usd_cancellation
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_cancellation") }}
+
+      - name: tcv_usd_assembled_delivery
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_assembled_delivery") }}
+
+      - name: tcv_usd_packaging
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd_packaging") }}
+
+      - name: tcv_discount_usd
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_discount_usd") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__tcv_usd") }}
+
+      - name: cogs_usd_procurement_amount
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_procurement_amount") }}
+
+      - name: cogs_usd_expected_residual_value
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_expected_residual_value") }}
+
+      - name: cogs_usd_npv_residual_value
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_npv_residual_value") }}
+
+      - name: cogs_usd_end_of_contract_purchase_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_end_of_contract_purchase_cost") }}
+
+      - name: cogs_usd_avg_other_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_avg_other_cost") }}
+
+      - name: cogs_usd_clearance_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_clearance_cost") }}
+
+      - name: cogs_usd_financing_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_financing_cost") }}
+
+      - name: cogs_usd_service_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_service_cost") }}
+
+      - name: cogs_usd_warranty_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_warranty_cost") }}
+
+      - name: cogs_usd_laptop_config_cost
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_laptop_config_cost") }}
+
+      - name: cogs_usd_other
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_other") }}
+
+      - name: cogs_usd_custom_sourcing
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_custom_sourcing") }}
+
+      - name: cogs_usd_express_shipping
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_express_shipping") }}
+
+      - name: cogs_usd_custom_shipping
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_custom_shipping") }}
+
+      - name: cogs_usd_redistribution_fee
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_redistribution_fee") }}
+
+      - name: cogs_usd_repair
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_repair") }}
+
+      - name: cogs_usd_replacement
+        description: |
+          {{ doc("int_deel_it_contributions_from_equipment__cogs_usd_replacement") }}

@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_deel_compliance__aml_screenings
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_compliance.aml_screenings source for downstream data modeling.
+
+    columns:
+      - name: aml_screening_id
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__aml_screening_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__entity_id") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__provider") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__organization_id") }}
+
+      - name: pep_screening_status
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__pep_screening_status") }}
+
+      - name: client_reference
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__client_reference") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__entity_type") }}
+
+      - name: adverse_media_screening_status
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__adverse_media_screening_status") }}
+
+      - name: sanctions_screening_status
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__sanctions_screening_status") }}
+
+      - name: trigger_source
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__trigger_source") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings___fivetran_deleted") }}
+
+      - name: is_referred
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__is_referred") }}
+
+      - name: request_succeed
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__request_succeed") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings___fivetran_synced") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__updated_at") }}
+
+      - name: request_payload
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__request_payload") }}
+
+      - name: response_payload
+        description: |
+          {{ doc("stg_deel_compliance__aml_screenings__response_payload") }}
+      

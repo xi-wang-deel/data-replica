@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__career_leveling_frameworks
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+        This model is for staging the data from the zavvy_public.career_leveling_frameworks source
+
+    columns:
+      - name: career_leveling_framework_id
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__career_leveling_framework_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__company_id") }}
+
+      - name: career_leveling_framework_name
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__career_leveling_framework_name") }}
+
+      - name: color_in_hex
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__color_in_hex") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__position") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__career_leveling_frameworks___fivetran_synced") }}

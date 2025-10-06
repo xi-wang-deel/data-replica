@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_deel_employee_data_management__instance_data_point_values
+    config:
+      group: eor
+    description:  |
+
+      Table description
+
+    columns:
+
+      - name: instance_data_point_value_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__instance_data_point_values__instance_data_point_value_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: data_point_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__instance_data_point_values__data_point_id") }}
+
+      - name: instance_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__instance_data_point_values__instance_id") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_employee_data_management__instance_data_point_values__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__instance_data_point_values__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__instance_data_point_values__updated_at") }}

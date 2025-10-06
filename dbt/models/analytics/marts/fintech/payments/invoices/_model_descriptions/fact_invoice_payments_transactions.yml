@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: fact_invoice_payments_transactions
+    config:
+      group: payments
+    description: |
+
+      Table which links invoice to payment transaction in a many-to-many relationship and therefore has no primary key.
+      Used to determine invoice associated payments.
+
+    columns:
+      - name: invoice_payments_transaction_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__invoice_payments_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__invoice_id") }}
+        data_tests:
+          - not_null
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payments_transactions__payments_transaction_id") }}

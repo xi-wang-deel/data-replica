@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_zoominfo_deel__contacts
+    config:
+      group: sales
+    description: |
+      
+      Staging model for enrichment info on contact (account user) level, from third party provider ZoomInfo
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: zoominfo_contact_id
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_contact_id") }}
+
+      - name: zoominfo_company_id
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_company_id") }}
+
+      - name: zoominfo_email
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_email") }}
+
+      - name: zoominfo_first_name
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_first_name") }}
+
+      - name: zoominfo_last_name
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_last_name") }}
+
+      - name: zoominfo_job_title
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_job_title") }}
+
+      - name: zoominfo_management_level
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_management_level") }}
+
+      - name: zoominfo_direct_phone_number
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_direct_phone_number") }}
+
+      - name: zoominfo_mobile_phone_number
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_mobile_phone_number") }}
+
+      - name: zoominfo_department
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_department") }}
+
+      - name: zoominfo_street
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_street") }}
+
+      - name: zoominfo_city
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_city") }}
+
+      - name: zoominfo_state
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_state") }}
+
+      - name: zoominfo_zip_code
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_zip_code") }}
+
+      - name: zoominfo_country
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_country") }}
+
+      - name: zoominfo_linkedin_profile_url
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: zoominfo_latest_exported_at
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_latest_exported_at") }}
+
+      - name: zoominfo_account_website
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_account_website") }}
+

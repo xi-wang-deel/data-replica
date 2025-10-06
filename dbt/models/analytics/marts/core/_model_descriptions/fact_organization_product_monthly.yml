@@ -1,0 +1,630 @@
+version: 2
+
+models:
+  - name: fact_organization_product_monthly
+    config:
+      group: data_platform
+    meta:
+      impact_analysis_arguments: {
+        dimension: "reporting_month",
+        date_field: "reporting_month",
+        metrics: {
+          all_numeric_columns: "sum",
+        },
+        thresholds: {
+          all_numeric_columns: 100,
+        }
+      }
+    description: |      
+      We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
+      
+      This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform. 
+      
+      You can find the logic for how we attribute dates and other key dimensions, like business units, to our KPI metrics in the document below:
+      https://docs.google.com/spreadsheets/d/1F6MkSszMy4if4JWB6m_X48_eNyOF6ksB5hZm2jG4zq8/edit#gid=1502819086
+      
+      Notes:
+      - We utilize incremental modeling to fetch records from the intermediate layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on the Core analytics tables.
+      - Some metrics are non-additive meaning that they are calculated at a specific granularity. Example being contracts_active_monthly. For each Core aggregation, we will redefine these metrics at their specific grain.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_organization_product_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_month_key
+        description: |
+          {{ doc("int_organization_spine_monthly__organization_month_key") }} 
+
+      - name: reporting_month
+        description: |
+          {{ doc("fact_organization_product_monthly__date") }} 
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}        
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}          
+
+      - name: segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}
+
+      - name: region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+
+      - name: contracts_active_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
+
+      - name: contracts_active_eom
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_eom") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_new") }}
+
+      - name: contracts_ended
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_ended") }}                    
+
+      - name: terminations_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_executed") }}
+
+      - name: terminations_addressable_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
+
+      - name: engage_plugins_active_monthly
+        description: |
+          {{ doc("int_organization_engage_monthly__engage_plugins_active_monthly") }}
+
+      - name: zd_tickets_created
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}
+
+      - name: zd_tickets_first_solved
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_solved") }}
+
+      - name: zd_tickets_reopened_by_end_user
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_reopened_by_end_user") }}
+
+      - name: zd_tickets_first_escalated
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_escalated") }}   
+
+      - name: nps_questions_answered_bad
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_bad") }}
+
+      - name: nps_questions_answered_good
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_good") }}
+
+      - name: nps_questions_answered_neutral
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_neutral") }}
+
+      - name: nps_rating_total
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_rating_total") }}
+
+      - name: csat_reviews_submitted
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted") }}
+
+      - name: csat_reviews_submitted_good
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_good") }}
+
+      - name: csat_reviews_submitted_bad
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_bad") }}
+
+      - name: csat_reviews_submitted_neutral
+        description: |
+          {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}
+
+      - name: contracts_payable
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable") }}
+
+      - name: contracts_payable_new
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable_new") }}
+
+      - name: contracts_payable_activated
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable_activated") }}
+
+      - name: contracts_payable_deactivated
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable_deactivated") }}
+
+      - name: has_contracts_payable_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}
+
+      - name: has_contracts_payable_new_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__has_contracts_payable_new_monthly") }}
+
+      - name: gmv_amount_usd_by_issue_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_amount_usd_by_issue_date") }}
+
+      - name: gmv_paid_amount_usd_by_issue_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_paid_amount_usd_by_issue_date") }}
+
+      - name: gmv_processing_amount_usd_by_issue_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_processing_amount_usd_by_issue_date") }}
+
+      - name: gmv_pending_amount_usd_by_issue_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_pending_amount_usd_by_issue_date") }}
+
+      - name: gmv_open_amount_usd_by_issue_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_open_amount_usd_by_issue_date") }}
+
+      - name: gmv_amount_usd_by_paid_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_amount_usd_by_paid_date") }}
+
+      - name: gmv_paid_amount_usd_by_paid_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_paid_amount_usd_by_paid_date") }}
+
+      - name: gmv_processing_amount_usd_by_paid_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_processing_amount_usd_by_paid_date") }}
+
+      - name: contracts_generating_revenue
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: saas_revenue_deel_governed_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_deel_governed_usd") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__recurring_revenue_usd") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__arr_usd") }}
+
+      - name: is_organization_active_monthly
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_active_monthly") }}
+
+      - name: is_organization_payable_monthly
+        description: |
+          {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}
+
+      - name: is_organization_generating_saas_service_revenue_monthly
+        description: |
+          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}      
+
+      - name: is_organization_generating_revenue_monthly
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_generating_revenue_monthly") }}
+
+      - name: is_organization_new
+      
+      - name: saas_revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_0m") }}
+
+      - name: saas_revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
+
+      - name: least_saas_revenue_usd_0m_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__least_saas_revenue_usd_0m_12m") }}
+
+      - name: revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
+
+      - name: revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+
+      - name: least_revenue_usd_0m_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__least_revenue_usd_0m_12m") }}
+
+      - name: products_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_start_of_month") }}
+
+      - name: products_churning_end_of_month
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churning_end_of_month") }}
+
+      - name: products_active_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_12m") }}
+
+      - name: products_churned_end_of_month_after_active_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_end_of_month_after_active_12m") }}
+
+      - name: products_churned_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_in_next_12m") }}
+
+      - name: products_won_back_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m") }}
+
+      - name: products_active_start_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_start_of_month_orgs_above_500_usd") }}
+
+      - name: products_churning_end_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churning_end_of_month") }}
+
+      - name: products_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_12m_orgs_above_500_usd") }}
+
+      - name: products_churned_end_of_month_after_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_end_of_month_after_active_12m_orgs_above_500_usd") }}
+
+      - name: products_churned_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_in_next_12m_orgs_above_500_usd") }}
+
+      - name: products_won_back_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m_orgs_above_500_usd") }}
+
+      - name: committed_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_revenue_usd") }}
+
+      - name: committed_recurring_revenue_usd
+        description: |
+          {{ doc("int_order_form_line_items__committed_recurring_revenue_usd") }}
+
+      - name: net_realized_recurring_commitment_usd
+        description: |
+          {{ doc("int_order_form_product_realization_monthly__net_realized_recurring_commitment_usd") }}
+
+      - name: gross_realized_recurring_commitment_usd
+        description: |
+          {{ doc("int_order_form_product_realization_monthly__gross_realized_recurring_commitment_usd") }}
+
+      - name: new_commit_tcv
+        description: |
+          {{ doc("int_order_form_product_won_monthly__new_commit_tcv") }}
+
+      - name: new_commit_acv
+        description: |
+          {{ doc("int_order_form_product_won_monthly__new_commit_acv") }}
+
+      - name: new_commit_annual_run_rate_usd
+        description: |
+          {{ doc("int_order_form_product_won_monthly__new_commit_annual_run_rate_usd") }}
+
+      - name: renewal_tcv
+        description: |
+          {{ doc("int_order_form_product_won_monthly__renewal_tcv") }}
+
+      - name: renewal_acv
+        description: |
+          {{ doc("int_order_form_product_won_monthly__renewal_acv") }}
+
+      - name: renewal_annual_run_rate_usd
+        description: |
+          {{ doc("int_order_form_product_won_monthly__renewal_annual_run_rate_usd") }}
+
+      - name: has_equity_integration_active_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__has_equity_integration_active_monthly") }}
+
+      - name: is_eor_equity_enabled_as_direct_grant_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_as_direct_grant_monthly") }}
+
+      - name: is_eor_equity_enabled_as_deel_grant_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_as_deel_grant_monthly") }}
+
+      - name: is_eor_equity_enabled_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_monthly") }}
+
+      - name: has_active_api_usage
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_api_usage") }}
+
+      - name: has_active_deel_integration
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_deel_integration") }}
+
+      - name: has_active_partner_integration
+        description: |
+          {{ doc("fact_connectivity_org_monthly_activity__has_active_partner_integration") }}
+
+      - name: has_active_ai_usage
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__has_active_ai_usage") }}
+
+      - name: count_active_deel_integrations
+        description: |
+          {{ doc("int_connectivity_metrics_monthly__count_active_deel_integrations") }}
+
+      - name: count_active_partner_integrations
+        description: |
+          {{ doc("int_connectivity_metrics_monthly__count_active_partner_integrations") }}
+
+      - name: count_api_requests
+        description: |
+          {{ doc("int_connectivity_metrics_monthly__count_api_requests") }}
+
+      - name: api_gmv_usd
+        description: |
+          {{ doc("fact_api_gmv__gmv_amount_usd") }}
+
+      - name: count_webhook_subs
+        description: |
+          {{ doc("int_connectivity_metrics_monthly__count_webhook_subs") }}
+
+      - name: mrr_expanded_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_yoy") }}
+
+      - name: mrr_churned_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_yoy") }}
+
+      - name: mrr_contracted_yoy
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_yoy") }}
+
+      - name: mrr_new_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_new_mom") }}
+
+      - name: mrr_expanded_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_expanded_mom") }}
+
+      - name: mrr_contracted_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_contracted_mom") }}
+
+      - name: mrr_at_risk_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_at_risk_mom") }}
+
+      - name: mrr_returned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_returned_mom") }}
+
+      - name: mrr_won_back_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_won_back_mom") }}
+
+      - name: mrr_churned_mom
+        description: |
+          {{ doc("int_retention_organization_monthly__mrr_churned_mom") }}
+
+      - name: products_new_business_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_new_business_mom") }}
+
+      - name: products_flat_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_flat_mom") }}
+
+      - name: products_price_up_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_price_up_mom") }}
+
+      - name: products_price_down_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_price_down_mom") }}
+
+      - name: products_at_risk_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_at_risk_mom") }}
+
+      - name: products_return_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_return_mom") }}
+
+      - name: products_churn_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churn_mom") }}
+          
+      - name: products_win_back_mom
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_win_back_mom") }}
+
+      - name: is_organization_new
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_new") }}
+
+      - name: is_organization_cross_sell
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_cross_sell") }}
+
+      - name: new_logo_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_revenue_usd") }}
+
+      - name: cross_sell_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_revenue_usd") }}
+
+      - name: existing_business_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd") }}
+
+      - name: existing_business_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd_mom") }}
+
+      - name: new_logo_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_saas_revenue_usd") }}
+
+      - name: cross_sell_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd_mom") }}
+
+      - name: zd_csat_total_score
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_csat_total_score") }}
+
+      - name: zd_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_csat") }}
+
+      - name: zd_positive_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_positive_csat") }}
+
+      - name: zd_neutral_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_neutral_csat") }}
+
+      - name: zd_negative_csats
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_tickets_with_negative_csat") }}
+
+      - name: zd_frt_breaches
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_frt_breaches") }}
+
+      - name: zd_frt_instances
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_frt_instances") }}
+
+      - name: zd_nrt_breaches
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_nrt_breaches") }}
+
+      - name: zd_nrt_instances
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_nrt_instances") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_frt
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_frt") }}
+
+      - name: zd_total_business_seconds_used_to_fulfill_nrt
+        description: |
+          {{ doc("int_organization_zd_tickets_daily__zd_total_business_seconds_used_to_fulfill_nrt") }}
+
+      - name: count_active_hris_profiles
+        description: |
+          {{ doc("fact_organization_product_monthly__count_active_hris_profiles") }}
+
+      - name: expected_mrr_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__expected_mrr_won") }}   
+
+      - name: expected_mrr_new_logo_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__expected_mrr_new_logo_won") }}   
+
+      - name: expected_mrr_expansion_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__expected_mrr_expansion_won") }}   
+
+      - name: expected_mrr_cross_sell_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__expected_mrr_cross_sell_won") }}    
+
+      - name: opportunities_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_won") }}   
+
+      - name: opportunities_new_logo_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_new_logo_won") }}   
+
+      - name: opportunities_expansion_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_expansion_won") }}  
+
+      - name: opportunities_cross_sell_won
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_cross_sell_won") }}  
+
+      - name: opportunities_new_logo_decided
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_new_logo_decided") }}   
+
+      - name: opportunities_expansion_decided
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_expansion_decided") }}  
+
+      - name: opportunities_cross_sell_decided
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_cross_sell_decided") }}  
+
+      - name: opportunities_decided
+        description: |
+          {{ doc("int_opportunity_decided_region_monthly__opportunities_decided") }} 

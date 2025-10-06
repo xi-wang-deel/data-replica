@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_public__custom_widgets
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.custom_widgets source for downstream data modeling.
+    columns:
+      - name: custom_widget_id
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__custom_widget_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__organization_id") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__updated_by") }}
+      
+      - name: deleted_by
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__deleted_by") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__created_by") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__title") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__description") }}
+      
+      - name: is_global
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__is_global") }}
+      
+      - name: workers_only
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__workers_only") }}
+      
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__is_enabled") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__created_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__deleted_at") }}
+      

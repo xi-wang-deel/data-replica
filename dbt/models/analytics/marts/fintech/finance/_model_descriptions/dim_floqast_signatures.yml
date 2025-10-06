@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: dim_floqast_signatures
+    config:
+      group: finance
+    description:  |
+
+      Table storing all the signatures from Floqast checklists and reconciliations.
+
+    columns:
+      - name: signature_id
+        description: |
+          {{ doc("int_floqast_signatures__signature_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: floqast_checklist_id
+        description: |
+          {{ doc("int_floqast_signatures__floqast_checklist_id") }}
+
+      - name: floqast_reconciliation_id
+        description: |
+          {{ doc("int_floqast_signatures__floqast_reconciliation_id") }}
+
+      - name: assigned_group
+        description: |
+          {{ doc("int_floqast_signatures__assigned_group") }}
+
+      - name: assigned_to
+        description: |
+          {{ doc("int_floqast_signatures__assigned_to") }}
+
+      - name: assigned_to_user
+        description: |
+          {{ doc("int_floqast_signatures__assigned_to_user") }}
+
+      - name: json
+        description: |
+          {{ doc("int_floqast_signatures__json") }}
+
+      - name: meta_data
+        description: |
+          {{ doc("int_floqast_signatures__meta_data") }}
+
+      - name: signed_by
+        description: |
+          {{ doc("int_floqast_signatures__signed_by") }}
+
+      - name: source
+        description: |
+          {{ doc("int_floqast_signatures__source") }}
+
+      - name: due_date
+        description: |
+          {{ doc("int_floqast_signatures__due_date") }}
+
+      - name: signed_date
+        description: |
+          {{ doc("int_floqast_signatures__signed_date") }}

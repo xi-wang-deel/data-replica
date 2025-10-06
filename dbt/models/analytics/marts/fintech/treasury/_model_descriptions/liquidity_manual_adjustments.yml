@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: liquidity_manual_adjustments
+    config:
+      group: finance
+    description: |
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("liquidity_manual_adjustments__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: modifier_email
+        description: |
+          {{ doc("liquidity_manual_adjustments__modifier_email") }}
+
+      - name: manual_adjustment_reason
+        description: |
+          {{ doc("liquidity_manual_adjustments__manual_adjustment_reason") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("liquidity_manual_adjustments__amount_usd") }}
+
+      - name: is_entry_valid
+        description: |
+          {{ doc("liquidity_manual_adjustments__is_entry_valid") }}
+
+      - name: adjustment_date
+        description: |
+          {{ doc("liquidity_manual_adjustments__adjustment_date") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("liquidity_manual_adjustments__saved_at") }}

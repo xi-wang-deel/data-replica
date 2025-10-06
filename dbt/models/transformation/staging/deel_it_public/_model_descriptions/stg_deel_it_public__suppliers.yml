@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__suppliers
+    config:
+      group: deel_it
+
+    description: Staging model for suppliers from the deelit_public_stream source. This model cleans and prepares the suppliers data for further transformation.
+
+    columns:
+
+      - name: id
+        description: '{{ doc("stg_deel_it_public__suppliers__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__suppliers__created_at") }}'
+
+      - name: supplier_type
+        description: '{{ doc("stg_deel_it_public__suppliers__supplier_type") }}'
+
+      - name: name
+        description: '{{ doc("stg_deel_it_public__suppliers__name") }}'
+
+      - name: legal_name
+        description: '{{ doc("stg_deel_it_public__suppliers__legal_name") }}'
+
+      - name: payment_term
+        description: '{{ doc("stg_deel_it_public__suppliers__payment_term") }}'
+
+      - name: primary_currency
+        description: '{{ doc("stg_deel_it_public__suppliers__primary_currency") }}'
+
+      - name: allowed_currencies
+        description: '{{ doc("stg_deel_it_public__suppliers__allowed_currencies") }}'
+
+      - name: credit_limit_amount
+        description: '{{ doc("stg_deel_it_public__suppliers__credit_limit_amount") }}'
+
+      - name: unlimited_credit
+        description: '{{ doc("stg_deel_it_public__suppliers__unlimited_credit") }}'
+
+      - name: hofy_subsidiary_id
+        description: '{{ doc("stg_deel_it_public__suppliers__hofy_subsidiary_id") }}'
+
+      - name: countries
+        description: '{{ doc("stg_deel_it_public__suppliers__countries") }}'
+
+      - name: billing_address_id
+        description: '{{ doc("stg_deel_it_public__suppliers__billing_address_id") }}'
+
+      - name: shipping_address_id
+        description: '{{ doc("stg_deel_it_public__suppliers__shipping_address_id") }}' 

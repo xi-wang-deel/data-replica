@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: int_deel_engage_learning_programs
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This model represent all the published Programs and Courses included in them.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_engage_learning_programs__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__created_by_hris_organization_user_id") }}
+
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__draft_for_id") }}
+
+      - name: journey_id
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__journey_id") }}
+
+      - name: learning_program_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__learning_program_id") }}
+
+      - name: marked_as_deleted_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__marked_as_deleted_by_hris_organization_user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__organization_id") }}
+
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__updated_by_hris_organization_user_id") }}
+
+      - name: is_completion_required
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__is_completion_required") }}
+
+      - name: is_self_enrollment_allowed
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__is_self_enrollment_allowed") }}
+
+      - name: is_time_based
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__is_time_based") }}
+
+      - name: journey_title
+        description: |
+          {{ doc("stg_deel_hr_suite__journeys__title") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_program_resources__position") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__title") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__created_at") }}
+
+      - name: marked_as_deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__marked_as_deleted_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__published_at") }}
+
+      - name: recently_edited_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__recently_edited_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__learning_programs__updated_at") }}
+

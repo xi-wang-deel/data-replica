@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: stg_deel_common__regions
+    config:
+      group: contracts
+    description:  |
+        Dev Owner: None
+        
+        Table for storing all regions/states/provinces
+
+    columns:
+      - name: region_id
+        description: |
+          {{ doc("stg_deel_common__regions__region_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_common__regions__country_code") }}
+
+      - name: region_code
+        description: |
+          {{ doc("stg_deel_common__regions__region_code") }}
+
+      - name: region_name
+        description: |
+          {{ doc("stg_deel_common__regions__region_name") }}

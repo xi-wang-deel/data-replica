@@ -1,0 +1,189 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_companies
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This table contains data about companies within deel engage
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_assignment_created_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_assignment_created_at") }}
+
+      - name: first_goal_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_goal_assignment_at") }}
+
+      - name: first_journey_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_journey_assignment_at") }}
+
+      - name: first_survey_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_survey_assignment_at") }}
+
+      - name: first_career_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_career_assignment_at") }}
+
+      - name: first_review_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_review_assignment_at") }}
+
+      - name: first_learning_program_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__first_learning_program_assignment_at") }}
+
+      - name: tenth_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__tenth_assignment_at") }}
+
+      - name: fiftieth_assignment_at
+        description: |
+          {{ doc("dim_deel_engage_companies__fiftieth_assignment_at") }}
+
+      - name: days_to_first_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_assignment") }}
+
+      - name: days_to_first_career_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_career_assignment") }}
+
+      - name: days_to_first_goal_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_goal_assignment") }}
+
+      - name: days_to_first_review_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_review_assignment") }}
+
+      - name: days_to_first_learning_program_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_learning_program_assignment") }}
+
+      - name: days_to_first_journ_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_journ_assignment") }}
+
+      - name: days_to_first_survey_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_first_survey_assignment") }}
+
+      - name: signed_date
+        description: |
+          {{ doc("dim_deel_engage_companies__signed_date") }}
+
+      - name: product_start_date
+        description: |
+          {{ doc("dim_deel_engage_companies__product_start_date") }}
+
+      - name: first_worker_assigned_date
+        description: |
+          {{ doc("dim_deel_engage_companies__first_worker_assigned_date") }}
+
+      - name: days_signed_to_start
+        description: |
+          {{ doc("dim_deel_engage_companies__days_signed_to_start") }}
+
+      - name: days_start_to_enabled
+        description: |
+          {{ doc("dim_deel_engage_companies__days_start_to_enabled") }}
+
+      - name: days_enabled_to_worker
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_worker") }}
+
+      - name: days_worker_to_assignment
+        description: |
+          {{ doc("dim_deel_engage_companies__days_worker_to_assignment") }}
+
+      - name: performance_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__performance_reporting_date") }}
+
+      - name: career_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__career_reporting_date") }}
+
+      - name: learning_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__learning_reporting_date") }}
+
+      - name: survey_module_enabled_at
+        description: |
+          {{ doc("int_deel_engage_engage_enabled__survey_reporting_date") }}
+
+      - name: days_enabled_to_performance_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_performance_module") }}
+
+      - name: days_enabled_to_career_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_career_module") }}
+
+      - name: days_enabled_to_learning_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_learning_module") }}
+
+      - name: days_enabled_to_survey_module
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_survey_module") }}
+
+      - name: days_workers_to_success_handoff
+        description: |
+          {{ doc("dim_deel_engage_companies__days_workers_to_success_handoff") }}
+
+      - name: days_enabled_to_success_handoff
+        description: |
+          {{ doc("dim_deel_engage_companies__days_enabled_to_success_handoff") }}
+
+      - name: success_handoff_date
+        description: |
+          {{ doc("dim_deel_engage_companies__success_handoff_date") }}
+
+      - name: org_activated_date
+        description: |
+          {{ doc("dim_deel_engage_companies__org_activated_date") }}
+
+      - name: days_first_worker_to_activated
+        description: |
+          {{ doc("dim_deel_engage_companies__days_first_worker_to_activated") }}
+
+      - name: churn_date
+        description: |
+          {{ doc("dim_deel_engage_companies__churn_date") }}
+
+      - name: churned_before_success_handoff
+        description: |
+          {{ doc("dim_deel_engage_companies__churned_before_success_handoff") }}
+
+      - name: adopted_date
+        description: |
+          {{ doc("int_deel_engage_adoption__adopted_date") }}
+
+      - name: workers_when_adopted
+        description: |
+          {{ doc("int_deel_engage_adoption__workers_when_adopted") }}
+
+      - name: engage_enabled_date
+        description: |
+          {{ doc("dim_deel_engage_companies__engage_enabled_date") }}
+
+      - name: days_to_adopted_timestamp
+        description: |
+          {{ doc("dim_deel_engage_companies__days_to_adopted_timestamp") }}
+
+      - name: engage_admin_email
+        description: |
+          {{ doc("dim_deel_engage_companies__engage_admin_email") }}
+

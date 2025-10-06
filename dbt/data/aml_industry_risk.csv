@@ -1,0 +1,185 @@
+NAICS_CODE,INDUSTRY,SIC_CODE,SIC_NAME
+424940,Tobacco product and electronic cigarette merchant wholesalers,5194,Tobacco and Tobacco Products
+458210,Shoe retailers,5139,Footwear
+458210,Shoe retailers,5661,Shoe Stores
+458210,Shoe retailers,5961,Catalog and Mail-Order Houses
+458210,Shoe retailers,5960,Direct Selling Establishments
+444110,Home centers,5031,"Lumber, Plywood, Millwork, and Wood Panels"
+444110,Home centers,5211,Lumber and Other Building Materials Dealers
+459110,Sporting goods retailers,5091,Sporting and Recreational Goods and Supplies
+459110,Sporting goods retailers,5099,"Durable Goods, Not Elsewhere Classified"
+459110,Sporting goods retailers,5941,Sporting Goods Stores and Bicycle Shops
+459110,Sporting goods retailers,7699,"Repair Shops and Related Services, Not Elsewhere Classified"
+459110,Sporting goods retailers,5961,Catalog and Mail-Order Houses
+459110,Sporting goods retailers,5963,Direct Selling Establishments
+444120,Paint and wallpaper retailers,5231,"Paint, Glass, and Wallpaper Stores"
+459120,"Hobby, toy, and game retailers",5092,Toys and Hobby Goods and Supplies
+459120,"Hobby, toy, and game retailers",5099,"Durable Goods, Not Elsewhere Classified"
+459120,"Hobby, toy, and game retailers",5945,"Hobby, Toy, and Game Shops"
+459120,"Hobby, toy, and game retailers",5961,Catalog and Mail-Order Houses
+459120,"Hobby, toy, and game retailers",5963,Direct Selling Establishments
+444230,Outdoor power equipment retailers,5083,Farm and Garden Machinery and Equipment
+444230,Outdoor power equipment retailers,5261,"Retail Nurseries, Lawn and Garden Supply Stores"
+444230,Outdoor power equipment retailers,7699,"Repair Shops and Related Services, Not Elsewhere Classified"
+444230,Outdoor power equipment retailers,5961,Catalog and Mail-Order Houses
+444230,Outdoor power equipment retailers,5963,Direct Selling Establishments
+459130,"Sewing, needlework, and piece goods retailers",5131,"Piece Goods, Notions, and Other Dry Good"
+459130,"Sewing, needlework, and piece goods retailers",5714,"Drapery, Curtain, and Upholstery Stores"
+459130,"Sewing, needlework, and piece goods retailers",5949,"Sewing, Needlework, and Piece Goods Stores"
+459130,"Sewing, needlework, and piece goods retailers",5961,Catalog and Mail-Order Houses
+459130,"Sewing, needlework, and piece goods retailers",5963,Direct Selling Establishments
+444240,"Nursery, garden center, and farm supply retailers",5153,Grain and Field Beans
+444240,"Nursery, garden center, and farm supply retailers",5159,"Farm-Product Raw Materials, Not Elsewhere Classified"
+444240,"Nursery, garden center, and farm supply retailers",5191,Farm Supplies
+444240,"Nursery, garden center, and farm supply retailers",5193,"Flowers, Nursery Stock, and Florists' Supplies"
+444240,"Nursery, garden center, and farm supply retailers",5261,"Retail Nurseries, Lawn and Garden Supply Stores"
+444240,"Nursery, garden center, and farm supply retailers",5961,Catalog and Mail-Order Houses
+444240,"Nursery, garden center, and farm supply retailers",5963,Direct Selling Establishments
+459140,Musical instrument and supplies retailers,5736,Musical Instrument Stores
+459140,Musical instrument and supplies retailers,5961,Catalog and Mail-Order Houses
+459140,Musical instrument and supplies retailers,5963,Direct Selling Establishments
+445131,Convenience retailers,5411,Grocery Stores
+445131,Convenience retailers,5961,Catalog and Mail-Order Houses
+445131,Convenience retailers,5963,Direct Selling Establishments
+459210,Book retailers and news dealers,5192,"Books, Periodicals, and Newspapers"
+459210,Book retailers and news dealers,5942,Book Stores
+459210,Book retailers and news dealers,5994,News Dealers and Newsstands
+459210,Book retailers and news dealers,5961,Catalog and Mail-Order Houses
+459210,Book retailers and news dealers,5963,Direct Selling Establishments
+445132,Vending machine operators,5962,Automatic Merchandising Machine Operators
+459310,Florists,5992,Florists
+459310,Florists,5961,Catalog and Mail-Order Houses
+459310,Florists,5963,Direct Selling Establishments
+445320,"Beer, wine, and liquor retailers",5181,Beer and Ale
+445320,"Beer, wine, and liquor retailers",5182,Wine and Distilled Alcoholic Beverages
+445320,"Beer, wine, and liquor retailers",5921,Liquor Stores
+445320,"Beer, wine, and liquor retailers",5961,Catalog and Mail-Order Houses
+445320,"Beer, wine, and liquor retailers",5963,Direct Selling Establishments
+459410,Office supplies and stationery retailers,5044,Office Equipment
+459410,Office supplies and stationery retailers,5049,"Professional Equipment and Supplies, Not Elsewhere Classified"
+459410,Office supplies and stationery retailers,5111,Printing and Writing Paper
+459410,Office supplies and stationery retailers,5112,Stationery and Office Supplies
+459410,Office supplies and stationery retailers,5943,Stationery Stores
+459410,Office supplies and stationery retailers,5961,Catalog and Mail-Order Houses
+459410,Office supplies and stationery retailers,5963,Direct Selling Establishments
+449110,Furniture retailers,5021,Furniture
+449110,Furniture retailers,5712,Furniture Stores
+449110,Furniture retailers,5961,Catalog and Mail-Order Houses
+449110,Furniture retailers,5963,Direct Selling Establishments
+459420,"Gift, novelty, and souvenir retailers",5199,"Nondurable Goods, Not Elsewhere Classified"
+459420,"Gift, novelty, and souvenir retailers",5947,"Gift, Novelty, and Souvenir Shops"
+459420,"Gift, novelty, and souvenir retailers",5961,Catalog and Mail-Order Houses
+459420,"Gift, novelty, and souvenir retailers",5963,Direct Selling Establishments
+449121,Floor covering retailers,5023,Home furnishings
+449121,Floor covering retailers,5713,Floor Covering Stores
+449121,Floor covering retailers,5961,Catalog and Mail-Order Houses
+449121,Floor covering retailers,5963,Direct Selling Establishments
+459510,Used merchandise retailers,5932,Used Merchandise Stores
+459510,Used merchandise retailers,5961,Catalog and Mail-Order Houses
+459510,Used merchandise retailers,5963,Direct Selling Establishments
+449129,All other home furnishings retailers,5719,Miscellaneous home furnishings Stores
+449129,All other home furnishings retailers,7699,"Repair Shops and Related Services, Not Elsewhere Classified"
+449129,All other home furnishings retailers,5961,Catalog and Mail-Order Houses
+449129,All other home furnishings retailers,5963,Direct Selling Establishments
+459999,All other miscellaneous retailers,5085,Industrial Supplies
+459999,All other miscellaneous retailers,5113,Industrial and Personal Service Paper
+459999,All other miscellaneous retailers,5162,Plastics Materials and Basic Forms and Shapes
+459999,All other miscellaneous retailers,5999,"Miscellaneous Retail Stores, Not Elsewhere Classified"
+459999,All other miscellaneous retailers,5961,Catalog and Mail-Order Houses
+459999,All other miscellaneous retailers,5963,Direct Selling Establishments
+449210,Electronics and appliance retailers,5064,"Electrical Appliances, Television and Radio Sets"
+449210,Electronics and appliance retailers,5722,Household Appliance Stores
+449210,Electronics and appliance retailers,7623,Refrigeration and Air-Conditioning Service and Repair Shops
+449210,Electronics and appliance retailers,7629,"Electrical and Electronic Repair Shops, Not Elsewhere Classified"
+449210,Electronics and appliance retailers,5045,Computers and Computer Peripheral Equipment and Software
+449210,Electronics and appliance retailers,5064,"Electrical Appliances, Television and Radio Sets"
+449210,Electronics and appliance retailers,5065,"Electronic Parts and Equipment, Not Elsewhere Classified"
+449210,Electronics and appliance retailers,5099,"Durable Goods, Not Elsewhere Classified"
+449210,Electronics and appliance retailers,5731,"Radio, Television, and Consumer Electronics Stores"
+449210,Electronics and appliance retailers,5734,Computer and Computer Software Stores
+449210,Electronics and appliance retailers,5735,Record and Prerecorded Tape Stores
+449210,Electronics and appliance retailers,5946,Camera and Photographic Supply Stores
+449210,Electronics and appliance retailers,5999,"Miscellaneous Retail Stores, Not Elsewhere Classified"
+449210,Electronics and appliance retailers,7378,Computer Maintenance and Repair
+722511,Full-service restaurants,5812,Eating Places
+455110,Department stores,5311,Department Stores
+455110,Department stores,5399,Miscellaneous General Merchandise Stores
+455110,Department stores,5411,Grocery Stores
+455110,Department stores,5961,Catalog and Mail-Order Houses
+722513,Limited-service restaurants,5812,Eating Places
+456110,Pharmacies and drug retailers,5122,"Drugs, Drug Proprietaries, and Druggists' Sundries"
+456110,Pharmacies and drug retailers,5912,Drug Stores and Proprietary Stores
+456110,Pharmacies and drug retailers,5961,Catalog and Mail-Order Houses
+456110,Pharmacies and drug retailers,5963,Direct Selling Establishments
+722514,"Cafeterias, grill buffets, and buffets",5812,Eating Places
+457110,Gasoline stations with convenience stores,5411,Grocery Stores
+457110,Gasoline stations with convenience stores,5541,Gasoline Service Stations
+812930,Parking lots and garages,7299,"Miscellaneous Personal Services, Not Elsewhere Classified"
+812930,Parking lots and garages,7521,Automobile Parking
+458110,Clothing and clothing accessories retailers,5136,Men's and Boy's Clothing and Furnishings
+458110,Clothing and clothing accessories retailers,5611,Men's and Boys' Clothing and Accessory Stores
+458110,Clothing and clothing accessories retailers,5137,"Women's, Children's, and Infants' Clothing and Accessories"
+458110,Clothing and clothing accessories retailers,5621,Women's Clothing Stores
+458110,Clothing and clothing accessories retailers,5137,"Women's, Children's, and Infants' Clothing and Accessories"
+458110,Clothing and clothing accessories retailers,5641,Children's and Infants' Wear Stores
+458110,Clothing and clothing accessories retailers,5651,Family Clothing Stores
+458110,Clothing and clothing accessories retailers,5611,Men's and Boys' Clothing and Accessory Stores
+458110,Clothing and clothing accessories retailers,5632,Women's Accessory and Specialty Stores
+458110,Clothing and clothing accessories retailers,5699,Miscellaneous Apparel and Accessory Stores
+458110,Clothing and clothing accessories retailers,5136,Men's and Boy's Clothing and Furnishings
+458110,Clothing and clothing accessories retailers,5137,"Women's, Children's, and Infants' Clothing and Accessories"
+458110,Clothing and clothing accessories retailers,5621,Women's Clothing Stores
+458110,Clothing and clothing accessories retailers,5632,Women's Accessory and Specialty Stores
+458110,Clothing and clothing accessories retailers,5699,Miscellaneous Apparel and Accessory Stores
+813219,Other grantmaking and giving services,8399,"Social Services, Not Elsewhere Classified"
+441110,New car dealers,5511,Motor Vehicle Dealers (New and Used)
+561510,Travel agencies,4724,Travel Agencies
+441120,Used car dealers,5521,Motor Vehicle Dealers (Used Only)
+713210,Casinos (except casino hotels),7999,"Amusement and Recreation Services, Not Elsewhere Classified"
+441210,Recreational vehicle dealers,5561,Recreational Vehicle Dealers
+811111,General automotive repair,7538,General Automotive Repair Shops
+441222,Boat dealers,5551,Boat Dealers
+811114,Specialized automotive repair,7533,Automotive Exhaust System Repair Shops
+441227,"Motorcycle, ATV, and all other motor vehicle dealers",5571,Motorcycle Dealers
+441227,"Motorcycle, ATV, and all other motor vehicle dealers",5599,"Automotive Dealers, Not Elsewhere Classified"
+441227,"Motorcycle, ATV, and all other motor vehicle dealers",5961,Catalog and Mail-Order Houses
+811121,"Automotive body, paint, and interior repair and maintenance",7532,"Top, Body, and Upholstery Repair Shops and Paint Shops"
+441330,Automotive parts and accessories retailers,5013,Motor Vehicle Supplies and New Parts
+441330,Automotive parts and accessories retailers,5015,"Motor Vehicle Parts, Used"
+441330,Automotive parts and accessories retailers,5531,Auto and Home Supply Stores
+441330,Automotive parts and accessories retailers,5731,"Radio, Television, and Consumer Electronics Stores"
+441330,Automotive parts and accessories retailers,5961,Catalog and Mail-Order Houses
+441330,Automotive parts and accessories retailers,5963,Direct Selling Establishments
+813110,Religious organizations,8661,Religious Organizations
+813940,Political organizations,8651,Political Organizations
+813211,Grantmaking Foundations,6732,"Educational, Religious, and Charitable Trusts"
+522291,Consumer lending,6141,Personal Credit Institutions
+522390,Other activities related to credit intermediation,6099,"Functions Related to Depository Banking, Not Elsewhere Classified"
+522390,Other activities related to credit intermediation,6162,Mortgage Bankers and Loan Correspondents
+522320,"Financial transactions processing, reserve, and clearinghouse activities",6099,"Functions Related to Depository Banking, Not Elsewhere Classified"
+522320,"Financial transactions processing, reserve, and clearinghouse activities",6153,"Short-Term Business Credit Institutions, Except Agricultural"
+522320,"Financial transactions processing, reserve, and clearinghouse activities",7389,"Business Services, Not Elsewhere Classified"
+523160,Commodity Contracts intermediation,6099,"Functions Related to Depository Banking, Not Elsewhere Classified"
+523160,Commodity Contracts intermediation,6221,Commodity Contracts Brokers and Dealers
+523160,Commodity Contracts intermediation,6799,"Investors, Not Elsewhere Classified"
+523160,Commodity Contracts intermediation,6221,Commodity Contracts Brokers and Dealers
+423940,"Jewelry, watch, precious stone, and precious metal merchant wholesalers",5094,"Jewelry, Watches, Precious Stones, and Precious Metals"
+522299,"International, secondary market, and all other nondepository credit intermediation",6081,Branches and Agencies of Foreign Banks
+522299,"International, secondary market, and all other nondepository credit intermediation",6082,Foreign Trade and International Banking Institutions
+522299,"International, secondary market, and all other nondepository credit intermediation",6111,Federal and Federally-Sponsored Credit Agencies
+522299,"International, secondary market, and all other nondepository credit intermediation",6159,Miscellaneous business Credit Institutions
+522299,"International, secondary market, and all other nondepository credit intermediation",6111,Federal and Federally-Sponsored Credit Agencies
+522299,"International, secondary market, and all other nondepository credit intermediation",6159,Miscellaneous business Credit Institutions
+522299,"International, secondary market, and all other nondepository credit intermediation",5932,Used Merchandise Stores
+522299,"International, secondary market, and all other nondepository credit intermediation",6019,"Central Reserve Depository Institutions, Not Elsewhere Classified"
+522299,"International, secondary market, and all other nondepository credit intermediation",6081,Branches and Agencies of Foreign Banks
+522299,"International, secondary market, and all other nondepository credit intermediation",6082,Foreign Trade and International Banking Institutions
+522299,"International, secondary market, and all other nondepository credit intermediation",6111,Federal and Federally-Sponsored Credit Agencies
+522299,"International, secondary market, and all other nondepository credit intermediation",6141,Personal Credit Institutions
+522299,"International, secondary market, and all other nondepository credit intermediation",6153,"Short-Term Business Credit Institutions, Except Agricultural"
+522299,"International, secondary market, and all other nondepository credit intermediation",6159,Miscellaneous business Credit Institutions
+458310,Jewelry retailers,5094,"Jewelry, Watches, Precious Stones, and Precious Metals"
+458310,Jewelry retailers,5944,Jewelry Stores
+458310,Jewelry retailers,7631,"Watch, Clock, and Jewelry Repair"
+458310,Jewelry retailers,5961,Catalog and Mail-Order Houses
+458310,Jewelry retailers,5963,Direct Selling Establishments

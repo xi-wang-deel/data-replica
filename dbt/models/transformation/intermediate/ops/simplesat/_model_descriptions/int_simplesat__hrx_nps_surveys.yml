@@ -1,0 +1,162 @@
+version: 2
+
+models:
+  - name: int_simplesat__hrx_nps_surveys
+    config:
+      group: ops
+    description: |
+      OPS Owner: Albert Luque
+
+      Model Description: Intermediate Table with OPS Customer NPS Surveys events.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_simplesat_simplesat__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: question_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__question_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__ticket_id") }}
+
+      - name: survey_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__survey_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__organization_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__contract_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__primary_product_code") }}
+
+      - name: session
+        description: |
+          {{ doc("stg_simplesat_simplesat__session") }}
+
+      - name: customer_id
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_id") }}
+
+      - name: question_title
+        description: |
+          {{ doc("stg_simplesat_simplesat__question_title") }}
+
+      - name: question_metric
+        description: |
+          {{ doc("stg_simplesat_simplesat__question_metric") }}
+
+      - name: question_type
+        description: |
+          {{ doc("stg_simplesat_simplesat__question_type") }}
+
+      - name: sentiment
+        description: |
+          {{ doc("stg_simplesat_simplesat__sentiment") }}
+
+      - name: previous_customer_session
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__previous_customer_session") }}
+
+      - name: previous_customer_sentiment
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__previous_customer_sentiment") }}
+
+      - name: channel
+        description: |
+          {{ doc("stg_simplesat_simplesat__channel") }}
+
+      - name: survey_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__survey_name") }}
+
+      - name: answer_label
+        description: |
+          {{ doc("stg_simplesat_simplesat__answer_label") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_simplesat_simplesat__reason") }}
+
+      - name: customer_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_name") }}
+
+      - name: customer_email
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_email") }}
+
+      - name: customer_company_name
+        description: |
+          {{ doc("stg_simplesat_simplesat__customer_company_name") }}
+
+      - name: comment
+        description: |
+          {{ doc("stg_simplesat_simplesat__comment") }}
+
+      - name: follow_up_answer_comment
+        description: |
+          {{ doc("stg_simplesat_simplesat__follow_up_answer_comment") }}
+
+      - name: follow_up_answer_question_title
+        description: |
+          {{ doc("stg_simplesat_simplesat__follow_up_answer_question_title") }}
+
+      - name: follow_up_answer_question_type
+        description: |
+          {{ doc("stg_simplesat_simplesat__follow_up_answer_question_type") }}
+
+      - name: survey_cohort
+        description: |
+          {{ doc("int_simplesat_hrx_nps_surveys__survey_cohort") }}
+
+      - name: cohort_category
+        description: |
+          {{ doc("int_simplesat_hrx_nps_surveys__cohort_category") }}
+
+      - name: rating
+        description: |
+          {{ doc("stg_simplesat_simplesat__rating") }}
+
+      - name: is_primary
+        description: |
+          {{ doc("stg_simplesat_simplesat__is_primary") }}
+
+      - name: is_converted_customer
+        description: |
+          {{ doc("int_simplesat_cx_csat_surveys__is_converted_customer") }}
+
+      - name: created
+        description: |
+          {{ doc("stg_simplesat_simplesat__created") }}
+
+      - name: question_modified
+        description: |
+          {{ doc("stg_simplesat_simplesat__question_modified") }}
+
+      - name: survey_modified
+        description: |
+          {{ doc("stg_simplesat_simplesat__survey_modified") }}
+
+      - name: modified
+        description: |
+          {{ doc("stg_simplesat_simplesat__modified") }}

@@ -1,0 +1,42 @@
+
+version: 2
+
+models:
+  - name: stg_deel_employment__global_ledger_log_details
+    config:
+      group: payroll
+    description:  |
+
+      Staging table storing global ledge log details
+
+    columns:
+      - name: global_ledger_log_details_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__global_ledger_log_details_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: global_ledger_log_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__global_ledger_log_id") }}
+
+      - name: global_ledger_template_snapshot
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__global_ledger_template_snapshot") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__reason") }}
+
+      - name: reasoning
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__reasoning") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_details__updated_at") }}

@@ -1,0 +1,311 @@
+-- ddd_int_g2n_report_items_flattened.sql
+
+{{
+  config(
+    materialized = 'incremental',
+    transient = false,
+    unique_key = 'g2n_report_item_id',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'int_ddd_payroll',
+    tags = ['ddd', 'ddd_source'],
+    enabled = False,
+    on_schema_change = 'sync_all_columns',
+    post_hook = [
+    "
+    delete
+    from {{this}} as t1
+    where not exists (
+        select 1
+        from {{ ref('stg_deel_public__g2n_report_items') }} as t2
+        where t1.g2n_report_item_id = t2.g2n_report_item_id
+        );
+    "
+]
+  )
+}}
+
+/* add below the numerical fields to be extracted from json field 'data' */
+{%- set data_numerical_fields =
+    [
+        'Base Salary', 'Net Salary', 'Employer Contribution',
+        'Employer Cost', 'Funding Amount', 'Gross Pay',
+        'Net Pay', 'Paid Through Deel', 'Not paid through Deel',
+        'Total Severance Pay', 'EOR-Ops Current Pay Cycle Base Salary',
+        'EOR-Ops Severance Payout', 'EOR-Ops Net Salary',
+        'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
+        'EE - Income Tax', 'Total Taxes', 'Total Wage Additions',
+        'Net Addition','Remote Working Expenses', 'Bonus - country specific',
+        'Expense Reimbursement (not taxable)', 'Wage additions - country specific',
+        'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
+        'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
+        'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
+        'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit',
+        'Expenses', 'Healthcare Benefit in Kind', 'Life Insurance', 'Other Allowances',
+        'Expenses (Net)'
+    ]
+-%}
+
+-- total hours = hours paid | need to me renamed
+/* add below the string fields to be extracted from json field 'data' */
+{%- set data_string_fields =
+    ['Employee Name']
+-%}
+
+/* The following CTEs are following the DRY principle.
+    If you want to add more dimensions in the final CTE from the JSON data fields, add them to the "data_numerical_fields" set for numerical fields
+     or the "data_string_fields" set for string fields.
+
+   ONLY CHANGE THE CODE BELOW IF YOU NEED TO CHANGE THE LOGIC FOR TRANSFORMING THE FIELDS
+*/
+
+/* get the values in 'numerical_fields' and create the field names.
+    The set will be used in CTEs to clean and transform numerical data fields  */
+{% set numerical_column_names = [] %}
+{% for field in data_numerical_fields %}
+    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
+    {% if field[0].isdigit() %}
+        {% set new_field = '_' + new_field %}
+    {% endif %}
+    {% do numerical_column_names.append(new_field) %}
+{% endfor %}
+
+/* get the values in 'string_fields' and create the field names to show in final cte.
+    The 'contract_id' is actually the 'contract_oid' field
+ */
+{% set string_column_names = [] %}
+{% for field in data_string_fields %}
+    {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %}
+    {% do string_column_names.append(new_field) %}
+{% endfor %}
+
+/* Pulling data from staging model */
+with g2n_items_source as (
+    select * from {{ ref('ddd_int_g2n_report_items_enriched') }} as g2n --noqa
+    {% if is_incremental() %}
+        where g2n.fivetran_synced_at::date >= (select max(this.fivetran_synced_at::date) from {{ this }} as this) --noqa
+    {% endif %}
+),
+
+/* -----
+    Start of CTEs to clean and standardize numerical fields from json 'data' field.
+    The structure of data JSON field is not standardized and it changes depending on the type of payroll, the country, the type of contract, and other unmapped factors.
+    There are values with the "$" sign, with a comma separating decimals, a period separating decimals and a period or comma separating thousands.
+
+    The following CTEs clean up and standardize the numeric fields for downstream use in numeric format (22.2),
+        with periods separating decimals and no periods or commas separating thousands.
+
+    Some examples of values such as $1000.00 | 1,000,000.00 | 1,000.00 are stored as 1000.00 | 1000000.00 | 1000.00
+-----  */
+
+/* remove '$' signal and remove period not used as decimal separator */
+numerical_fields_transformed as (
+    select
+        g2n_report_item_id,
+    {% for field in data_numerical_fields %}
+        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
+        {% if field[0].isdigit() %}
+            {% set new_field = '_' + new_field %}
+        {% endif %}
+        replace(
+            case
+                /* Check if there are two or more periods in the value,
+                        which indicates that it is not used to separate decimals
+                     */
+                when regexp_count(data['{{ field }}']::variant, '\\.') >= 2 --if the value has 2 or more periods it is because it is separating thousands, eg 1.000.000
+                    then replace(data['{{ field }}']::variant, '.', '')
+                else data['{{ field }}']::variant
+            end,
+            '$', ''
+        ) as {{ new_field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
+    from g2n_items_source
+),
+
+/* replace comma by period to be the decimal separator and remove other commas */
+numerical_fields_transformed_no_commas as (
+    select
+        g2n_report_item_id,
+    {% for field in numerical_column_names %}
+        replace(
+            case
+                when {{ field }} like '%,%' and charindex(',', reverse({{ field }})) = 3 -- changing the decimal separator to be period instead of comma
+                    then replace({{ field }}, ',', '.')
+                else {{ field }}
+            end,
+            ',', ''
+        ) as {{ field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
+    from numerical_fields_transformed
+),
+
+/* cast the cleaned numerical fields to be numerical format */
+casted_numerical_fields as (
+    select
+        g2n_report_item_id,
+    {% for field in numerical_column_names %}
+        try_cast({{ field }} as number(22, 2)) as {{ field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
+    from numerical_fields_transformed_no_commas
+),
+
+/* -----
+End of CTEs to clean and standardize numerical fields from json 'data' field
+-----  */
+
+/* Casting string fields to be string format, removing trailing whitespace
+    and renaming according to set rules
+*/
+string_fields_transformed as (
+    select
+        g2n_report_item_id,
+    {% for field in data_string_fields %}
+        rtrim(data['{{ field }}']::string, ' ') as {{ string_column_names[loop.index0] }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
+    from g2n_items_source
+),
+
+/* -----
+End of CTEs to clean and standardize string fields from json 'data' field
+-----  */
+
+all_transformed_fields as (
+    select
+        g2ni.g2n_report_item_id,
+        g2ni.contract_oid,
+
+        -- string transformed fields
+        {% for field in string_column_names %}
+            string.{{ field }}
+            {% if not loop.last %},{% endif %} --noqa
+        {% endfor %},
+
+        -- numerical transformed fields
+    {% for field in numerical_column_names %}
+        numerical.{{ field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
+
+    from g2n_items_source as g2ni
+        left join casted_numerical_fields as numerical
+            on g2ni.g2n_report_item_id = numerical.g2n_report_item_id
+        left join string_fields_transformed as string
+            on g2ni.g2n_report_item_id = string.g2n_report_item_id
+),
+
+coalescing_transformed_fields as (
+    select
+        g2n_report_item_id,
+        contract_oid,
+        employee_name,
+        -- two field for the same number, one for EOR cycles and one for PEO and GP
+        coalesce(eor_ops_current_pay_cycle_base_salary, base_salary) as base_salary,
+        -- some cycles have 'total_wage_additions' as gross pay
+        coalesce(gross_pay, total_wage_additions) as gross_pay,
+        coalesce(net_pay, net_salary, eor_ops_net_salary) as net_pay,
+        eor_ops_employer_contributions,
+        employer_contribution,
+        funding_amount,
+        eor_ops_severance_payout,
+        total_severance_pay,
+        eor_ops_vacation_accrual_payout,
+        not_paid_through_deel,
+        paid_through_deel,
+        employer_cost,
+        remote_working_expenses,
+        net_addition,
+        expense_reimbursement_not_taxable,
+        wage_additions___country_specific,
+        bonus___country_specific,
+        private_medical_insurance,
+        health_and_safety_training,
+        _13th_14th_month,
+        bonus___other,
+        sign_on_bonus,
+        bonus_payment,
+        taxable_allowance___other,
+        coalesce(allowance___other, other_allowances) as allowance___other, --South Africa only has other_allowances
+        other_taxes_er,
+        er___social_security,
+        health__wellness_allowance,
+        remote_work_allowance,
+        life_insurance_benefit,
+        expenses,
+        healthcare_benefit_in_kind,
+        life_insurance,
+        expenses_net
+
+    from all_transformed_fields
+),
+
+final as (
+    select
+        -- IDs
+        g2ni.g2n_report_item_id,
+        g2ni.g2n_report_id,
+        g2ni.contract_id,
+        g2n_report.payroll_event_external_id,
+
+        -- Strings
+        ctf.contract_oid,
+        ctf.employee_name,
+
+        -- Numerics
+        coalesce(ctf.base_salary, 0) as base_salary,
+        coalesce(ctf.gross_pay, 0) as gross_pay,
+        coalesce(ctf.net_pay, 0) as net_pay,
+        coalesce(ctf.employer_cost, 0) as employer_cost,
+        coalesce(ctf.employer_cost, 0) - coalesce(ctf.net_pay, 0) as employer_other_liabilities,
+        coalesce(ctf.employer_contribution, 0) as employer_contribution,
+        coalesce(ctf.funding_amount, 0) as funding_amount,
+        coalesce(ctf.eor_ops_severance_payout, 0) as eor_ops_severance_payout,
+        coalesce(ctf.total_severance_pay, 0) as total_severance_pay,
+        coalesce(ctf.eor_ops_vacation_accrual_payout, 0) as eor_ops_vacation_accrual_payout,
+        coalesce(ctf.not_paid_through_deel, 0) as not_paid_through_deel,
+        coalesce(ctf.paid_through_deel, 0) as paid_through_deel,
+        coalesce(ctf.remote_working_expenses, 0) as remote_working_expenses,
+        coalesce(ctf.net_addition, 0) as net_addition,
+        coalesce(ctf.expense_reimbursement_not_taxable, 0) as expense_reimbursement_not_taxable,
+        coalesce(ctf.wage_additions___country_specific, 0) as wage_additions___country_specific,
+        coalesce(ctf.eor_ops_employer_contributions, 0) as eor_ops_employer_contributions,
+        coalesce(ctf.bonus___country_specific, 0) as bonus___country_specific,
+        coalesce(ctf.private_medical_insurance, 0) as private_medical_insurance,
+        coalesce(ctf.health_and_safety_training, 0) as health_and_safety_training,
+        coalesce(ctf._13th_14th_month, 0) as _13th_14th_month,
+        coalesce(ctf.bonus___other, 0) as bonus___other,
+        coalesce(ctf.sign_on_bonus, 0) as sign_on_bonus,
+        coalesce(ctf.bonus_payment, 0) as bonus_payment,
+        coalesce(ctf.taxable_allowance___other, 0) as taxable_allowance___other,
+        coalesce(ctf.allowance___other, 0) as allowance___other,
+        coalesce(ctf.other_taxes_er, 0) as other_taxes_er,
+        coalesce(ctf.er___social_security, 0) as er___social_security,
+        coalesce(ctf.health__wellness_allowance, 0) as health__wellness_allowance,
+        coalesce(ctf.remote_work_allowance, 0) as remote_work_allowance,
+        coalesce(ctf.life_insurance_benefit, 0) as life_insurance_benefit,
+        coalesce(ctf.expenses, 0) as expenses,
+        coalesce(ctf.healthcare_benefit_in_kind, 0) as healthcare_benefit_in_kind,
+        coalesce(ctf.life_insurance, 0) as life_insurance,
+        coalesce(ctf.expenses_net, 0) as expenses_net,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        g2ni.created_at,
+        g2ni.updated_at,
+        g2ni.fivetran_synced_at
+
+    from g2n_items_source as g2ni
+        left join coalescing_transformed_fields as ctf
+            on g2ni.g2n_report_item_id = ctf.g2n_report_item_id
+        left join {{ ref('stg_deel_public__g2n_report') }} as g2n_report
+            on g2ni.g2n_report_id = g2n_report.g2n_report_id
+    where g2n_report.g2n_deleted_at is null
+)
+
+select *
+from final

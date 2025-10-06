@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: rpt_mobility_deel_vs_legalpad_revenue
+    description: |
+      Owner: Javier Diez, Platform Team
+      Slack Channel ID: C053J8H89K2
+
+      This table captures mobility revenue as accounted for by deel standards, unioned with only legalpad revenue accounted in their standards.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("deel_vs_legalpad_revenue__transaction_id") }}
+
+      - name: stage_name
+        description: |
+          {{ doc("deel_vs_legalpad_revenue__stage_name") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("deel_vs_legalpad_revenue__revenue_stream") }}
+
+      - name: accounting_type
+        description: |
+          {{ doc("deel_vs_legalpad_revenue__accounting_type") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("deel_vs_legalpad_revenue__sales_revenue_date") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("deel_vs_legalpad_revenue__revenue_in_usd") }}

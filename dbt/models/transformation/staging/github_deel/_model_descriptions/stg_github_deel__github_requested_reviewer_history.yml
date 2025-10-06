@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_requested_reviewer_history
+    config:
+      group: ops
+    description: Staging model for GitHub pull request reviewer request history, capturing reviewer request and removal events.
+
+    columns:
+      # IDs
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__pull_request_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__actor_id") }}
+      - name: requested_id
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__requested_id") }}
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      # Strings
+      - name: requested_reviewer_type
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__requested_reviewer_type") }}
+
+      # Booleans
+      - name: is_removed
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__is_removed") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_requested_reviewer_history___fivetran_synced") }}
+
+

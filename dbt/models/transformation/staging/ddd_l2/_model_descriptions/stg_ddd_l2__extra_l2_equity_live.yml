@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__extra_l2_equity_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.extra_l2_equity_live source for downstream data modeling.
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__worker_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__transaction_id") }}
+      
+      - name: equity_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live___id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__organization_id") }}
+      
+      - name: tranches
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__tranches") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__source_schema") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__source_table") }}
+      
+      - name: value_currency
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__value_currency") }}
+      
+      - name: vesting_length
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__vesting_length") }}
+      
+      - name: quantity
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__quantity") }}
+      
+      - name: equity_grant_type
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__equity_grant_type") }}
+      
+      - name: other_information
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__other_information") }}
+      
+      - name: grant_name
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__grant_name") }}
+      
+      - name: source
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__source") }}
+      
+      - name: additional_requirements
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__additional_requirements") }}
+      
+      - name: equity_type
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__equity_type") }}
+      
+      - name: vested_quantity
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__vested_quantity") }}
+      
+      - name: grant_status
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__grant_status") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__version") }}
+      
+      - name: exercise_price_currency
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__exercise_price_currency") }}
+      
+      - name: exercise_price
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__exercise_price") }}
+      
+      - name: value
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__value") }}
+      
+      - name: cliff_period
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__cliff_period") }}
+      
+      - name: option_expiration_date
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__option_expiration_date") }}
+      
+      - name: vesting_start_date
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__vesting_start_date") }}
+      
+      - name: grant_date
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__grant_date") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__processing_timestamp") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__extra_l2_equity_live__source_system_timestamp") }}
+      

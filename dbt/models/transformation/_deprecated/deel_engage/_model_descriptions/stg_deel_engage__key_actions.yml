@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__key_actions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        This model is for staging the data from the deel_engage_key_actions seed.
+
+    columns:
+      - name: action
+        description: |
+          {{ doc("stg_deel_engage__key_actions__action") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: module
+        description: |
+          {{ doc("stg_deel_engage__key_actions__module") }}

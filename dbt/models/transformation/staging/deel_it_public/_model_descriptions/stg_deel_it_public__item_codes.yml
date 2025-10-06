@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__item_codes
+    config:
+      group: deel_it
+    description: |
+      Staging model for item codes/barcodes. Contains barcode information
+      associated with items in the Deel IT system.
+    columns:
+      - name: id
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: item_id
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__item_id') }}
+        data_tests:
+          - not_null
+      
+      - name: barcode
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__barcode') }}
+        data_tests:
+          - not_null
+      
+      - name: created_by
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__created_by') }}
+      
+      - name: updated_by
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__updated_by') }}
+      
+      - name: created_at
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__created_at') }}
+        data_tests:
+          - not_null
+      
+      - name: updated_at
+        description: |
+          {{ doc('stg_deel_it_public__item_codes__updated_at') }} 

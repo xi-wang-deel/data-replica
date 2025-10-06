@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: rpt_ic_milestones_payouts_forecast
+    config:
+      group: payments
+    description: |
+      Data Owner: Bohdan Karasov, Fintech
+      Description: Monthly forecast of payouts for 'payg_milestones' contracts, aggregated by organization.
+
+    columns:
+      - name: ic_milestones_forecast_id
+        description: |
+          {{ doc('rpt_ic_milestones_payouts_forecast__ic_milestones_forecast_id') }}
+        data_tests:
+          - unique
+          - not_null
+      - name: analysed_month
+        description: |
+          {{ doc('rpt_ic_milestones_payouts_forecast__analysed_month') }}
+        data_tests:
+          - not_null
+      - name: organization_id
+        description: |
+          {{ doc('rpt_ic_milestones_payouts_forecast__organization_id') }}
+        data_tests:
+          - not_null
+      - name: count_ic_milestones_contracts
+        description: |
+          {{ doc('rpt_ic_milestones_payouts_forecast__count_ic_milestones_contracts') }}
+      - name: sum_ic_milestones_gross_pay_predict_usd
+        description: |
+          {{ doc('rpt_ic_milestones_payouts_forecast__sum_ic_milestones_gross_pay_predict_usd') }}
+      - name: sum_ic_milestones_gross_pay_actual_usd
+        description: |
+          {{ doc('rpt_ic_milestones_payouts_forecast__sum_ic_milestones_gross_pay_actual_usd') }}

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_deel_public__assessment_questionnaires
+    config:
+      group: contractors
+    description:  |
+        Staging model for storing public.assessment_questionnaires source.
+
+    columns:
+      - name: assessment_questionnaire_id
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__assessment_questionnaire_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__country") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__type") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__updated_at") }}
+
+      - name: questions
+        description: |
+          {{ doc("stg_deel_public__assessment_questionnaires__questions") }}

@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: int_ashby_candidates
+    config:
+      group: people
+    description: |
+      Intermediate model of the Candidates, enriched with locations and sources fields. Each row is a candidate
+    
+    columns:
+      - name: candidate_id
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: candidate_name
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_name") }}
+
+      - name: candidate_last_company
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_company_name") }}
+
+      - name: candidate_last_position
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__last_position_name") }}
+
+      - name: candidate_city_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_city_name") }}
+
+      - name: candidate_region_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_region_name") }}
+
+      - name: candidate_country_name
+        description: |
+          {{ doc("int_ashby_candidates__candidate_country_name") }}
+      
+      - name: origin
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__origin") }}
+
+      - name: source_title
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_title') }}
+
+      - name: source_type_title
+        description: |
+          {{ doc('stg_ashby_deel__source_types__source_type_title') }}
+      
+      - name: has_open_applications
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__may_have_open_applications") }}
+      
+      - name: candidate_data_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_updated_at") }}
+      
+      - name: candidate_data_created_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__candidate_data_created_at") }}
+          
+      - name: added_at
+        description: |
+          {{ doc("stg_ashby_deel__candidates_data__added_at") }}
+      
+      - name: candidate_email_address
+        description: |
+          {{ doc("stg_ashby_deel__candidates_email_address__email_address") }}

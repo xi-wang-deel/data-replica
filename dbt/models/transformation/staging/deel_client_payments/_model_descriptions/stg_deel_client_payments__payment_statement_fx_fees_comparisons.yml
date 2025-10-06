@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__payment_statement_fx_fees_comparisons
+    config:
+      group: payments
+    description: |
+      
+      Staging model for the deel_client_payments.payment_statement_fx_fees_comparisons source.
+
+    columns:
+      - name: comparison_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__comparison_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__invoice_id") }}
+
+      - name: fx_config_key
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__fx_config_key") }}
+
+      - name: standard_exchange_fee
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__standard_exchange_fee") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__updated_at") }}
+
+      - name: fx_fees_standard
+        description: |
+          {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__fx_fees_standard") }}

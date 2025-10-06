@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_braze_emails
+    config:
+      group: marketing
+    description: |
+      Data Owner: Gavin Friel
+      
+      Intermediate model for Braze email metrics
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_braze_emails__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: campaign_channel
+        description: |
+          {{ doc('int_braze_emails__campaign_channel') }}
+
+      - name: traffic_date
+        description: |
+          {{ doc('int_braze_emails__traffic_date') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('int_braze_emails__campaign_id') }}
+
+      - name: canvas_step_id
+        description: |
+          {{ doc('int_braze_emails__canvas_step_id') }}
+
+      - name: number_of_sends
+        description: |
+          {{ doc('int_braze_emails__number_of_sends') }}
+
+      - name: number_of_opens
+        description: |
+          {{ doc('int_braze_emails__number_of_opens') }}
+
+      - name: unique_email_opens_in_campaign_all_time
+        description: |
+          {{ doc('int_braze_email__unique_email_opens_in_campaign_all_time') }}
+
+      - name: number_of_deliveries
+        description: |
+          {{ doc('int_braze_emails__number_of_deliveries') }}
+
+      - name: number_of_clicks
+        description: |
+          {{ doc('int_braze_emails__number_of_clicks') }}
+
+      - name: unique_email_clicks_in_campaign_all_time
+        description: |
+          {{ doc('int_braze_email__unique_email_clicks_in_campaign_all_time') }}
+
+      - name: number_of_unsubscribes
+        description: |
+          {{ doc('int_braze_emails__number_of_unsubscribes') }}
+

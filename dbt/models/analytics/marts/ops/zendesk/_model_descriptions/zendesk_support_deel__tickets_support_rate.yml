@@ -1,0 +1,290 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__tickets_support_rate
+    config:
+      group: ops
+    description: |
+      Data Owner: Javier Gamboa [Central Ops]
+      
+      Model Description:  Table with aggregations to see tickets by support rate by different ratios.
+      Table highlights how many support tickets are raised per different ratios
+
+    columns:
+      ## IDs
+      - name: pk
+        description: 'Primary Key'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_zendesk_support_deel__users__profile_organization_id") }}
+
+      ## Strings
+      - name: group_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__groups__name") }}
+
+      - name: group_category
+        description: |
+          {{ doc("stg_zendesk_support_deel__groups__group_category") }}
+
+      - name: channel
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__via_channel") }}
+
+      - name: custom_domain
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_domain") }}
+
+      - name: domain_product_team_mapping
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_product_team") }}
+
+      - name: product_vertical
+        description: |
+          {{ doc("int_root_causes__zd_rc_0_product_vertical") }}
+
+      - name: custom_root_cause_support
+        description: |
+          {{ doc("int_root_causes__zd_rc_0") }}
+
+      ## Numerics
+      - name: ticket_counts
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__ticket_counts") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_eor_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_gp_contracts_active") }}
+
+      - name: count_contractor_contracts_active
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_contractor_contracts_active") }}
+
+      - name: count_shielded_contracts_active
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_shielded_contracts_active") }}
+
+      - name: count_total_contracts_active_w_work_visa
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_total_contracts_active_w_work_visa") }}
+
+      - name: count_eor_contracts_active_w_work_visa
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_eor_contracts_active_w_work_visa") }}
+
+      - name: count_active_contracts_with_benefits
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_active_contracts_with_benefits") }}
+
+      - name: total_active_clients
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__total_active_clients") }}
+
+      - name: total_active_contractors
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__total_active_contractors") }}
+
+      - name: total_active_payable_contractors
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__total_active_payable_contractors") }}
+
+      - name: adjustment_count
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__adjustment_count") }}
+
+      - name: expense_count
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__expense_count") }}
+
+      - name: count_total_terminations
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_total_terminations") }}
+
+      - name: count_regular_terminations
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_regular_terminations") }}
+
+      - name: count_resignations
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__count_resignations") }}
+
+      - name: payin_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__payin_oshd_tickets") }}
+
+      - name: payin_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__payin_oshd_tier2_tickets") }}
+
+      - name: payout_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__payout_oshd_tickets") }}
+
+      - name: payouts_contractors_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__payouts_contractors_oshd_tier2_tickets") }}
+
+      - name: payouts_eor_gp_payouts_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__payouts_eor_gp_payouts_oshd_tier2_tickets") }}
+
+      - name: deel_card_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__deel_card_oshd_tickets") }}
+
+      - name: deel_card_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__deel_card_oshd_tier2_tickets") }}
+
+      - name: deel_advance_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__deel_advance_oshd_tickets") }}
+
+      - name: deel_advance_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__deel_advance_oshd_tier2_tickets") }}
+
+      - name: deel_undefined_card_and_advance_oshd_tier_3_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__deel_undefined_card_and_advance_oshd_tier_3_tickets") }}
+
+      - name: eor_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__eor_oshd_tickets") }}
+
+      - name: eor_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__eor_oshd_tier2_tickets") }}
+
+      - name: verification_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__verification_oshd_tickets") }}
+
+      - name: verification_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__verification_oshd_tier2_tickets") }}
+
+      - name: documents_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__documents_oshd_tickets") }}
+
+      - name: documents_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__documents_oshd_tier2_tickets") }}
+
+      - name: contracts_core_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__contracts_core_oshd_tickets") }}
+
+      - name: contracts_core_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__contracts_core_oshd_tier2_tickets") }}
+
+      - name: shield_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__shield_oshd_tickets") }}
+
+      - name: shield_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__shield_oshd_tier2_tickets") }}
+
+      - name: platform_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__platform_oshd_tickets") }}
+
+      - name: platform_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__platform_oshd_tier2_tickets") }}
+
+      - name: hris_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__hris_oshd_tickets") }}
+
+      - name: onboarding_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__onboarding_oshd_tickets") }}
+
+      - name: onboarding_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__onboarding_oshd_tier2_tickets") }}
+
+      - name: integrations_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__integrations_oshd_tickets") }}
+
+      - name: integrations_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__integrations_oshd_tier2_tickets") }}
+
+      - name: api_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__api_oshd_tickets") }}
+
+      - name: api_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__api_oshd_tier2_tickets") }}
+
+      - name: extra_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__extra_oshd_tickets") }}
+
+      - name: extra_oshd_tier2_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__extra_oshd_tier2_tickets") }}
+
+      - name: ex_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__ex_oshd_tickets") }}
+
+      - name: core_ops_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__core_ops_oshd_tickets") }}
+
+      - name: eor_tech_ops_oshd_tickets
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__eor_tech_ops_oshd_tickets") }}
+
+      - name: total_distinct_card_users
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__total_distinct_card_users") }}
+
+      - name: zd_cards_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__zd_cards_escalated") }}
+
+      - name: zd_cards_escalated_to_techops
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__zd_cards_escalated_to_techops") }}
+
+      - name: zd_cards_escalated_to_fintech
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__zd_cards_escalated_to_fintech") }}
+
+      - name: zd_cards_escalated_to_payments_eng
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__zd_cards_escalated_to_payments_eng") }}
+
+      ## Dates
+      - name: month
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__month") }}
+
+      - name: created_at
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__created_at") }}

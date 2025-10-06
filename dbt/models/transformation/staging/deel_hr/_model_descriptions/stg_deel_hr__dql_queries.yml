@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__dql_queries
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_reports.dql_queries source for downstream data modeling.
+    columns:
+      
+      - name: dql_query_id
+        description: |
+          {{ doc("stg_deel_hr__dql_queries__dql_query_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: team_id
+        description: |
+          {{ doc("stg_deel_hr__dql_queries__team_id") }}
+      
+      - name: text_expression
+        description: |
+          {{ doc("stg_deel_hr__dql_queries__text_expression") }}
+      
+      - name: dql_expression
+        description: |
+          {{ doc("stg_deel_hr__dql_queries__dql_expression") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr__dql_queries__name") }}
+
+      - name: structured_query
+        description: |
+          {{ doc("stg_deel_hr__dql_queries__structured_query") }}

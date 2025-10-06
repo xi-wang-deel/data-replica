@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: deel_hr__integrations_snapshot
+    description: DEPRECATED
+
+    columns:
+      - name: hr_integration_id
+        description: Technical id for the hr integration
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

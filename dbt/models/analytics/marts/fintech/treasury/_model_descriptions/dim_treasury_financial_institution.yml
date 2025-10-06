@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: dim_treasury_financial_institution
+    config:
+      group: finance
+    description: |
+      
+      TMS Financial Institution Details
+
+    columns:
+      - name: financial_institution_id
+        description: |
+          {{ doc("dim_treasury_financial_institution__financial_institution_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("dim_treasury_financial_institution__created_at") }}
+
+      - name: country
+        description: |
+          {{ doc("dim_treasury_financial_institution__country") }}
+
+      - name: zip_code
+        description: |
+          {{ doc("dim_treasury_financial_institution__zip_code") }}
+
+      - name: address
+        description: |
+          {{ doc("dim_treasury_financial_institution__address") }}
+
+      - name: city
+        description: |
+          {{ doc("dim_treasury_financial_institution__city") }}
+
+      - name: type
+        description: |
+          {{ doc("dim_treasury_financial_institution__type") }}
+
+      - name: legal_name
+        description: |
+          {{ doc("dim_treasury_financial_institution__legal_name") }}
+
+      - name: provider
+        description: |
+          {{ doc("dim_treasury_financial_institution__provider") }}
+
+      - name: state
+        description: |
+          {{ doc("dim_treasury_financial_institution__state") }}

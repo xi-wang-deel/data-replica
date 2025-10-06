@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__company_history
+    config:
+      group: customer_success
+    description: |
+      This model is for building a historical view into gainsight company data by day. Each day we append a new record per company, with a date field for the day or recording.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_salesforce_accounts_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null

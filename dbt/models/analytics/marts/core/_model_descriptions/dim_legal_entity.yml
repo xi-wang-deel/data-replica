@@ -1,0 +1,444 @@
+version: 2
+
+models:
+  - name: dim_legal_entity
+    config:
+      group: data_platform
+    description: |
+      Table with dimensions for the Deel legal entities. Legal entities can be either companies or individuals.
+      If its a company then it could be a singular entity for a single company or could be an entity from a multi entity company
+      (could be a child, sister, or parent entity).
+    columns:
+      - name: legal_entity_id
+        description: "Primary key - The id of each legal entity in deal"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: "Id of the organization to which this entity belongs. Every organization can have more than one entity"
+        meta:
+          foreign_key:
+            - ref_model: ref('dim_organization')
+              ref_column: organization_id
+
+      - name: legal_entity_name
+        description: "The name of the legal entity"
+
+      - name: legal_type
+        description: "The legal type of the entity. Accepted values currently are individual and company"
+        data_tests:
+          - accepted_values:
+              values: ["individual", "company"]
+
+      - name: entity_type
+        description: "The type of entity. String value pulled directly from the entity source"
+
+      - name: registration_number
+        description: "Registration number of the entity, if any"
+
+      - name: vat_id
+        description: "VAT id of the entity, if any"
+
+      - name: is_deel_shield
+        description: "True/False - if the entity has Deel shield activated"
+
+      - name: is_missing_information
+        description: |
+          Whether or not the entity has "missing info" as indicated in admin.
+
+          This check consists of: legal entity vat_id, legal entity registration number,
+          or organization industry being null or not.
+
+          Note, this is not a completely accurate check, since the "missing info" label in admin
+          requires from frontend logic we are not able to reproduce. 
+
+          Namely, there is a check for valid legal entity registration number in the frontend. Here,
+          we simply just check if the registration number is null or not.
+
+          For reference, link to frontend logic: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
+          `hasMissingDetailsLabel` function.
+
+      - name: country_code
+        description: "Code of the country to which the entity belongs"
+
+      - name: province
+        description: "Code of the province to which the entity belongs"
+
+      - name: city
+        description: "In which city the entity has been registered"
+
+      - name: is_gp_plugin_enabled
+        description: "True if legal entity enabled GP plugin integration"
+
+      - name: gp_plugin_enabled_at
+        description: "Time when legal entity enabled GP plugin integration"
+
+      - name: is_gp_customer_deliverables_enabled
+        description: "TRUE if legal entity has enabled gp customer deliverables"
+
+      - name: gp_customer_deliverables_enabled_at
+        description: "Time when legal entity enabled GP customer deliverables"
+
+      - name: credit_score
+        description: "The current client score"
+
+      - name: credit_limit_currency
+        description: "The credit limit currency"
+
+      - name: credit_limit
+        description: "The limit of credit they can get from Deel"
+
+      - name: insurance_amount
+        description: "Amount covered by insurance"
+
+      - name: insurance_buyer_id
+        description: "This is the number we will use to identify the client for insurance purposes"
+
+      - name: legal_entity_uuid
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_entity_uuid") }}
+
+      - name: postal_address_city
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_city") }}
+
+      - name: postal_address_country
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_country") }}
+
+      - name: postal_address_province
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_province") }}
+
+      - name: postal_address_street
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_street") }}
+
+      - name: postal_address_zip
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_zip") }}
+
+      - name: first_eor_msa_signed_at
+        description: |
+          {{ doc("int_legal_entity__first_eor_msa_signed_at") }}
+      
+      - name: handover_file_link
+        description: |
+          {{ doc("int_legal_entity__handover_file_link") }}
+
+      - name: handover_status
+        description: |
+          {{ doc("int_legal_entity__handover_status") }}
+
+      - name: handover_outcome
+        description: |
+          {{ doc("int_legal_entity__handover_outcome") }}
+
+      - name: services_selected_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__services_selected_timestamp") }}
+
+      - name: ghq_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_started_timestamp") }}
+
+      - name: ghq_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_submitted_timestamp") }}
+
+      - name: ru_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_started_timestamp") }}
+
+      - name: ru_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_submitted_timestamp") }}
+
+      - name: first_peo_csa_signed_at
+        description: |
+          {{ doc("int_peo_contracts__peo_csa_signed_at") }}
+
+      - name: client_added_to_peo_prospect_tracker_timestamp
+        description: |
+          {{ doc("int_legal_entity__client_added_to_peo_prospect_tracker_timestamp") }}
+
+      - name: has_org_opted_in_ghq_for_peo
+        description: |
+          {{ doc("int_peo_prospects__has_org_opted_in_ghq") }}
+
+      - name: alviere_status
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status") }}
+
+      - name: alviere_status_reason
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_reason") }}
+
+      - name: first_gp_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_gp_cycle_start_date") }}
+
+      - name: first_gp_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_gp_regular_cycle_start_date") }}
+
+      - name: first_eor_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_eor_cycle_start_date") }}
+
+      - name: first_eor_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_eor_regular_cycle_start_date") }}
+
+      - name: first_peo_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_cycle_start_date") }}
+
+      - name: first_peo_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}
+
+      - name: is_registration_action_required
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_registration_action_required") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__archived_at") }}
+
+      - name: payroll_type
+        description: |
+          {{ doc("int_legal_entity__payroll_type") }}
+
+      - name: registration_status
+        description: |
+          {{ doc("stg_deel_public__legal_entities__registration_status") }}
+
+      - name: count_total_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_total_contracts_active") }}
+
+      - name: count_eor_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_eor_contracts_active") }}
+
+      - name: count_milestone_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_milestone_contracts_active") }}
+
+      - name: count_fixed_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_fixed_contracts_active") }}
+
+      - name: count_payg_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_payg_contracts_active") }}
+
+      - name: count_shielded_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_shielded_contracts_active") }}
+
+      - name: count_hris_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_hris_contracts_active") }}
+
+      - name: count_gp_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_gp_contracts_active") }}
+
+      - name: count_peo_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_peo_contracts_active") }}
+
+      - name: count_total_contracts_active_w_work_visa
+        description: |
+          {{ doc("int_legal_entity__count_total_contracts_active_w_work_visa") }}
+
+      - name: count_total_contracts_active_w_premium
+        description: |
+          {{ doc("int_legal_entity__count_total_contracts_active_w_premium") }}
+
+      - name: count_eor_contracts_active_with_mobility
+        description: |
+          {{ doc("int_legal_entity__count_eor_contracts_active_with_mobility") }}
+
+      - name: count_hourly_eor_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_hourly_eor_contracts_active") }}
+
+      - name: count_usp_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_usp_contracts_active") }}
+
+      - name: count_hris_not_lw_contracts_active
+        description: |
+          {{ doc("int_legal_entity__count_hris_not_lw_contracts_active") }}
+
+      - name: credit_score_created_at
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__created_at") }}
+
+      - name: credit_score_updated_at
+        description: |
+          {{ doc("stg_deel_credit_control__entity_credit_profiles__updated_at") }}
+      
+      - name: industry
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry") }}
+      
+      - name: user_provided_industry
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_name") }}
+
+      - name: industry_category
+        description: |
+          {{ doc("stg_deel_public__legal_entities__industry_category") }}
+
+      - name: division
+        description: |
+          {{ doc("stg_deel_public__legal_entities__division") }}
+      
+      - name: sic_number
+        description: |
+          {{ doc("stg_deel_public__legal_entities__sic_number") }}
+      
+      - name: payroll_implementation_tracker_board_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__payroll_implementation_tracker_board_id") }}
+
+      - name: is_expense_card_enabled
+        description: |
+          {{ doc("int_legal_entity__is_expense_card_enabled") }}
+      
+      - name: has_embedded_managed_experience_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__has_embedded_managed_experience_enabled") }}
+
+      - name: prism_client_id
+        description: |
+            {{ doc("deel_peo_clients__prism_client_id") }}
+
+      - name: has_cor
+        description: |
+            {{ doc("dim_legal_entity__has_cor") }}
+
+      - name: has_eor
+        description: |
+            {{ doc("dim_legal_entity__has_eor") }}
+
+      - name: updated_at
+        description: |
+            {{ doc("dim_legal_entity__updated_at") }}
+
+      - name: has_mob
+        description: |
+            {{ doc("dim_legal_entity__has_mob") }}
+
+      - name: alviere_updated_at
+        description: |
+            {{ doc("dim_legal_entity__alviere_updated_at") }}
+
+      - name: has_gp
+        description: |
+            {{ doc("dim_legal_entity__has_gp") }}
+
+      - name: alviere_approval_duration_mins
+        description: |
+            {{ doc("dim_legal_entity__alviere_approval_duration_mins") }}
+
+      - name: zip
+        description: |
+            {{ doc("dim_legal_entity__zip") }}
+
+      - name: has_usp
+        description: |
+            {{ doc("dim_legal_entity__has_usp") }}
+
+      - name: payment_method
+        description: |
+            {{ doc("dim_legal_entity__payment_method") }}
+
+      - name: has_it
+        description: |
+            {{ doc("dim_legal_entity__has_it") }}
+
+      - name: has_peo
+        description: |
+            {{ doc("dim_legal_entity__has_peo") }}
+
+      - name: alviere_start_at
+        description: |
+            {{ doc("dim_legal_entity__alviere_start_at") }}
+
+      - name: has_ic
+        description: |
+            {{ doc("dim_legal_entity__has_ic") }}
+
+      - name: is_gp_expenses_enabled
+        description: |
+            {{ doc("dim_legal_entity__is_gp_expenses_enabled") }}
+
+      - name: is_entity_management_enabled
+        description: |
+            {{ doc("dim_legal_entity__is_entity_management_enabled") }}
+
+      - name: was_onboarded_with_existing_payroll_provider
+        description: |
+            {{ doc("dim_legal_entity__was_onboarded_with_existing_payroll_provider") }}
+
+      - name: sequence_number_of_entity_per_org
+        description: |
+            {{ doc("dim_legal_entity__sequence_number_of_entity_per_org") }}
+
+      - name: has_dhr
+        description: |
+            {{ doc("dim_legal_entity__has_dhr") }}
+
+      - name: has_other
+        description: |
+            {{ doc("dim_legal_entity__has_other") }}
+
+      - name: product_codes
+        description: |
+            {{ doc("dim_legal_entity__product_codes") }}
+
+      - name: created_at
+        description: |
+            {{ doc("dim_legal_entity__created_at") }}
+
+      - name: street
+        description: |
+            {{ doc("dim_legal_entity__street") }}
+
+      - name: phone_number
+        description: |
+            {{ doc("dim_legal_entity__phone_number") }}
+
+      - name: deleted_at
+        description: |
+            {{ doc("dim_legal_entity__deleted_at") }}
+
+      - name: has_eng
+        description: |
+            {{ doc("dim_legal_entity__has_eng") }}
+
+      - name: entity_management_enabled_at
+        description: |
+            {{ doc("dim_legal_entity__entity_management_enabled_at") }}
+
+      - name: is_sgp_entity
+        description: |
+          {{ doc("int_legal_entity__is_sgp_entity") }}
+
+      - name: is_paygroup_entity
+        description: |
+          {{ doc("int_legal_entity__is_paygroup_entity") }}
+
+      - name: is_sgp_360
+        description: |
+          {{ doc("int_legal_entity__is_sgp_360") }}
+
+      - name: is_sgp_express
+        description: |
+          {{ doc("int_legal_entity__is_sgp_express") }}

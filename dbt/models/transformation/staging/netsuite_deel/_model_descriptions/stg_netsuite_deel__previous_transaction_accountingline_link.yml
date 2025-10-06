@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__previous_transaction_accountingline_link
+    config:
+      group: finance
+    description: |
+      This staging file is for preparing the raw.netsuite2.previoustransactionaccountinglinelink source for downstream data modeling.
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: previous_accounting_line
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__previous_accounting_line") }}
+      
+      - name: previous_type
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__previous_type") }}
+      
+      - name: next_type
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__next_type") }}
+      
+      - name: next_accounting_line
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__next_accounting_line") }}
+      
+      - name: link_type
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__link_type") }}
+      
+      - name: accounting_book
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__accounting_book") }}
+      
+      - name: previous_line
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__previous_line") }}
+      
+      - name: previous_doc
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__previous_doc") }}
+      
+      - name: next_line
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__next_line") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__amount") }}
+      
+      - name: next_doc
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__next_doc") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link___fivetran_deleted") }}
+      
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__last_modified_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link__deleted_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__previous_transaction_accountingline_link___fivetran_synced") }}
+      

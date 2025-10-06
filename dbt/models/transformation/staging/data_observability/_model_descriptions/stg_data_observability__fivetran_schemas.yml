@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_data_observability__fivetran_schemas
+    description: |
+      Data Owner: 
+
+      Slack Channel ID: 
+
+      DEV Owner:
+
+      This table stores schema names of Postgres tables synced to Snowflake via Fivetran
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique

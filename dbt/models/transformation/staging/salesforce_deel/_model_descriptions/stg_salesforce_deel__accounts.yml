@@ -1,0 +1,465 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__accounts
+    config:
+      group: marketing
+    description: |
+      Data Owner: Petter Premberg, Revenue & Growth
+
+      Slack Channel ID: C04SEHYPA85
+
+      Accounts from Salesforce
+
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+
+      - name: organization_id
+        data_tests:
+          - unique
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}
+
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+
+      - name: account_alliance_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_alliance_manager_id") }}
+
+      - name: record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+
+      - name: partner_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: account_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_website") }}
+
+      - name: account_country_iso_code
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_country_iso_code") }}
+
+      - name: account_billing_country_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_type") }}
+
+      - name: partner_priority
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+
+      - name: partner_sub_channel
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_sub_channel") }}
+
+      - name: partner_commercial_model
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_commercial_model") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_lead_source") }}
+
+      - name: partner_type
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_type") }}
+
+      - name: partner_channel
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_channel") }}
+
+      - name: partner_ref_code
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_ref_code") }}
+
+      - name: account_company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
+
+      - name: account_company_size_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
+
+      - name: account_domain
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_domain") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
+
+      - name: account_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: account_initial_mrr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_initial_mrr") }}
+
+      - name: is_reseller
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_reseller") }}
+
+      - name: pre_qualification_completion_score
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__pre_qualification_completion_score") }}
+
+      - name: account_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_created_at") }}
+
+      - name: bda_account_status
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bda_account_status") }}
+
+      - name: bda_account_status_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bda_account_status_date") }}
+
+      - name: bdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }}
+
+      - name: owned_entities
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__owned_entities") }}
+
+      - name: partner_offer_amount
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_offer_amount") }}
+
+      - name: total_workforce
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce") }}
+
+      - name: total_workforce_nam
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_latam
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_emea
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: total_workforce_apac
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__total_workforce_region") }}
+
+      - name: crunchbase_latest_round_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_date") }}
+
+      - name: crunchbase_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_url") }}
+
+      - name: crunchbase_rank
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_rank") }}
+
+      - name: crunchbase_categories
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_categories") }}
+
+      - name: crunchbase_acquired_by
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_acquired_by") }}
+
+      - name: crunchbase_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_country") }}
+
+      - name: crunchbase_latest_round_funding_type_series
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_funding_type_series") }}
+
+      - name: crunchbase_number_of_acquisitions
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_number_of_acquisitions") }}
+
+      - name: crunchbase_all_investors
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_all_investors") }}
+
+      - name: crunchbase_latest_round_money_raised_in_usd
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd") }}
+
+      - name: peo_obm_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__peo_obm_id") }}
+
+      - name: crediting_window_exception_days
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_exception_days") }}
+
+      - name: parent_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__parent_account_id") }}
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__hofy_organization_id") }}
+
+      - name: potential_ics
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__potential_ics") }}
+
+      - name: potential_ics_discovery_notes
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__potential_ics_discovery_notes") }}
+
+      - name: is_high_potential_account
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
+
+      - name: is_opted_out_of_reference_participation
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_reference_participation") }}
+
+      - name: deel_it_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_sdr_account_owner_id") }}
+
+      - name: deel_it_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_solutions_consultant_id") }}
+
+      - name: mobility_sdr_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__mobility_sdr_account_owner_id") }}
+
+      - name: crediting_window_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date") }}
+
+      - name: crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date") }}
+
+      - name: adjusted_crediting_window_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__adjusted_crediting_window_end_date") }}
+
+      - name: crediting_window_start_date_gp
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_gp") }}
+
+      - name: crediting_window_end_date_gp
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_gp") }}
+
+      - name: crediting_window_start_date_deel_hr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_start_date_deel_hr") }}
+
+      - name: crediting_window_end_date_deel_hr
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_end_date_deel_hr") }}
+
+      - name: account_mobility_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_mobility_solutions_consultant_id") }}
+
+      - name: zoominfo_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_id") }}
+
+      - name: crunchbase_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_id") }}
+
+      - name: cognism_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_id") }}
+
+      - name: duns_and_bradstreet_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_id") }}
+
+      # Website
+
+      - name: duns_and_bradstreet_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_website") }}
+
+      - name: crunchbase_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_website") }}
+
+      - name: cognism_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_website") }}
+
+      - name: revops_website
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_website") }}
+
+      # Country
+      - name: zoominfo_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_country") }}
+
+      - name: duns_and_bradstreet_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_country") }}
+
+      - name: cognism_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_country") }}
+
+      - name: revops_country
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_country") }}
+
+      # Employees
+      - name: sfdc_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sfdc_employees") }}
+
+      - name: sfdc_2_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sfdc_2_employees") }}
+
+      - name: zoominfo_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__zoominfo_employees") }}
+
+      - name: duns_and_bradstreet_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_employees") }}
+
+      - name: crunchbase_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_employees") }}
+
+      - name: revops_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_employees") }}
+
+      - name: vendor_employees
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__vendor_employees") }}
+
+      # Industry
+      - name: sfdc_sic
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sfdc_sic") }}
+
+      - name: vendor_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__vendor_industry") }}
+
+      - name: duns_and_bradstreet_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__duns_and_bradstreet_industry") }}
+
+      - name: crunchbase_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crunchbase_industry") }}
+
+      - name: cognism_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__cognism_industry") }}
+
+      - name: revops_industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_industry") }}
+
+      - name: segment_rev_ops
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__segment_rev_ops") }}
+
+      - name: linkedin_company_size
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__linkedin_company_size") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__linkedin_url") }}
+
+      - name: partner_tier
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_tier") }}
+
+      - name: main_poc_territory
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__main_poc_territory") }}
+
+      - name: revops_account_territory
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_account_territory") }}
+
+      - name: ae_territory_designation
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__ae_territory_designation") }}
+
+      - name: has_active_reference
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__has_active_reference") }}
+
+      - name: deel_it_csm_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__deel_it_csm_id") }}
+
+      - name: is_opted_out_of_client_testimonial
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_client_testimonial") }}
+
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}
+
+      - name: active_reference_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__active_reference_date") }}
+
+      - name: inactive_reference_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__inactive_reference_date") }}
+
+      - name: account_tags
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_tags") }}
+
+      - name: accelerator
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__accelerator") }}
+
+      - name: hris_solutions_consultant_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__hris_solutions_consultant_id") }}
+
+      - name: am_ae_handoff_date
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__am_ae_handoff_date") }}
+

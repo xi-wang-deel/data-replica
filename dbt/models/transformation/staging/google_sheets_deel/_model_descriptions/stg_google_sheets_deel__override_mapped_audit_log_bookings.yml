@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__override_mapped_audit_log_bookings
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Team
+
+    columns:
+      - name: uid
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_bookings__uid") }}
+        data_tests:
+          - unique
+          - not_null

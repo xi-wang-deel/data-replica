@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_marketing_programs
+    config:
+      group: marketing
+    description: |
+      This table stores the marketing programs defined in seed marketing_program_mapping based on utm_medium, utm_source, is_searchbrand_type, is_abm_campaign attributes.
+      Marketing program is collection of marketing activities that serves to the same purpose and owned by a marketing team. e.g., Paid Brand Search, Paid Social, Event etc.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('int_marketing_programs__unique_key') }}
+        data_tests:
+          - unique
+          - not_null

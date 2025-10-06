@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_deel_hr_features
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      Intermediate model for Deel HR activation features.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_hr_features__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        data_type: date
+        description: |
+          {{ doc("int_deel_hr_features__reporting_date") }}
+
+      - name: organization_id
+        data_type: string
+        description: |
+          {{ doc("int_deel_hr_features__organization_id") }}
+
+      - name: feature_name
+        data_type: string
+        description: |
+          {{ doc("int_deel_hr_features__feature_name") }}
+
+      - name: is_adopted
+        data_type: boolean
+        description: |
+          {{ doc("int_deel_hr_features__is_adopted") }}
+
+      - name: output_metric
+        data_type: numeric(38, 6)
+        description: |
+          {{ doc("int_deel_hr_features__output_metric") }}

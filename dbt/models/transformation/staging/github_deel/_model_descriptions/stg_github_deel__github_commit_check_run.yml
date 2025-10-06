@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_commit_check_run
+    config:
+      group: ops
+    description: |
+      Staging model for check runs associated with commits in GitHub.
+
+    columns:
+       # IDs
+      - name: check_run_id
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__check_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: app_id
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__app_id") }}
+      - name: check_suite_id
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__check_suite_id") }}
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__commit_sha") }}
+      - name: external_id
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__external_id") }}
+
+      # Strings
+      - name: name
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__name") }}
+      - name: status
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__status") }}
+      - name: conclusion
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__conclusion") }}
+      - name: app_name
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__app_name") }}
+
+      # Timestamps
+      - name: started_at
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__started_at") }}
+      - name: completed_at
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run__completed_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_commit_check_run___fivetran_synced") }}

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_mobility_case_agents
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model creates a view for mobility case agents, to get a full overview of all agents associated with a case.
+    columns:
+      - name: unique_key
+        description: |
+          A unique identifier for each case-agent relationship, generated as a surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__case_agents__case_id") }}
+
+      - name: agent_id
+        description: |
+          {{ doc("stg_deel_mobility__case_agents__agent_id") }}
+
+      - name: agent_name
+        description: |
+          {{ doc("int_mobility_case_agents__agent_name") }}
+
+      - name: agent_role
+        description: |
+          {{ doc("deel_mobility_agents__role") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_mobility__case_agents__organization_id") }}
+
+      - name: case_agent_created_at
+        description: |
+          {{ doc("stg_deel_mobility__case_agents__created_at") }}
+
+      - name: case_agent_updated_at
+        description: |
+          {{ doc("stg_deel_mobility__case_agents__updated_at") }}

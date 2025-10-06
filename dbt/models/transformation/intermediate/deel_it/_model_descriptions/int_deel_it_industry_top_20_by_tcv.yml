@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_deel_it_industry_top_20_by_tcv
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that identifies the top 20 industries by Total Contract Value (TCV).
+      This model ranks industries based on their cumulative TCV performance and provides
+      a reference list for identifying high-performing industry segments in the business.
+
+    columns:
+      - name: industry_l1
+        description: |
+          {{ doc("int_deel_it_industry_top_20_by_tcv__industry_l1") }}
+        data_tests:
+          - unique
+          - not_null

@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: alert_core_revenue_qc_comparison
+    config:
+      group: data_platform

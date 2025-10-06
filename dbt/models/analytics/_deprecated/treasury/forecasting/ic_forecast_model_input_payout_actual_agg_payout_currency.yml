@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_payout_actual_agg_payout_currency
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Table representing the payout aggregated per payout currency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_payout_actual_agg_payout_currency__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_input_payout_actual_agg_payout_currency__agg_column") }}
+
+      - name: sum_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_input_payout_actual_agg_payout_currency__sum_one_day_actual_usd") }}
+
+      - name: payout_date
+        description: |
+          {{ doc("ic_forecast_model_input_payout_actual_agg_payout_currency__payout_date") }}

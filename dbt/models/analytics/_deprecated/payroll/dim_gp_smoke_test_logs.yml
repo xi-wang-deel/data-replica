@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: dim_gp_smoke_test_logs
+    config:
+      group: payroll
+    description: |
+      
+      Model disabled. Dim model for GP Smoke Tests
+    columns:
+      - name: unique_key
+        description: |
+          Table PK
+        data_tests:
+          - not_null

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_paid_platforms__stackadapt_ad
+    config:
+      group: marketing
+    description: |
+
+      Mapping of Stackadapt ad IDs to their campaign IDs.
+
+    columns:
+      - name: ad_id
+        description: |
+          {{ doc("stg_paid_platforms__stackadapt_ad__ad_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: campaign_id
+        description: |
+          {{ doc("stg_paid_platforms_stackadapt_stats_delivery__campaign_id") }}

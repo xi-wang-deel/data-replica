@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__amendment_settings_items
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: EOR
+
+      This staging file is for preparing amendment setting item ids for downstream modelling
+
+    columns:
+      - name: amendment_settings_item_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: amendment_settings_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_id") }}
+
+      - name: item
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__item") }}
+
+      - name: setting_type
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings_items__setting_type") }}

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_issue_seen_by_email
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_issue_seen_by_email source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_issue_seen_by_email_id
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email__project_issue_seen_by_email_id") }}
+      
+      - name: project_issue_id
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email__project_issue_id") }}
+      
+      - name: project_issue_seen_by_id
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email__project_issue_seen_by_id") }}
+      
+      - name: project_issue_seen_by_email_email
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email__project_issue_seen_by_email_email") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email___fivetran_deleted") }}
+      
+      - name: is_verified
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email__is_verified") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_issue_seen_by_email___fivetran_synced") }}
+      

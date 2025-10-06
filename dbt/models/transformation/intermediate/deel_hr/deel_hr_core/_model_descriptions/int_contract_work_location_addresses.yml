@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: int_contract_work_location_addresses
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Contains contract all work locations for HRIS and GP employees.
+    columns:
+      - name: contract_work_location_address_id
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__contract_work_location_address_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__contract_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__organization_id") }}
+      
+      - name: remote_address_id
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__remote_address_id") }}
+      
+      - name: entity_address_id
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__entity_address_id") }}
+      
+      - name: work_location_address_type
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__work_location_address_type") }}
+      
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__is_active") }}
+      
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__end_date") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__effective_date") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract_work_location_addresses__created_at") }}
+
+      - name: is_original_work_location_address
+        description: |
+          {{ doc("int_contract_work_location_addresses__is_original_work_location_address") }}

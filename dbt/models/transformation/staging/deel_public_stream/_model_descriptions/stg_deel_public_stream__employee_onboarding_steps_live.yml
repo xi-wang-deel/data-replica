@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__employee_onboarding_steps_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.employee_onboarding_steps_live source for downstream data modeling.
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__contract_id") }}
+      
+      - name: employee_onboarding_step_id
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__id") }}
+        data_tests:
+            - unique
+            - not_null
+      
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__eor_contract_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__name") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__status") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__meta_op") }}
+      
+      - name: required_for_payroll
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__required_for_payroll") }}
+      
+      - name: display_for_employee
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__display_for_employee") }}
+      
+      - name: required_for_employee_sign
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__required_for_employee_sign") }}
+      
+      - name: display_for_client
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__display_for_client") }}
+      
+      - name: context
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__context") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__updated_at") }}
+      
+      - name: ended_at
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__ended_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__deleted_at") }}
+      
+      - name: deadline
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__deadline") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__flow_published_at") }}
+      
+      - name: started_at
+        description: |
+          {{ doc("stg_deel_public_stream__employee_onboarding_steps_live__started_at") }}
+      

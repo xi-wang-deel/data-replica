@@ -1,0 +1,64 @@
+version: 2
+
+models:
+- name: stg_jira_deel__sprint
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's sprint table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: sprint_id
+    description: |
+      {{ doc("stg_jira_deel__sprint__sprint_id") }}
+    data_tests:
+    - not_null
+    - unique
+
+  - name: board_id
+    description: |
+      {{ doc("stg_jira_deel__sprint__board_id") }}
+
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__sprint__name") }}
+
+  - name: goal
+    description: |
+      {{ doc("stg_jira_deel__sprint__goal") }}
+
+  - name: state
+    description: |
+      {{ doc("stg_jira_deel__sprint__state") }}
+
+    # Numerics
+
+    # Booleans
+
+    # Dates
+
+    # Timestamps
+  - name: start_date
+    description: |
+      {{ doc("stg_jira_deel__sprint__start_date") }}
+
+  - name: end_date
+    description: |
+      {{ doc("stg_jira_deel__sprint__end_date") }}
+
+  - name: complete_date
+    description: |
+      {{ doc("stg_jira_deel__sprint__complete_date") }}
+
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__sprint___fivetran_synced") }}
+
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__sprint___fivetran_deleted") }}
+
+    # Semi-structured data

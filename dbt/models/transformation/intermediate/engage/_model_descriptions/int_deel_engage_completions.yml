@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_deel_engage_completions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This model describes the completions of the entities in the engage platform, ex journeys, goals, review cycles
+
+    columns:
+      - name: completion_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completion_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: completable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completable_id") }}
+
+      - name: completion_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completion_by_hris_organization_user_id") }}
+
+      - name: forced_completion_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__forced_completion_by_hris_organization_user_id") }}
+
+      - name: completable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__completable_type_slug") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__updated_at") }}
+
+      - name: percentage
+        description: |
+          {{ doc("stg_deel_hr_suite__completions__percentage") }}
+
+      - name: user_organization_id
+        description: |
+          {{ doc("int_deel_engage_completions__user_organization_id") }}
+
+

@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__immigration_wallet_versions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        Dev Owner: Vladimir Kosmala Mobility Team
+        Table that contains data on the different versions that a document has had in the immigration wallet
+
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility__cases__case_id") }}
+
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_mobility__documents__document_id") }}
+
+      - name: document_type_id
+        description: |
+          {{ doc("stg_deel_mobility__document_types__document_type_id") }}
+
+      - name: immigration_wallet_id
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallets__immigration_wallet_id") }}
+
+      - name: immigration_wallet_version_id
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__immigration_wallet_version_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: has_expiration
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__has_expiration") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__created_at") }}
+
+      - name: expiry_date
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__expiry_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__updated_at") }}
+
+      - name: sponsored_by
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__sponsored_by") }}
+
+      - name: is_visible_to_applicant
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__is_visible_to_applicant") }}
+
+      - name: is_visible_to_client
+        description: |
+          {{ doc("stg_deel_mobility__immigration_wallet_versions__is_visible_to_client") }}

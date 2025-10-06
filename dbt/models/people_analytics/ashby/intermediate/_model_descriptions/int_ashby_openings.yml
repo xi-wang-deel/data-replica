@@ -1,0 +1,265 @@
+version: 2
+
+models:
+  - name: int_ashby_openings
+    config:
+      group: people
+    description: |
+      Intermediate model of the Openings, enriched with internal roles in the hiring information.
+      Each row is a opening id
+    
+    columns:
+      - name: opening_id
+        description: |
+          {{ doc('stg_ashby_deel__openings_history__opening_id') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: author_name
+        description: |
+          {{ doc("int_ashby_openings_history__author_name") }}
+
+      - name: author_global_role
+        description: |
+          {{ doc("int_ashby_openings_history__author_global_role") }}
+
+      - name: opening_state
+        description: |
+          {{ doc("int_ashby_openings_history__opening_state") }}
+
+      - name: close_reason_text
+        description: |
+          {{ doc("stg_ashby_deel__close_job_reasons__reason_text") }}
+
+      - name: opening_created_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_created_at') }}
+
+      - name: opening_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opening_updated_at') }}
+
+      - name: opened_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__opened_at') }}
+
+      - name: closed_at
+        description: |
+          {{ doc('stg_ashby_deel__openings__closed_at') }}
+
+      - name: team_top_level
+        description: |
+          {{ doc('int_ashby_teams__team_top_level') }}
+     
+      - name: team_route
+        description: |
+          {{ doc('int_ashby_teams__team_route') }}
+
+      - name: team_id
+        description: |
+          {{ doc('int_ashby_openings__team_id') }}
+
+      - name: job_id
+        description: |
+          {{ doc('int_ashby_openings__job_id') }}
+
+      - name: identifier
+        description: |
+          {{ doc('int_ashby_openings__identifier') }}
+
+      - name: description
+        description: |
+          {{ doc('int_ashby_openings__description') }}
+
+      - name: is_backfill
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__is_backfill') }}
+
+      - name: backfill_name
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__backfill_name') }}
+
+      - name: priority
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__priority') }}
+
+      - name: is_archived
+        description: |
+          {{ doc('int_ashby_openings__is_archived') }}
+
+      - name: is_job_confidential
+        description: |
+          {{ doc('int_ashby_openings__is_job_confidential') }}
+
+      - name: time_to_fill
+        description: |
+          {{ doc('int_ashby_openings__time_to_fill') }}
+
+      - name: team_name
+        description: |
+          {{ doc('int_ashby_openings__team_name') }}
+
+      - name: hc_planning_group
+        description: |
+          {{ doc('int_ashby_openings__hc_planning_group') }}
+
+      - name: org
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__org') }}
+
+      - name: sub_team
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__sub_team') }}
+
+      - name: standardized_job_title
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__standardized_job_title') }}
+
+      - name: hc_type
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__hc_type') }}
+
+      - name: prm_pim_family
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__prm_pim_family') }}
+
+      - name: sales_product_line
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__sales_product_line') }}
+
+      - name: sales_region
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__sales_region') }}
+
+      - name: sales_sub_region
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__sales_sub_region') }}
+
+      - name: sales_segment
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__sales_segment') }}
+
+      - name: target_hire_month
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__target_hire_month') }}
+
+      - name: target_hire_date
+        description: |
+          {{ doc('int_ashby_openings__target_hire_date') }}
+
+      - name: target_start_date
+        description: |
+          {{ doc('int_ashby_openings__target_start_date') }}
+
+      - name: cf_target_start_date
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__cf_target_start_date') }}
+
+      - name: custom_field_target_hire_date
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__custom_field_target_hire_date') }}
+
+      - name: number_of_hired_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_hired_candidates') }}
+
+      - name: number_of_active_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_active_candidates') }}
+
+      - name: number_of_archived_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_archived_candidates') }}
+
+      - name: number_of_lead_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_lead_candidates') }}
+
+      - name: number_of_preinterviewscreen_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_preinterviewscreen_candidates') }}
+
+      - name: number_of_offer_candidates
+        description: |
+          {{ doc('int_ashby_openings__number_of_offer_candidates') }}
+
+      - name: total_number_of_candidates
+        description: |
+          {{ doc('int_ashby_openings__total_number_of_candidates') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__finance_department') }}
+          
+      - name: country_tier
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__country_tier') }}
+
+      - name: prm_pim_country
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__prm_pim_country') }}
+
+      - name: department_head
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__department_head') }}
+
+      - name: director
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__director') }}
+
+      - name: cf_hiring_manager
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__cf_hiring_manager') }}
+
+      - name: hiring_manager
+        description: |
+          {{ doc('int_ashby_openings__hiring_manager') }}
+
+      - name: hiring_manager_email
+        description: |
+          {{ doc('int_ashby_openings__hiring_manager_email') }}
+
+      - name: recruiter
+        description: |
+          {{ doc('int_ashby_openings__recruiter') }}
+
+      - name: sourcer
+        description: |
+          {{ doc('int_ashby_openings__sourcer') }}
+
+      - name: recruiting_coordinator
+        description: |
+          {{ doc('int_ashby_openings__recruiting_coordinator') }}
+
+      - name: change_history
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__change_history') }}
+
+      - name: change_date
+        description: |
+          {{ doc('int_ashby_openings_custom_fields__change_date') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: hired_worker
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: hired_worker_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: manager_worker_id
+        description: |
+          {{ doc('ddd_int_workers__manager_worker_id') }}
+
+      - name: was_found_in_hris
+        description: |
+          {{ doc('int_ashby_openings__was_found_in_hris') }}

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_positions_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_positions_live source for downstream data modeling.
+    columns:
+      - name: role_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__role_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__organization_id") }}
+      
+      - name: hris_position_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__hris_profile_id") }}
+      
+      - name: hris_team_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__hris_team_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__meta_op") }}
+      
+      - name: supportive
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__supportive") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_positions_live__updated_at") }}
+      

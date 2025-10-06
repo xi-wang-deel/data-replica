@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_deel_hr_engagement
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      Intermediate model for Deel HR activation features.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

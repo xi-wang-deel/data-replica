@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_account_user_events_history
+    config:
+      group: marketing
+    description: |
+      Outbound integration model to send users lead scoring event history to Salesforce
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("outbound_salesforce_account_user_events_history__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: event_action
+        description: |
+          {{ doc("int_account_user_events__event_action") }}
+
+      - name: event_category
+        description: |
+          {{ doc("int_account_user_events__event_category") }}
+
+      - name: event_label
+        description: |
+          {{ doc("int_account_user_events__event_label") }}
+
+      - name: event_engagement_level
+        description: |
+          {{ doc("int_account_user_events__event_engagement_level") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_account_user_events__event_products_of_interest") }}
+
+      - name: event_score
+        description: |
+          {{ doc("account_user_events_scoring__event_score") }}
+
+      - name: event_at
+        description: |
+          {{ doc("int_account_user_events__event_at") }}

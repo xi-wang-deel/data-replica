@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_time_off_managers_monthly_amplitude_events
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Contains views of time off team dashboard and calendar aggregated at the monthly level. Only for Managers (hris_profiles with active direct reports)
+      Granularity: hris_profile_id, reporting_month
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__unique_key") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__reporting_month") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__hris_profile_id") }}      
+
+      - name: organization_id
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__organization_id") }}      
+
+      - name: count_time_off_dashboard_views
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__count_time_off_dashboard_views") }}      
+
+      - name: count_sessions_with_time_off_dashboard_views
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__count_sessions_with_time_off_dashboard_views") }}      
+
+      - name: count_calendar_views
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__count_calendar_views") }}      
+
+      - name: count_sessions_with_calendar_views
+        description: |
+          {{ doc("int_time_off_managers_monthly_amplitude_events__count_sessions_with_calendar_views") }}                

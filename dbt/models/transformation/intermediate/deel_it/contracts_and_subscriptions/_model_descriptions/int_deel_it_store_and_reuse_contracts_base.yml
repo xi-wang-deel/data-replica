@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: int_deel_it_store_and_reuse_contracts_base
+    config:
+      group: deel_it
+    description: |
+      Base model for store and reuse operations linking management contracts with BYOD item storage details.
+      This model consolidates store/reuse contract information with BYOD item lifecycle data.
+      Used as a foundation for store/reuse analytics and reporting.
+    columns:
+      - name: store_reuse_contract_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__store_reuse_contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: management_contract_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__management_contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__country") }}
+        data_tests:
+          - not_null
+
+      - name: is_main
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__is_main") }}
+        data_tests:
+          - not_null
+
+      - name: collection_location
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__collection_location") }}
+
+      - name: storage_monthly_fee_amount
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__storage_monthly_fee_amount") }}
+        data_tests:
+          - not_null
+
+      - name: storage_monthly_fee_currency
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__storage_monthly_fee_currency") }}
+        data_tests:
+          - not_null
+
+      - name: activation_fee_amount
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__activation_fee_amount") }}
+        data_tests:
+          - not_null
+
+      - name: activation_fee_currency
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__activation_fee_currency") }}
+        data_tests:
+          - not_null
+
+      - name: management_status
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__management_status") }}
+        data_tests:
+          - not_null
+
+      - name: management_contract_type
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__management_contract_type") }}
+        data_tests:
+          - not_null
+
+      - name: management_created_at
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__management_created_at") }}
+        data_tests:
+          - not_null
+
+      - name: byod_item_storage_details_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__byod_item_storage_details_id") }}
+
+      - name: byod_order_item_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__byod_order_item_id") }}
+
+      - name: byod_order_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__byod_order_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__variant_id") }}
+
+      - name: grace_period_in_months
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__grace_period_in_months") }}
+
+      - name: expected_quantity
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__expected_quantity") }}
+
+      - name: received_quantity
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__received_quantity") }}
+
+      - name: storage_fee_amount
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__storage_fee_amount") }}
+
+      - name: unit_purchase_price_amount
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__unit_purchase_price_amount") }}
+
+      - name: storage_fee_currency
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__storage_fee_currency") }}
+
+      - name: unit_purchase_price_currency
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__unit_purchase_price_currency") }}
+
+      - name: item_created_at
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__item_created_at") }}
+
+      - name: item_updated_at
+        description: |
+          {{ doc("int_deel_it_store_and_reuse_contracts_base__item_updated_at") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique

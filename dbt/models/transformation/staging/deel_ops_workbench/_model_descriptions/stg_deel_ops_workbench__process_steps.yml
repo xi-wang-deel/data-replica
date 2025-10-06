@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__process_steps
+    config:
+      group: ops
+    description: |
+      Stores the Process steps for ops workbench associated with tasks
+
+    columns:
+      - name: process_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: process_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_id") }}
+
+      - name: process_external_step_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__process_external_step_id") }}
+
+      - name: external_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__external_description") }}
+
+      - name: step_number
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__step_number") }}
+
+      - name: activation_delay_hours
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__activation_delay_hours") }}
+
+      - name: step_type
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__step_type") }}
+
+      - name: is_step_shown_on_organization_tracker
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__is_step_shown_on_organization_tracker") }}
+
+      - name: is_step_shown_on_worker_tracker
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_steps__is_step_shown_on_worker_tracker") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

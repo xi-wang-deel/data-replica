@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_webhooks_stream__timesheet_report
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.webhooks_stream.timesheet_report source for downstream data modeling.
+    columns:
+      - name: webhook_id
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__webhook_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__contract_id") }}
+      
+      - name: payroll_cycle_id
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__payroll_cycle_id") }}
+      
+      - name: data_source
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__data_source") }}
+      
+      - name: interpretation_category
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__interpretation_category") }}
+      
+      - name: source_system
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__source_system") }}
+      
+      - name: event_type
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__event_type") }}
+      
+      - name: environment
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__environment") }}
+      
+      - name: records_count
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__records_count") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__flow_document") }}
+      
+      - name: event_timestamp
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__event_timestamp") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_webhooks_stream__timesheet_report__flow_published_at") }}
+      

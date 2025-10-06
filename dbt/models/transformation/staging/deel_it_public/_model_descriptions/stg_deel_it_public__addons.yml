@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__addons
+    config:
+      group: deel_it
+
+    description: Staging model for addons from the deel_it_public source. This model cleans and prepares the addons data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__addons__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: '{{ doc("stg_deel_it_public__addons__name") }}'
+
+      - name: addon_type
+        description: '{{ doc("stg_deel_it_public__addons__addon_type") }}'
+
+      - name: target
+        description: '{{ doc("stg_deel_it_public__addons__target") }}'
+
+      - name: is_premium
+        description: '{{ doc("stg_deel_it_public__addons__is_premium") }}'
+
+      - name: is_public
+        description: '{{ doc("stg_deel_it_public__addons__is_public") }}' 

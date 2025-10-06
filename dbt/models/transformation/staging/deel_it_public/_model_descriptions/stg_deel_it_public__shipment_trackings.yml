@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__shipment_trackings
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.shipment_trackings source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: last_shipment_tracking_update_id
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__last_shipment_tracking_update_id") }}
+      
+      - name: shipment_id
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__shipment_id") }}
+      
+      - name: provider
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__provider") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__external_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__shipment_trackings__updated_at") }}

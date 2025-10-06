@@ -1,0 +1,1 @@
+select 1 from transformation.dbt_internal_metrics.airflow_logs limit 1

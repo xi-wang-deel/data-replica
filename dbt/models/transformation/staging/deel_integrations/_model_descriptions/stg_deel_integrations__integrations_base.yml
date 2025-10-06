@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: stg_deel_integrations__integrations_base
+    config:
+      group: connectivity
+    description: |
+      This table returns one row for each integration created by organization_id.
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1
+          max_value: 150
+          row_condition: "integration_created_at::date >= current_date - interval '2 days' and integration_created_at::date < current_date"
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
+
+    columns:
+      - name: integration_base_id
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_base_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
+        data_tests:
+          - unique
+
+      - name: organization_uuid
+        description: '{{ doc("deel_public_organization__organization_uuid") }}'
+
+      - name: integration_name
+        description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
+        data_tests:
+          - relationships:
+              to: ref('stg_deel_integrations__integration_categories')
+              field: integration_name
+              config:
+                where: "integration_built_by = 'deel'"
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: integration_category
+        description: '{{ doc("stg_deel_integrations__integrations__integration_category") }}'
+
+      - name: integration_built_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_built_by") }}'
+
+      - name: integration_managed_by
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_managed_by") }}'
+
+      - name: build_method
+        description: '{{ doc("stg_deel_integrations__integrations_base__build_method") }}'
+
+      - name: is_activated
+        description: '{{ doc("stg_deel_integrations__integrations_base__is_activated") }}'
+
+      - name: fivetran_synced_at
+        description: '{{ doc("common_fields__fivetran_synced_at") }}'
+
+      - name: integration_created_at
+        description: '{{ doc("common_fields__created_at") }}'
+
+      - name: integration_connected_at
+        description: '{{ doc("stg_deel_integrations__integrations_base__integration_connected_at") }}'
+
+      - name: integration_activated_at
+        description: '{{ doc("stg_deel_integrations__integrations__activated_at") }}'
+
+      - name: integration_deleted_at
+        description: '{{ doc("common_fields__deleted_at") }}'
+
+      - name: fivetran_synced_at
+        description: '{{ doc("common_fields__fivetran_synced_at") }}'

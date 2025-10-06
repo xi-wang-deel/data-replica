@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__page_events
+    config:
+      group: connectivity
+    description: |
+      This model stores events for Wiki pages, currently only 'view' events are captured.
+
+    columns:
+      - name: page_event_id
+        description: |
+          {{ doc("stg_deel_wiki__page_events__page_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__page_events__page_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_wiki__page_events__user_id") }}
+
+      - name: event_source
+        description: |
+          {{ doc("stg_deel_wiki__page_events__event_source") }}
+        data_tests:
+          - accepted_values:
+              values: ['wiki', 'admin', 'extension']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+    
+      - name: event_type
+        description: |
+          {{ doc("stg_deel_wiki__page_events__event_type") }}
+        data_tests:
+          - accepted_values:
+              values: ['view']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: event_created_at
+        description: |
+          {{ doc("stg_deel_wiki__page_events__event_created_at") }}
+    
+      - name: _record_synced_at
+        description: |
+          {{ doc("common_fields___record_synced_at") }}

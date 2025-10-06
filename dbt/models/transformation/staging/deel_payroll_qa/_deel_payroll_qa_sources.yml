@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: deel_payroll_qa_stream
+    schema: deel_payroll_qa_stream
+    database: RAW
+    tables:
+      - name: flags
+      - name: flags_changelog
+      - name: runs

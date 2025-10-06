@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: int_organization_nps_monthly
+    config:
+      group: ops
+    description:  |
+        Granularity: organization x product code x business unit x month
+        
+        This model aggregates the NPS scores on an organization, product, monthly basis
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_nps_monthly__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__business_unit") }}
+
+      - name: nps_questions_answered
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered") }}
+
+      - name: nps_questions_answered_bad
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_bad") }}
+
+      - name: nps_questions_answered_good
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_good") }}
+
+      - name: nps_questions_answered_neutral
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_neutral") }}
+
+      - name: nps_rating_total
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_rating_total") }}
+
+      - name: nps_surveys_completed
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_surveys_completed") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__primary_product_code") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_nps_monthly__reporting_month") }}
+          

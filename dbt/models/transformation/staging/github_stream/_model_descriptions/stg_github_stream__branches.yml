@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_github_stream__branches
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.github_stream.branches source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_github_stream__branches__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("stg_github_stream__branches__name") }}
+
+      - name: prefix
+        description: |
+          {{ doc("stg_github_stream__branches__prefix") }}
+
+      - name: target
+        description: |
+          {{ doc("stg_github_stream__branches__target") }}
+
+      - name: branchprotectionrule
+        description: |
+          {{ doc("stg_github_stream__branches__branchprotectionrule") }}
+
+      - name: refupdaterule
+        description: |
+          {{ doc("stg_github_stream__branches__refupdaterule") }}
+
+      - name: repository
+        description: |
+          {{ doc("stg_github_stream__branches__repository") }}

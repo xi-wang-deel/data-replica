@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: base_gainsight_deel__success_plan
+    config:
+      group: customer_success
+    description: |
+      This model is for cleaning the gainsight_customer_success.success_plan source by removing deletions from the API connection.
+
+    columns:
+      - name: gsid
+        description: ''
+        data_tests:
+          - unique
+          - not_null

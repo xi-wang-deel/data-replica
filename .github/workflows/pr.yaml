@@ -1,0 +1,480 @@
+name: data-pr
+on:
+  pull_request:
+    branches:
+      - master
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  id-token: write
+  contents: read
+env:
+    GITHUB_PULL_REQUEST: ${{ github.event.number }}
+    SNOWFLAKE_TRANSFORMATION_DB: PR${{ github.event.number }}_TRANSFORMATION
+    SNOWFLAKE_ANALYTICS_DB: PR${{ github.event.number }}_ANALYTICS
+    SNOWFLAKE_DATA_SCIENCE_DB: PR${{ github.event.number }}_DATA_SCIENCE
+    SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: PR${{ github.event.number }}_OUTBOUND_INTEGRATIONS
+    SNOWFLAKE_PEOPLE_ANALYTICS_DB: PR${{ github.event.number }}_PEOPLE_ANALYTICS
+    SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: PR${{ github.event.number }}_CUSTOMER_ANALYTICS_REPORTING
+    PYTHONPATH: ${{ github.workspace }}
+    CI: 'true'  # Setting CI variable to true for DBT standard CI checks.
+    ENVIRONMENT: "ci"
+    PYTHON_VERSION: "3.11.7"
+    AIRFLOW_VERSION: "2.10.3"
+    MAX_RETRIES: 5
+    RETRY_DELAY: 5
+jobs:
+  get_changed_files:
+    runs-on: [global-general]
+    outputs:
+      changed_files: ${{ env.changed_files }}
+      changed_py_files: ${{ env.changed_py_files }}
+      changed_dbt_files: ${{ env.changed_dbt_files }}
+      changed_dbt_models: ${{ env.changed_dbt_models }}
+      changed_airflow_files: ${{ env.changed_airflow_files }}
+      deleted_files: ${{ env.deleted_files }}
+      changed_sql_files: ${{ env.changed_sql_files }}
+      # add the other outputs here
+      run_sql_checks: ${{ env.run_sql_checks }}
+      run_py_checks: ${{ env.run_py_checks }}
+      run_dbt_checks: ${{ env.run_dbt_checks }}
+      run_airflow_checks: ${{ env.run_airflow_checks }}
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Get Changed Files
+        id: get-changed-files
+        uses: ./.github/actions/get-changed-files
+
+      - name: Check for Spaces in File Paths
+        run: |
+          changed_files=$(git diff --name-only $(git merge-base HEAD origin/master)...HEAD)
+          files_with_spaces=$(echo "$changed_files" | grep ' ' || true)
+          
+          if [ -n "$files_with_spaces" ]; then
+            echo "Error: The following changed file paths contain spaces:"
+            echo "$files_with_spaces"
+            exit 1
+          else
+            echo "All changed file paths are clean and do not contain spaces."
+          fi
+
+      - name: use variables
+        run: |
+          echo "GITHIB_OUTPUT:" 
+          cat ${GITHUB_OUTPUT}
+          echo "python files changed: ${changed_py_files}"
+          echo "deleted files: ${deleted_files}"
+          echo "airflow files changed: ${changed_airflow_files}"
+          echo "sql files changed: ${changed_sql_files}"
+          echo "dbt files changed: ${changed_dbt_files}"
+          echo "changed dbt models: ${changed_dbt_models}"
+          echo "ALL changed files": "${changed_files}"
+
+  airflow_tests:
+    runs-on: [global-general]
+    needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_airflow_checks == 'true' }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_AIRFLOW_FILES: ${{ needs.get_changed_files.outputs.changed_airflow_files }}
+      CHANGED_DBT_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+      CHANGED_DBT_FILES: ${{ needs.get_changed_files.outputs.changed_dbt_files }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
+      run_dbt_checks: ${{ needs.get_changed_files.outputs.run_dbt_checks }}
+      S3_PATH: s3://deel-data/airflow_dev
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+      DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
+      DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
+      SYNC_MODE: changed-files
+    steps:
+      - uses: actions/checkout@v3
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/get-secrets
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/install-uv
+      - name: set dbt profile
+        uses: ./.github/actions/dbt-sf-conn
+        with:
+          environment: 'dev'
+
+      - name: dbt profile vars
+        uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: 'dev'
+
+      - name: Generate dbt manifest and target folder
+        if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
+        run: |
+          echo "Running dbt clean, deps and parse..."
+          mkdir $DBT_PROFILES_DIR/prod_manifest
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+          # cd dbt
+          dbt debug --connection
+          dbt clean
+          dbt deps
+          dbt parse
+
+      - name: post dbt config
+        if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
+        id: post_dbt_config
+        run: |
+          cp -a dbt/. airflow/dags/dbt/
+          cp -a sql/. airflow/dags/sql/
+
+      - name: sync files to s3
+        id: sync-files-to-s3
+        uses: ./.github/actions/aws-sync-files
+        with:
+          AIRFLOW_VERSION: ${{ env.AIRFLOW_VERSION }}
+          S3_PATH: ${{ env.S3_PATH }}
+          SYNC_MODE: ${{ env.SYNC_MODE }}
+          CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+          DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
+          SYNC_DBT_METADATA: ${{ needs.get_changed_files.outputs.run_dbt_checks }}
+
+  dbt_tests:
+    runs-on: [global-general]
+    needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+      DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
+      DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
+      CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - uses: ./.github/actions/dbt-sf-conn
+        with:
+          environment: ${{ env.ENVIRONMENT }}
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
+
+      - name: dbt prep
+        run: |
+          mkdir $DBT_PROFILES_DIR/prod_manifest
+          MAX_RETRIES=${{ env.MAX_RETRIES }}
+          RETRY_DELAY=${{ env.RETRY_DELAY }}
+          for ((i=1; i<=MAX_RETRIES; i++)); do
+            echo "Attempt to install dbt_test packages, try #$i..."
+            pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt && break
+            echo "Retrying in $DELAY seconds..."
+            sleep $DELAY
+          done
+          if [[ $i -gt $MAX_RETRIES ]]; then
+            echo "Failed after $MAX_RETRIES attempts."
+            exit 1
+          fi
+          cd dbt                       
+          dbt debug --connection
+          dbt clean
+          dbt deps
+          cd ..
+          python3 orchestration/dbt_test/model_test.py
+
+      - name: dbt test
+        run: |
+          echo "running dbt test commands"
+          cd dbt
+          # The env variables below are created in orchestration/dbt_test/model_test.py in the step above
+          echo "$DBT_CLONE_CMD"
+          eval "$DBT_CLONE_CMD"
+          echo "$DBT_RUN_CMD"
+          eval "$DBT_RUN_CMD"
+
+      - name: Upload manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-manifest
+          path: dbt/target/manifest.json
+
+      - name: Grant Privileges on PRDBs
+        run: |
+          # The Deel Admin Panel Integration role needs to access the DBT_CLIENT_INTELLIGENCE_HUB schema to run QA tests
+          # in the UI.
+          schema=$SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB.DBT_CLIENT_INTELLIGENCE_HUB
+          role=DEEL_ADMIN_PANEL_INTEGRATION
+          python3 orchestration/dbt_test/grant_permissions_prdb.py $schema $role
+
+      - name: dbt runtime check
+        run: |
+          python3 orchestration/dbt_test/dbt_model_runtime_check.py
+
+      - name: dbt tag sequencing check
+        run: |
+          python3 orchestration/dbt_test/dbt_tag_sequencing_check.py      
+
+      - name: files types combined changes check
+        run: |
+          python3 orchestration/dbt_test/files_types_combined_changes_check.py          
+
+      - name: validate impact analysis configs
+        run: |
+          python3 orchestration/dbt_test/dbt_ci_impact_analysis_config_test.py
+
+      - name: run impact analysis
+        env:
+          GITHUB_PULL_REQUEST: ${{ github.event.number }}
+        run: |
+          python3 orchestration/dbt_test/dbt_ci_impact_analysis.py
+
+  code_lint:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - uses: ./.github/actions/dbt-sf-conn
+        with:
+          environment: ci
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
+
+      - name: get commit message
+        run: |
+          echo "commit_message=$(git log -1 --no-merges --pretty=format:%s)" >> $GITHUB_ENV
+
+      - name: sql lint
+        if: ${{ !contains(env.commit_message, 'no-lint') }}
+        run: |
+          if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "Starting SQL lint..."
+            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+            cd dbt
+            dbt deps
+            sqlfluff lint ${CHANGED_MODELS[@]}
+          else
+            echo "No SQL files to lint. Exiting..."
+          fi
+
+      - name: python lint
+        if: ${{ !contains(env.commit_message, 'no-lint') }}
+        run: |
+          bash orchestration/python_lint/python_lint.sh
+
+      # - name: Cancel Workflow on Failure
+      #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
+      #   uses: ./.github/actions/cancel-workflow
+
+  validate_configs:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      ALERTS_CONFIG: "airflow/dags/notifications/slack_alerts_config.yaml"
+      DBT_CONFIG: "airflow/dags/dbt_dags/dbt_dynamic_dags/config.yaml"
+      SFTP_CONFIG: "airflow/dags/send/send_dynamic_sftp/config.yaml"
+      GSHEETS_CONFIG: "airflow/dags/applications/read_google_sheets/config.yaml"
+      DEV_REQUIREMENTS: "dev_requirements.txt"
+      GITHUB_WORKSPACE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/get-secrets
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/install-uv
+
+      - name: install requirements
+        run: |
+          uv pip install --no-build-isolation -r orchestration/lint_configs/requirements.txt
+
+      - name: validate slack alert config
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
+          then
+            python3 orchestration/lint_configs/lint_slack_alert.py
+          else
+            echo "No changes in slack_alerts_config.yaml. Exiting..."
+          fi
+
+      - name: validate dbt dynamic config
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $DBT_CONFIG ]]
+          then
+            python3 orchestration/lint_configs/lint_dynamic_dbt.py
+          else
+            echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
+          fi
+
+      - name: validate send dynamic sftp
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $SFTP_CONFIG ]]
+          then
+            python3 orchestration/lint_configs/lint_dynamic_sftp.py
+          else
+            echo "No changes in send_dynamic_sftp/config.yaml. Exiting..."
+          fi
+
+      - name: validate read google sheets
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $GSHEETS_CONFIG ]]
+          then
+            python3 orchestration/lint_configs/lint_google_sheet_ingestion.py
+          else
+            echo "No changes in read_google_sheets/config.yaml. Exiting..."
+          fi
+
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.9 # dev requirements are for python 3.9
+
+      - name: validate dev requirements
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $DEV_REQUIREMENTS ]]
+          then
+            pip install --dry-run -r dev_requirements.txt
+          else
+            echo "No changes in dev_requirements.txt. Exiting..."
+          fi
+
+  airflow-infra-changes-check:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      GITHUB_WORKFLOW: ${{ github.workflow }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - name: send airflow infra changes alert
+        run: |
+          uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
+          python3 orchestration/airflow/alert_airflow_infra_changes.py
+
+  dbt-checks-errors:
+    runs-on: [global-general]
+    needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
+      - name: install requirements
+        run: |
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+
+      - name: generate manifest
+        run: |
+          uv pip install -r orchestration/dbt_test/requirements.txt
+          cd dbt
+          dbt deps
+          dbt parse
+
+      - name: run dbt check errors
+        run: |
+          IFS=' ' read -r -a changed_files_array <<< "${{ needs.get_changed_files.outputs.changed_files }}"
+          python3 orchestration/run_dbt_checks_pkg/run_dbt_checks/main.py --ci --type error -l "${changed_files_array[@]}"
+
+  dbt-checks-warnings:
+    runs-on: [global-general]
+    needs: [get_changed_files, dbt_tests]
+    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      CI: 'true'  # Setting CI variable to true for DBT standard CI checks
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/aws-credentials-setup
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
+      - name: install requirements
+        run: |
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+
+      - name: download manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: dbt-manifest
+          path: dbt/target
+
+      - name: run dbt check warnings
+        run: |
+          IFS=' ' read -r -a changed_files_array <<< "${{ needs.get_changed_files.outputs.changed_files }}"
+          python3 orchestration/run_dbt_checks_pkg/run_dbt_checks/main.py --ci --type warning -l "${changed_files_array[@]}"
+
+      # - name: Cancel Workflow on Failure
+      #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
+      #   uses: ./.github/actions/cancel-workflow
+
+  python-unit-tests:
+    runs-on: [global-general]
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: ./.github/actions/install-uv
+      - name: Install system dependencies for xmlsec
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc pkg-config libxml2-dev libxmlsec1-dev libxmlsec1-openssl zlib1g-dev libssl-dev      
+      - name: Install python dependencies
+        run: |
+          uv pip install -r orchestration/python_unit_tests/requirements.txt
+      - name: run unit tests
+        run: |          
+          pytest airflow/dags/tests/

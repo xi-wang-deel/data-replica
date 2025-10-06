@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__custom_termination_reasons_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.custom_termination_reasons_live source for downstream data modeling.
+    columns:
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__id") }}
+        data_tests:
+            - unique
+            - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__organization_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__public_id") }}
+      
+      - name: suggested_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__suggested_termination_reason_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__meta_op") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__name") }}
+      
+      - name: hiring_types
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__hiring_types") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__created_at") }}
+      
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__cancelled_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__custom_termination_reasons_live__updated_at") }}
+      

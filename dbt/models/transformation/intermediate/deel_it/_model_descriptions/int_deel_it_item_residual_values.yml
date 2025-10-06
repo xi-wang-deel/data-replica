@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_residual_values
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_it_item_residual_values__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_item_residual_values__rental_contract_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_residual_values__item_id") }}
+        data_tests:
+          - not_null
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_item_residual_values__variant_id") }}
+        data_tests:
+          - not_null
+      - name: npv_residual_currency
+        description: |
+          {{ doc("int_deel_it_item_residual_values__npv_residual_currency") }}
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_item_residual_values__parent_product_category") }}
+      - name: procurement_amount
+        description: |
+          {{ doc("int_deel_it_item_residual_values__procurement_amount") }}
+      - name: residual_value_pct
+        description: |
+          {{ doc("int_deel_it_item_residual_values__residual_value_pct") }}
+      - name: country_multiplier
+        description: |
+          {{ doc("int_deel_it_item_residual_values__country_multiplier") }}
+      - name: initial_rental_term
+        description: |
+          {{ doc("int_deel_it_item_residual_values__initial_rental_term") }}
+      - name: expected_residual_value
+        description: |
+          {{ doc("int_deel_it_item_residual_values__expected_residual_value") }}
+      - name: npv_residual_value
+        description: |
+          {{ doc("int_deel_it_item_residual_values__npv_residual_value") }}

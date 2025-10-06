@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: fact_ops_p4p_score_calculation
+    config:
+      group: ops
+    description:  |
+
+      Table containing the calculated P4P scores for operations employees based on all the applicable KPIs on each performance cycle.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: employee_email
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__employee_email") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__employee_name") }}
+
+      - name: manager_name
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__manager_name") }}
+
+      - name: manager_route
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__manager_route") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__reporting_month") }}
+
+      - name: total_score
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__total_score") }}
+
+      - name: team
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__team") }}
+
+      - name: team_route
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__team_route") }}
+      
+      - name: kpi_scores
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__kpi_scores") }}
+        fields:
+          - name: kpi_id
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_id") }}
+          - name: kpi_name
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_name") }}
+          - name: kpi_source
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_source") }}
+          - name: kpi_unit_type
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__kpi_unit_type") }}    
+          - name: high_threshold
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__high_threshold") }}
+          - name: kpi_value
+            description: |
+              {{ doc("fact_ops_p4p_score_calculation__kpi_scores__kpi_value") }}
+          - name: low_threshold
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__low_threshold") }}
+          - name: scoring_weight
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__scoring_weight") }}
+          - name: strategy
+            description: |
+              {{ doc("stg_google_sheets_deel__ops_p4p_performance_kpis__strategy") }}
+          - name: kpi_score
+            description: |
+              {{ doc("fact_ops_p4p_score_calculation__kpi_scores__kpi_score") }}
+          - name: scoring_instance
+            description: |
+              {{ doc("fact_ops_p4p_score_calculation__kpi_scores__scoring_instance") }}

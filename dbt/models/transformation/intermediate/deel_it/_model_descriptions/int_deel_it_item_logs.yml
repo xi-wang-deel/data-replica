@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_logs
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that processes audit log events for items, extracting grade changes
+      and mapping deprecated item IDs to current item IDs. This model provides a clean
+      view of item log events with proper ID resolution for historical data.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_item_logs__created_at") }}
+
+      - name: grade
+        description: |
+          {{ doc("int_deel_it_item_logs__grade") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_logs__item_id") }}

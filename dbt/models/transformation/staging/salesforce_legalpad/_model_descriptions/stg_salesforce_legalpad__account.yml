@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_salesforce_legalpad__account
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Owner: Elijah Evans
+
+      Table storing individual account records from Salesforce and the information about the account.
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("account_id_lp") }}
+        data_tests:
+          - unique
+          - not_null

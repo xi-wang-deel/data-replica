@@ -1,0 +1,40 @@
+version: 2
+
+models:
+- name: stg_jira_deel__user_group
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's user_group table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_jira_deel__user_group__unique_key") }}
+    data_tests:
+    - not_null
+    - unique
+
+  - name: user_id
+    description: |
+      {{ doc("stg_jira_deel__user_group__user_id") }}
+
+    # Strings
+  - name: group_name
+    description: |
+      {{ doc("stg_jira_deel__user_group__group_name") }}
+
+    # Numerics
+
+    # Booleans
+
+    # Dates
+
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__user_group___fivetran_synced") }}
+
+    # Semi-structured data

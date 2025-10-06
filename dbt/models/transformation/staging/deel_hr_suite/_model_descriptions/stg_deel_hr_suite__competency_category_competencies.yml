@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__competency_category_competencies
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.competency_category_competencies source for downstream data modeling.
+    columns:
+      - name: competency_category_competency_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__competency_category_competency_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: taggable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__taggable_id") }}
+      
+      - name: competency_category_id
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__competency_category_id") }}
+      
+      - name: taggable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__taggable_type") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__competency_category_competencies__created_at") }}
+

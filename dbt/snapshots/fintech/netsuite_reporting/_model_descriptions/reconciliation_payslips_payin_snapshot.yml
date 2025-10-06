@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: reconciliation_payslips_payin_snapshot
+    config:
+      group: finance
+    description: |
+      Each row represents a pay-in reconciliation record aligning platform funding statements with NetSuite pay-in journal entries, including platform-only and NetSuite-only cases
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__unique_key") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__invoice_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__reconciliation_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_journal_entry_id") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__source") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__invoice_status") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__invoice_type") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__match_case_description") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__amount_usd") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_amount_usd") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_amount_lc") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__diff_usd") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__is_tms_reconciled") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__is_amount_consistent") }}
+
+      - name: is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__is_ns_automated_creation") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_transaction_date") }}
+
+      - name: ns_posting_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_posting_date") }}
+
+      - name: tms_transaction_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__tms_transaction_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__paid_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__money_received_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__issued_at") }}
+
+      - name: invoice_updated_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__invoice_updated_at") }}
+
+      - name: ns_journal_entry_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_journal_entry_id_array") }}
+
+      - name: ns_external_id_prefix_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_external_id_prefix_array") }}
+
+      - name: ns_external_id_suffix_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_external_id_suffix_array") }}
+
+      - name: ns_reconciliation_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_reconciliation_id_array") }}
+
+      - name: ns_transaction_id_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_transaction_id_array") }}
+
+      - name: ns_created_by_email_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_created_by_email_array") }}
+
+      - name: ns_posting_date_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_posting_date_array") }}
+
+      - name: ns_account_number_array
+        description: |
+          {{ doc("int_netsuite_reconciliation_payslips_payin__ns_account_number_array") }}

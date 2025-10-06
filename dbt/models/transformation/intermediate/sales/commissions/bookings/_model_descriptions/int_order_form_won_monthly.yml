@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_order_form_won_monthly
+    config:
+      group: sales
+    description:  |
+      Data Owner: Sales Analytics
+      Table gives the monthly aggregation metrics based on the order form won date, at an Organization grain.
+      Only includes "valid" order forms from today: meaning it has upfront payment terms and is synced to admin,
+      or is signed and has monthly in arrears payment terms.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_order_form_won_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_order_forms__organization_id") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_order_form_won_monthly__reporting_month") }}
+
+      - name: total_acv
+        description: |
+          {{ doc("int_order_form_won_monthly__total_acv") }}
+
+      - name: new_commit_acv
+        description: |
+          {{ doc("int_order_form_won_monthly__new_commit_acv") }}
+
+      - name: renewal_acv
+        description: |
+          {{ doc("int_order_form_won_monthly__renewal_acv") }}

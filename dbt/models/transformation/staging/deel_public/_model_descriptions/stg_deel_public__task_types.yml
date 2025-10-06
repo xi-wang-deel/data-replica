@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_public__task_types
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.task_types source for downstream data modeling.
+    columns:
+      - name: task_type_id
+        description: |
+          {{ doc("stg_deel_public__task_types__task_type_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: task_type_context
+        description: |
+          {{ doc("stg_deel_public__task_types__context") }}
+      
+      - name: task_type_category
+        description: |
+          {{ doc("stg_deel_public__task_types__category") }}
+      
+      - name: task_type_display_name
+        description: |
+          {{ doc("stg_deel_public__task_types__display_name") }}
+      
+      - name: task_type_name
+        description: |
+          {{ doc("stg_deel_public__task_types__name") }}
+      
+      - name: is_organization_admin
+        description: |
+          {{ doc("stg_deel_public__task_types__is_organization_admin") }}
+      
+      - name: is_resolvable
+        description: |
+          {{ doc("stg_deel_public__task_types__resolvable") }}
+      
+      - name: use_internal_notifications
+        description: |
+          {{ doc("stg_deel_public__task_types__use_internal_notifications") }}
+      
+      - name: is_dismissable
+        description: |
+          {{ doc("stg_deel_public__task_types__dismissible") }}

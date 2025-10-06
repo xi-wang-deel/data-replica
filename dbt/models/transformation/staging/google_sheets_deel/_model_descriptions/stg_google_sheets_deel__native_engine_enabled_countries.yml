@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__native_engine_enabled_countries
+    config:
+      group: payroll
+    description:  |
+
+      Stg model ingesting Gsheets with hard-coded countries with Native Engine Enabled
+      Gsheets link: https://docs.google.com/spreadsheets/d/1ybHwOoa_0VMuxKTj_s4Xqf8NexIPlRiRmG7b030-x8Y/edit?gid=1255899078#gid=1255899078
+
+    columns:
+      - name: row_id
+        description: |
+          {{ doc("stg_google_sheets_deel__native_engine_enabled_countries__row_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country_code
+        description: |
+          {{ doc("stg_google_sheets_deel__native_engine_enabled_countries__country_code") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: enablement_date
+        description: |
+          {{ doc("stg_google_sheets_deel__native_engine_enabled_countries__enablement_date") }}
+        data_tests:
+          - not_null
+
+      - name: record_inserted_at
+        description: |
+          {{ doc("stg_google_sheets_deel__native_engine_enabled_countries__record_inserted_at") }}

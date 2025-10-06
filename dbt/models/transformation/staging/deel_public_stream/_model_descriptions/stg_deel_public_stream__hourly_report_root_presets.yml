@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hourly_report_root_presets
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HOURLY_REPORT_ROOT_PRESETS source for downstream data modeling.
+    columns:
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__public_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__organization_id") }}
+      
+      - name: hourly_report_root_preset_id
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__meta_op") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__title") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__status") }}
+      
+      - name: attachment_key
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__attachment_key") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__description") }}
+      
+      - name: attachment_filename
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__attachment_filename") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__flow_document") }}
+      
+      - name: attachment_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__attachment_updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hourly_report_root_presets__created_at") }}
+      

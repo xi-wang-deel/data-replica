@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: stg_deel_employments_stream__payroll_report_columns
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_EMPLOYMENT_STREAM.PAYROLL_REPORT_COLUMNS source for downstream data modeling.
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__payroll_legal_entity_id") }}
+      
+      - name: adjustment_payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__adjustment_payroll_report_column_id") }}
+      
+      - name: payroll_report_sub_category_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__payroll_report_sub_category_id") }}
+      
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__type") }}
+      
+      - name: employer_cost_type
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__employer_cost_type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__status") }}
+      
+      - name: tooltip
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__tooltip") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__label") }}
+      
+      - name: client_payroll_report_label
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__client_payroll_report_label") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__description") }}
+      
+      - name: unit_of_measure
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__unit_of_measure") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__meta_op") }}
+      
+      - name: system_name
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__system_name") }}
+      
+      - name: item_order
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__item_order") }}
+      
+      - name: is_global
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__is_global") }}
+      
+      - name: is_recurring_in_offcycle
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__is_recurring_in_offcycle") }}
+      
+      - name: client_enabled
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__client_enabled") }}
+      
+      - name: add_to_employer_cost
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__add_to_employer_cost") }}
+      
+      - name: is_adjustable
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__is_adjustable") }}
+      
+      - name: can_be_recurring
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__can_be_recurring") }}
+      
+      - name: deel_enabled
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__deel_enabled") }}
+      
+      - name: included_in_g2n_report
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__included_in_g2n_report") }}
+      
+      - name: appears_on_g2n
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__appears_on_g2n") }}
+      
+      - name: appears_on_recurring_items
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__appears_on_recurring_items") }}
+      
+      - name: supported_in_payroll_report
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__supported_in_payroll_report") }}
+      
+      - name: countries
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__countries") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__flow_document") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__updated_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employments_stream__payroll_report_columns__created_at") }}
+      

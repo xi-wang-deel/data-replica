@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__notes
+    config:
+      group: deel_it
+
+    description: Staging model for notes from the deel_it_public source. This model cleans and prepares the notes data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__notes__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__notes__created_at") }}'
+
+      - name: source_table
+        description: '{{ doc("stg_deel_it_public__notes__source_table") }}'
+
+      - name: note
+        description: '{{ doc("stg_deel_it_public__notes__note") }}'
+
+      - name: shipment_id
+        description: '{{ doc("stg_deel_it_public__notes__shipment_id") }}'
+
+      - name: inspection_id
+        description: '{{ doc("stg_deel_it_public__notes__inspection_id") }}'
+
+      - name: item_id
+        description: '{{ doc("stg_deel_it_public__notes__item_id") }}'
+
+      - name: repair_id
+        description: '{{ doc("stg_deel_it_public__notes__repair_id") }}' 

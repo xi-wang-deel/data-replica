@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payroll_calendar_change_requests
+    config:
+      group: payroll
+    description:  |
+
+      Staging model that contains changes on dates requested on payroll calendars. 
+      Each row reperesents a request and each request can have multiple date changes. For instance a change requeste could have two changes: changes on Pay Dates and Submission Dates
+
+    columns:
+      - name: payroll_calendar_change_request_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__payroll_calendar_change_request_id") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__organization_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__payroll_settings_id") }}
+
+      - name: requested_by_user_id
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__requested_by_user_id") }}
+
+      - name: is_super_user
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__is_super_user") }}
+
+      - name: request_review_status
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__request_review_status") }}
+
+      - name: tax_year
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__tax_year") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__payroll_calendar_change_requests__updated_at") }}

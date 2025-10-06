@@ -1,0 +1,17 @@
+-- hris_workflow_action_types.sql
+
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_hr',
+    tags = ['deel_hr', 'hourly']
+    )
+}}
+
+with final as (
+    select *
+    from {{ ref('stg_deel_public__hris_workflow_action_types') }}
+)
+
+select * from final

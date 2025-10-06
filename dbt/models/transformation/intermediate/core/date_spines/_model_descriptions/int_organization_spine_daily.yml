@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_organization_spine_daily
+    config:
+      group: data_platform
+    description: |
+      This model provides a spine for organization daily activity models. A record will represent an organization and a day.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_spine_daily__unique_key") }}
+        data_tests:
+          - unique:
+              where: "reporting_date >= current_date - interval '30 days'"
+          - not_null:
+              where: "reporting_date >= current_date - interval '30 days'"
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_date__date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+

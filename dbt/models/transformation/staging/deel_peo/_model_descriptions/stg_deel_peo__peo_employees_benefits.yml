@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_employees_benefits
+    config:
+      group: eor
+    description:  |
+      Data on benefits for PEO Employees
+
+    columns:
+
+      - name: peo_employee_benefit_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__peo_employee_benefit_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__organization_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__peo_contract_id") }}
+
+      - name: prism_client_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__prism_client_id") }}
+
+      - name: prism_employee_id
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__prism_employee_id") }}
+
+      - name: benefit_name
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__benefit_name") }}
+
+      - name: employee_contribution
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__employee_contribution") }}
+
+      - name: percentage
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__percentage") }}
+
+      - name: plan_name
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__plan_name") }}
+
+      - name: premium_cost
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__premium_cost") }}
+
+      - name: provider_name
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__provider_name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__status") }}
+
+      - name: total_contribution
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__total_contribution") }}
+
+      - name: coverage_end_date
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__coverage_end_date") }}
+
+      - name: coverage_start_date
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__coverage_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_employees_benefits__updated_at") }}

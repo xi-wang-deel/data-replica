@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_organization_applications
+    config:
+      group: contracts
+    description:  |
+        Dev Owner: None
+        
+        Model Description: Table to store all PEO organization applications. Each row represents an organization's application to the PEO Solution.
+        There is a 1:1 relationship between organizations and applications.
+
+    columns:
+
+      - name: peo_organization_application_id
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__peo_organization_application_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__legal_entity_public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_new_entity_creation_required
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_new_entity_creation_required") }}
+
+      - name: has_epli_insurance
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__has_epli_insurance") }}
+
+      - name: is_medical_dental_vision_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_medical_dental_vision_enabled") }}
+
+      - name: is_compensation_insurance_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_compensation_insurance_enabled") }}
+
+      - name: is_401_retirement_enabled
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__is_401_retirement_enabled") }}
+
+      - name: services
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__services") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__status") }}
+
+      - name: peo_start_date
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__peo_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_organization_applications__updated_at") }}

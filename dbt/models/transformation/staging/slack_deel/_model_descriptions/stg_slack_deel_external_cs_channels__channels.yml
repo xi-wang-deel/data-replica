@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: stg_slack_deel_external_cs_channels__channels
+    config:
+      group: ops
+    description:  |
+        Staging model for Slack CS channels from Deel's external Slack integration.
+
+    columns:
+      # IDs
+      - name: slack_cs_channel_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_cs_channel_creator_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_creator_id") }}
+
+      - name: slack_cs_channel_purpose_creator_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_purpose_creator_id") }}
+
+      - name: slack_cs_channel_topic_creator_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_topic_creator_id") }}
+
+      # Strings
+      - name: slack_cs_channel_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_name") }}
+
+      - name: slack_cs_channel_name_normalized
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_name_normalized") }}
+
+      - name: slack_cs_channel_locale
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_locale") }}
+
+      - name: slack_cs_channel_purpose_value
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_purpose_value") }}
+
+      - name: slack_cs_channel_topic_value
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_topic_value") }}
+
+      - name: slack_cs_channel_last_read
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_last_read") }}
+
+      # Numerics
+      - name: slack_cs_channel_unlinked
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_unlinked") }}
+
+      - name: slack_cs_channel_num_members
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_num_members") }}
+
+      # Timestamps
+      - name: slack_cs_channel_published_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_published_at") }}
+
+      - name: slack_cs_channel_created_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_created_at") }}
+
+      - name: slack_cs_channel_topic_last_set_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_topic_last_set_at") }}
+
+      - name: slack_cs_channel_purpose_last_set_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_purpose_last_set_at") }}
+
+      # Booleans
+      - name: slack_cs_channel_is_pending_ext_shared
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_pending_ext_shared") }}
+
+      - name: slack_cs_channel_is_member
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_member") }}
+
+      - name: slack_cs_channel_is_shared
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_shared") }}
+
+      - name: slack_cs_channel_is_channel
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_channel") }}
+
+      - name: slack_cs_channel_is_org_shared
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_org_shared") }}
+
+      - name: slack_cs_channel_is_private
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_private") }}
+
+      - name: slack_cs_channel_is_im
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_im") }}
+
+      - name: slack_cs_channel_is_general
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_general") }}
+
+      - name: slack_cs_channel_is_read_only
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_read_only") }}
+
+      - name: slack_cs_channel_is_ext_shared
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_ext_shared") }}
+
+      - name: slack_cs_channel_is_mpim
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_mpim") }}
+
+      - name: slack_cs_channel_is_group
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_group") }}
+
+      - name: slack_cs_channel_is_archived
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_is_archived") }}
+
+      # JSON / Variants
+      - name: slack_cs_channel_pending_shared
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_pending_shared") }}
+
+      - name: slack_cs_channel_previous_names
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_previous_names") }}
+
+      - name: slack_cs_channel_flow_document
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__channels__slack_cs_channel_flow_document") }}

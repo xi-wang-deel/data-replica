@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: int_deel_it_equipment_cogs
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that consolidates all Cost of Goods Sold (COGS) components for equipment contracts. 
+      This model combines procurement costs, residual values, service costs, warranty costs, and various 
+      operational costs for both rental and purchase contracts. It applies foreign exchange conversion 
+      and provides comprehensive cost data for margin analysis.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__contract_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__item_id") }}
+          
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: cogs_contract_type
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__cogs_contract_type") }}
+
+      - name: service_cost_type
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__service_cost_type") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__rental_contract_id") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__fx_rate") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__contract_addon_id") }}
+
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__invoice_entry_id") }}
+
+      - name: procurement_amount_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__procurement_amount_usd") }}
+
+      - name: expected_residual_value_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__expected_residual_value_usd") }}
+
+      - name: npv_residual_value_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__npv_residual_value_usd") }}
+
+      - name: end_of_contract_purchase_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__end_of_contract_purchase_cost_usd") }}
+
+      - name: avg_other_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__avg_other_cost_usd") }}
+
+      - name: clearance_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__clearance_cost_usd") }}
+
+      - name: financing_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__financing_cost_usd") }}
+
+      - name: service_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__service_cost_usd") }}
+
+      - name: warranty_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__warranty_cost_usd") }}
+
+      - name: laptop_config_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__laptop_config_cost_usd") }}
+
+      - name: other_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__other_cost_usd") }}
+
+      - name: custom_shipping_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__custom_shipping_cost_usd") }}
+
+      - name: custom_sourcing_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__custom_sourcing_cost_usd") }}
+
+      - name: express_shipping_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__express_shipping_cost_usd") }}
+
+      - name: redistribution_fee_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__redistribution_fee_cost_usd") }}
+
+      - name: repair_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__repair_cost_usd") }}
+
+      - name: replacement_cost_usd
+        description: |
+          {{ doc("int_deel_it_equipment_cogs__replacement_cost_usd") }}

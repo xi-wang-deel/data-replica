@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: eor_tax_reduction
+    config:
+      group: eor
+    description:  |
+
+        Table containing data on EOR Tax Reductions
+
+    columns:
+      - name: tax_reduction_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__tax_reduction_rule_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__eor_contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_rule_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__invoice_id") }}
+
+      - name: application_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status") }}
+
+      - name: client_confirmed_data
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_confirmed_data") }}
+
+      - name: has_client_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__has_client_confirmed") }}
+
+      - name: has_employee_confirmed
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__has_employee_confirmed") }}
+
+      - name: slack_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_sent_at") }}
+
+      - name: email_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__email_sent_at") }}
+
+      - name: employee_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_confirmed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__deleted_at") }}
+
+      - name: application_status_updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__application_status_updated_at") }}
+
+      - name: client_confirmed_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_confirmed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__updated_at") }}
+
+      - name: slack_in_progress_sent_at
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__slack_in_progress_sent_at") }}
+
+      - name: client_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__client_status") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("stg_deel_eor_experience_tax_reduction__employee_status") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__country") }}

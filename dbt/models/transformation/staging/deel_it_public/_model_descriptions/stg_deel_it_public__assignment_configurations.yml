@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__assignment_configurations
+    config:
+      group: deel_it
+    description: Staging model for assignment_configurations from the deel_it_public source. This model cleans and prepares the assignment_configurations data for further transformation.
+    columns:
+      - name: user_name
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__user_name") }}'
+
+      - name: pending_at
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__pending_at") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__created_at") }}'
+
+      - name: created_by
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__created_by") }}'
+
+      - name: configured_by_admin_id
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__configured_by_admin_id") }}'
+
+      - name: assignment_id
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__assignment_id") }}'
+
+      - name: configured_at
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__configured_at") }}'
+
+      - name: completed_at
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__completed_at") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__updated_at") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__updated_by") }}'
+
+      - name: id
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: checklist_completed
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__checklist_completed") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__assignment_configurations__status") }}'

@@ -1,0 +1,18 @@
+qualifying_source_category_reattribution_case,qualifying_source_category_from,qualifying_source_category_to
+SDR,Direct Website Demo,Marketing Influenced
+SDR,In-App Demo,Marketing Influenced
+SDR,Self Sign Up,Marketing Influenced
+SDR,AE Outbound,SDR Outbound
+SDR,Other,SDR Outbound
+SDR,Partner Demo,Partner Influenced
+SDR,Partner Referral,Partner Influenced
+SDR,CS Direct,CS Influenced
+Partner,Direct Website Demo,Partner Demo
+Partner,In-App Demo,Partner Demo
+Partner,Self Sign Up,Partner Influenced
+Partner,AE Outbound,Partner Referral
+Partner,Marketing Influenced,Partner Influenced
+Partner,Product Influenced,Partner Influenced
+Partner,SDR Outbound,Partner Influenced
+Partner,CS Influenced,Partner Influenced
+Partner,CS Direct,Partner Referral

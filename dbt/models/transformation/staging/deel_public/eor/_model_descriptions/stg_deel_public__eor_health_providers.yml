@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_health_providers
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.eor_health_providers
+
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null

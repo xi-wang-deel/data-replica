@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: int_deel_it_active_catalogue_by_country_by_day
+    config:
+      group: deel_it
+    description: |
+      Active catalogue by country by day showing product availability and core country status.
+      Tracks which products are available in which countries on each day with regional classification.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__variant_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__product_id") }}
+
+      - name: sku
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__sku") }}
+
+      - name: product_name
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__product_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__product_category") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__product_tier") }}
+
+      - name: country
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__country") }}
+
+      - name: country_region
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__country_region") }}
+
+      - name: is_active
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__is_active") }}
+
+      - name: is_core_country
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__is_core_country") }}
+
+      - name: date_day
+        description: |
+          {{ doc("int_deel_it_active_catalogue_by_country_by_day__date_day") }}

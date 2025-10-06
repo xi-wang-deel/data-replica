@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: int_cognism_account_user
+    config:
+      group: sales
+    description: |
+      
+      Intermediate model for enrichment info on users (person) level, from third party provider Cognism
+
+    columns:
+      - name: salesforce_prospect_id
+        description: |
+          {{ doc("stg_cognism_account_user__salesforce_prospect_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: unique_id
+        description: |
+          {{ doc("stg_cognism_account_user__unique_id") }}
+
+      - name: cognism_account_user_id
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_account_user_id") }}
+
+      - name: cognism_account_id
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_account_id") }}
+
+      - name: cognism_prospect_first_name
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_first_name") }}
+
+      - name: cognism_prospect_last_name
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_last_name") }}
+
+      - name: cognism_prospect_email
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_email") }}
+
+      - name: cognism_prospect_linkedin_url
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_linkedin_url") }}
+
+      - name: cognism_prospect_city
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_city") }}
+
+      - name: cognism_prospect_country
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_country") }}
+
+      - name: cognism_prospect_state
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_state") }}
+
+      - name: cognism_prospect_zip
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_zip") }}
+
+      - name: cognism_prospect_direct_phone_number
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_direct_phone_number") }}
+
+      - name: cognism_prospect_mobile_phone_number
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_mobile_phone_number") }}
+
+      - name: cognism_prospect_job_title
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_job_title") }}
+
+      - name: cognism_prospect_job_function
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_job_function") }}
+
+      - name: cognism_prospect_management_level
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_management_level") }}
+
+      - name: cognism_prospect_education
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_education") }}
+
+      - name: cognism_prospect_skills
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_skills") }}
+
+      - name: cognism_prospect_previous_accounts
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_previous_accounts") }}
+
+      - name: cognism_prospect_current_position_start_date
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_current_position_start_date") }}
+
+      - name: cognism_prospect_latest_position_start_date
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_latest_position_start_date") }}
+
+      - name: cognism_prospect_latest_position_end_date
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_latest_position_end_date") }}
+
+      - name: cognism_prospect_enriched_at
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_enriched_at") }}

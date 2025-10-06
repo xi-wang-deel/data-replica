@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_deel__engagement_historical_responses
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the PEOPLE_ANALYTICS_RAW.GOOGLE_SHEETS_INHOUSE_INGESTION.historical_engagement_scores source for downstream data modeling.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - worker_id
+            - _row
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__worker_id") }}
+
+      - name: question
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__question") }}
+
+      - name: question_factor
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__question_factor") }}
+
+      - name: question_type
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__question_type") }}
+
+      - name: answer
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__answer") }}
+
+      - name: question_number
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__question_number") }}
+
+      - name: _row
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses___row") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__submitted_at") }}
+
+      - name: inserted_at
+        description: |
+          {{ doc("stg_deel__engagement_historical_responses__inserted_at") }}

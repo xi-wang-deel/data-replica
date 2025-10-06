@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__employment_terms
+    config:
+      group: payroll
+    description: |
+
+      This staging file is for preparing the employment_terms data for downstream data modeling.
+
+    columns:
+      - name: employment_terms_id
+        description: "Unique key for each row"
+        data_tests:
+          - unique
+          - not_null

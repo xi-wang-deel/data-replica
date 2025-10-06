@@ -1,0 +1,47 @@
+version: 2
+
+snapshots:
+  - name: deel_public__contract_terminations_snapshot
+    description: |
+      Data Owner: 
+
+      DEV Owner: 
+
+      This snapshot is for tracking historical logs from our deel_public.contract_terminations data source in PostgreSQL.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("deel_public_contract_terminations__id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: description
+        description: |
+          {{ doc("deel_public_contract_terminations__description") }}
+
+      - name: initiated_by_side
+        description: |
+          {{ doc("deel_public_contract_terminations__initiated_by_side") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public_contract_terminations__termination_reason_id") }}
+
+      - name: initiated_by_profile_id
+        description: |
+          {{ doc("deel_public_contract_terminations__initiated_by_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_terminations__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_terminations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_terminations__updated_at") }}

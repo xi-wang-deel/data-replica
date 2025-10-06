@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_api__jira_audit_logs
+    config:
+      group: ops
+    description: |
+      This model stages data from the Jira audit logs, providing information on actions taken, such as summary, description, timestamps, and associated items.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_api__jira_audit_logs__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: author_key
+        description: |
+          {{ doc("stg_api__jira_audit_logs__author_key") }}
+
+      - name: author_account_id
+        description: |
+          {{ doc("stg_api__jira_audit_logs__author_account_id") }}
+
+      - name: remote_address
+        description: |
+          {{ doc("stg_api__jira_audit_logs__remote_address") }}
+
+      - name: event_source
+        description: |
+          {{ doc("stg_api__jira_audit_logs__event_source") }}
+
+      - name: summary
+        description: |
+          {{ doc("stg_api__jira_audit_logs__summary") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_api__jira_audit_logs__description") }}
+
+      - name: audit_created_by
+        description: |
+          {{ doc("stg_api__jira_audit_logs__audit_created_by") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_api__jira_audit_logs__created_at") }}
+
+      - name: audit_created_at
+        description: |
+          {{ doc("stg_api__jira_audit_logs__audit_created_at") }}
+
+      - name: object_item
+        description: |
+          {{ doc("stg_api__jira_audit_logs__object_item") }}
+
+      - name: associated_items
+        description: |
+          {{ doc("stg_api__jira_audit_logs__associated_items") }}
+
+      - name: changed_values
+        description: |
+          {{ doc("stg_api__jira_audit_logs__changed_values") }}
+

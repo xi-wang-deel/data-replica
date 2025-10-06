@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_payroll_processing_api_stream
+    database: RAW
+    tables:
+      - name: input_payroll_report_columns
+      - name: payslip_item_templates
+      - name: output_payroll_report_columns
+      - name: vendor_mapping_history
+      - name: sub_ledger_account
+      - name: tax_vendor_code_mapping

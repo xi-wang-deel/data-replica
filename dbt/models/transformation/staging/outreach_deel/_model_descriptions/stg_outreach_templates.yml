@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_outreach_templates
+    config:
+      group: sales
+    columns:
+      - name: template_id
+        data_tests:
+          - unique
+          - not_null

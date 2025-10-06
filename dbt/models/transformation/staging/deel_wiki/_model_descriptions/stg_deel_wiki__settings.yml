@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__settings
+    config:
+      group: ops
+    description: |
+      Data Owner: Analytics Engineering Team
+
+
+      This model is the staging layer for wiki settings backend configuration table.
+
+    columns:
+
+      - name: settings_key
+        description: |
+          {{ doc("stg_deel_wiki__settings__settings_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: settings_value
+        description: |
+          {{ doc("stg_deel_wiki__settings__settings_value") }}
+
+      - name: user_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__settings__user_updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_wiki__settings___fivetran_synced") }}

@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: datalake_sharing
+    database: braze_raw_events_data_share
+    tables:
+      - name: users_messages_email_unsubscribe_shared
+      - name: users_messages_email_send_shared
+      - name: users_messages_email_open_shared
+      - name: users_messages_email_delivery_shared
+      - name: users_messages_email_click_shared
+      - name: users_messages_contentcard_send_shared
+      - name: users_messages_contentcard_impression_shared
+      - name: users_messages_contentcard_dismiss_shared
+      - name: users_messages_contentcard_click_shared
+      - name: changelogs_campaign_shared
+      - name: changelogs_canvas_shared
+      - name: snapshots_canvas_step_shared
+
+    freshness:
+      warn_after: { count: 24, period: hour }
+

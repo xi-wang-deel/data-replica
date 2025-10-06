@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_it_rental_contracts_with_full_credit_note
+    config:
+      group: deel_it
+
+    description: Intermediate model that identifies rental contracts with full credit notes and tracks prior chain entries with full credit notes. This model calculates total prices, identifies credit note cancellations, and tracks the credit note status across contract chains.
+
+    columns:
+      - name: rental_contract_id
+        description: '{{ doc("int_deel_it_rental_contracts_with_full_credit_note__rental_contract_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: has_full_credit_note
+        description: '{{ doc("int_deel_it_rental_contracts_with_full_credit_note__has_full_credit_note") }}'
+
+      - name: has_prior_chain_entry_full_credit_note
+        description: '{{ doc("int_deel_it_rental_contracts_with_full_credit_note__has_prior_chain_entry_full_credit_note") }}' 

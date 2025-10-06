@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_time_tracking_stream__schedule_days
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_TIME_TRACKING_STREAM.SCHEDULE_DAYS source for downstream data modeling.
+    columns:
+      - name: schedule_day_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__public_id") }}
+      
+      - name: schedule_id
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__schedule_id") }}
+      
+      - name: day
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__day") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__meta_op") }}
+      
+      - name: shift_end
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__end") }}
+      
+      - name: shift_start
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__start") }}
+      
+      - name: work_hours
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__work_hours") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__flow_document") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__updated_at") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_time_tracking_stream__schedule_days__archived_at") }}
+      

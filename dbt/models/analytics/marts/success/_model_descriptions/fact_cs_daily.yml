@@ -1,0 +1,528 @@
+version: 2
+
+models:
+  - name: fact_cs_daily
+    config:
+      group: customer_success
+    description: |
+      This table contains a daily aggregation of CS scores : engagement & tech stack + enrichment data.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_cs_base__date_org_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__organization_id") }}
+
+      - name: account_csm_id
+        description: |
+          {{ doc("int_cs_base__account_csm_id") }}
+
+      - name: account_csm_id_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__account_csm_id_end_last_quarter") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_gs_company_history__csm_segment") }}
+
+      - name: client_engagement_status
+        description: |
+          {{ doc("int_engagement_score__client_engagement_status") }}
+
+      - name: account_csm_email
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__email") }}
+
+      - name: saas_primary_product_codes_m0
+        description: |
+          {{ doc("int_engagement_score__saas_primary_product_codes_m0") }}
+
+      - name: csm_engagement_framework_status
+        description: |
+          {{ doc("int_engagement_score__csm_engagement_framework_status") }}
+
+      - name: csm_engagement_framework_status_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__csm_engagement_framework_status_end_last_quarter") }}
+
+      - name: csm_client_segment_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__csm_client_segment_end_last_quarter") }}
+
+      - name: account_csm_job_title_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__account_csm_job_title_end_last_quarter") }}
+
+      - name: engagement_score_target_level
+        description: |
+          {{ doc("int_engagement_score__engagement_score_target_level") }}
+
+      - name: first_date_reporting_quarter
+        description: |
+          {{ doc("int_engagement_score__first_date_reporting_quarter") }}
+
+      - name: date_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__date_end_last_quarter") }}
+
+      - name: last_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_activity_date") }}
+
+      - name: last_non_email_activity_date
+        description: |
+          {{ doc("int_engagement_score__last_non_email_activity_date") }}
+
+      - name: engagement_window_length
+        description: |
+          {{ doc("int_engagement_score__engagement_window_length") }}
+
+      - name: days_since_last_activity
+        description: |
+          {{ doc("int_engagement_score__days_since_last_activity") }}
+
+      - name: days_since_last_non_email_activity
+        description: |
+          {{ doc("int_engagement_score__days_since_last_non_email_activity") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("int_engagement_score__csm_engagement_framework_score") }}
+
+      - name: is_first_date_reporting_quarter
+        description: |
+          {{ doc("int_engagement_score__is_first_date_reporting_quarter") }}
+
+      - name: is_almost_disengaged
+        description: |
+          {{ doc("int_engagement_score__is_almost_disengaged") }}
+
+      - name: is_disengaged
+        description: |
+          {{ doc("int_engagement_score__is_disengaged") }}
+
+      - name: is_low_engagement
+        description: |
+          {{ doc("int_engagement_score__is_low_engagement") }}
+
+      - name: is_high_engagement
+        description: |
+          {{ doc("int_engagement_score__is_high_engagement") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_engagement_score__is_golden_organization") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_gs_company_history__has_slack_channel") }}
+
+      - name: is_escalations_only
+        description: |
+          {{ doc("int_cs_base__is_escalations_only") }}
+
+      - name: has_new_saas_primary_product_added
+        description: |
+          {{ doc("int_engagement_score__has_new_saas_primary_product_added") }}
+
+      - name: has_saas_expansion
+        description: |
+          {{ doc("int_engagement_score__has_saas_expansion") }}
+
+      - name: has_order_form
+        description: |
+          {{ doc("int_engagement_score__has_order_form") }}
+
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_end_of_month") }}
+
+      - name: was_active_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__was_active_end_last_quarter") }}
+
+      - name: is_included_in_portfolio
+        description: |
+          {{ doc("int_engagement_score__is_included_in_portfolio") }}
+
+      - name: was_included_in_portfolio_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__was_included_in_portfolio_end_last_quarter") }}
+
+      - name: is_included_in_report
+        description: |
+          {{ doc("int_engagement_score__is_included_in_report") }}
+
+      - name: is_csm_scaled_pooled
+        description: |
+          {{ doc("int_cs_base__is_csm_scaled_pooled") }}
+
+      - name: was_csm_scaled_pooled_end_last_quarter
+        description: |
+          {{ doc("int_engagement_score__was_csm_scaled_pooled_end_last_quarter") }}
+      
+      - name: is_csm_first_assigned_in_quarter
+        description: |
+          {{ doc("int_engagement_score__is_csm_first_assigned_in_quarter") }}
+
+      - name: is_csm_reassigned_in_quarter
+        description: |
+          {{ doc("int_engagement_score__is_csm_reassigned_in_quarter") }}
+
+      - name: is_csm_new_joiner_in_quarter
+        description: |
+          {{ doc("int_engagement_score__is_csm_new_joiner_in_quarter") }}
+
+      - name: target_baseline_csm_engagement_framework_score
+        description: |
+          {{ doc("int_engagement_score__target_baseline_csm_engagement_framework_score") }}
+
+      - name: total_golden_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: total_points_to_golden
+        description: |
+          {{ doc("int_engagement_score__total_points_to_golden") }}
+
+      - name: saas_revenue_growth_in_window
+        description: |
+          {{ doc("int_engagement_score__saas_revenue_growth_in_window") }}
+
+      - name: num_saas_primary_products_added
+        description: |
+          {{ doc("int_engagement_score__num_saas_primary_products_added") }}
+
+      - name: latest_order_form_end_date
+        description: |
+          {{ doc("int_engagement_score__latest_order_form_end_date") }}
+      
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_cs_base__account_csm_job_title") }}
+      
+      - name: account_id
+        description: |
+          {{ doc("int_salesforce_accounts_daily__account_id") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_partition_date") }}
+
+      - name: last_hris_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_hris_provider_update") }}
+
+      - name: last_contractor_eor_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_contractor_eor_provider_update") }}
+
+      - name: last_global_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_global_payroll_provider_update") }} 
+
+      - name: last_domestic_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_domestic_payroll_provider_update") }}
+      
+      - name: last_applicant_tracking_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__last_applicant_tracking_provider_update") }}
+
+      - name: is_hris_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_hris_provider_known") }}
+
+      - name: is_hris_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_hris_provider_high_risk_competitor") }}
+
+      - name: is_hris_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_hris_provider_deel") }}
+
+      - name: is_contractor_eor_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_contractor_eor_provider_known") }}
+
+      - name: is_contractor_eor_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_contractor_eor_provider_high_risk_competitor") }}
+
+      - name: is_contractor_eor_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_contractor_eor_provider_deel") }}
+
+      - name: is_global_payroll_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_global_payroll_provider_known") }}
+
+      - name: is_global_payroll_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_global_payroll_provider_high_risk_competitor") }}
+
+      - name: is_global_payroll_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_global_payroll_provider_deel") }}
+
+      - name: is_domestic_payroll_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_domestic_payroll_provider_known") }}
+
+      - name: is_domestic_payroll_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_domestic_payroll_provider_high_risk_competitor") }}
+
+      - name: is_domestic_payroll_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_domestic_payroll_provider_deel") }}
+
+      - name: is_applicant_tracking_provider_known
+        description: |
+          {{ doc("int_tech_stack_score__is_applicant_tracking_provider_known") }}
+
+      - name: is_applicant_tracking_provider_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__is_applicant_tracking_provider_high_risk_competitor") }}
+
+      - name: is_applicant_tracking_provider_deel
+        description: |
+          {{ doc("int_tech_stack_score__is_applicant_tracking_provider_deel") }}
+
+      - name: has_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__has_high_risk_competitor") }}
+
+      - name: has_deel
+        description: |
+          {{ doc("int_tech_stack_score__has_deel") }}
+
+      - name: is_last_hris_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_hris_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_contractor_eor_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_global_payroll_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_global_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_domestic_payroll_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__is_last_applicant_tracking_provider_update_more_than_6_months_old_or_missing") }}
+
+      - name: has_any_field_more_than_6_months_old_or_missing
+        description: |
+          {{ doc("cs_tech_stack_current__has_any_field_more_than_6_months_old_or_missing") }}
+
+      - name: has_all_fields_less_than_6_months_old
+        description: |
+          {{ doc("cs_tech_stack_current__has_all_fields_less_than_6_months_old") }}
+
+      - name: hris_provider_main
+        description: |
+          {{ doc("int_gs_company_history__hris_provider_main") }}
+
+      - name: hris_provider_other
+        description: |
+          {{ doc("int_gs_company_history__hris_provider_other") }}
+
+      - name: hris_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final") }}
+
+      - name: hris_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final_clean") }}
+
+      - name: hris_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final_clean_simplified") }}
+      
+      - name: hris_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_final_clean_aggregated") }}
+
+      - name: hris_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__hris_provider_risk_level") }}
+      
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("int_gs_company_history__contractor_eor_provider") }}
+
+      - name: contractor_eor_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final") }}
+
+      - name: contractor_eor_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final_clean") }}
+
+      - name: contractor_eor_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final_clean_simplified") }}
+      
+      - name: contractor_eor_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_final_clean_aggregated") }}
+
+      - name: contractor_eor_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__contractor_eor_provider_risk_level") }}
+
+      - name: global_payroll_provider_main
+        description: |
+          {{ doc("int_gs_company_history__global_payroll_provider_main") }}
+
+      - name: global_payroll_provider_other
+        description: |
+          {{ doc("int_gs_company_history__global_payroll_provider_other") }}
+
+      - name: global_payroll_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final") }}
+
+      - name: global_payroll_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final_clean") }}
+
+      - name: global_payroll_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final_clean_simplified") }}
+      
+      - name: global_payroll_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_final_clean_aggregated") }}
+
+      - name: global_payroll_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__global_payroll_provider_risk_level") }}
+
+      - name: domestic_payroll_provider_main
+        description: |
+          {{ doc("int_gs_company_history__domestic_payroll_provider_main") }}
+
+      - name: domestic_payroll_provider_other
+        description: |
+          {{ doc("int_gs_company_history__domestic_payroll_provider_other") }}
+
+      - name: domestic_payroll_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final") }}
+
+      - name: domestic_payroll_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final_clean") }}
+
+      - name: domestic_payroll_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final_clean_simplified") }}
+      
+      - name: domestic_payroll_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_final_clean_aggregated") }}
+
+      - name: domestic_payroll_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__domestic_payroll_provider_risk_level") }}
+
+      - name: applicant_tracking_provider
+        description: |
+          {{ doc("int_gs_company_history__applicant_tracking_provider") }}
+
+      - name: applicant_tracking_provider_final
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final") }}
+
+      - name: applicant_tracking_provider_final_clean
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final_clean") }}
+
+      - name: applicant_tracking_provider_final_clean_simplified
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final_clean_simplified") }}
+      
+      - name: applicant_tracking_provider_final_clean_aggregated
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_final_clean_aggregated") }}
+
+      - name: applicant_tracking_provider_risk_level
+        description: |
+          {{ doc("int_tech_stack_score__applicant_tracking_provider_risk_level") }}
+
+      - name: risk_level_final
+        description: |
+          {{ doc("int_tech_stack_score__risk_level_final") }}
+
+      - name: days_since_last_hris_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_hris_provider_update") }}
+      
+      - name: days_since_last_contractor_eor_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_contractor_eor_provider_update") }}
+
+      - name: days_since_last_global_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_global_payroll_provider_update") }}
+
+      - name: days_since_last_domestic_payroll_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_domestic_payroll_provider_update") }}
+
+      - name: days_since_last_applicant_tracking_provider_update
+        description: |
+          {{ doc("cs_tech_stack_current__days_since_last_applicant_tracking_provider_update") }}
+
+      - name: tech_stack_completion
+        description: |
+          {{ doc("int_tech_stack_score__tech_stack_completion") }}
+
+      - name: data_score
+        description: |
+          {{ doc("int_tech_stack_score__data_score") }}
+
+      - name: fields_with_high_risk_competitor
+        description: |
+          {{ doc("int_tech_stack_score__fields_with_high_risk_competitor") }}
+
+      - name: risk_score
+        description: |
+          {{ doc("int_tech_stack_score__risk_score") }}
+
+      - name: consolidation_score
+        description: |
+          {{ doc("int_tech_stack_score__consolidation_score") }}
+      
+      - name: tech_stack_score
+        description: |
+          {{ doc("int_tech_stack_score__tech_stack_score") }}
+      
+      - name: churned_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_reason") }}
+
+      - name: churned_sub_reason
+        description: |
+          {{ doc("int_gs_company_history__churned_sub_reason") }}
+      
+      - name: cs_role
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}

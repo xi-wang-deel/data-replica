@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__shield_deposit_refunds_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.shield_deposit_refunds_live source for downstream data modeling.
+    columns:
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__paid_at") }}
+      
+      - name: shielded_invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__shielded_invoice_id") }}
+      
+      - name: msa_invoice_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__msa_invoice_id") }}
+      
+      - name: hourly_report_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__hourly_report_id") }}
+      
+      - name: credit_note_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__credit_note_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__contract_id") }}
+      
+      - name: client_method_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__client_method_id") }}
+      
+      - name: shield_deposit_refund_id
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__currency") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__meta_op") }}
+      
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__payment_currency") }}
+      
+      - name: refund_status
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__refund_status") }}
+      
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__payment_amount") }}
+      
+      - name: total
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__total") }}
+      
+      - name: refunded_off_platform
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__refunded_off_platform") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__shield_deposit_refunds_live__flow_published_at") }}
+      

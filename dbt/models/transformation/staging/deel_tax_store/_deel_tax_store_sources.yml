@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_tax_store_stream
+    database: RAW
+    tables:
+      - name: taxes
+      - name: tax_registration_agencies
+      - name: registration_output_fields

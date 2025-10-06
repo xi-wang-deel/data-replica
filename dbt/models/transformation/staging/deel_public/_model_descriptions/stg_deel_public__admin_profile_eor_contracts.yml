@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_deel_public__admin_profile_eor_contracts
+    config:
+      group: ops
+    description: |
+      Table containing about admin profiles linked to EOR contracts such as HRX country owners 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__admin_profile_eor_contracts__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_eor_contracts__admin_profile_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_eor_contracts__eor_contract_id") }}

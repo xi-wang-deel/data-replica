@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_hr__hris_organization_demographic_config_countries
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Int table with daily demographic fields adoption per organization.
+
+    columns:
+      - name: hris_organization_demographic_config_country_id
+        description: '{{ doc("int_deel_hr__hris_organization_demographic_config_country_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_organization_demographic_config_id
+        description: '{{ doc("int_deel_hr__fk_hris_organization_demographic_config_id") }}'
+
+      - name: country_status
+        description: '{{ doc("int_deel_hr__country_status") }}'

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_public__customer_deliverable_legal_entities
+    config:
+      group: payroll
+    description: |
+      
+      DEV Owner: GP Onboarding Flows Team
+
+      Mapping table to relate customer deliverables to legal entities for Payroll flows
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deliverable_id
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__deliverable_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__legal_entity_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverable_legal_entities__updated_at") }}

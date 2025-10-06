@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: hub_manager
+    config:
+      group: people
+    description: |
+      HUB for the Manager field
+
+    columns:
+      - name: hub_manager_hk
+        description: |
+          {{ doc('hub_manager__hub_manager_hk') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: loaded_at
+        description: |
+          {{ doc('hub_manager__loaded_at') }}
+
+      - name: record_source
+        description: |
+          {{ doc('hub_manager__record_source') }}
+
+      - name: manager_id
+        description: |
+          {{ doc('ddd_int_workers__manager_worker_id') }}

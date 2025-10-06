@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: netsuite_customers
+    config:
+      group: finance
+    description:  |
+
+      Model including information about netsuite's customers. A NetSuite customer is the central
+      record for any company (B2B) or individual (B2C) that we sell services to. 
+
+    columns:
+
+      - name: customer_id
+        description: |
+          {{ doc("stg_netsuite_deel__customer__customer_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: details_external_id
+        description: |
+          {{ doc("stg_netsuite_deel__customer__details_external_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__customer__external_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_netsuite_deel__customer__company_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_netsuite_deel__customer__email") }}
+
+      - name: external_id_type
+        description: |
+          {{ doc("stg_netsuite_deel__customer__external_id_type") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_netsuite_deel__customer__name") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__customer___fivetran_synced") }}

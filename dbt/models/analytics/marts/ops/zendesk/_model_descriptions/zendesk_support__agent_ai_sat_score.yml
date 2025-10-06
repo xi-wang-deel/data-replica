@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  - name: zendesk_support__agent_ai_sat_score
+    config:
+      group: ops
+    description: |
+      This model stores AI satisfaction scores, reasoning, and suggestions for Zendesk support tickets.
+    columns:
+      ## IDs
+      - name: ticket_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__deel_ai_conversation_id") }}
+
+      - name: csat_owner_agent_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__csat_owner_agent_id") }}
+
+      - name: top_agent_by_open_time_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_open_time_id") }}
+
+      - name: top_agent_by_assigned_time_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_field_history_aggregated__top_agent_by_assigned_time_id") }}
+
+      ## Strings
+      - name: csat_agent_email
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_agent_email") }}
+
+      - name: top_agent_by_assigned_time_email
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__top_agent_by_assigned_time_email") }}
+
+      - name: top_agent_by_open_time_email
+        description: |
+          {{ doc("zendesk_support_deel__satisfaction_rating__top_agent_by_open_time_email") }}
+
+      # Deel AISAT
+      - name: customer_sentiment_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_reasoning") }}
+
+      - name: agent_communication_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_reasoning") }}
+
+      - name: resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_reasoning") }}
+
+      - name: operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_reasoning") }}
+
+      - name: customer_sentiment_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_suggestions") }}
+
+      - name: agent_communication_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_suggestions") }}
+
+      - name: resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_suggestions") }}
+
+      - name: operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_suggestions") }}
+
+      - name: is_enduser_disconnected_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_enduser_disconnected_reasoning") }}
+
+      - name: is_escalated_by_agent_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent_reasoning") }}
+
+      # Agent AISAT
+      - name: agent_aisat_resolution_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_reasoning") }}
+
+      - name: agent_aisat_resolution_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_suggestions") }}
+
+      - name: agent_aisat_operational_metrics_reasoning
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_reasoning") }}
+
+      - name: agent_aisat_operational_metrics_suggestions
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_suggestions") }}
+
+      ## Numerics
+      - name: customer_sentiment_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__customer_sentiment_score") }}
+
+      - name: agent_communication_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_communication_score") }}
+
+      - name: resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__resolution_score") }}
+
+      - name: operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__operational_metrics_score") }}
+
+      - name: final_sat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: agent_csat_score
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_score") }}
+
+      - name: agent_aisat_operational_metrics_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_operational_metrics_score") }}
+
+      - name: agent_aisat_final_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_final_score") }}
+
+      - name: agent_aisat_resolution_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__agent_aisat_resolution_score") }}
+
+      ## Booleans
+      - name: is_enduser_disconnected
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_enduser_disconnected") }}
+
+      - name: is_escalated_by_agent
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__is_escalated_by_agent") }}
+
+      ## Timestamps
+      - name: ticket_updated_at
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__ticket_updated_at") }}
+
+      - name: sat_score_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+

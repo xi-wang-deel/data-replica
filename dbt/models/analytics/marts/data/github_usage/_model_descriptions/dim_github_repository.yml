@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_github_repository
+    config:
+      group: data_platform
+    description: >
+      github repositories enriched with associated topic names (one row per repository-topic).
+    columns:
+      - name: repository_id
+        description: |
+          {{ doc("stg_github_deel__github_repository__repository_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: owner_id
+        description: |
+          {{ doc("stg_github_deel__github_repository__owner_id") }}
+
+      - name: repository_name
+        description: |
+          {{ doc("stg_github_deel__github_repository__name") }}
+
+      - name: repository_description
+        description: |
+          {{ doc("stg_github_deel__github_repository__description") }}
+
+      - name: repository_language
+        description: |
+          {{ doc("stg_github_deel__github_repository__language") }}
+
+      - name: is_archived
+        description: |
+          {{ doc("stg_github_deel__github_repository__is_archived") }}
+
+      - name: is_private
+        description: |
+          {{ doc("stg_github_deel__github_repository__is_private") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_repository__created_at") }}
+
+      - name: repository_topic
+        description: |
+          {{ doc("stg_github_deel__github_repository_topic__name") }}

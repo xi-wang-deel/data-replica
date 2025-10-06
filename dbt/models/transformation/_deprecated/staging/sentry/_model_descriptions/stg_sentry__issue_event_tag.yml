@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_sentry__issue_event_tag
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.issue_event_tag source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__issue_event_tag__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: issue_event_id
+        description: |
+          {{ doc("stg_sentry__issue_event_tag__issue_event_id") }}
+      
+      - name: issue_event_tag_key
+        description: |
+          {{ doc("stg_sentry__issue_event_tag__issue_event_tag_key") }}
+      
+      - name: issue_event_tag_value
+        description: |
+          {{ doc("stg_sentry__issue_event_tag__issue_event_tag_value") }}
+      
+      - name: issue_event_tag_query
+        description: |
+          {{ doc("stg_sentry__issue_event_tag__issue_event_tag_query") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__issue_event_tag___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__issue_event_tag___fivetran_synced") }}
+      

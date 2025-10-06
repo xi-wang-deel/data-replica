@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: base_team
+    config:
+      group: data_platform
+    description: |
+    columns:
+      - name: team_id
+        data_tests:
+          - not_null
+          - unique

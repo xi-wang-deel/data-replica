@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__invoice_payroll_mappings
+    config:
+      group: payroll
+    description: |
+      This staging file is for preparing the raw.deel_public.invoice_payroll_mappings source for downstream data modeling.
+    columns:
+      - name: invoice_payroll_mapping_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payroll_mappings__invoice_payroll_mapping_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payroll_mappings__payroll_event_id") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice_payroll_mappings__invoice_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+      
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      

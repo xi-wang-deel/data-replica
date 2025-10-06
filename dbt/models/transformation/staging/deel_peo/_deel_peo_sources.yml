@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: deel_peo_stream
+    schema: deel_peo_stream
+    database: RAW
+    tables:
+      - name: payslip_generation_requests
+      - name: peo_benefit_groups
+      - name: peo_benefit_windows
+      - name: peo_contracts
+      - name: peo_clients
+      - name: peo_employee_profiles
+      - name: peo_employee_terminations
+      - name: peo_agreements
+      - name: peo_employees_benefits
+      - name: peo_employee_dependents
+      - name: peo_file_submissions
+      - name: peo_files
+      - name: peo_garnishments
+      - name: peo_general_employer_questionnaires
+      - name: peo_ghq_files
+      - name: peo_organization_applications
+      - name: peo_prospects
+      - name: peo_risk_underwritings
+      - name: peo_scope_of_works
+      - name: peo_user_events
+      - name: peo_work_locations
+      - name: prism_resource_requests
+      - name: peo_variable_compensations

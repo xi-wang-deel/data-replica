@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: data_team
+    database: RAW
+    tables:
+      - name: hr_integrations_map
+      - name: manual_product_feature_ssot

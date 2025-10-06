@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: rpt_usc_contractors
+    config:
+      group: payments
+    description:  |
+
+      Reporting model showing data for US contractors, related to wallets and payments.
+
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("rpt_usc_contractors__profile_id") }}
+
+      - name: address
+        description: |
+          {{ doc("rpt_usc_contractors__address") }}
+
+      - name: citizen_country
+        description: |
+          {{ doc("rpt_usc_contractors__citizen_country") }}
+
+      - name: company_type
+        description: |
+          {{ doc("rpt_usc_contractors__company_type") }}
+
+      - name: has_alviere_wallet
+        description: |
+          {{ doc("rpt_usc_contractors__has_alviere_wallet") }}
+
+      - name: is_paid_l90d
+        description: |
+          {{ doc("rpt_usc_contractors__is_paid_l90d") }}
+
+      - name: kyc
+        description: |
+          {{ doc("rpt_usc_contractors__kyc") }}
+
+      - name: legal_status
+        description: |
+          {{ doc("rpt_usc_contractors__legal_status") }}
+
+      - name: paid_amount_usd_l90d
+        description: |
+          {{ doc("rpt_usc_contractors__paid_amount_usd_l90d") }}
+
+      - name: profile_country
+        description: |
+          {{ doc("rpt_usc_contractors__profile_country") }}
+
+      - name: residential_country
+        description: |
+          {{ doc("rpt_usc_contractors__residential_country") }}
+
+      - name: sanctions_screening_status
+        description: |
+          {{ doc("rpt_usc_contractors__sanctions_screening_status") }}
+
+      - name: state
+        description: |
+          {{ doc("rpt_usc_contractors__state") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("rpt_usc_contractors__tax_residence_country") }}
+
+      - name: total_non_us_clients
+        description: |
+          {{ doc("rpt_usc_contractors__total_non_us_clients") }}
+
+      - name: total_us_clients
+        description: |
+          {{ doc("rpt_usc_contractors__total_us_clients") }}

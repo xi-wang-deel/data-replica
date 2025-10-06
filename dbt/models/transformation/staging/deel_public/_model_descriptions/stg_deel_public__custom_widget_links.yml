@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public__custom_widget_links
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.custom_widget_links source for downstream data modeling.
+    columns:
+      - name: custom_widget_link_id
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__custom_widget_link_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: custom_widget_id
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__custom_widget_id") }}
+      
+      - name: deleted_by
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__deleted_by") }}
+      
+      - name: image_key
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__image_key") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__title") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__description") }}
+      
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__created_by") }}
+      
+      - name: url
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__url") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__updated_by") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__deleted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__custom_widget_links__updated_at") }}
+      

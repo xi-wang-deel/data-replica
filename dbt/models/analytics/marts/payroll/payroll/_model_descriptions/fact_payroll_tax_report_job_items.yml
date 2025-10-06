@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_payroll_tax_report_job_items
+    config:
+      group: payroll
+    description:  |
+
+      Fact model for tax report job items
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__legal_entity_id") }}
+
+      - name: legal_entity_public_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__legal_entity_public_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__payroll_event_id") }}
+
+      - name: payroll_reconciliation_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__payroll_reconciliation_id") }}
+
+      - name: payroll_tax_report_job_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__payroll_tax_report_job_id") }}
+
+      - name: payroll_tax_report_job_item_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__payroll_tax_report_job_item_id") }}
+        data_tests:
+        - unique
+        - not_null
+
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__tax_id") }}
+
+      - name: tax_report_status
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__tax_report_status") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__vendor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_tax_report_job_items__updated_at") }}

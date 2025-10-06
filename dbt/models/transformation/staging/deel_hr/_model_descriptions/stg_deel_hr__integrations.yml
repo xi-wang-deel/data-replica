@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__integrations
+    config:
+      group: connectivity
+    description: |
+      This table returns integrations from hr schema with one row per integration.
+
+    columns:
+      - name: integration_id
+        description: '{{ doc("stg_deel_integrations__integrations__integration_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: category
+        description: '{{ doc("stg_deel_hr__integrations__category") }}'
+
+      - name: is_enabled_notification_plugin
+        description: '{{ doc("stg_deel_hr__integrations__is_enabled_notification_plugin") }}'
+
+      - name: is_gp_plugin_enabled
+        description: '{{ doc("stg_deel_hr__integrations__is_gp_plugin_enabled") }}'
+
+      - name: legal_entity_ids
+        description: '{{ doc("stg_deel_hr__integrations__legal_entity_ids") }}'

@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: zavvy_public
+    database: "RAW"
+    tables:
+      - name: misc_company_administrative_infos
+      - name: users
+      - name: companies
+      - name: company_users
+      - name: company_sample_objects
+      - name: assignments
+      - name: feedback_cycle_company_users
+      - name: company_user_role_card_levels
+      - name: competencies
+      - name: role_card_levels
+      - name: role_cards
+      - name: role_card_groups
+      - name: hris_organization_user_role_card_levels
+      - name: linked_urls
+      - name: role_card_competencies
+      - name: feedbacks
+      - name: feedback_cycles
+      - name: feedback_cycle_reports
+      - name: goals
+      - name: goal_status_goals
+      - name: goal_statuses
+      - name: goals_reports
+      - name: completions
+      - name: journeys
+      - name: journey_repetitions
+      - name: section_items
+      - name: sections
+      - name: ai_generation_request_generations
+      - name: assignment_automations
+      - name: ai_generation_requests
+      - name: feedback_cycle_tasks
+      - name: feedback_cycle_task_feedbacks
+      - name: linked_resources
+      - name: career_leveling_frameworks
+      - name: career_leveling_framework_levels
+      - name: answers
+      - name: answer_option_answers
+      - name: questions
+      - name: form_submissions
+      - name: form_submission_scopes
+      - name: answer_options
+      

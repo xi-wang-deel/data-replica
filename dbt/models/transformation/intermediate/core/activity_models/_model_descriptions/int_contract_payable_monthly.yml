@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: int_contract_payable_monthly
+    config:
+      group: data_platform
+    description: |
+      This model is intended to aggregate Payable Contracts at the month, contract, business unit, and product code granularity.
+      GP payables are based on gp_client_agreement contracts, which means entities are payable and not individual employees.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contract_payable_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_contract_payable_monthly__reporting_month") }}
+
+      - name: issued_month
+        description: |
+          {{ doc("int_contract_payable_monthly__issued_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_payable_monthly__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_payable_monthly__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: is_payable
+        description: |
+          {{ doc("int_contract_payable_monthly__is_payable") }}
+
+      - name: is_payable_activated
+        description: |
+          {{ doc("int_contract_payable_monthly__is_payable_activated") }}
+
+      - name: is_payable_deactivated
+        description: |
+          {{ doc("int_contract_payable_monthly__is_payable_deactivated") }}
+
+      - name: previous_payable_cont
+        description: |
+          {{ doc("int_contract_payable_monthly__previous_payable_cont") }}
+
+      - name: is_new_contract
+        description: |
+          {{ doc("int_contract_payable_monthly__is_new_contract") }}
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_contracts__is_shielded") }}
+
+      - name: ic_is_premium_active
+        description: |
+          {{ doc("int_contracts__ic_is_premium_active") }}
+
+      - name: invoices_payable
+        description: |
+          {{ doc("int_contract_payable_monthly__invoices_payable") }}
+
+      - name: amount_usd_payable
+        description: |
+          {{ doc("int_contract_payable_monthly__amount_usd_payable") }}

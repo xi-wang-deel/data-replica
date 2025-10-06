@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_it_customer_promise
+    config:
+      group: deel_it
+
+    description: |
+      Determines if customer promises were kept based on delivery performance. Filters for standard assignments, excludes certain exceptions and custom orders, and validates delivery timing against employee start dates and latest delivery promises.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("int_deel_it_customer_promise__assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: was_customer_promise
+        description: |
+          {{ doc("int_deel_it_customer_promise__was_customer_promise") }} 

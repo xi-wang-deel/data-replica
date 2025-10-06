@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_historical_gp_key_metrics
+    config:
+      group: payroll
+    description: |
+
+      Incremental model for recording the historical value of the main BP metrics on a monthly basis. Due to the incremental strategy, the model updates each key metric monthly until the last day of the same month. After that, the metric is frozen
+
+    columns:
+      - name: month
+        description: "Metrics month in the format yyyy-mm-01"
+        data_tests:
+          - unique
+          - not_null

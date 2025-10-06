@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: dim_deel_it_organization_status_periods
+    config:
+      group: deel_it
+    description: |
+      This model provides a unified SCD2 (Slowly Changing Dimension Type 2) table that tracks all organization status changes over time. It creates validity periods for each stable status combination, making it easy to analyze how organization statuses have evolved over time.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("dim_deel_it_organization_status_periods__organization_id") }}'
+
+      - name: organization_uuid
+        description: '{{ doc("dim_deel_it_organization_status_periods__organization_uuid") }}'
+
+      - name: valid_from
+        description: '{{ doc("dim_deel_it_organization_status_periods__valid_from") }}'
+
+      - name: valid_to
+        description: '{{ doc("dim_deel_it_organization_status_periods__valid_to") }}'
+
+      - name: is_current
+        description: '{{ doc("dim_deel_it_organization_status_periods__is_current") }}'
+
+      - name: organization_created_date
+        description: '{{ doc("dim_deel_it_organization_status_periods__organization_created_date") }}'
+
+      - name: deel_organization_id
+        description: '{{ doc("dim_deel_it_organization_status_periods__deel_organization_id") }}'
+
+      - name: deel_it_activated_at
+        description: '{{ doc("dim_deel_it_organization_status_periods__deel_it_activated_at") }}'
+
+      - name: daily_migration_status
+        description: '{{ doc("dim_deel_it_organization_status_periods__daily_migration_status") }}'
+
+      - name: is_deel_it_enabled
+        description: '{{ doc("dim_deel_it_organization_status_periods__is_deel_it_enabled") }}'
+
+      - name: first_terms_and_conditions_name
+        description: '{{ doc("dim_deel_it_organization_status_periods__first_terms_and_conditions_name") }}'
+
+      - name: latest_terms_and_conditions_name
+        description: '{{ doc("dim_deel_it_organization_status_periods__latest_terms_and_conditions_name") }}'
+
+      - name: contract_id
+        description: '{{ doc("dim_deel_it_organization_status_periods__contract_id") }}'
+
+      - name: contract_created_date
+        description: '{{ doc("dim_deel_it_organization_status_periods__contract_created_date") }}'
+
+      - name: contract_start_date
+        description: '{{ doc("dim_deel_it_organization_status_periods__contract_start_date") }}'
+
+      - name: contract_end_date
+        description: '{{ doc("dim_deel_it_organization_status_periods__contract_end_date") }}'
+
+      - name: organization_status
+        description: '{{ doc("dim_deel_it_organization_status_periods__organization_status") }}'
+
+      - name: monthly_seat_price_amount
+        description: '{{ doc("dim_deel_it_organization_status_periods__monthly_seat_price_amount") }}'
+
+      - name: paid_seats
+        description: '{{ doc("dim_deel_it_organization_status_periods__paid_seats") }}'
+
+      - name: contract_term
+        description: '{{ doc("dim_deel_it_organization_status_periods__contract_term") }}'
+
+      - name: organization_tier
+        description: '{{ doc("dim_deel_it_organization_status_periods__organization_tier") }}'

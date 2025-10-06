@@ -1,0 +1,1 @@
+# stg_amplitude__events_internal

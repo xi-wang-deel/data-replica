@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: alert_salesforce_sync_errors_opportunity_qsc
+    config:
+      group: marketing
+    description: |
+      Alert when the QSC value of opportunities failed to sync to Salesforce is higher than set threshold

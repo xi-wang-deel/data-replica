@@ -1,0 +1,15 @@
+version: 2
+
+seeds:
+  - name: growth_tools_primary_product_mapping
+    description: |
+      A list of growth tools and their primary products to feed into lead scoring.
+    config:
+      group: marketing
+
+    columns:
+      - name: growth_tool_name
+        description: '{{ doc("growth_tools_primary_product_mapping__growth_tool_name") }}'
+      
+      - name: primary_product_codes
+        description: '{{ doc("growth_tools_primary_product_mapping__primary_product_codes") }}'

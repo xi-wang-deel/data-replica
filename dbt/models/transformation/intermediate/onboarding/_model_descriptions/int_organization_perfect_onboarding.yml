@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_organization_perfect_onboarding
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table that contains booleans to decide if an organization has onboarded perfectly
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_perfect_onboarding__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: has_bad_csat_review
+        description: |
+          {{ doc("int_organization_perfect_onboarding__has_bad_csat_review") }}
+
+      - name: has_contact_support
+        description: |
+          {{ doc("int_organization_perfect_onboarding__has_contact_support") }}
+
+      - name: has_escalation
+        description: |
+          {{ doc("int_organization_perfect_onboarding__has_escalation") }}
+
+      - name: has_perfect_onboarding
+        description: |
+          {{ doc("int_organization_perfect_onboarding__has_perfect_onboarding") }}
+
+      - name: has_risk
+        description: |
+          {{ doc("int_organization_perfect_onboarding__has_risk") }}
+
+      - name: has_support_ticket
+        description: |
+          {{ doc("int_organization_perfect_onboarding__has_support_ticket") }}

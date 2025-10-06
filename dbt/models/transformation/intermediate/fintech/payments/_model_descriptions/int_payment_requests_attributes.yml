@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: int_payment_requests_attributes
+    config:
+      group: payments
+    description: |
+
+      This model is for storing transformed payment requests data.
+
+    columns:
+      - name: payment_request_id
+        description: |
+          {{ doc("stg_deel_payments__payment_requests__payment_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_payments__payment__provider_ref") }}
+
+      - name: treasury_id
+        description: |
+          {{ doc("int_payment_requests_attributes__treasury_id") }}
+
+      - name: assignee_per_country_user_id
+        description: |
+          {{ doc("int_payment_requests_attributes__assignee_per_country_user_id") }}
+
+      - name: number_of_retries
+        description: |
+          {{ doc("int_payment_requests_attributes__number_of_retries") }}
+
+      - name: is_payment_retried
+        description: |
+          {{ doc("int_payment_requests_attributes__is_payment_retried") }}
+
+      - name: request_initiated_at
+        description: |
+          {{ doc("stg_deel_payments__payment__initiated_at") }}
+
+      - name: request_first_retried_at
+        description: |
+          {{ doc("int_payment_requests_attributes__request_first_retried_at") }}
+
+      - name: request_last_retried_at
+        description: |
+          {{ doc("int_payment_requests_attributes__request_last_retried_at") }}
+
+      - name: debit_confirmed_at
+        description: |
+          {{ doc("int_payment_requests_attributes__debit_confirmed_at") }}
+
+      - name: is_debit_confirmed
+        description: |
+          {{ doc("int_payment_requests_attributes__is_debit_confirmed") }}
+
+      - name: is_earned_wage_access
+        description: |
+          {{ doc("int_payment_requests_attributes__is_earned_wage_access") }}

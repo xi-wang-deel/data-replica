@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: hub_hris_profile
+    config:
+      group: people
+    description: |
+      HUB for the HRIS profile ID field
+
+    columns:
+      - name: hub_hris_profile_hk
+        description: |
+          {{ doc('hub_hris_profile__hub_hris_profile_hk') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: loaded_at
+        description: |
+          {{ doc('hub_hris_profile__loaded_at') }}
+
+      - name: record_source
+        description: |
+          {{ doc('hub_hris_profile__record_source') }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc('ddd_int_employment_terms__hris_employment_id') }}

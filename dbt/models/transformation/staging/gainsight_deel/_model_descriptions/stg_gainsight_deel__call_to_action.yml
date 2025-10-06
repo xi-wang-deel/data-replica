@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__call_to_action
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.call_to_action source.
+
+    columns:
+      - name: cta_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__cta_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: escalation_rejection_reason
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__escalation_rejection_reason") }}
+      
+      - name: ticket_id
+        description: |
+          {{ doc("stg_gainsight_deel__call_to_action__ticket_id") }}
+          

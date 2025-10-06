@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: deel_time_off_stream
+    database: raw
+    tables:
+      - name: approval_rules
+      - name: events
+      - name: profiles
+      - name: time_off_approvals
+      - name: time_offs
+      - name: time_off_types
+      - name: policies
+      - name: policy_types
+      - name: policy_adopters
+      - name: policy_worker_types
+      - name: employments
+      - name: policy_adopter_exceptions
+      - name: policy_profiles
+      - name: time_off_dailies
+      - name: time_off_approvals_live
+      - name: profiles_live
+      - name: time_offs_live

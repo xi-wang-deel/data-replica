@@ -1,0 +1,77 @@
+version: 2
+
+models:
+
+  - name: stg_hofy_s3__arr_contributions
+    config:
+      group: deel_it
+    description:  |
+      Data Owner: Pete Owlett
+      Slack Channel ID: C07GASGF128
+        
+        Daily Annualised Run Rate contributions at a fine grain for exploratory data analysis. This allows us to understand where our ARR is coming from and investigate changes across rollups over time.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc("stg_hofy_s3__hofy_organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_deel_revenue__revenue_stream_id") }}
+        data_tests:
+          - not_null
+
+      - name: arr_gbp
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__arr_gbp") }}
+
+      - name: arr_type
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__arr_type") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__arr_usd") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("stg_hofy_s3__company_size_segment") }}
+
+      - name: date_day
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__date_day") }}
+        data_tests:
+          - not_null
+
+      - name: is_last_day_of_month
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__is_last_day_of_month") }}
+
+      - name: new_revenue_type
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_type") }}
+        data_tests:
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__organization_name") }}
+
+      - name: revenue_stream_name
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__revenue_stream_name") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("stg_hofy_s3__arr_contributions__cohort_start_date") }}
+

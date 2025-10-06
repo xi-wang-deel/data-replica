@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__transactions
+    config:
+      group: finance
+    description: |
+      Staging model for NetSuite transactions.
+
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reconciliation_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__invoice_id") }}
+
+      - name: journal_entry_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__journal_entry_id") }}
+
+      - name: currency_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__currency_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__external_id") }}
+
+      - name: created_by_employee_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_by_employee_id") }}
+
+      - name: reversal_transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__reversal_transaction_id") }}          
+
+      - name: approval_status_id
+        description: |
+          {{ doc("stg_netsuite_deel__approval_status__approval_status_id") }}    
+
+      - name: type
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__created_at") }}  
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__entity_id") }}
+
+      - name: is_manual_transaction_matching
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__is_manual_transaction_matching") }}
+
+      - name: transaction_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__transaction_date") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__exchange_rate") }}
+
+      - name: link_to_inv
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__link_to_inv") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__transactions___fivetran_synced") }}
+
+      - name: posting_period_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__posting_period_id") }}
+
+      - name: reversal_date
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__reversal_date") }}
+
+      - name: manual_transaction_pair_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__manual_transaction_pair_id") }}
+      
+      - name: original_credited_invoice_id
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__original_credited_invoice_id") }}
+
+      - name: memo
+        description: |
+          {{ doc("stg_netsuite_deel__transactions__memo") }}

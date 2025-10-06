@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_public__customer_deliverables
+    config:
+      group: payroll
+    description: |
+      DEV Owner: GP Onboarding Flows Team
+
+      Customer deliverable documents for Payroll flows
+
+    columns:
+      - name: customer_deliverable_id
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: document_type_id
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__document_type_id") }}
+
+      - name: cadence
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__cadence") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__country_code") }}
+
+      - name: days_after_approval
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__days_after_approval") }}
+
+      - name: delivery_method
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__delivery_method") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__description") }}
+
+      - name: document_status
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__document_status") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__name") }}
+
+      - name: name_locale
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__name_locale") }}
+
+      - name: region_code
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__region_code") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__customer_deliverables__updated_at") }}

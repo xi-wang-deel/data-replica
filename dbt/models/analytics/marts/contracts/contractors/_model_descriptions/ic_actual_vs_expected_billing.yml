@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: ic_actual_vs_expected_billing
+    config:
+      group: contracts
+    description: |
+
+      This model calculates the expected billing and actual billing of ic contractors per legal entity. 
+      This way we can see which entities were charged less or more than they should have for the previous month.
+      It is ran once a month on the 20th and sends an alert to slack with the list of organization that were charged 10USD less
+      than they should have.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__organization_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__legal_entity_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__company_name") }}
+
+      - name: expected_revenue
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__expected_revenue") }}
+
+      - name: actual_revenue
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__actual_revenue") }}          
+
+      - name: revenue_difference_previous_month
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__revenue_difference_previous_month") }}
+
+      - name: should_send_alert
+        description: |
+          {{ doc("ic_actual_vs_expected_billing__should_send_alert") }}

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__customer
+    config:
+      group: finance
+    description:  |
+
+      Staging model for NetSuite customers
+
+    columns:
+      - name: customer_id
+        description: |
+          {{ doc("stg_netsuite_deel__customer__customer_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: details_external_id
+        description: |
+          {{ doc("stg_netsuite_deel__customer__details_external_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_netsuite_deel__customer__external_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_netsuite_deel__customer__company_name") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_netsuite_deel__customer__email") }}
+
+      - name: external_id_type
+        description: |
+          {{ doc("stg_netsuite_deel__customer__external_id_type") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_netsuite_deel__customer__name") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__customer___fivetran_synced") }}

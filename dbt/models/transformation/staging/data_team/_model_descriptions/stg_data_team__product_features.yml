@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_data_team__product_features
+    config:
+      group: data_platform
+    description: |
+      
+      This table is a SSOT for all product features included in PDH. It's manually maintained by Data Platform.
+
+    columns:
+      - name: feature_uuid
+        description: |
+          {{ doc("stg_data_team__product_features__feature_uuid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: feature_name
+        description: |
+          {{ doc("stg_data_team__product_features__feature_name") }}
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('stg_data_team__product_features')
+              field: feature_name

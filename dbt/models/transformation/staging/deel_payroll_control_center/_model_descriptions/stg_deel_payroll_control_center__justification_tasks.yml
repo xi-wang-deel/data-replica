@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_control_center__justification_tasks
+    config:
+      group: payroll
+    description:  |
+      This table is for mapping purpose of PCC task to its justification.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_payroll_control_center__justification_tasks__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: tracking_task_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__justification_tasks__tracking_task_id") }}
+      - name: justification_id
+        description: |
+          {{ doc("stg_deel_payroll_control_center__justification_tasks__justification_id") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_control_center__justification_tasks__created_at") }}

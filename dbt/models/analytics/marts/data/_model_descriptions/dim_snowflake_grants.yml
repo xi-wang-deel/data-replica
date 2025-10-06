@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: dim_snowflake_grants
+    config:
+      group: data_platform
+    description: |
+      This table contains data of Snowflake grants, for existing roles, in case of a role doesn't have
+      any grant point to it, a single row with the column grantee name equals to null will be shown.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_snowflake_grants__unique_key") }}
+        data_type: varchar
+        data_tests:
+          - unique
+          - not_null
+
+      - name: role_id
+        description: |
+          {{ doc("stg_snowflake_public__roles__role_id") }}
+        data_type: integer
+        data_tests:
+          - not_null
+
+      - name: role_name
+        description: |
+          {{ doc("stg_snowflake_public__roles__role_name") }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: role_type
+        description: |
+          {{ doc("stg_snowflake_public__roles__role_type") }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: role_owner
+        description: |
+          {{ doc("stg_snowflake_public__roles__role_owner") }}
+        data_type: varchar
+
+      - name: grantee_name
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_users__grantee_name") }}
+        data_type: varchar
+
+      - name: grantee_type
+        description: |
+          {{ doc("dim_snowflake_grants__grantee_type") }}
+        data_type: varchar
+
+      - name: is_grantee_disabled
+        description: |
+          {{ doc("dim_snowflake_grants__is_grantee_disabled") }}
+        data_type: boolean
+
+      - name: granted_by
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_users__granted_by") }}
+        data_type: varchar
+
+      - name: granted_on
+        description: |
+          {{ doc("stg_snowflake_public__grants_to_users__granted_on") }}
+        data_type: timestamp
+
+      - name: created_on
+        description: |
+          {{ doc("stg_snowflake_public__roles__created_on") }}
+        data_type: timestamp
+        data_tests:
+          - not_null
+
+      - name: deleted_on
+        description: |
+          {{ doc("stg_snowflake_public__roles__deleted_on") }}
+        data_type: timestamp

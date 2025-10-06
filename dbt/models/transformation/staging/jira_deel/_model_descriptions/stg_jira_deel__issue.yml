@@ -1,0 +1,144 @@
+version: 2
+
+models:
+- name: stg_jira_deel__issue
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's issue table from Deel's instance.
+    
+    The table contains values of non-array system fields.
+  columns:
+    # IDs
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__issue__issue_id") }}
+    data_tests:
+    - not_null
+    - unique
+
+  - name: parent_id
+    description: |
+      {{ doc("stg_jira_deel__issue__parent_id") }}
+
+    # Strings
+  - name: key
+    description: |
+      {{ doc("stg_jira_deel__issue__key") }}
+
+  - name: resolution
+    description: |
+      {{ doc("stg_jira_deel__issue__resolution") }}
+
+  - name: _original_estimate
+    description: |
+      {{ doc("stg_jira_deel__issue___original_estimate") }}
+
+  - name: assignee
+    description: |
+      {{ doc("stg_jira_deel__issue__assignee") }}
+
+  - name: reporter
+    description: |
+      {{ doc("stg_jira_deel__issue__reporter") }}
+
+  - name: issue_type
+    description: |
+      {{ doc("stg_jira_deel__issue__issue_type") }}
+
+  - name: project
+    description: |
+      {{ doc("stg_jira_deel__issue__project") }}
+
+  - name: resolved
+    description: |
+      {{ doc("stg_jira_deel__issue__resolved") }}
+
+  - name: updated
+    description: |
+      {{ doc("stg_jira_deel__issue__updated") }}
+
+  - name: original_estimate
+    description: |
+      {{ doc("stg_jira_deel__issue__original_estimate") }}
+
+  - name: description
+    description: |
+      {{ doc("stg_jira_deel__issue__description") }}
+
+  - name: summary
+    description: |
+      {{ doc("stg_jira_deel__issue__summary") }}
+
+  - name: environment
+    description: |
+      {{ doc("stg_jira_deel__issue__environment") }}
+
+  - name: status_category_changed
+    description: |
+      {{ doc("stg_jira_deel__issue__status_category_changed") }}
+
+  - name: priority
+    description: |
+      {{ doc("stg_jira_deel__issue__priority") }}
+
+  - name: remaining_estimate
+    description: |
+      {{ doc("stg_jira_deel__issue__remaining_estimate") }}
+
+  - name: status
+    description: |
+      {{ doc("stg_jira_deel__issue__status") }}
+
+  - name: security_level
+    description: |
+      {{ doc("stg_jira_deel__issue__security_level") }}
+
+  - name: _remaining_estimate
+    description: |
+      {{ doc("stg_jira_deel__issue__remaining_estimate") }}
+
+  - name: creator
+    description: |
+      {{ doc("stg_jira_deel__issue__creator") }}
+
+    # Numerics
+  - name: time_spent
+    description: |
+      {{ doc("stg_jira_deel__issue__time_spent") }}
+
+  - name: _time_spent
+    description: |
+      {{ doc("stg_jira_deel__issue__time_spent") }}
+
+  - name: work_ratio
+    description: |
+      {{ doc("stg_jira_deel__issue__work_ratio") }}
+
+  - name: created_at
+    description: |
+      {{ doc("stg_jira_deel__issue__created_at") }}
+
+  - name: due_date
+    description: |
+      {{ doc("stg_jira_deel__issue__due_date") }}
+
+  - name: last_viewed
+    description: |
+      {{ doc("stg_jira_deel__issue__last_viewed") }}
+
+    # Booleans
+
+    # Dates
+
+    # Timestamps
+  - name: _fivetran_deleted
+    description: |
+      {{ doc("stg_jira_deel__issue___fivetran_deleted") }}
+
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue___fivetran_synced") }}
+
+    # Semi-structured data

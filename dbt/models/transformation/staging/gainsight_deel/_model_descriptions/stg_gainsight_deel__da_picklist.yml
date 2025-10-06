@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__da_picklist
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.da_picklist source.
+
+    columns:
+      - name: picklist_id
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_id") }}
+        data_tests:
+          - unique
+          - not_null

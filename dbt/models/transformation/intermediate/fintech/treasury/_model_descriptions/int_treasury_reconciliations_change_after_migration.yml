@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_treasury_reconciliations_change_after_migration
+    config:
+      group: finance
+    description:  |
+
+      Table at a reconciliation level indicating if a tms reconciliation has been changed after migration on Netsuite.
+
+    columns:
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__reconciliation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hours_migration_to_change
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__hours_migration_to_change") }}
+
+      - name: is_reconciliation_modified_after_migration
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__is_reconciliation_modified_after_migration") }}
+
+      - name: last_change_recorded_at
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__last_change_recorded_at") }}
+
+      - name: netsuite_transaction_created_at
+        description: |
+          {{ doc("int_treasury_reconciliations_change_after_migration__netsuite_transaction_created_at") }}

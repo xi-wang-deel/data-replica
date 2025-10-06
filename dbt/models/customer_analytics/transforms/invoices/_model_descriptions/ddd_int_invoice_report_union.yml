@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: ddd_int_invoice_report_union
+    config:
+      group: data_platform
+    description: |
+        
+        This template combines hourly reports / service reports with Invoice Line Items to build an enriched object.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ddd_int_invoice_report_union__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: report_id
+        description: |
+          {{ doc("ddd_int_invoice_report_union__report_id") }}
+        data_tests:
+          - not_null
+
+      - name: report_public_id
+        description: |
+          {{ doc("ddd_int_invoice_report_union__report_public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_invoice_report_union__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("ddd_int_invoice_report_union__invoice_id") }}
+
+      - name: type
+        description: |
+          {{ doc("ddd_int_invoice_report_union__type") }}
+
+      - name: description
+        description: |
+          {{ doc("ddd_int_invoice_report_union__description") }}
+
+      - name: amount
+        description: |
+          {{ doc("ddd_int_invoice_report_union__amount") }}

@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_inputs_core__payroll_component_categories
+    config:
+      group: payroll
+    description:  |
+
+      Group of the payroll component categories
+
+    columns:
+      - name: payroll_component_category_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__payroll_component_category_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__public_id") }}
+
+      - name: category_label
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__category_label") }}
+
+      - name: category_order
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__category_order") }}
+
+      - name: category_type
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__category_type") }}
+
+      - name: category_created_at
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_component_categories__category_created_at") }}

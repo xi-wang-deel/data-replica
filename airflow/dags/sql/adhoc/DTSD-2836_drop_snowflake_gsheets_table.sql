@@ -1,0 +1,1 @@
+DROP TABLE people_analytics_raw.google_sheets.prp_case_logs;

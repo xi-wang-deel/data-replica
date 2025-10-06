@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_public__push_notification_tokens
+    config:
+      group: connectivity
+    description: |
+      This model stores push notification tokens, with one row per token.  
+      Tokens are generated when a user installs the Deel mobile app and assigned to a device to enable push notifications.
+
+    columns:
+      - name: push_notification_token_id
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__push_notification_token_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__user_id") }}
+
+      - name: device_id
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__device_id") }}
+
+      - name: token_expiration_date
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__token_expiration_date") }}
+
+      - name: token_created_at
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__token_created_at") }}
+
+      - name: token_updated_at
+        description: |
+          {{ doc("stg_deel_public__push_notification_tokens__token_updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

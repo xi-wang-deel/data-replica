@@ -1,0 +1,45 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__ticket_macro
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+    Staging model for Zendesk Support Macros, containing metadata such as IDs, titles, descriptions, URLs, status, and timestamps. 
+
+  columns:
+    # IDs
+  - name: macro_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_id") }}
+    data_tests:
+      - unique
+      - not_null
+
+    # Strings
+  - name: macro_title
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_title") }}
+
+  - name: macro_description
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_description") }}
+
+  - name: macro_url
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__macro_url") }}
+
+    # Booleans
+  - name: is_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__is_active") }}
+
+    # Timestamps
+  - name: created_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__created_at") }}
+
+  - name: updated_at
+    description: |
+      {{ doc("stg_zendesk_support_deel__ticket_macro__updated_at") }}

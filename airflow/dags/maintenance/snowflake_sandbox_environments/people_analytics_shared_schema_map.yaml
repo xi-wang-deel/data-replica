@@ -1,0 +1,9 @@
+# This config file is used to manage the shared schema for the People Analytics DB in Snowflake.
+# add a table to the shared schema and assign roles to it. This will grant select access to the table for the specified roles.
+database: DEV_PEOPLE_ANALYTICS
+schemas:
+  - schema_name: DBT_SHARED
+    tables:
+      - table_name: FACT_PAYROLL_MANAGERS_PTO
+        roles: 
+          - PEOPLE_ANALYTICS_SHARED_PAYROLL

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: base_hubspot_deel__email_events
+    config:
+      group: marketing
+    description: |
+
+      Model reconciling Hubspot email events; sends, opens, delivers, bounces etc.
+
+    columns:
+      - name: email_event_id
+        description: |
+          {{ doc("base_hubspot_deel__email_events__email_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: recipient_email_address
+        description: |
+          {{ doc("base_hubspot_deel__email_events__recipient_email_address") }}
+
+      - name: email_campaign_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__email_campaign_id") }}
+
+      - name: email_chain_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__email_chain_id") }}
+
+      - name: app_id
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__app_id") }}
+
+      - name: email_event_type
+        description: |
+          {{ doc("base_hubspot_deel__email_events__email_event_type") }}
+          
+      - name: created_at
+        description: |
+          {{ doc("stg_hubspot_deel__email_event_sent__created_at") }}

@@ -1,0 +1,294 @@
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: "snowflake"
+version: "1.0.0"
+config-version: 2
+
+# This setting configures which "profile" dbt uses for this project.
+profile: "snowflake"
+
+# These configurations specify where dbt should look for different types of files.
+# The `source-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analysis"]
+test-paths: ["tests"]
+seed-paths: ["data"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+packages-install-path: "packages"
+
+target-path: "target" # directory which will store compiled SQL files
+
+clean-targets: # directories to be removed by `dbt clean`
+  # - "/tmp/dbt_target"
+  - "target"
+  - "packages"
+
+# Configuring models
+# Full documentation: https://docs.getdbt.com/docs/configuring-models
+
+# In this example config, we tell dbt to build all models in the example/ directory
+# as tables. These settings can be overridden in the individual model files
+# using the `{{ config(...) }}` macro.
+models:
+  snowflake:
+    +copy_grants: true # privileges will be preserved when the model is re-created
+    +persist_docs:
+      relation: true
+      columns: true
+
+    # Applies to all files under models/analytics/
+    analytics:
+      materialized: view
+      support_ticket_alerting:
+        +schema: alerting_system
+        +enabled: false # This flag will disable all models in models/analytics/support_ticket_alerting/
+      machine_learning:
+        +meta:
+          owner: data_science
+      marts:
+        business_control:
+          +meta:
+            owner: fintech_analytics
+        connectivity:
+          +meta:
+            owner: connectivity_analytics
+        contracts:
+          +meta:
+            owner: contracts_analytics
+        core:
+          +meta:
+            owner: data_platform
+        customer_conversations:
+          +meta:
+            owner: contracts_analytics
+        data:
+          +meta:
+            owner: data_platform
+        data_science:
+          +meta:
+            owner: data_science
+        deel_engage:
+          +meta:
+            owner: hr_onb_mob_analytics
+        deel_growth:
+          marketing:
+            +meta:
+              owner: marketing_analytics
+          revops:
+            +meta:
+              owner: ops_analytics
+          sales:
+            +meta:
+              owner: sales_analytics
+          salesforce:
+            +meta:
+              owner: sales_analytics
+        deel_hr:
+          +meta:
+            owner: hr_onb_mob_analytics
+        deel_it:
+          +meta:
+            owner: deel_it_analytics
+        fintech:
+          +meta:
+            owner: fintech_analytics
+        mobile_app:
+          +meta:
+            owner: hr_onb_mob_analytics
+        mobility:
+          +meta:
+            owner: hr_onb_mob_analytics
+        onboarding:
+          +meta:
+            owner: hr_onb_mob_analytics
+        ops:
+          +meta:
+            owner: ops_analytics
+        payroll:
+          +meta:
+            owner: payroll_analytics
+        people:
+          +meta:
+            owner: people_analytics
+        platform:
+          +meta:
+            owner: ops_analytics
+        revenue:
+          +meta:
+            owner: revenue_analytics
+        success:
+          +meta:
+            owner: customer_success_analytics
+
+    customer_analytics:
+      secure_views:
+        +secure: true
+      +meta:
+        owner: customer_analytics
+
+    data_science:
+      +meta:
+        owner: data_science
+
+    outbound_integrations:
+      +meta:
+        owner: data_platform
+
+    people_analytics:
+      +meta:
+        owner: people_analytics
+
+    reporting:
+      +meta:
+        owner: data_platform
+
+    transformation:
+      api:
+        +meta:
+          owner: data_platform
+      intermediate:
+        business_control:
+          +meta:
+            owner: fintech_analytics
+        connectivity:
+          +meta:
+            owner: connectivity_analytics
+        contracts:
+          +meta:
+            owner: contracts_analytics
+        core:
+          +meta:
+            owner: data_platform
+        customer_conversations:
+          +meta:
+            owner: contracts_analytics
+        customer_success:
+          +meta:
+            owner: customer_success_analytics
+        data_internal:
+          +meta:
+            owner: data_platform
+        data_science:
+          +meta:
+            owner: data_science
+        deel_hr:
+          +meta:
+            owner: hr_onb_mob_analytics
+        deel_it:
+          +meta:
+            owner: deel_it_analytics
+        engage:
+          +meta:
+            owner: hr_onb_mob_analytics
+        fintech:
+          +meta:
+            owner: fintech_analytics
+        marketing:
+          +meta:
+            owner: marketing_analytics
+        mobile_app:
+          +meta:
+            owner: hr_onb_mob_analytics
+        mobility:
+          +meta:
+            owner: hr_onb_mob_analytics
+        onboarding:
+          +meta:
+            owner: hr_onb_mob_analytics
+        ops:
+          +meta:
+            owner: ops_analytics
+        payroll:
+          +meta:
+            owner: payroll_analytics
+        platform:
+          +meta:
+            owner: ops_analytics
+        revenue:
+          +meta:
+            owner: revenue_analytics
+        sales:
+          +meta:
+            owner: sales_analytics
+        salesforce:
+          +meta:
+            owner: marketing_analytics
+
+      machine_learning:
+        +meta:
+          owner: data_science
+
+      monitoring:
+        sales:
+          +meta:
+            owner: sales_analytics
+
+      staging:
+        +meta:
+          owner: data_platform
+
+  dbt_snowflake_monitoring:
+    +schema: snowflake_monitoring # the dbt default macro adds the dbt_ prefix to the schema of all models in the models folder
+    staging:
+      +schema: snowflake_monitoring
+
+  dbt_artifacts:
+    +database: ANALYTICS # optional, default is your target database
+    +schema: artifacts # optional, default is your target schema
+    staging:
+      +database: TRANSFORMATION # optional, default is your target database
+      +schema: dbt_artifacts # optional, default is your target schema
+    sources:
+      +database: RAW # optional, default is your target database
+      +schema: artifacts # optional, default is your target schema
+
+# Snapshots should not be transient tables
+snapshots:
+  snowflake:
+    +transient: false
+    +meta:
+      owner: data_platform
+
+# for dbt_snowflake_monitoring and dbt_snowflake_query_tags
+dispatch:
+  - macro_namespace: dbt
+    search_order:
+      - snowflake
+      - dbt_snowflake_monitoring
+      - dbt_snowflake_query_tags
+      - dbt
+
+seeds:
+  +schema: seeds
+  +quote_columns: false
+
+query-comment:
+  comment: "{{ dbt_snowflake_monitoring.get_query_comment(node) }}"
+  append: true # Snowflake removes prefixed comments.
+
+
+vars:
+  lookup_date: null # Lookup date variable used in the dat_snapshot() macro. E.g: --vars '{"lookup_date": "2021-12-28 06:50:00"}'
+  raw_db: DEV_RAW
+  netsuite_looker_threshold: 0.01 # Threshold used in Looker <> Netsuite revenue comparison. $0.01 change is acceptable
+  legalpad_test_users: ('Grigor Gevorgyan', 'Michelle Shum', 'Grigor Gevorgyan Grigor Gevorgyan', 'Georgi Test', 'Mariam Zatikyan', 'Mer Meri', 'Elina Arzumanyan', 'Elin Arz', 'ElinELIN Arz', 'Elin arz', 'Elin El changed')
+  legalpad_active_sales_team: ('Ahmed Mousa','Alix Cayce','Elisabeth Hoots','Anastasia Pocotilo','Ekaterina Gorbachyova','Josh Blay','Giovanni Henao' )
+  general_lead_source:
+    ('SDR Prospecting', 'Referral', 'Organic Traffic', 'Calendly', 'LinkedIn', 'Accelerator / Perk','Techstars', 'EB-2.com' , 'Unknown', 'Deel Customer', 'Email Marketing', 'Website', 'Apollo',
+    'Earned Traffic', 'Word of mouth', 'AE Prospecting', 'O-1 Paid Campaign', 'Outbound Email', null, 'Parachutelist', 'Cyberleads-Winrose')
+  # The `enable_invoice_snapshot_backfill` variable control the filtering for refreshing historical records
+  enable_historical_records_for_invoice_snapshot: false
+  start_date: "2000-01-01" # Date variable for Airflow Amplitude model
+  end_date: "2000-01-01" # Date variable for Airflow Amplitude model
+  model_execution: false # Variable used to apply conditional filtering
+  'dbt_date:time_zone': 'UTC'
+
+on-run-start: 
+  - "{{create_udfs()}}"
+  - "{{log_invocation_id(is_starting=True)}}"
+on-run-end:
+  - "{% if target.database.upper() in ('TRANSFORMATION', 'ANALYTICS', 'PEOPLE_ANALYTICS', 'CUSTOMER_ANALYTICS_REPORTING') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"
+  - "{{log_invocation_id(is_starting=False)}}"

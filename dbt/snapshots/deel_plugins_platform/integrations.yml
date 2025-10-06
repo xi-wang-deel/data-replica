@@ -1,0 +1,69 @@
+version: 2
+
+snapshots:
+  - name: deel_plugins_platform__integrations_snapshot
+    config:
+      group: deelhr_engage_onboarding
+    description: This snapshot is for preparing the raw.deel_plugins_platform.organization_apps source for historic downstream data modeling.
+    columns:
+      - name: id
+        description: "{{ doc('stg_deel_plugins_platform__integrations__integration_id') }}"
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null   
+      - name: oid
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_oid") }}
+      
+      - name: organization_id_old
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_organization_id_old") }}
+      
+      - name: installer_profile_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_installer_profile_id") }}
+      
+      - name: app_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_app_id") }}
+      
+      - name: deel_organization_id
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_deel_organization_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_status") }}
+      
+      - name: fivetran_deleted
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_fivetran_deleted") }}
+      
+      - name: fivetran_synced
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_updated_at") }}
+      
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_activated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_created_at") }}
+      
+      - name: settings
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_settings") }}
+      
+      - name: auth
+        description: |
+          {{ doc("stg_deel_plugins_platform__integrations__integration_auth") }}

@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_g2n__g2n_report_items_variance_reasons
+    config:
+      group: payroll
+    description:  |
+
+      Staging model referencing the postgres table deel.payroll_g2n.g2n_report_items_variance_reasons with the reasons for G2N report item variances.
+      The data can be find in https://admin.deel.network/payroll/g2n-variances 
+
+    columns:
+      - name: g2n_report_item_variance_reason_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__g2n_report_item_variance_reason_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__created_by_user_id") }}
+
+      - name: updated_by_user_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__updated_by_user_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__country") }}
+
+      - name: default_note
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__default_note") }}
+
+      - name: is_created_by_tech_ops
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__is_created_by_tech_ops") }}
+
+      - name: is_custom_note_required
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__is_custom_note_required") }}
+
+      - name: is_variance_reason_active
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__is_variance_reason_active") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variance_reasons__updated_at") }}

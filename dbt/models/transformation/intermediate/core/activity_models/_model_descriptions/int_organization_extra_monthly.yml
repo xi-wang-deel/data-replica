@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: int_organization_extra_monthly
+    config:
+      group: contractors
+    description: |
+      This model aggregates extra feature activity by month and organization, and to establish the base metrics like feature adoption.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_extra_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_extra_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_extra_monthly__organization_id") }}
+
+      - name: has_equity_integration_active_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__has_equity_integration_active_monthly") }}
+
+      - name: is_eor_equity_enabled_as_direct_grant_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_as_direct_grant_monthly") }}
+
+      - name: is_eor_equity_enabled_as_deel_grant_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_as_deel_grant_monthly") }}
+
+      - name: is_eor_equity_enabled_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_monthly") }}

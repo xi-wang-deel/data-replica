@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: int_contract_deposits
+    config:
+      group: finance
+    description: |
+
+      A list of all deposits and refunds, for EOR, GP and SHIELD at the contract granularity
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_deposits__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_deposits__contract_oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_deposits__organization_id") }}
+
+      - name: deposit_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__deposit_amount_usd") }}
+
+      - name: deposit_refund_repayment_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__deposit_refund_repayment_amount_usd") }}
+
+      - name: deposit_standard_accrual_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__deposit_standard_accrual_amount_usd") }}
+
+      - name: deposit_standard_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__deposit_standard_amount_usd") }}
+
+      - name: net_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__net_amount_usd") }}
+
+      - name: refund_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__refund_amount_usd") }}
+
+      - name: refund_before_contract_termination_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__refund_before_contract_termination_amount_usd") }}
+
+      - name: refund_for_contract_termination_amount_usd
+        description: |
+          {{ doc("int_contract_deposits__refund_for_contract_termination_amount_usd") }}
+
+      - name: type
+        description: |
+          {{ doc("int_contract_deposits__type") }}
+
+      - name: first_deposit_date
+        description: |
+          {{ doc("int_contract_deposits__first_deposit_date") }}
+
+      - name: first_refund_date
+        description: |
+          {{ doc("int_contract_deposits__first_refund_date") }}
+
+      - name: last_deposit_date
+        description: |
+          {{ doc("int_contract_deposits__last_deposit_date") }}
+
+      - name: last_refund_date
+        description: |
+          {{ doc("int_contract_deposits__last_refund_date") }}
+
+      - name: refund_for_contract_termination_from_date
+        description: |
+          {{ doc("int_contract_deposits__refund_for_contract_termination_from_date") }}

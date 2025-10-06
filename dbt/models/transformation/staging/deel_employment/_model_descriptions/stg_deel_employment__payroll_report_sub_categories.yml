@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_report_sub_categories
+    config:
+      group: payroll
+    description:  |
+
+      Staging model with payroll report sub category dimensions
+
+    columns:
+      - name: payroll_report_sub_category_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_sub_categories__payroll_report_sub_category_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_report_category_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_sub_categories__payroll_report_category_id") }}
+
+      - name: sub_category_description
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_sub_categories__sub_category_description") }}
+
+      - name: sub_category_label
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_sub_categories__sub_category_label") }}
+
+      - name: sub_category_order
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_sub_categories__sub_category_order") }}
+
+      - name: sub_category_created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_report_sub_categories__sub_category_created_at") }}

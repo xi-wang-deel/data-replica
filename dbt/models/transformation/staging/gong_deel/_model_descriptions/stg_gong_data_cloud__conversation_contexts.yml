@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_gong_data_cloud__conversation_contexts
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for staging the data from the gong_data_cloud.conversation_contexts source.
+
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_contexts__conversation_key") }}
+      - name: object_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_contexts__object_id") }}
+      - name: salesforce_account_name
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_contexts__salesforce_account_name") }}
+      - name: object_type
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_contexts__object_type") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_contexts__updated_at") }}

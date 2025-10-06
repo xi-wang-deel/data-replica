@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_salesforce_legalpad_opportunities_with_product_line_items
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Owner: Elijah Evans
+
+      Base view for transformed opportunity with opportunity line item data flowing from Salesforce
+
+    columns:
+      - name: opportunity_line_item_id
+        description: |
+          {{ doc("opportunity_line_item_id_lp") }}
+        data_tests:
+          - unique
+          - not_null

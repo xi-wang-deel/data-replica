@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_asset_counts
+    config:
+      group: deel_it
+
+    description: |
+      Current asset counts per organization including active assets, devices, and uploaded variants
+
+    columns:
+      - name: organization_id
+        description: '{{ doc("int_deel_it_organization_asset_counts__organization_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: number_of_assets
+        description: '{{ doc("int_deel_it_organization_asset_counts__number_of_assets") }}'
+
+      - name: number_of_devices
+        description: '{{ doc("int_deel_it_organization_asset_counts__number_of_devices") }}'
+
+      - name: number_of_assets_uploaded
+        description: '{{ doc("int_deel_it_organization_asset_counts__number_of_assets_uploaded") }}'
+
+      - name: number_of_devices_uploaded
+        description: '{{ doc("int_deel_it_organization_asset_counts__number_of_devices_uploaded") }}'

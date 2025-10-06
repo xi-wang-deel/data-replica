@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: int_expense_cards_transactions
+    config:
+      group: payments
+    description: |
+
+      Expense Cards wallet transactions
+
+    columns:
+      - name: deel_card_tx_id
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__deel_card_tx_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__invoice_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__legal_entity_id") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__employee_id") }}
+
+      - name: payout_id
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__payout_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__status") }}
+
+      - name: transaction_type
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__transaction_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions___fivetran_synced") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_expense_cards__transactions__updated_at") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_expense_cards_transactions__amount_usd") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("int_expense_cards_transactions__conversion_rate") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_expense_cards_transactions__profile_id") }}

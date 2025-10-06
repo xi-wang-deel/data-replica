@@ -1,0 +1,8 @@
+alter table transformation.fintech.reconciliation_contractor_clearing_snapshot add column ns_transaction_id_new text;
+
+update transformation.fintech.reconciliation_contractor_clearing_snapshot
+set ns_transaction_id_new = ns_transaction_id::varchar;
+
+alter table transformation.fintech.reconciliation_contractor_clearing_snapshot drop column ns_transaction_id;
+
+alter table transformation.fintech.reconciliation_contractor_clearing_snapshot rename column ns_transaction_id_new to ns_transaction_id;

@@ -1,0 +1,201 @@
+--alert_zendesk_customer_follow_up_message.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
+    schema = 'slack_alerts',
+    tags = ['slack_alerts']
+) }}
+
+with conversations as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+),
+
+sent_results as (
+    select zendesk_ticket_id
+    from {{ ref('base_zendesk_ops_slack_alerts_log') }}
+    where
+        ops_alert_type = 'customer_follow_up'
+        and created_at > dateadd('day', -1, current_timestamp())
+),
+
+agent_recent_chats as (
+    select ticket_id
+    from conversations
+    where
+        role = 'agent'
+        and created > dateadd('day', -1, current_timestamp())
+    group by 1
+),
+
+base_data as (
+    -- Extract the base data with required fields
+    select
+        c.unique_key,
+        c.ticket_id,
+        t.requester_id,
+        t.assignee_id,
+        t.group_id,
+        c.created,
+        c.user_id,
+        c.role,
+        c.user_email,
+        c.type,
+        c.body,
+        c.is_public,
+        c.is_last_comment_on_ticket,
+        c.is_user_followup_after_2hs,
+        c.consecutive_comments_by_user_after_2hs as num_unreplied_messages,
+        t.all_tags_aggregated like '%eor^_onboarding^_2.0%' escape '^' as is_eor_onboarding,
+        sr.zendesk_ticket_id is not null as was_already_alerted
+
+    from conversations as c
+        left join {{ ref('zendesk_support_deel__tickets') }} as t
+            on c.ticket_id = t.ticket_id
+        left join agent_recent_chats as arc
+            on c.ticket_id = arc.ticket_id
+        left join sent_results as sr
+            on c.ticket_id = sr.zendesk_ticket_id
+    where
+        t.status <> 'solved'
+        and not t.all_tags_aggregated like '%sunshine^_conversation' escape '^'
+        and arc.ticket_id is null --only filters chats where the agent has not replied in the last 24 hours
+        and was_already_alerted = false
+
+),
+
+zendesk_users as (
+    select
+        user_id,
+        profile_organization_id,
+        name,
+        email,
+        assignee_direct_manager_email
+    from {{ ref('zendesk_support_deel__users') }}
+),
+
+slack_users as (
+    select
+        slack_user_id,
+        profile_email
+    from {{ ref('stg_slack_deel__users') }}
+),
+
+profile_max_data as (
+    -- Get max profile type for each email
+    select
+        lower(pr.email) as user_email,
+        max(pr.profile_type) as profile_type
+    from {{ ref('dim_profile') }} as pr
+    group by 1
+),
+
+ticket_groups as (
+    select
+        group_id,
+        name as group_name
+    from {{ ref('zendesk_support_deel__groups') }}
+    where group_category not in ('Payroll')
+),
+
+profile_data as (
+    -- Join max profile type data back to ticket data
+    select
+        base_data.*,
+        assignee_slack_user.slack_user_id as assignee_slack_user,
+        assignee_manager_slack_user.slack_user_id as assignee_manager_slack_user,
+        profile_max_data.profile_type,
+        requester.name as requester_name,
+        requester.email as requester_email,
+        ticket_groups.group_name
+    from base_data
+        left join profile_max_data
+            on base_data.user_email = profile_max_data.user_email
+        left join zendesk_users as assignee
+            on base_data.assignee_id = assignee.user_id
+        left join zendesk_users as requester
+            on base_data.requester_id = requester.user_id
+        left join slack_users as assignee_slack_user
+            on assignee.email = assignee_slack_user.profile_email
+        left join slack_users as assignee_manager_slack_user
+            on assignee.assignee_direct_manager_email = assignee_manager_slack_user.profile_email
+        inner join ticket_groups
+            on base_data.group_id = ticket_groups.group_id
+),
+
+followup_conditions as (
+    -- Add the flag for unanswered follow-up messages
+    select
+        *,
+        (
+            is_user_followup_after_2hs = true
+            and user_email not like '%@deel.com'
+            and is_public = true
+            and role = 'end-user'
+            and profile_type is not null
+        ) as is_followup_message,
+        iff(row_number() over (partition by ticket_id order by created) = 1 and is_eor_onboarding, true, false) as is_eor_onboarding_follow_up
+    from profile_data
+    where is_followup_message
+),
+
+time_filtered_followups as (
+
+    select
+        fuc.ticket_id,
+        'https://letsdeel.zendesk.com/agent/tickets/' || fuc.ticket_id || '|#' || fuc.ticket_id as ticket_link,
+        coalesce('<@' || fuc.assignee_slack_user || '>', 'Missing Assignee') as assignee_slack_user,
+        coalesce('<@' || fuc.assignee_manager_slack_user || '>', 'Missing Assignee Manager') as assignee_manager_slack_user,
+        '<mailto:' || fuc.requester_email || '|' || fuc.requester_name || '>' as request_email,
+        fuc.group_name,
+        fuc.created as message_sent_at,
+        case
+            when length(fuc.body) > 75
+                then left(fuc.body, 75) || '...'
+            else fuc.body
+        end as shortened_message,
+        '"' || case
+            when regexp_count(shortened_message, '\n') > 0
+                then
+                    -- Multiple paragraphs: format with `>` for each subsequent paragraph
+                    regexp_replace(
+                        regexp_replace(
+                            regexp_replace(
+                                shortened_message,
+                                '[ ]+\n', '\n'
+                            ),
+                            '(\\n)(\\s*\\n)+', '\\1'
+                        ),
+                        '\\n', '_\n>\n> _'
+                    )
+            else shortened_message
+        end
+        || '"' as shorted_formatted_nessage
+
+    from followup_conditions as fuc
+
+    where
+        fuc.is_last_comment_on_ticket = true
+        and fuc.is_followup_message = true
+        and is_eor_onboarding_follow_up = false
+        and fuc.created > dateadd('day', -3, current_timestamp())
+)
+
+select
+    ':wave: Hi '
+    || assignee_slack_user
+    || ', our customer, '
+    || request_email
+    || ' is following up on *'
+    || group_name
+    || '*’s ticket *<'
+    || ticket_link
+    || '>*.\n'
+    || '>*Message sent at:* _' || message_sent_at || ' UTC_\n'
+    || '>*Message Preview:*\n> _' || shorted_formatted_nessage || '_\n'
+    || 'Please respond ASAP. CC ' || assignee_manager_slack_user || '.' as slack_message,
+    ticket_id,
+    'customer_follow_up' as ops_alert_type,
+    'zendesk' as ops_platform
+from time_filtered_followups

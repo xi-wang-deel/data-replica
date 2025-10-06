@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_automation_analytics
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Data Owner: Kwesi Abrampah, Deel HR, Engage & Onboarding
+      This model is for staging all records from the raw.deel_public.hris_automation_analytics table, which contains data related to Deel HR workflows
+      DEV  Owner: Umang Parmar
+
+
+    columns:
+      - name: hris_automation_analytics_id
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__hris_automation_analytics_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: feature
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__feature') }}
+
+      - name: key
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__key') }}
+
+      - name: value
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__value') }}
+
+      - name: value_type
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__value_type') }}
+
+      - name: entity_ref
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__entity_ref') }}
+
+      - name: entity_type
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__entity_type') }}
+
+      - name: created_at
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__created_at') }}
+
+      - name: updated_at
+        description: |
+          {{ doc('deel_public_hris_automation_analytics__updated_at') }}
+
+
+
+
+
+
+
+
+

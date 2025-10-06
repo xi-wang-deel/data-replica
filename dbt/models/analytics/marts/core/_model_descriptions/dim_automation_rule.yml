@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: dim_automation_rule
+    config:
+      group: payments
+    description: |
+      
+      Table of automation rules. Negative ids are manual rules.
+
+    columns:
+      - name: automation_rule_id
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: "Automation rule name"
+
+      - name: type
+        description: "'INVOICE', 'INVOICE-AI', 'AUTOPAY', 'WITHDRAWAL'"
+
+      - name: is_active
+        description: "True/False"

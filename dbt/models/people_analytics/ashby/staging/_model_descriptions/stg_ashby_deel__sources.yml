@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__sources
+    config:
+      group: people
+    description: |
+      Each row in this table represents a candidate or application source (e.g. "LinkedIn"). Sources are further grouped into source types for broader categorization.
+    
+    columns:
+      - name: source_id
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: source_type_id
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_type_id') }}
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__sources__organization_id') }}
+
+      - name: built_in_id
+        description: |
+          {{ doc('stg_ashby_deel__sources__built_in_id') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__sources__imported_id') }}
+
+      - name: integration_partner_id
+        description: |
+          {{ doc('stg_ashby_deel__sources__integration_partner_id') }}
+
+      - name: source_title
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_title') }}
+
+      - name: is_archived
+        description: |
+          {{ doc('stg_ashby_deel__sources__is_archived') }}
+
+      - name: source_created_at
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_created_at') }}
+
+      - name: source_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_updated_at') }}

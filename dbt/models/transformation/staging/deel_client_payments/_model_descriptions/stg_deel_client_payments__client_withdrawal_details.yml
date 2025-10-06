@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__client_withdrawal_details
+    config:
+      group: payments
+    description: |
+      
+      Withdrawal details to complement the withdrawals table
+
+    columns:
+      - name: client_withdrawal_detail_id
+        description: |
+          {{ doc("stg_deel_client_payments__client_withdrawal_details__client_withdrawal_detail_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__withdrawal__withdrawal_id") }}
+
+      - name: withdrawal_type
+        description: |
+          {{ doc("stg_deel_client_payments__client_withdrawal_withdrawal_type") }}
+
+      - name: provider_fee
+        description: |
+          {{ doc("stg_deel_public__invoice__provider_variable") }}
+
+      - name: provider_fee_currency
+        description: |
+          {{ doc("stg_deel_client_payments__client_withdrawal_details__provider_fee_currency") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__exchange_fee") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__withdrawal__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__withdrawal__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__invoice_line_item__deleted_at") }}

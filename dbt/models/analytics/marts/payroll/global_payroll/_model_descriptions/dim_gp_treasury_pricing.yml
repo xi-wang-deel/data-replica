@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_gp_treasury_pricing
+    config:
+      group: payroll
+    description: |
+
+      Analytics dim model with treasury fees for gp pricing
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_gp_treasury_pricing__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: pricing_id
+        description: |
+          {{ doc("stg_deel_public__pricing_gp__pricing_id") }}
+
+      - name: treasury_fee_key
+        description: |
+          {{ doc("int_gp_treasury_pricing__treasury_fee_key") }}
+
+      - name: treasury_fee_type
+        description: |
+          {{ doc("int_gp_treasury_pricing__treasury_fee_type") }}
+
+      - name: breakpoint_lower_bound
+        description: |
+          {{ doc("int_gp_treasury_pricing__breakpoint_lower_bound") }}
+
+      - name: breakpoint_upper_bound
+        description: |
+          {{ doc("int_gp_treasury_pricing__breakpoint_upper_bound") }}
+
+      - name: treasury_fee_price
+        description: |
+          {{ doc("int_gp_treasury_pricing__treasury_fee_price") }}

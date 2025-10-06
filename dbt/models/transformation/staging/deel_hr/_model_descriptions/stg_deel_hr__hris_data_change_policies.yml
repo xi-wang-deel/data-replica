@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__hris_data_change_policies
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table returns HRIS Data Change policies.
+
+    columns:
+      - name: data_change_policy_id
+        description: |
+          '{{ doc("stg_deel_hr__data_change_policy_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_profile_id
+        description: |
+          '{{ doc("stg_deel_hr__created_by_profile_id") }}'
+
+      - name: modified_by_profile_id
+        description: |
+          '{{ doc("stg_deel_hr__modified_by_profile_id") }}'
+
+      - name: is_enabled_worldwide
+        description: |
+          '{{ doc("stg_deel_hr__is_enabled_worldwide") }}'
+
+      - name: is_default_data_change_policy
+        description: |
+          '{{ doc("stg_deel_hr__is_default_data_change_policy") }}'
+
+      - name: enabled_countries
+        description: |
+          '{{ doc("stg_deel_hr__enabled_countries") }}'
+
+      - name: disabled_countries
+        description: |
+          '{{ doc("stg_deel_hr__disabled_countries") }}'
+
+      - name: data_change_policy_fields
+        description: |
+          '{{ doc("stg_deel_hr__data_change_policy_fields") }}'

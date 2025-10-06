@@ -1,0 +1,637 @@
+version: 2
+
+models:
+  - name: fintech_child_invoices
+    config:
+      group: finance
+    description: |
+      
+      table that summarizes child invoices calculation
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contract_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contractor_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_invoices__organization_id") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: contractor_tx_id
+        description: |
+          {{ doc("stg_deel_public__invoice__contractor_tx_id") }}
+
+      - name: shield_issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}    
+
+      - name: adjusted_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__adjusted_parent_invoice_id") }}          
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__invoice__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("base_invoices__amount_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__invoice__currency") }}
+
+      - name: contract_aggregation
+        description: |
+          {{ doc("int_finance_contracts__contract_aggregation") }}
+
+      - name: exchange_fees
+        description: |
+          {{ doc("stg_deel_public__invoice__exchange_fee") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("base_invoices__fx_rate") }}
+
+      - name: fx_rate_payment
+        description: |
+          {{ doc("base_invoices__fx_rate_payment") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_amount") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("base_invoices__payment_amount_usd") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_currency") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__invoice__payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+      
+      - name: service_period_at
+        description: |
+          {{ doc("int_fintech_child_invoices__service_period_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_fintech_child_invoices___fivetran_synced") }}          
+
+      - name: shield_child_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_child_invoice_id") }}
+
+      - name: shield_contract_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_contract_id") }}
+
+      - name: shield_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_parent_invoice_id") }}
+
+      - name: shield_payment_method
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_payment_method") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_treasury_transactions__provider") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}               
+
+      - name: unallocated_diff_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__unallocated_diff_lc") }}
+
+      - name: unallocated_diff_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__unallocated_diff_usd") }}          
+
+      - name: to_contractor_balance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__to_contractor_balance_lc") }}
+
+      - name: to_contractor_balance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__to_contractor_balance_usd") }}
+
+      - name: peo_payroll_cost_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_payroll_cost_lc") }}
+
+      - name: peo_payroll_cost_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_payroll_cost_usd") }}          
+
+      - name: prepaid_funding_amount_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__prepaid_funding_amount_lc") }}
+
+      - name: prepaid_funding_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__prepaid_funding_amount_usd") }}                    
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_pct_mngmt_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_pct_mngmt_lc") }}
+
+      - name: deel_shield_fee_pct_mngmt_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_pct_mngmt_usd") }}
+
+      - name: pass_through_expense_amount_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__pass_through_expense_amount_lc") }}
+
+      - name: pass_through_expense_amount_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__pass_through_expense_amount_usd") }}
+
+      - name: credit_at_child_level_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__credit_at_child_level_lc") }}
+
+      - name: credit_at_child_level_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__credit_at_child_level_usd") }}          
+
+      - name: deferred_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deferred_revenue_lc") }}
+
+      - name: deferred_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deferred_revenue_usd") }}
+
+      - name: manual_invoices_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__manual_invoices_revenue_lc") }}
+
+      - name: manual_invoices_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__manual_invoices_revenue_usd") }}
+
+      - name: local_tax_reimbursement_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__local_tax_reimbursement_fee_lc") }}
+
+      - name: local_tax_reimbursement_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__local_tax_reimbursement_fee_lc") }}
+
+      - name: refunded_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__refunded_revenue_lc") }}
+
+      - name: refunded_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__refunded_revenue_usd") }}
+
+      - name: outstanding_balance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__outstanding_balance_lc") }}
+
+      - name: outstanding_balance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__outstanding_balance_usd") }} 
+
+      - name: prepaid_funding_statement_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__prepaid_funding_statement_lc") }}
+
+      - name: prepaid_funding_statement_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__prepaid_funding_statement_usd") }}           
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}          
+
+      - name: late_payment_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__late_payment_fee_lc") }}
+
+      - name: late_payment_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__late_payment_fee_usd") }}  
+
+      - name: netx_service_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__netx_service_fee_lc") }}
+
+      - name: netx_service_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__netx_service_fee_usd") }}            
+
+      - name: deel_shield_extra_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_lc") }}
+
+      - name: deel_shield_extra_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_usd") }}    
+
+      - name: deposit_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deposit_lc") }}
+
+      - name: deposit_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deposit_usd") }}
+
+      - name: adjustment_vat_parent_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__adjustment_vat_parent_lc") }}
+
+      - name: adjustment_vat_child_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__adjustment_vat_child_lc") }}
+
+      - name: employee_funding_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__employee_funding_lc") }}
+
+      - name: employee_funding_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__employee_funding_usd") }}
+
+      - name: gp_liability_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__gp_liability_lc") }}
+
+      - name: gp_liability_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__gp_liability_usd") }}
+
+      - name: is_amount_lc_consistent
+        description: |
+          {{ doc("int_fintech_child_invoices__is_amount_lc_consistent") }}
+
+      - name: is_amount_usd_consistent
+        description: |
+          {{ doc("int_fintech_child_invoices__is_amount_usd_consistent") }}
+
+      - name: is_contractor_balances_invoice
+        description: |
+          {{ doc("int_fintech_child_invoices__is_contractor_balances_invoice") }}
+
+      - name: is_eor_contract_partner
+        description: |
+          {{ doc("int_fintech_child_invoices__is_eor_contract_partner") }}          
+
+      - name: employer_cost_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__employer_cost_lc") }}
+
+      - name: employer_cost_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__employer_cost_usd") }}
+
+      - name: eor_severance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_severance_lc") }}
+
+      - name: eor_severance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_severance_usd") }}
+
+      - name: eor_accrued_holiday_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_accrued_holiday_lc") }}
+
+      - name: eor_accrued_holiday_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_accrued_holiday_usd") }}
+
+      - name: eor_bonus_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_bonus_lc") }}
+
+      - name: eor_bonus_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_bonus_usd") }}          
+
+      - name: eor_allowance_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_allowance_lc") }}          
+
+      - name: eor_allowance_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_allowance_usd") }}
+
+      - name: eor_extra_month_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_extra_month_lc") }}                    
+
+      - name: eor_extra_month_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_extra_month_usd") }}
+
+      - name: eor_immigration_services_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_immigration_services_lc") }}
+
+      - name: eor_immigration_services_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_immigration_services_usd") }}
+
+      - name: eor_management_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_management_fee_lc") }}
+
+      - name: eor_management_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_management_fee_usd") }}
+
+      - name: eor_benefits_admin_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_admin_lc") }}
+
+      - name: eor_benefits_admin_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_admin_usd") }}
+
+      - name: eor_benefits_share_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_share_lc") }}
+
+      - name: eor_benefits_share_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_share_usd") }}
+
+      - name: eor_benefit_premium_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefit_premium_lc") }}
+
+      - name: eor_benefit_premium_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefit_premium_usd") }}
+
+      - name: eor_offboarding_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_offboarding_fee_lc") }}
+
+      - name: eor_offboarding_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_offboarding_fee_usd") }} 
+
+      - name: eor_health_safety_training_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_health_safety_training_fee_lc") }}
+
+      - name: eor_health_safety_training_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_health_safety_training_fee_usd") }}         
+
+      - name: eor_partner_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_partner_fee_lc") }}
+
+      - name: eor_partner_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_partner_fee_usd") }}
+
+      - name: eor_exclusivity_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_exclusivity_fee_lc") }}
+
+      - name: eor_exclusivity_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_exclusivity_fee_usd") }}                    
+
+      - name: other_eor_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__other_eor_revenue_lc") }}
+
+      - name: other_eor_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__other_eor_revenue_usd") }}
+
+      - name: others_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__others_lc") }}
+
+      - name: others_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__others_usd") }}          
+
+      - name: salary_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__salary_lc") }}
+
+      - name: salary_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__salary_usd") }}
+
+      - name: total_gp_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__total_gp_revenue_lc") }}          
+
+      - name: total_gp_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__total_gp_revenue_usd") }}
+
+      - name: us_payroll_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__us_payroll_fee_lc") }}
+
+      - name: us_payroll_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__us_payroll_fee_usd") }}
+
+      - name: mobility_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__mobility_fee_lc") }}
+
+      - name: mobility_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__mobility_fee_usd") }}
+
+      - name: peo_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_fee_lc") }}
+
+      - name: peo_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__peo_fee_usd") }}
+
+      - name: contractor_saas_fees_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_lc") }}
+
+      - name: contractor_saas_fees_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_usd") }}
+
+      - name: contractor_service_fees_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_lc") }}
+
+      - name: contractor_service_fees_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}              
+
+      - name: other_contractor_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__other_contractor_revenue_lc") }}
+
+      - name: other_contractor_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__other_contractor_revenue_usd") }}                        
+
+      - name: travel_insurance_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__travel_insurance_revenue_lc") }}
+
+      - name: travel_insurance_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__travel_insurance_revenue_usd") }}
+
+      - name: wework_access_fee_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__wework_access_fee_revenue_lc") }}
+
+      - name: wework_access_fee_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__wework_access_fee_revenue_usd") }}          
+
+      - name: hofy_equipment_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}
+
+      - name: hofy_equipment_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}      
+
+      - name: deel_it_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_it_revenue_lc") }}
+
+      - name: deel_it_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deel_it_revenue_usd") }}
+
+      - name: premium_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__premium_revenue_lc") }}
+
+      - name: premium_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__premium_revenue_usd") }}
+
+      - name: backgroup_checks_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_lc") }}
+
+      - name: backgroup_checks_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}
+
+      - name: eor_termination_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__eor_termination_fee_lc") }
+
+      - name: eor_termination_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__eor_termination_fee_usd") }
+
+      - name: global_hr_consulting_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__global_hr_consulting_fee_lc") }
+
+      - name: global_hr_consulting_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__global_hr_consulting_fee_usd") }
+
+      - name: equity_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__equity_fee_lc") }
+
+      - name: equity_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__equity_fee_usd") }
+
+      - name: deel_engage_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__deel_engage_fee_lc") }
+
+      - name: deel_engage_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__deel_engage_fee_usd") }
+
+      - name: consulting_services_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__consulting_services_fee_lc") }
+
+      - name: consulting_services_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__consulting_services_fee_lc") }          
+
+      - name: custom_domain_dpa_equipment_fee_lc
+        description: |
+          { doc("int_fintech_child_invoices__custom_domain_dpa_equipment_fee_lc") }
+
+      - name: custom_domain_dpa_equipment_fee_usd
+        description: |
+          { doc("int_fintech_child_invoices__custom_domain_dpa_equipment_fee_usd") }
+
+      - name: other_revenue_lc
+        description: |
+          { doc("int_fintech_child_invoices__other_revenue_lc") }
+
+      - name: other_revenue_usd
+        description: |
+          { doc("int_fintech_child_invoices__other_revenue_usd") }
+      
+      - name: deel_it_deferred_revenue_lc
+        description: |
+          { doc("int_fintech_child_invoices__deel_it_deferred_revenue_lc") }
+      
+      - name: deel_it_deferred_revenue_usd
+        description: |
+          { doc("int_fintech_child_invoices__deel_it_deferred_revenue_usd") }

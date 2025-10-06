@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: landing__deel_payroll_management_stream
+    database: landing
+    schema: deel_payroll_management_stream
+    tables:
+      - name: cycles

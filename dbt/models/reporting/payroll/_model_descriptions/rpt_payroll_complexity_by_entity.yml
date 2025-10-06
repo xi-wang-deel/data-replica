@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: rpt_payroll_complexity_by_entity
+    config:
+      group: payroll
+    description:  |
+
+      This table is the reporting model for payroll complexity scores per entity per month.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__organization_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__payroll_legal_entity_id") }}
+
+      - name: activity_month
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__activity_month") }}
+
+      - name: assigned_email_list
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__assigned_email_list") }}
+
+      - name: count_contracts_month
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__count_contracts_month") }}
+
+      - name: count_cycles_per_prm
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__count_cycles_per_prm") }}
+
+      - name: count_off_cycles
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__count_off_cycles") }}
+
+      - name: count_payslips_per_prm
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__count_payslips_per_prm") }}
+
+      - name: count_starter_leaver
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__count_starter_leaver") }}
+
+      - name: country_code
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__country_code") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__cycle_type") }}
+
+      - name: deliverables_points
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__deliverables_points") }}
+
+      - name: frequency_points
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__frequency_points") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__legal_entity_name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__payment_method") }}
+
+      - name: tenure_complexity_points
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__tenure_complexity_points") }}
+
+      - name: third_party_points
+        description: |
+          {{ doc("rpt_payroll_complexity_by_entity__third_party_points") }}

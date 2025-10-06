@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_eor_contract_templates
+    config:
+      group: eor
+    description:  |
+        Dev Owner: None
+        
+        Table containing data on EOR contract templates created via the Template Manager
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__template_id") }}
+        data_tests:
+          - unique
+          - not_null

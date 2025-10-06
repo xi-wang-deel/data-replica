@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: ic_invoicing_policies
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Alexey Panashchenko, BE Engineer
+
+      Stg model to store work statement payment policies to store payment cycle settings
+
+    columns:
+      - name: work_statement_payment_policy_id
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__work_statement_payment_policy_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__public_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__name") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__description") }}
+
+      - name: scale
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__scale") }}
+
+      - name: end_type
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__end_type") }}
+
+      - name: due_type
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__due_type") }}
+
+      - name: active_status
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__active_status") }}
+
+      - name: end_day
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__end_day") }}
+
+      - name: due_days
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__due_days") }}
+
+      - name: semimonthly_first_day
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__semimonthly_first_day") }}
+
+      - name: semimonthly_second_day
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__semimonthly_second_day") }}
+
+      - name: is_pay_before_weekends
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__is_pay_before_weekends") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__work_statement_payment_policies__updated_at") }}
+

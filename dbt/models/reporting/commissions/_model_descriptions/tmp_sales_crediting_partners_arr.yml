@@ -1,0 +1,16 @@
+version: 2
+models:
+  - name: tmp_sales_crediting_partners_arr
+    config:
+      group: sales
+      description: |
+        Data Owner: GTM Analytics
+        
+        Temporary model for Ali Idris. Uses custom logic applicable for Q2 2025 and prior, only for review purposes.
+        Models will likely be removed by Q4 2025. 
+
+    columns:
+      - name: uid
+        data_tests:
+          - unique
+          - not_null

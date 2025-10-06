@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: int_account_users
+    config:
+      group: marketing
+    description: |
+
+      This model maps user identifiers from different systems (Hubspot, Amplitude, Deel Admin) to account_user_id,
+      a surrogate key of contact_id and lead_id on Salesforce, joined together based on converted_contact_id on the Lead
+      object matching ID on the Contact. If a user has both lead and contact populated, information will be based on its
+      Contact.
+
+      Note that in some cases multiple leads can be converted to a single contact. This model will contain all leads in
+      such cases, so that we can tie different activities and touchpoints to the converted contact downstream.
+
+    columns:
+      - name: account_user_id
+        description: |
+          {{ doc("int_account_users__account_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: lead_id
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("int_account_users__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_account_users__organization_id") }}
+
+      - name: hubspot_id
+        description: |
+          {{ doc("int_account_users__hubspot_id") }}
+
+      - name: amplitude_device_id
+        description: |
+          {{ doc("int_account_users__amplitude_device_id") }}
+
+      - name: amplitude_session_id
+        description: |
+          {{ doc("int_account_users__amplitude_session_id") }}
+
+      - name: deel_user_id
+        description: |
+          {{ doc("int_account_users__deel_user_id") }}
+
+      - name: deel_client_profile_id
+        description: |
+          {{ doc("int_account_users__deel_client_profile_id") }}
+
+      - name: account_user_email
+        description: |
+          {{ doc("int_account_users__account_user_email") }}
+
+      - name: account_user_email_domain
+        description: |
+          {{ doc("int_account_users__account_user_email_domain") }}
+
+      - name: lead_contact_id
+        description: |
+          {{ doc("int_account_users__lead_contact_id") }}
+
+      - name: has_excluded_email_domain
+        description: |
+          {{ doc("int_account_users__has_excluded_email_domain") }}
+
+      - name: contact_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_created_at") }}
+
+      - name: account_user_first_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__first_name") }}
+
+      - name: account_user_last_name
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__last_name") }}
+
+      - name: lead_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_leads__lead_created_at") }}
+
+      - name: account_user_session_join_key
+        description: |
+          {{ doc("int_account_users__account_user_session_join_key") }}
+
+      - name: account_user_created_at
+        description: |
+          {{ doc("int_account_users__account_user_created_at") }}
+        data_tests:
+          - not_null
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("int_account_users__partner_lead_source") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("int_account_users__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("int_account_users__utm_medium") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("int_account_users__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("int_account_users__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("int_account_users__utm_term") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("int_account_users__utm_term") }}
+
+      - name: sdr_owner_name
+        description: |
+          {{ doc("int_account_users__sdr_owner_name") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("int_account_users__sdr_owner_id") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_salesforce_deel_leads__linkedin_url") }}
+
+      - name: owner_id
+        description: |
+          {{ doc("int_account_users__owner_id") }}
+
+      - name: account_user_phone_number
+        description: |
+          {{ doc("int_account_users__account_user_phone_number") }}
+
+      - name: utm_place
+        description: |
+          {{ doc("int_account_users__utm_place") }}
+
+      - name: is_personal_email
+        description: |
+          {{ doc("int_account_users__is_personal_email") }}
+
+      - name: account_user_status
+        description: |
+          {{ doc("int_account_users__account_user_status") }}
+
+      - name: never_bounce_status
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_status") }}
+
+      - name: never_bounce_verified_at
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__never_bounce_verified_at") }}

@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_organization_revenues_monthly
+    config:
+      group: finance
+    description: |
+      {{ doc("revenues_monthly") }}
+
+      On the organization model, we aggregate the client level table by organization_id and month. Again, the column structure for revenue stats is the same here as client/contract. Note, that for revenues not mapped to organizations, we still include under a NULL categorization.
+    columns:
+      - name: organization_revenues_monthly_id
+        description: "Unique surrogate key."
+        data_tests:
+          - unique
+          - not_null

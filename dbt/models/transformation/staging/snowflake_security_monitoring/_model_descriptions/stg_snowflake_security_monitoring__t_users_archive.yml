@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_snowflake_security_monitoring__t_users_archive
+    config:
+      group: contracts
+    description:  |
+
+      Stages data on Deel Snowflake Users.
+
+    columns:
+      - name: name
+        description: "Snowflake username"
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "run_timestamp::date = current_date"

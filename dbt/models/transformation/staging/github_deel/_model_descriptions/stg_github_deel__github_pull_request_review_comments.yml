@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_pull_request_review_comments
+    config:
+      group: ops
+    description: Staging model for GitHub pull request review comments.
+
+    columns:
+      # IDs
+      - name: comment_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__comment_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__user_id") }}
+      - name: parent_comment_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__parent_comment_id") }}
+      - name: pull_request_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__pull_request_id") }}
+      - name: pull_request_review_id
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__pull_request_review_id") }}
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      # Strings
+      - name: body
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__body") }}
+
+      # Numerics
+      - name: reaction_plus_count
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__reaction_plus_count") }}
+      - name: reaction_minus_count
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__reaction_minus_count") }}
+
+      # Timestamps
+      - name: created_at
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__created_at") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments__updated_at") }}
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_pull_request_review_comments___fivetran_synced") }}
+
+
+

@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: reconciliation_revenue
+    config:
+      group: finance
+    description:  |
+
+      Reconciliation model between Fact Revenues Base and NetSuite Transaction Lines.
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("reconciliation_revenue__invoice_id") }}
+
+      - name: fr_currency
+        description: |
+          {{ doc("reconciliation_revenue__fr_currency") }}
+
+      - name: fr_fx_rate
+        description: |
+          {{ doc("reconciliation_revenue__fr_fx_rate") }}
+
+      - name: fr_lc_amount
+        description: |
+          {{ doc("reconciliation_revenue__fr_lc_amount") }}
+
+      - name: fr_usd_amount
+        description: |
+          {{ doc("reconciliation_revenue__fr_usd_amount") }}
+
+      - name: is_currency_match
+        description: |
+          {{ doc("reconciliation_revenue__is_currency_match") }}
+
+      - name: is_fx_rate_match
+        description: |
+          {{ doc("reconciliation_revenue__is_fx_rate_match") }}
+
+      - name: is_lc_amount_approximate_match
+        description: |
+          {{ doc("reconciliation_revenue__is_lc_amount_approximate_match") }}
+
+      - name: is_lc_amount_match
+        description: |
+          {{ doc("reconciliation_revenue__is_lc_amount_match") }}
+
+      - name: is_revenue_date_match
+        description: |
+          {{ doc("reconciliation_revenue__is_revenue_date_match") }}
+
+      - name: is_revenue_year_month_match
+        description: |
+          {{ doc("reconciliation_revenue__is_revenue_year_month_match") }}
+
+      - name: is_usd_amount_approximate_match
+        description: |
+          {{ doc("reconciliation_revenue__is_usd_amount_approximate_match") }}
+
+      - name: is_usd_amount_match
+        description: |
+          {{ doc("reconciliation_revenue__is_usd_amount_match") }}
+
+      - name: list_ns_journal_entry_ids
+        description: |
+          {{ doc("reconciliation_revenue__list_ns_journal_entry_ids") }}
+
+      - name: list_ns_transaction_ids
+        description: |
+          {{ doc("reconciliation_revenue__list_ns_transaction_ids") }}
+
+      - name: list_ns_transaction_line_unique_keys
+        description: |
+          {{ doc("reconciliation_revenue__list_ns_transaction_line_unique_keys") }}
+
+      - name: list_revenue_keys
+        description: |
+          {{ doc("reconciliation_revenue__list_revenue_keys") }}
+
+      - name: match_case
+        description: |
+          {{ doc("reconciliation_revenue__match_case") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("reconciliation_revenue__match_case_description") }}
+
+      - name: ns_account_number
+        description: |
+          {{ doc("reconciliation_revenue__ns_account_number") }}
+
+      - name: ns_currency
+        description: |
+          {{ doc("reconciliation_revenue__ns_currency") }}
+
+      - name: ns_fx_rate
+        description: |
+          {{ doc("reconciliation_revenue__ns_fx_rate") }}
+
+      - name: ns_lc_amount
+        description: |
+          {{ doc("reconciliation_revenue__ns_lc_amount") }}
+
+      - name: ns_usd_amount
+        description: |
+          {{ doc("reconciliation_revenue__ns_usd_amount") }}
+
+      - name: primary_key
+        description: |
+          {{ doc("reconciliation_revenue__primary_key") }}
+
+      - name: revenue_stream_name
+        description: |
+          {{ doc("reconciliation_revenue__revenue_stream_name") }}
+
+      - name: source
+        description: |
+          {{ doc("reconciliation_revenue__source") }}
+
+      - name: usd_amount_estimate
+        description: |
+          {{ doc("reconciliation_revenue__usd_amount_estimate") }}
+
+      - name: fr_revenue_date
+        description: |
+          {{ doc("reconciliation_revenue__fr_revenue_date") }}
+
+      - name: ns_revenue_date
+        description: |
+          {{ doc("reconciliation_revenue__ns_revenue_date") }}

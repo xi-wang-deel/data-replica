@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__mobile_mfa_devices
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.mobile_mfa_devices source for downstream data modeling.
+    columns:
+      - name: mobile_mfa_device_id
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__mobile_mfa_device_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__user_id") }}
+      
+      - name: device_id
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__device_id") }}
+      
+      - name: device_model
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__device_model") }}
+      
+      - name: device_os
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__device_os") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__created_at") }}
+
+      - name: opted_out_at
+        description: |
+          {{ doc("stg_deel_public__mobile_mfa_devices__opted_out_at") }}
+      

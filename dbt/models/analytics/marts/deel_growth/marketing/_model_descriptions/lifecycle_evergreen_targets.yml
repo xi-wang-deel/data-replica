@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: lifecycle_evergreen_targets
+    config:
+      group: marketing
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__unique_key") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__reporting_date") }}
+
+      - name: campaign_id
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__campaign_id") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__campaign_name") }}
+
+      - name: sqo_target_monthly
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__sqo_target_monthly") }}
+
+      - name: sqo_target_daily
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__sqo_target_daily") }}
+
+      - name: days_in_month
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__days_in_month") }}
+
+      - name: current_month_multiplier
+        description: |
+          {{ doc("int_lifecycle_evergreen_targets__current_month_multiplier") }}

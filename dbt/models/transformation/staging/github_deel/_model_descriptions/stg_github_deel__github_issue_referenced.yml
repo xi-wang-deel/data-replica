@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_referenced
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue references. Captures references to issues made in commits, along with the user who made the reference and when it occurred.
+    columns:
+      # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_referenced__issue_id") }}
+      - name: actor_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_referenced__actor_id") }}
+      - name: commit_sha
+        description: |
+          The SHA of the commit that referenced the issue.
+      - name: unique_key
+        description: |
+          Surrogate key built from issue_id, actor_id, referenced_at, and commit_sha.
+        data_tests:
+          - unique
+          - not_null
+          
+      # Timestamp
+      - name: referenced_at
+        description: |
+          Timestamp when the issue was referenced by a commit.
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_referenced___fivetran_synced") }}

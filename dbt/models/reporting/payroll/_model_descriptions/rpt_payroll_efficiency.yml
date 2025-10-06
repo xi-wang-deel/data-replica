@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: rpt_payroll_efficiency
+    config:
+      group: payroll
+    description: |
+      
+      Description: This model is a v0 Payroll efficiency metrics table by month. 
+      Built by Kamau for Charles Phillips the lead Prod Ops manager for Core payroll.
+
+    columns:
+      - name: date_month
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null

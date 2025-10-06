@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_public__etl_data_rows
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Alexey Panashchenko, Contracts Core
+
+      Staging model for storing rows level details about csv uploads.
+
+    columns:
+      - name: etl_data_row_id
+        description: |
+          {{ doc("deel_public_etl_data_rows__etl_data_row_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: job_id
+        description: |
+          {{ doc("deel_public_etl_data_rows__job_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_etl_data_rows__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_etl_data_rows__updated_at") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_public_etl_data_rows__data") }}
+
+      - name: errors
+        description: |
+          {{ doc("deel_public_etl_data_rows__errors") }}
+
+      - name: warnings
+        description: |
+          {{ doc("deel_public_etl_data_rows__warnings") }}

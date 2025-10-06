@@ -1,0 +1,32 @@
+-- stg_deel_treasury__tags.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_treasury',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as tag_id,
+        -- Strings
+        name,
+        comment,
+        -- Numerics
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        createdat as created_at,
+        updatedat as updated_at,
+        deletedat as deleted_at,
+        _fivetran_synced
+        -- Semi-structured data
+    from {{ source('deel_treasury', 'tags') }}
+    where not _fivetran_deleted
+)
+
+select *
+from final

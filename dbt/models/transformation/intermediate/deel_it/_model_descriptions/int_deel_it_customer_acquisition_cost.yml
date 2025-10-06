@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_deel_it_customer_acquisition_cost
+    config:
+      group: deel_it
+
+    description: |
+      Customer acquisition cost model calculating blended CAC by month based on acquisition spend and won deals
+
+    columns:
+      - name: date_month
+        description: '{{ doc("int_deel_it_customer_acquisition_cost__date_month") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: blended_cac_currency
+        description: '{{ doc("int_deel_it_customer_acquisition_cost__blended_cac_currency") }}'
+
+      - name: sum_acquisition_spend
+        description: '{{ doc("int_deel_it_customer_acquisition_cost__sum_acquisition_spend") }}'
+
+      - name: deals_won
+        description: '{{ doc("int_deel_it_customer_acquisition_cost__deals_won") }}'
+
+      - name: blended_cac_amount
+        description: '{{ doc("int_deel_it_customer_acquisition_cost__blended_cac_amount") }}'

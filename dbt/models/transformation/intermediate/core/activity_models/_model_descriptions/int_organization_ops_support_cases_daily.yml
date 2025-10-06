@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: int_organization_ops_support_cases_daily
+    config:
+      group: ops
+    description: |
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__primary_product_code") }}
+
+      - name: total_ops_support_cases_created
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__total_ops_support_cases_created") }}
+
+      - name: total_ops_support_cases_created_payroll
+        description: |
+          {{ doc("int_organization_ops_support_cases_daily__total_ops_support_cases_created_payroll") }}

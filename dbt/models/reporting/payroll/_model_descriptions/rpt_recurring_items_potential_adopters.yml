@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_recurring_items_potential_adopters
+    config:
+      group: payroll
+    description: |
+      
+      Description: This model has a list of entities potential candidates for recurring items features 
+      Built by Kamau for Oz Rad & Andrew Eramo the Prod manager/Prod Ops manager for Global payroll.
+    columns:
+      - name: unique_key
+        description: "unique key"
+        data_tests:
+          - unique
+          - not_null

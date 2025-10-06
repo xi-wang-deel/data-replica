@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__referrals
+    config:
+      group: people
+    description: |
+      Each row in this table represents a referral made, including details such as the referrer, the referred application created, and any referral form details captured.
+    
+    columns:
+      - name: referral_id
+        description: |
+          {{ doc("stg_ashby_deel__referrals__referral_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: author_id
+        description: |
+          {{ doc("stg_ashby_deel__referrals__author_id") }}
+      
+      - name: source_form_definition_id
+        description: |
+          {{ doc("stg_ashby_deel__referrals__source_form_definition_id") }}
+      
+      - name: application_id
+        description: |
+          {{ doc("stg_ashby_deel__referrals__application_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__referrals__organization_id") }}
+      
+      - name: referrer_id
+        description: |
+          {{ doc("stg_ashby_deel__referrals__referrer_id") }}
+      
+      - name: referral_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__referrals__referral_updated_at") }}
+      
+      - name: referral_created_at
+        description: |
+          {{ doc("stg_ashby_deel__referrals__referral_created_at") }}
+      
+      - name: submitted_referral_form
+        description: |
+          {{ doc("stg_ashby_deel__referrals__submitted_referral_form") }}
+      

@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: stg_deel_form_builder__form_answers
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table containing data on answers from our clients to our forms
+
+    columns:
+      - name: form_answer_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__form_answer_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_element_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__form_element_id") }}
+
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__form_submission_id") }}
+
+      - name: address_city
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__address_city") }}
+
+      - name: address_country
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__address_country") }}
+
+      - name: address_number
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__address_number") }}
+
+      - name: address_state
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__address_state") }}
+
+      - name: address_street
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__address_street") }}
+
+      - name: address_zip_code
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__address_zip_code") }}
+
+      - name: answer
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__answer") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__answer_type") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__email") }}
+
+      - name: paragraph
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__paragraph") }}
+
+      - name: phone_number
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__phone_number") }}
+
+      - name: selected_option_ids
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__selected_option_ids") }}
+
+      - name: selected_option_strings
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__selected_option_strings") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers___fivetran_synced") }}

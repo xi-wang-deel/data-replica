@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_deel_vms__vendor_requisition_matching_requests
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Miguel Saraiva | Team Lead, Engineering
+
+      Staging model for the deel_vsm.vendor_requisition_matching_requests source.
+
+    columns:
+      - name: vendor_requisition_matching_request_id
+        description: |
+            {{ doc("stg_deel_vms__vendor_requisition_matching_requests__vendor_requisition_matching_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisition_matching_requests__organization_id") }}
+
+      - name: requisition_id
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisition_matching_requests__requisition_id") }}
+
+      - name: total_matches
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisition_matching_requests__total_matches") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisition_matching_requests__version") }}
+
+      - name: criteria_weights
+        description: |
+          {{ doc("stg_deel_vms__vendor_requisition_matching_requests__criteria_weights") }}

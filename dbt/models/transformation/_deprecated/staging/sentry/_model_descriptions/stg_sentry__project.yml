@@ -1,0 +1,240 @@
+version: 2
+
+models:
+  - name: stg_sentry__project
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_sentry__project__organization_id") }}
+      
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project__project_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: project_name
+        description: |
+          {{ doc("stg_sentry__project__project_name") }}
+      
+      - name: project_platform
+        description: |
+          {{ doc("stg_sentry__project__project_platform") }}
+      
+      - name: project_grouping_config
+        description: |
+          {{ doc("stg_sentry__project__project_grouping_config") }}
+      
+      - name: project_slug
+        description: |
+          {{ doc("stg_sentry__project__project_slug") }}
+      
+      - name: project_organization_slug
+        description: |
+          {{ doc("stg_sentry__project__project_organization_slug") }}
+      
+      - name: project_status
+        description: |
+          {{ doc("stg_sentry__project__project_status") }}
+      
+      - name: project_avatar_type
+        description: |
+          {{ doc("stg_sentry__project__project_avatar_type") }}
+      
+      - name: project_security_token
+        description: |
+          {{ doc("stg_sentry__project__project_security_token") }}
+      
+      - name: project_secondary_grouping_config
+        description: |
+          {{ doc("stg_sentry__project__project_secondary_grouping_config") }}
+      
+      - name: project_latest_release_version
+        description: |
+          {{ doc("stg_sentry__project__project_latest_release_version") }}
+      
+      - name: project_subject_template
+        description: |
+          {{ doc("stg_sentry__project__project_subject_template") }}
+      
+      - name: project_options_filters_releases
+        description: |
+          {{ doc("stg_sentry__project__project_options_filters_releases") }}
+      
+      - name: project_color
+        description: |
+          {{ doc("stg_sentry__project__project_color") }}
+      
+      - name: project_digests_max_delay
+        description: |
+          {{ doc("stg_sentry__project__project_digests_max_delay") }}
+      
+      - name: project_processing_issue
+        description: |
+          {{ doc("stg_sentry__project__project_processing_issue") }}
+      
+      - name: project_resolve_age
+        description: |
+          {{ doc("stg_sentry__project__project_resolve_age") }}
+      
+      - name: project_digests_min_delay
+        description: |
+          {{ doc("stg_sentry__project__project_digests_min_delay") }}
+      
+      - name: project_secondary_grouping_expiry
+        description: |
+          {{ doc("stg_sentry__project__project_secondary_grouping_expiry") }}
+      
+      - name: has_session
+        description: |
+          {{ doc("stg_sentry__project__has_session") }}
+      
+      - name: is_bookmarked
+        description: |
+          {{ doc("stg_sentry__project__is_bookmarked") }}
+      
+      - name: scrub_ip_address
+        description: |
+          {{ doc("stg_sentry__project__scrub_ip_address") }}
+      
+      - name: has_profile
+        description: |
+          {{ doc("stg_sentry__project__has_profile") }}
+      
+      - name: options_sentry_replay_hydration_error_issues
+        description: |
+          {{ doc("stg_sentry__project__options_sentry_replay_hydration_error_issues") }}
+      
+      - name: options_sentry_csp_ignored_sources_defaults
+        description: |
+          {{ doc("stg_sentry__project__options_sentry_csp_ignored_sources_defaults") }}
+      
+      - name: is_internal
+        description: |
+          {{ doc("stg_sentry__project__is_internal") }}
+      
+      - name: verify_ssl
+        description: |
+          {{ doc("stg_sentry__project__verify_ssl") }}
+      
+      - name: has_minified_stack_trace
+        description: |
+          {{ doc("stg_sentry__project__has_minified_stack_trace") }}
+      
+      - name: options_filters_react_hydration_errors
+        description: |
+          {{ doc("stg_sentry__project__options_filters_react_hydration_errors") }}
+      
+      - name: has_feedback
+        description: |
+          {{ doc("stg_sentry__project__has_feedback") }}
+      
+      - name: first_transaction_event
+        description: |
+          {{ doc("stg_sentry__project__first_transaction_event") }}
+      
+      - name: has_access
+        description: |
+          {{ doc("stg_sentry__project__has_access") }}
+      
+      - name: options_filters_chunk_load_error
+        description: |
+          {{ doc("stg_sentry__project__options_filters_chunk_load_error") }}
+      
+      - name: data_scrubber_default
+        description: |
+          {{ doc("stg_sentry__project__data_scrubber_default") }}
+      
+      - name: is_public
+        description: |
+          {{ doc("stg_sentry__project__is_public") }}
+      
+      - name: scrape_javascript
+        description: |
+          {{ doc("stg_sentry__project__scrape_javascript") }}
+      
+      - name: options_sentry_feedback_user_report_notifications
+        description: |
+          {{ doc("stg_sentry__project__options_sentry_feedback_user_report_notifications") }}
+      
+      - name: options_sentry_feedback_ai_spam_detection
+        description: |
+          {{ doc("stg_sentry__project__options_sentry_feedback_ai_spam_detection") }}
+      
+      - name: is_member
+        description: |
+          {{ doc("stg_sentry__project__is_member") }}
+      
+      - name: options_feedback_branding
+        description: |
+          {{ doc("stg_sentry__project__options_feedback_branding") }}
+      
+      - name: options_sentry_replay_rage_click_issues
+        description: |
+          {{ doc("stg_sentry__project__options_sentry_replay_rage_click_issues") }}
+      
+      - name: has_replay
+        description: |
+          {{ doc("stg_sentry__project__has_replay") }}
+      
+      - name: symbolication_degraded
+        description: |
+          {{ doc("stg_sentry__project__symbolication_degraded") }}
+      
+      - name: has_new_feedback
+        description: |
+          {{ doc("stg_sentry__project__has_new_feedback") }}
+      
+      - name: has_monitor
+        description: |
+          {{ doc("stg_sentry__project__has_monitor") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project___fivetran_deleted") }}
+      
+      - name: options_quotas_spike_protection_disabled
+        description: |
+          {{ doc("stg_sentry__project__options_quotas_spike_protection_disabled") }}
+      
+      - name: data_scrubber
+        description: |
+          {{ doc("stg_sentry__project__data_scrubber") }}
+      
+      - name: has_custom_metric
+        description: |
+          {{ doc("stg_sentry__project__has_custom_metric") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project___fivetran_synced") }}
+      
+      - name: first_event_at
+        description: |
+          {{ doc("stg_sentry__project__first_event_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_sentry__project__created_at") }}
+      
+      - name: project_latest_release
+        description: |
+          {{ doc("stg_sentry__project__project_latest_release") }}
+      
+      - name: project_symbol_sources
+        description: |
+          {{ doc("stg_sentry__project__project_symbol_sources") }}
+      
+      - name: project_safe_field
+        description: |
+          {{ doc("stg_sentry__project__project_safe_field") }}
+      
+      - name: project_sensitive_field
+        description: |
+          {{ doc("stg_sentry__project__project_sensitive_field") }}
+      

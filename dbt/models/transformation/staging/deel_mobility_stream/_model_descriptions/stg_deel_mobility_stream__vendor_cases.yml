@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility_stream__vendor_cases
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_mobility_stream.vendor_cases source for downstream data modeling.
+    columns:
+      - name: vendor_case_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__vendor_case_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__organization_id") }}
+      
+      - name: case_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__case_id") }}
+      
+      - name: process_ids
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__process_ids") }}
+      
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__vendor_id") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__meta") }}
+      
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__rejection_reason") }}
+      
+      - name: sla_notification_status
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__sla_notification_status") }}
+      
+      - name: rejection_details
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__rejection_details") }}
+      
+      - name: note
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__note") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__status") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__flow_document") }}
+      
+      - name: expected_completion_date
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__expected_completion_date") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendor_cases__updated_at") }}
+      

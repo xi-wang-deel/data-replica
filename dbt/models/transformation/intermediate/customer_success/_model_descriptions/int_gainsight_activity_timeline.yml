@@ -1,0 +1,251 @@
+version: 2
+
+models:
+  - name: int_gainsight_activity_timeline
+    config:
+      group: customer_success
+    description: |
+      This table is for enriching our activity_timeline data with gainsight objects. On rows in this table will represent an Activity Timeline.
+    columns:
+      - name: activity_timeline_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_timeline_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: gong_conversation_key
+        description: |
+          {{ doc("int_gainsight_activity_timeline__gong_conversation_key") }}
+
+      - name: sf_creator_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__sf_creator_id") }}
+
+      - name: sf_last_modifier_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__sf_last_modifier_id") }}
+
+      - name: gs_creator_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__gs_creator_id") }}
+
+      - name: activity_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_id") }}
+
+      - name: gs_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__gs_owner_id") }}
+
+      - name: sf_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__sf_user_id") }}
+
+      - name: owner_email
+        description: |
+          {{ doc("int_gainsight_activity_timeline__owner_email") }}
+      
+      - name: owner_name
+        description: |
+          {{ doc("int_gainsight_activity_timeline__owner_name") }}
+
+      - name: gs_company_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__gs_company_id") }}
+
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__sf_account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: notes_plain_text
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes_plain_text") }}
+
+      - name: type_name
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__type_name") }}
+
+      - name: reporting_category
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__reporting_category") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__source") }}
+
+      - name: notes
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes") }}
+
+      - name: subject
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__subject") }}
+
+      - name: notes_context
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes_context") }}
+
+      - name: notes_one_line_description
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__notes_one_line_description") }}
+
+      - name: success_plan_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__context_id") }}
+
+      - name: onboarding_delay_reason
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_delay_reason") }}
+
+      - name: onboarding_timeline_update_type
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__onboarding_timeline_update_type") }}
+
+      - name: escalation_link
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__escalation_link") }}
+
+      - name: is_client_visit_request_approval
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_client_visit_request_approval") }}
+
+      - name: is_escalation
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_escalation") }}
+
+      - name: is_future_expansion_opp
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_future_expansion_opp") }}
+
+      - name: is_gp_pitch
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_gp_pitch") }}
+
+      - name: is_sent_to_slack
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_sent_to_slack") }}
+
+      - name: has_the_issue_been_escalated
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__has_the_issue_been_escalated") }}
+
+      - name: is_issue_raised_in_fast_lane
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_issue_raised_in_fast_lane") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_addressable") }}
+
+      - name: is_prod_ops_feedback_logged
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_prod_ops_feedback_logged") }}
+
+      - name: is_approved
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_approved") }}
+
+      - name: is_integration_live
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_integration_live") }}
+
+      - name: is_declined_qbr_meeting
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_declined_qbr_meeting") }}
+
+      - name: is_submitted_referral
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_submitted_referral") }}
+
+      - name: is_decision_maker_attended
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__is_decision_maker_attended") }}
+
+      - name: activity_date
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__created_date") }}
+
+      - name: activity_at
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__fivetran_synced") }}
+      
+      - name: account_csm_job_title
+        description: |
+          {{ doc("int_gainsight_activity_timeline__account_csm_job_title") }}
+
+      - name: is_director_led
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_director_led") }}
+
+      - name: is_manager_led
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_manager_led") }}
+
+      - name: is_csm_led
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_csm_led") }}
+      
+      - name: duration_in_mins
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__duration_in_mins") }}
+
+      - name: is_low_engagement
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_low_engagement") }}
+
+      - name: is_high_engagement
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_high_engagement") }}
+
+      - name: is_high_exec_activity
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_high_exec_activity") }}
+      
+      - name: is_last_high_exec_activity
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_last_high_exec_activity") }}
+      
+      - name: is_conversation_host
+        description: |
+          {{ doc("int_gainsight_activity_timeline__is_conversation_host") }}
+
+      - name: external_participants_enriched
+        description: |
+          {{ doc("int_gong_conversations__external_participants_enriched") }}
+      
+      - name: internal_participants
+        description: |
+          {{ doc("int_gong_conversations__internal_participants") }}
+      
+      - name: avg_scorecard_score
+        description: |
+          {{ doc("int_gong_conversations__avg_scorecard_score") }}
+
+      - name: has_scorecard
+        description: |
+          {{ doc("int_gong_conversations__has_scorecard") }}
+    
+      - name: external_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__external_id") }}

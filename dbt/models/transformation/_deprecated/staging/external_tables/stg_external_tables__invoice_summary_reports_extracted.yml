@@ -1,0 +1,203 @@
+version: 2
+
+models:
+  - name: stg_external_tables__invoice_summary_reports_extracted
+    config:
+      group: payments
+    description:  |
+
+      Table for storing invoice summary report data from the platform.
+      The source of data are json dumps of summary report details that are created in-platform and sent to S3
+      for analytics to ingest into Snowflake.
+
+    columns:
+      - name: invoice_oid
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__invoice_oid") }}
+
+      - name: primary_key
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__primary_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: accrued_holiday_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__accrued_holiday_amount") }}
+
+      - name: additional_fee_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__additional_fee_amount") }}
+
+      - name: allowance_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__allowance_amount") }}
+
+      - name: anytime_payroll_fee_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__anytime_payroll_fee_amount") }}
+
+      - name: bonus_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__bonus_amount") }}
+
+      - name: commissions_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__commissions_amount") }}
+
+      - name: deductions_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__deductions_amount") }}
+
+      - name: deel_fees_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__deel_fees_amount") }}
+
+      - name: deposit_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__deposit_amount") }}
+
+      - name: employer_cost_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__employer_cost_amount") }}
+
+      - name: eor_foreign_currency_fees_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_foreign_currency_fees_amount") }}
+
+      - name: eor_health_insurance_fees_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_health_insurance_fees_amount") }}
+
+      - name: eor_hofy_equipment_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_hofy_equipment_fees") }}
+
+      - name: eor_life_insurance_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_life_insurance_fees") }}
+
+      - name: eor_management_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_management_fees") }}
+
+      - name: eor_off_boarding_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_off_boarding_fees") }}
+
+      - name: eor_pension_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_pension_fees") }}
+
+      - name: eor_setup_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_setup_fees") }}
+
+      - name: eor_wet_ink_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__eor_wet_ink_fees") }}
+
+      - name: expenses_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__expenses_amount") }}
+
+      - name: file_name
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__file_name") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__funding_amount") }}
+
+      - name: health_allowance
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__health_allowance") }}
+
+      - name: health_benefit
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__health_benefit") }}
+
+      - name: health_insurance_fee
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__health_insurance_fee") }}
+
+      - name: management_fee
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__management_fee") }}
+
+      - name: offboarding_fee
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__offboarding_fee") }}
+
+      - name: other_items_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__other_items_amount") }}
+
+      - name: overtime_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__overtime_amount") }}
+
+      - name: pension_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__pension_amount") }}
+
+      - name: pension_fee
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__pension_fee") }}
+
+      - name: pro_rata_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__pro_rata_amount") }}
+
+      - name: setup_fee
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__setup_fee") }}
+
+      - name: severance_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__severance_amount") }}
+
+      - name: shield_contractor_costs
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__shield_contractor_costs") }}
+
+      - name: signing_bonus
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__signing_bonus") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__status") }}
+
+      - name: tax_ruling
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__tax_ruling") }}
+
+      - name: taxes_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__taxes_amount") }}
+
+      - name: total_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__total_amount") }}
+
+      - name: vat_adjustment
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__vat_adjustment") }}
+
+      - name: we_work_access_fees
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__we_work_access_fees") }}
+
+      - name: withholding_tax_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__withholding_tax_amount") }}
+
+      - name: work_amount
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__work_amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_external_tables__invoice_summary_reports_extracted__created_at") }}

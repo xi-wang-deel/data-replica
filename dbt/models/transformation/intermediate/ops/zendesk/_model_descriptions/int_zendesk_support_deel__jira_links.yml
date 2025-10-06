@@ -1,0 +1,80 @@
+version: 2
+
+models:
+- name: int_zendesk_support_deel__jira_links
+  config:
+    group: ops
+  description: |
+    JIRA Issues linked to a Zendesk Ticket
+
+  columns:
+    # IDs
+  - name: link_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__jira_links__link_id") }}
+    data_tests:
+    - not_null
+    - unique
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__jira_links__ticket_id") }}
+
+  - name: jira_issue_id
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__jira_links__issue_id") }}
+
+  - name: first_incorrectly_escalated_jira_user_id
+    description: 'First User ID doing an incorrect escalation'
+
+    # Strings
+  - name: jira_issue_key
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__jira_links__issue_key") }}
+
+  - name: jira_project_key
+    description: |
+      {{ doc("stg_jira_deel__project__key") }}
+
+  - name: status_category
+    description: |
+      {{ doc("stg_jira_deel__status_category__name") }}
+
+  - name: team_owning_the_request
+    description: |
+      {{ doc("int_jira_deel_issues__team_owning_the_request") }}
+
+  - name: issue_type
+    description: |
+      {{ doc("stg_jira_deel__issue__issue_type") }}
+
+  - name: group_category
+    description: |
+      {{ doc("int_jira_deel_issues__group_category") }}
+
+  - name: correct_team
+    description: 'To be Done'
+
+  - name: decline_reason
+    description: |
+      {{ doc("int_jira_deel_issues__decline_reason") }}
+
+    # Booleans
+  - name: was_incorrectly_escalated
+    description: 'To be Done'
+
+    # Timestamps
+  - name: jira_link_created_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__jira_links__created_at") }}
+
+  - name: jira_link_updated_at
+    description: |
+      {{ doc("stg_api_zendesk_support_deel__jira_links__updated_at") }}
+
+  - name: jira_resolved_at
+    description: |
+      {{ doc("int_jira_deel_issues__resolved_at") }}
+
+  - name: first_incorrectly_escalated_at
+    description: 'To be Done'

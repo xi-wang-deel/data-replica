@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: dim_coworking_accesses
+    config:
+      group: contractors
+    description: |
+      
+      Final model storing the subscription of coworking spaces such as wework.
+    columns:
+      - name: coworking_accesses_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__coworking_accesses_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: jira_ticket_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__jira_ticket_id") }}
+
+      - name: vendor_type
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__contract_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__public_id") }}
+
+      - name: coworking_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__coworking_id") }}
+
+      - name: jira_ticket_key
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__jira_ticket_key") }}
+
+      - name: vendor_type
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__vendor_type") }}
+
+      - name: jira_ticket_type
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__jira_ticket_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__status") }}       
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__created_at") }}
+
+      - name: jira_ticket_type
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__jira_ticket_type") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__updated_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__cancelled_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__activated_at") }}
+
+      - name: cancellation_scheduled_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__cancellation_scheduled_at") }}
+

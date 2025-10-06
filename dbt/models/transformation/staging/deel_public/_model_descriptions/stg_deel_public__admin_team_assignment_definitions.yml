@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: stg_deel_public__admin_team_assignment_definitions
+    config:
+      group: ops
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+        
+        Staging model that holds details of each assignment definition from https://admin.deel.network/ticket-assignment-manager/countries
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_team_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__admin_team_id") }}
+
+      - name: is_required_for_country_assignments
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required_for_country_assignments") }}
+
+      - name: is_required_for_eor_entity_assignments
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required_for_eor_entity_assignments") }}
+
+      - name: is_required_for_gp_entity_assignments
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required_for_gp_entity_assignments") }}
+
+      - name: assignment_name
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
+
+      - name: assignment_category
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_category") }}
+
+      - name: mandatory_countries
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__mandatory_countries") }}
+
+      - name: non_mandatory_countries
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__non_mandatory_countries") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__updated_at") }}

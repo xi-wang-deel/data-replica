@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__g2n_report
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.G2N_REPORT source for downstream data modeling.
+    columns:
+      - name: input_g2n_data_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__input_g2n_data_id") }}
+      
+      - name: g2n_report_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__payroll_event_external_id") }}
+      
+      - name: icp_country_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__icp_country_id") }}
+      
+      - name: pay_group_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__pay_group_id") }}
+      
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__client_legal_entity_id") }}
+      
+      - name: number_of_validations
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__number_of_validations") }}
+      
+      - name: updater_id
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__updater_id") }}
+      
+      - name: total_paid_through_deel
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__total_paid_through_deel") }}
+      
+      - name: net_salaries_payment_method
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__net_salaries_payment_method") }}
+      
+      - name: legal_entity_payer
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__legal_entity_payer") }}
+      
+      - name: pay_group_name
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__pay_group_name") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__meta_op") }}
+      
+      - name: net_salaries_payer
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__net_salaries_payer") }}
+      
+      - name: legal_entity_payment_method
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__legal_entity_payment_method") }}
+      
+      - name: total_cost
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__total_cost") }}
+      
+      - name: liabilities
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__liabilities") }}
+      
+      - name: payroll_event_external_version
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__payroll_event_external_version") }}
+      
+      - name: gross_pay
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__gross_pay") }}
+      
+      - name: number_of_errors
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__number_of_errors") }}
+      
+      - name: net_salaries
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__net_salaries") }}
+      
+      - name: has_blocking_errors
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__has_blocking_errors") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__flow_document") }}
+      
+      - name: category_totals
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__category_totals") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__deleted_at") }}
+      
+      - name: work_cycle_end
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__work_cycle_end") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__created_at") }}
+      
+      - name: pay_date
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__pay_date") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__flow_published_at") }}
+      
+      - name: work_cycle_start
+        description: |
+          {{ doc("stg_deel_public_stream__g2n_report__work_cycle_start") }}
+      

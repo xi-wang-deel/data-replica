@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_deel_it_first_assigned_items
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that identifies the first assigned item for each rental contract. 
+      This model filters assignments to only include rental contracts and selects the first 
+      item assignment sequence for each contract.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_first_assigned_items__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_first_assigned_items__rental_contract_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_first_assigned_items__item_id") }} 

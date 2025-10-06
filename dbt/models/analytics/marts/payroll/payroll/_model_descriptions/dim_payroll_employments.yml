@@ -1,0 +1,110 @@
+version: 2
+
+models:
+
+  - name: dim_payroll_employments
+    config:
+      group: payroll
+    description: |
+
+      Employment level table storing current data at employment and payroll data 
+
+    columns:
+      - name: employment_id
+        description: |
+          {{ doc("deel_employment_employments__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: client_team_id
+        description: |
+          {{ doc("dim_payroll_employments__client_team_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_payroll_employments__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_payroll_employments__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_payroll_employments__organization_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("dim_payroll_employments__payroll_legal_entity_id") }}
+
+      - name: contract_status
+        description: |
+          {{ doc("dim_payroll_employments__contract_status") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("dim_payroll_employments__contract_type") }}
+
+      - name: country
+        description: |
+          {{ doc("dim_payroll_employments__country") }}
+
+      - name: eor_pay_day
+        description: |
+          {{ doc("dim_payroll_employments__eor_pay_day") }}
+
+      - name: is_active_now
+        description: |
+          {{ doc("dim_payroll_employments__is_active_now") }}
+
+      - name: is_migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("dim_payroll_employments__is_migrated_from_previous_payroll_provider") }}
+
+      - name: is_onboarding_integrated_api
+        description: |
+          {{ doc("dim_payroll_employments__is_onboarding_integrated_api") }}
+
+      - name: is_registered_by_icp
+        description: |
+          {{ doc("dim_payroll_employments__is_registered_by_icp") }}
+
+      - name: vendor
+        description: |
+          {{ doc("dim_payroll_employments__vendor") }}
+
+      - name: eor_expected_pay_date
+        description: |
+          {{ doc("dim_payroll_employments__eor_expected_pay_date") }}
+
+      - name: first_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_employments__first_cycle_start_date") }}
+
+      - name: last_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_employments__last_cycle_start_date") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("dim_payroll_employments__last_payment_at") }}
+
+      - name: leaver_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_employments__leaver_cycle_start_date") }}
+
+      - name: registered_by_icp_date
+        description: |
+          {{ doc("dim_payroll_employments__registered_by_icp_date") }}
+
+      - name: starter_cycle_start_date
+        description: |
+          {{ doc("dim_payroll_employments__starter_cycle_start_date") }}
+
+      - name: synced_date
+        description: |
+          {{ doc("dim_payroll_employments__synced_date") }}
+
+      - name: employment_created_at
+        description: |
+          {{ doc("stg_deel_employment__employments__created_at") }}

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: alert_review_payroll_calendar_changes
+    config:
+      group: payroll
+    description:  |
+
+      Slack alert for payroll calendar changes approaching SLA breach
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__legal_entity_id") }}
+
+      - name: payroll_calendar_id
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__payroll_calendar_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__country_code") }}
+
+      - name: entity_pim
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__entity_pim") }}
+
+      - name: entity_prm
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__entity_prm") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__legal_entity_name") }}
+
+      - name: pam_entity_ownership
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__pam_entity_ownership") }}
+
+      - name: total_changes_pending
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__total_changes_pending") }}
+
+      - name: request_submitted_date
+        description: |
+          {{ doc("alert_review_payroll_calendar_changes__request_submitted_date") }}

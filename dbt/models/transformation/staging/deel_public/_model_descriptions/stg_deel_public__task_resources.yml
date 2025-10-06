@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_public__task_resources
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.task_resources source for downstream data modeling.
+    columns:
+      - name: task_resource_id
+        description: |
+          {{ doc("stg_deel_public__task_resources__task_resource_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: resource_id
+        description: |
+          {{ doc("stg_deel_public__task_resources__resource_id") }}
+      
+      - name: task_id
+        description: |
+          {{ doc("stg_deel_public__task_resources__task_id") }}
+      
+      - name: resource_type
+        description: |
+          {{ doc("stg_deel_public__task_resources__resource_type") }}

@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: dim_ta_jobs
+    config:
+      group: people
+    description: |
+      Staging table for Ashby jobs data from Google Sheets ingestion. Contains job posting information including titles, departments, hiring managers, recruiters, and publication details.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - application_form_title
+            - automatically_unpublish
+            - external_visibility
+            - internal_visibility
+            - department
+            - hiring_manager
+            - headcount_type
+            - recruiter
+            - ta_cost_centers
+            - primary_locations_name
+            - published_at
+            - status
+            - title
+            - created_at
+            - job_status
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: application_form_title
+        description: |
+          {{ doc('dim_ta_jobs__application_form_title') }}
+
+      - name: automatically_unpublish
+        description: |
+          {{ doc('dim_ta_jobs__automatically_unpublish') }}
+
+      - name: created_at
+        description: |
+          {{ doc('dim_ta_jobs__created_at') }}
+
+      - name: days_published_since_last_publish
+        description: |
+          {{ doc('dim_ta_jobs__days_published_since_last_publish') }}
+
+      - name: external_visibility
+        description: |
+          {{ doc('dim_ta_jobs__external_visibility') }}
+
+      - name: internal_visibility
+        description: |
+          {{ doc('dim_ta_jobs__internal_visibility') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_ta_jobs__department') }}
+
+      - name: hiring_manager
+        description: |
+          {{ doc('dim_ta_jobs__hiring_manager') }}
+
+      - name: job_status
+        description: |
+          {{ doc('dim_ta_jobs__job_status') }}
+
+      - name: headcount_type
+        description: |
+          {{ doc('dim_ta_jobs__headcount_type') }}
+
+      - name: recruiter
+        description: |
+          {{ doc('dim_ta_jobs__recruiter') }}
+
+      - name: ta_cost_centers
+        description: |
+          {{ doc('dim_ta_jobs__ta_cost_centers') }}
+
+      - name: primary_locations_name
+        description: |
+          {{ doc('dim_ta_jobs__primary_locations_name') }}
+
+      - name: published_at
+        description: |
+          {{ doc('dim_ta_jobs__published_at') }}
+
+      - name: status
+        description: |
+          {{ doc('dim_ta_jobs__status') }}
+
+      - name: title
+        description: |
+          {{ doc('dim_ta_jobs__title') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('dim_ta_jobs__inserted_at') }}

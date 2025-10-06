@@ -1,0 +1,84 @@
+version: 2
+models:
+  - name: int_organization_sales_crediting_windows
+    config:
+      group: sales
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__account_id") }}
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_segment") }}  
+
+      - name: account_owner_sub_segment
+        description: |
+          {{ doc("int_organization_salesforce__account_owner_sub_segment") }}
+
+      - name: st_window_length_days
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__st_window_length_days") }}
+
+      - name: ic_window_length_days
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__ic_window_length_days") }}
+
+      - name: sf_crediting_window_exception_days
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__sf_crediting_window_exception_days") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: crediting_window_end_original
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end_original") }}
+
+      - name: gp_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__gp_crediting_window_start_date") }}
+
+      - name: gp_crediting_window_end_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__gp_crediting_window_end_date") }}
+
+      - name: eng_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__eng_crediting_window_start_date") }}
+
+      - name: eng_crediting_window_end_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__eng_crediting_window_end_date") }}
+          
+      - name: deelhr_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__deelhr_crediting_window_start_date") }}
+
+      - name: deelhr_crediting_window_end_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__deelhr_crediting_window_end_date") }}
+
+      - name: ic_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__ic_crediting_window_start_date") }}
+
+      - name: non_ic_bc_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__non_ic_bc_crediting_window_start_date") }}
+
+      - name: all_crediting_window_start_date
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__all_crediting_window_start_date") }}

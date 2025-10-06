@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: eor_recurrent_revenue_windows
+    config:
+      group: revenue
+    description: |
+        Storing the landing amounts for EOR in all recurrent charges
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__reporting_date") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__reporting_month") }}
+
+      - name: reporting_month_ld
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__reporting_month_ld") }}     
+
+      - name: contract_id
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__contract_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__eor_contract_id") }}
+
+      - name: management_fee_usd
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__management_fee_usd") }}
+
+      - name: eor_management_commission
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__eor_management_commission") }}     
+
+      - name: exclusivity_end
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__exclusivity_end") }}
+
+      - name: estimate_management_fee_revenue
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__estimate_management_fee_revenue") }}
+
+      - name: estimate_contract_count
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__estimate_contract_count") }}
+
+      - name: is_prior_countersigned
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__is_prior_countersigned") }}     
+
+      - name: is_countersigned_in_month
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__is_countersigned_in_month") }}
+#
+      - name: is_prior_created
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__is_prior_created") }}
+
+      - name: is_created_in_month
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__is_created_in_month") }}     
+
+      - name: contract_forecast_classification
+        description: |
+          {{ doc("eor_recurrent_revenue_windows__contract_forecast_classification") }}

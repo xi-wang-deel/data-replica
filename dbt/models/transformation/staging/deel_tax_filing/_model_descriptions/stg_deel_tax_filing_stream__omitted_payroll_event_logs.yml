@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_tax_filing_stream__omitted_payroll_event_logs
+    config:
+      group: payroll
+    description:  |
+
+      Staging table for omitted payroll event logs from tax filing source
+
+    columns:
+      - name: omitted_payroll_event_logs_id
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__omitted_payroll_event_logs_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__payroll_event_id") }}
+
+      - name: payroll_tax_report_job_id
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__payroll_tax_report_job_id") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__reason") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__created_at") }}
+
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__flow_published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment_stream__omitted_payroll_event_logs__updated_at") }}
+      
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_tax_filing_stream__omitted_payroll_event_logs__vendor") }}

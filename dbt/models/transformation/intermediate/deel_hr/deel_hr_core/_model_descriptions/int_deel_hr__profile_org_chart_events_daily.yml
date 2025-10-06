@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: int_deel_hr__profile_org_chart_events_daily
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Intermediate model for org chart events grouped by hris profile and date
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: count_total_org_chart_events
+        description: |
+          {{ doc('int_deel_hr__profile_org_chart_events_daily_count_total_org_chart_events') }}
+
+      - name: count_key_actions_events
+        description: |
+          {{ doc('int_deel_hr__profile_org_chart_events_daily_count_key_actions_events') }}

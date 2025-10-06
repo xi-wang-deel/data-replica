@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__app_users
+    config:
+      group: people
+    description: |
+      Each row in this table represents an Ashby user. This can include bots, but is representative of what you would see in your Admin > Employees section of Ashby.
+    
+    columns:
+      - name: app_user_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__app_user_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__organization_id') }}
+
+      - name: auth_provider_user_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__auth_provider_user_id') }}
+
+      - name: calendar_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__calendar_id') }}
+
+      - name: selected_home_dashboard_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__selected_home_dashboard_id') }}
+
+      - name: avatar_file_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__avatar_file_id') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__imported_id') }}
+
+      - name: gem_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__gem_id') }}
+
+      - name: agency_id
+        description: |
+          {{ doc('stg_ashby_deel__app_users__agency_id') }}
+
+      - name: first_name
+        description: |
+          {{ doc('stg_ashby_deel__app_users__first_name') }}
+
+      - name: last_name
+        description: |
+          {{ doc('stg_ashby_deel__app_users__last_name') }}
+
+      - name: email
+        description: |
+          {{ doc('stg_ashby_deel__app_users__email') }}
+
+      - name: timezone
+        description: |
+          {{ doc('stg_ashby_deel__app_users__timezone') }}
+
+      - name: global_role
+        description: |
+          {{ doc('stg_ashby_deel__app_users__global_role') }}
+
+      - name: avatar_url
+        description: |
+          {{ doc('stg_ashby_deel__app_users__avatar_url') }}
+
+      - name: auth_provider
+        description: |
+          {{ doc('stg_ashby_deel__app_users__auth_provider') }}
+
+      - name: api_key_hash
+        description: |
+          {{ doc('stg_ashby_deel__app_users__api_key_hash') }}
+
+      - name: alternate_slack_auth_email
+        description: |
+          {{ doc('stg_ashby_deel__app_users__alternate_slack_auth_email') }}
+
+      - name: auth_provider_avatar_version
+        description: |
+          {{ doc('stg_ashby_deel__app_users__auth_provider_avatar_version') }}
+
+      - name: timezone_source
+        description: |
+          {{ doc('stg_ashby_deel__app_users__timezone_source') }}
+
+      - name: is_service_user
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_service_user') }}
+
+      - name: is_app_user_enabled
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_app_user_enabled') }}
+
+      - name: is_initialized
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_initialized') }}
+
+      - name: is_tracking_links_enabled_in_sent_emails
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_tracking_links_enabled_in_sent_emails') }}
+
+      - name: is_email_sync_allowed
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_email_sync_allowed') }}
+
+      - name: is_open_tracking_enabled_in_sent_emails
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_open_tracking_enabled_in_sent_emails') }}
+
+      - name: is_email_signature_used_in_new_emails
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_email_signature_used_in_new_emails') }}
+
+      - name: is_email_signature_inserted_before_quoted_content
+        description: |
+          {{ doc('stg_ashby_deel__app_users__is_email_signature_inserted_before_quoted_content') }}
+
+      - name: app_user_created_at
+        description: |
+          {{ doc('stg_ashby_deel__app_users__app_user_created_at') }}
+
+      - name: app_user_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__app_users__app_user_updated_at') }}
+
+      - name: last_login_at
+        description: |
+          {{ doc('stg_ashby_deel__app_users__last_login_at') }}
+
+      - name: report_home_tabs
+        description: |
+          {{ doc('stg_ashby_deel__app_users__report_home_tabs') }}
+

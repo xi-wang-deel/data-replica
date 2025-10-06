@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_due_payment_agg_payout_currency
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Table providing the due payment aggregated per payout currency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__payment_cycle_scale") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__contract_type_group") }}
+
+      - name: previous_payout_currency
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__previous_payout_currency") }}
+
+      - name: count_contract_due_next_day
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__count_contract_due_next_day") }}
+
+      - name: avg_payment_due_next_day
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__avg_payment_due_next_day") }}
+
+      - name: due_payment_reference_date
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_payout_currency__due_payment_reference_date") }}

@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: rpt_dbc_expiry_events_forecast
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: Model forecast DBC expiry events between the last batch expiry and the next 4 months.
+      Steps in the model:
+      (1) determine the last batch of expiries (based on the monthly process).
+      (2) estimate monthly spending based on last month's credit consumption
+      (3) estimate total spending until the batch expiry event, by counting the number of mass invoicing events (~24th of each month) between now and the batch expiry event
+      (4) estimate future grants based on prepaid invoices due and payment compliance
+      (5) final expiry forecast calculation
+
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_dbc_expiry_events__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_credit_consumption__organization_id") }}
+
+      - name: expiry_event_type
+        description: |
+          {{ doc("rpt_dbc_expiry_events__expiry_event_type") }}
+
+      - name: has_no_contracts_remaining
+        description: |
+          {{ doc("rpt_dbc_expiry_events__has_no_contracts_remaining") }}
+
+      - name: dbc_expiry_date
+        description: |
+          {{ doc("rpt_dbc_expiry_events__dbc_expiry_date") }}
+
+      - name: dbc_expiry_amount
+        description: |
+          {{ doc("rpt_dbc_expiry_events__dbc_expiry_amount") }}
+
+      - name: last_month_credit_consumption
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__last_month_credit_consumption") }}
+
+      - name: estimated_future_grants
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__estimated_future_grants") }}
+
+      - name: estimated_future_spending
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__estimated_future_spending") }}
+
+      - name: expiry_amount_capped_by_forecasted_balance
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__expiry_amount_capped_by_forecasted_balance") }}
+
+      - name: forecasted_expiry_amount
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__forecasted_expiry_amount") }}
+
+      - name: months_until_next_batch_expiry
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__months_until_next_batch_expiry") }}
+
+      - name: pbc_balance_today
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__pbc_balance_today") }}
+
+      - name: pct_paid_due
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__pct_paid_due") }}
+
+      - name: total_future_due_prepaid_invoices
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__total_future_due_prepaid_invoices") }}
+
+      - name: forecasted_balance_on_expiry_date
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__forecasted_balance_on_expiry_date") }}
+
+      - name: next_batch_expiry_date
+        description: |
+          {{ doc("rpt_dbc_expiry_events_forecast__next_batch_expiry_date") }}

@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__jobs
+    config:
+      group: people
+    description: |
+      Each row in this table represents a stored Job record in Ashby.
+    
+    columns:
+      - name: job_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: author_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__author_id') }}
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__organization_id') }}
+
+      - name: location_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__location_id') }}
+
+      - name: team_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__team_id') }}
+
+      - name: close_job_reason_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__close_job_reason_id') }}
+
+      - name: application_form_definition_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__application_form_definition_id') }}
+
+      - name: imported_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__imported_id') }}
+
+      - name: custom_requisition_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__custom_requisition_id') }}
+
+      - name: created_from_job_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__created_from_job_id') }}
+
+      - name: application_confirmation_email_template_id
+        description: |
+          {{ doc('stg_ashby_deel__jobs__application_confirmation_email_template_id') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_title') }}
+
+      - name: job_status
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_status') }}
+
+      - name: employment_type
+        description: |
+          {{ doc('stg_ashby_deel__jobs__employment_type') }}
+
+      - name: job_status_last_changed_by
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_status_last_changed_by') }}
+
+      - name: auto_reject_process_canonical_identifier
+        description: |
+          {{ doc('stg_ashby_deel__jobs__auto_reject_process_canonical_identifier') }}
+
+      - name: is_confidential
+        description: |
+          {{ doc('stg_ashby_deel__jobs__is_confidential') }}
+
+      - name: is_template
+        description: |
+          {{ doc('stg_ashby_deel__jobs__is_template') }}
+
+      - name: job_created_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_created_at') }}
+
+      - name: job_updated_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__job_updated_at') }}
+
+      - name: closed_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__closed_at') }}
+
+      - name: opened_at
+        description: |
+          {{ doc('stg_ashby_deel__jobs__opened_at') }}
+
+      - name: custom_fields
+        description: |
+          {{ doc('stg_ashby_deel__jobs__custom_fields') }}

@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__amendment_settings
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: EOR
+
+      This staging file is for preparing amendment settings ids for downstream modelling
+
+    columns:
+      - name: amendment_settings_id
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__amendment_settings_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__country") }}
+
+      - name: countersign_enabled
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__countersign_enabled") }}
+
+      - name: probation_removal_allowed
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__probation_removal_allowed") }}
+
+      - name: backdating_allowed
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__backdating_allowed") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_eor_experience__amendment_settings__updated_at") }}

@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+
+  - name: wikijs_deel_stream
+    database: RAW
+    tables:
+      - name: conversations
+      - name: conversation_content
+      - name: page_views
+      - name: page_feedbacks
+      - name: jira_tickets
+      - name: jira_ticket_status_changes
+      - name: maintenance_cycles
+      - name: page_events
+      - name: suggested_responses
+
+  - name: wikijs_public_stream
+    database: RAW
+    tables:
+      - name: groups
+      - name: pages
+      - name: pageTags
+      - name: tags
+      - name: users
+      - name: usergroups
+      - name: pagehistory
+      - name: pagehistorytags
+      - name: settings
+
+  - name: wikijs_dbutils_stream
+    database: RAW
+    tables:
+      - name: database_model_details

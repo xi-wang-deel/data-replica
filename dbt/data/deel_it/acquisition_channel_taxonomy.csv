@@ -1,0 +1,25 @@
+raw_lead_source_category,raw_lead_source,customer_acquisition_channel_l1
+Inbound,Investor,Inbound
+Inbound,Organic Website Search,Inbound
+Inbound,Partner,Partner
+Inbound,Inbound: Google Ads,Inbound
+Inbound,Inbound: LinkedIn Ads,Inbound
+Inbound,Other Inbound,Inbound
+Inbound,Website,Inbound
+Inbound,,Inbound
+Inbound,Website - Chat,Inbound
+Inbound,Customer Referral,Inbound
+Outbound,Other Outbound,Outbound
+Outbound,Outbound: Call,Outbound
+Outbound,Outbound: Linkedin,Outbound
+Outbound,Revenue Precision,Outbound
+Outbound,Web Summit,Outbound
+Outbound,Outbound: Email,Outbound
+Outbound,Unleash Paris,Inbound
+Outbound,,Outbound
+Inbound: Website: Gated Report,,Inbound
+Inbound: Website: Gated Report,Website,Inbound
+Inbound,Inbound: Website: Gated Report,Inbound
+Inbound,AMS - The Next Web,Inbound
+Outbound,AMS - The Next Web,Outbound
+Outbound,Self Serve Unordered,Inbound

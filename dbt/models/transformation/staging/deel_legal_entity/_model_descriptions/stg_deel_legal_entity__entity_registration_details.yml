@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_legal_entity__entity_registration_details
+    config:
+      group: payroll
+    description: |
+      This staging table stores detailed information for each field related to US entity tax registrations
+    columns:
+      - name: entity_registration_details_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__entity_registration_details_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: entity_registration_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__entity_registration_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__public_id") }}
+
+      - name: registration_output_field_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__registration_output_field_id") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__is_active") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__value") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__created_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__effective_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registration_details___fivetran_synced") }}

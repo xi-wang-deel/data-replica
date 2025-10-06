@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__answer_scopes
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging model prepares the `deel_hr_suite.answer_scopes` source data for downstream use.
+      It includes metadata on answer scopes related to survey or form answers in the Deel HR Suite.
+    columns:
+      - name: answer_scope_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes__answer_scope_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: answer_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes__answer_id") }}
+          
+
+      - name: scopeable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes__scopeable_id") }}
+      
+      - name: scopeable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes__scopeable_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__answer_scopes___fivetran_synced") }}

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_issue_mention
+    config:
+      group: ops
+    description: |
+      Staging model for GitHub issue mentions. Tracks users mentioned in issues and the time of mention.
+
+    columns:
+       # IDs
+      - name: issue_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_mention__issue_id") }}
+      - name: user_id
+        description: |
+          {{ doc("stg_github_deel__github_issue_mention__user_id") }}
+      - name: unique_key
+        description: |
+          Surrogate key generated from issue_id, user_id, and updated_at.
+        data_tests:
+          - unique
+          - not_null
+
+       # Timestamp
+      - name: updated_at
+        description: |
+          Timestamp when the mention occurred or was last updated.
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_issue_mention___fivetran_synced") }}

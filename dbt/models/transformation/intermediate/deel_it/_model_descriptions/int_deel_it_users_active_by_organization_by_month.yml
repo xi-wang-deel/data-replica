@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_deel_it_users_active_by_organization_by_month
+    config:
+      group: deel_it
+
+    description: |
+      Monthly active user counts by organization with geographic and organizational context.
+      This model tracks the number of active users per organization on the last day of each month.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_day
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__date_day") }}
+        data_tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__organization_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__is_core") }}
+
+      - name: count_users
+        description: |
+          {{ doc("int_deel_it_users_active_by_organization_by_month__count_users") }}
+        data_tests:
+          - not_null

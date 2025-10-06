@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_workforce_planning_activations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.public.hris_workforce_planning_activations source for downstream data modeling.
+    columns:
+      - name: hris_workforce_planning_activation_id
+        description: |
+          {{ doc("stg_deel_public__hris_workforce_planning_activations__hris_workforce_planning_activation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_workforce_planning_activations__organization_id") }}
+        data_tests:
+          - unique
+
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_public__hris_workforce_planning_activations__is_active") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_workforce_planning_activations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_workforce_planning_activations__updated_at") }}

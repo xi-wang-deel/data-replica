@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_deel_hr_plugin_revenue_monthly
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      This table contains monthly invoiced revenue and seat data for Deel HR plugins, both for Standalone/Unbundled and as part of Deel Engage.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__unique_key") }}
+        data_tests:
+        - unique
+        - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__invoice_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__organization_id") }}
+
+      - name: engage_bundle_invoiced_user_count
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__engage_bundle_invoiced_user_count") }}
+
+      - name: has_engage_and_plugins
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__has_engage_and_plugins") }}
+
+      - name: has_more_active_plugin_than_engage_users
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__has_more_active_plugin_than_engage_users") }}
+
+      - name: max_legacy_seats
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__max_legacy_seats") }}
+
+      - name: max_platform_seats
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__max_platform_seats") }}
+
+      - name: min_contracted_seats
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__min_contracted_seats") }}
+
+      - name: package_type
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__package_type") }}
+
+      - name: revenue_month
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__revenue_month") }}
+
+      - name: total_revenue_deel_engage_mrr_in_usd
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__total_revenue_deel_engage_mrr_in_usd") }}
+
+      - name: total_revenue_deel_plugins_mrr_in_usd
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__total_revenue_deel_plugins_mrr_in_usd") }}
+
+      - name: total_seats
+        description: |
+          {{ doc("int_deel_hr_plugin_revenue_monthly__total_seats") }}

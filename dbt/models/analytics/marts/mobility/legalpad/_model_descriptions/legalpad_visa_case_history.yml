@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: legalpad_visa_case_history
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for storing transformed visa case history data from Legalpad Salesforce.
+
+    columns:
+      - name: case_snapshot_record_id
+        description: |
+          {{ doc("case_snapshot_record_id_lp") }}
+        data_tests:
+          - unique
+          - not_null

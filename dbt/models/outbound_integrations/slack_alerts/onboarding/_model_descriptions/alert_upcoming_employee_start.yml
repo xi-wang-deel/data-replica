@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_upcoming_employee_start
+    config:
+      group: payments
+    description: |
+      This alert will be sent to country owners before an employee start date, using a country-specific buffer measured in business days.
+    columns:
+      - name: slack_message
+        description: |
+          {{ doc("alert_upcoming_employee_start__slack_message") }}

@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__byod_orders
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for BYOD orders from the deelit_public_stream source. This model provides
+      cleaned and standardized BYOD order data including order details, organization information,
+      warehouse assignments, and shipping tracking details.
+
+    columns:
+      - name: byod_order_id
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__byod_order_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: byod_order_public_id
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__byod_order_public_id") }}
+
+      - name: order_reference
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__order_reference") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__organization_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__status") }}
+
+      - name: from_country
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__from_country") }}
+
+      - name: to_warehouse_id
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__to_warehouse_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__updated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__completed_at") }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__estimated_receive_on") }}
+
+      - name: partially_received_at
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__partially_received_at") }}
+
+      - name: with_courier_at
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__with_courier_at") }}
+
+      - name: courier_reference
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__courier_reference") }}
+
+      - name: tracking_link
+        description: |
+          {{ doc("stg_deel_it_public__byod_orders__tracking_link") }}

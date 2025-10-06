@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__organization_prefunding_limits
+    config:
+      group: payments
+    description: |
+      This file ingests the prefunding limit data that engineering sets based on our report -> rpt_client_payment_prefunding_limit_forecast_full
+      But manual adjustments can be made and we want to expose the final number in looker for stakeholders to be able to QA
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__organization_id") }}
+      
+      - name: prefunding_limit_id
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__prefunding_limit_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__currency") }}
+      
+      - name: max_amount
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__max_amount") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__updated_at") }}
+
+      - name: month
+        description: |
+          {{ doc("stg_deel_client_payments__organization_prefunding_limits__month") }}
+      

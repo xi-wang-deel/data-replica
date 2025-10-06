@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: deel_managed_hr_stream
+    database: raw
+    tables:
+      - name: country_activations
+      - name: product_activations
+      - name: managed_hr_support_tickets
+      - name: middesk_registrations
+      - name: middesk_communications

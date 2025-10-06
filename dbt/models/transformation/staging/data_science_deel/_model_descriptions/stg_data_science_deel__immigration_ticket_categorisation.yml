@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__immigration_ticket_categorisation
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Stg table for the classification of all immigration feedback tickets
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__immigration_ticket_categorisation__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: category
+        description: |
+          {{ doc("stg_data_science_deel__immigration_ticket_categorisation__category") }}
+
+      - name: message
+        description: |
+          {{ doc("stg_data_science_deel__immigration_ticket_categorisation__message") }}
+
+      - name: method_used
+        description: |
+          {{ doc("stg_data_science_deel__immigration_ticket_categorisation__method_used") }}
+
+      - name: summary
+        description: |
+          {{ doc("stg_data_science_deel__immigration_ticket_categorisation__summary") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_data_science_deel__immigration_ticket_categorisation__saved_at") }}

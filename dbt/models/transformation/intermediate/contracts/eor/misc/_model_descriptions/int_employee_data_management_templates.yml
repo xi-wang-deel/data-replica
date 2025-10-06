@@ -1,0 +1,146 @@
+version: 2
+
+models:
+  - name: int_employee_data_management_templates
+    config:
+      group: eor
+    description:  |
+
+      Table joining templates with their respective data points, and containing all data on these
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_employee_data_management_templates__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: template_data_point_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__template_data_point_id") }}
+
+      - name: data_point_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__data_point_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__template_id") }}
+
+      - name: dependency_condition_match_mode
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__dependency_condition_match_mode") }}
+
+      - name: display_order
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__display_order") }}
+
+      - name: footnote
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__footnote") }}
+
+      - name: is_template_data_point_optional
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__is_optional") }}
+
+      - name: persist_value
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__persist_value") }}
+
+      - name: template_data_point_created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__created_at") }}
+
+      - name: template_data_point_updated_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__template_data_points__updated_at") }}
+
+      - name: template_alias
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__alias") }}
+
+      - name: can_always_update_data_point_config
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__can_always_update_data_point_config") }}
+
+      - name: meta
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__meta") }}
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__name") }}
+
+      - name: template_created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__templates__created_at") }}
+
+      - name: data_point_alias
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__alias") }}
+
+      - name: default
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__default") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__description") }}
+
+      - name: footnote
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__footnote") }}
+
+      - name: how_to_obtain_value_link
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__how_to_obtain_value_link") }}
+
+      - name: how_to_obtain_value_link_source_name
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__how_to_obtain_value_link_source_name") }}
+
+      - name: how_to_obtain_value_text
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__how_to_obtain_value_text") }}
+
+      - name: input_type
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__input_type") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__is_sensitive") }}
+
+      - name: data_point_label
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__label") }}
+
+      - name: local_name
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__local_name") }}
+
+      - name: option_list_values
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__option_list_values") }}
+
+      - name: placeholder
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__placeholder") }}
+
+      - name: validation_error_message
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__validation_error_message") }}
+
+      - name: validation_rule
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__validation_rule") }}
+
+      - name: validation_type
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__validation_type") }}
+
+      - name: data_point_created_at
+        description: |
+          {{ doc("stg_deel_employee_data_management__data_points__created_at") }}

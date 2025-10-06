@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: client_wallets
+    config:
+      group: payments
+    description: |
+      
+      Tracks client wallets at the 'account' granularity. Dimension table
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_client_wallets__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_client_wallets__legal_entity_id") }}
+
+      - name: provider_wallet_id
+        description: |
+          {{ doc("int_client_wallets__provider_wallet_id") }}
+
+      - name: has_accepted_tnc
+        description: |
+          {{ doc("int_client_wallets__has_accepted_tnc") }}
+
+      - name: is_wallet_enabled
+        description: |
+          {{ doc("int_client_wallets__is_wallet_enabled") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_client_wallets__provider") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__currency") }}
+
+      - name: status
+        description: |
+          {{ doc("int_client_wallets__status") }}
+
+      - name: status_reason
+        description: |
+          {{ doc("int_client_wallets__status_reason") }}
+
+      - name: tnc_accepted_at
+        description: |
+          {{ doc("int_client_wallets__tnc_accepted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_client_wallets__created_at") }}
+
+      - name: status_error_description
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_error_description") }}
+
+      - name: status_error_description_details
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_error_description_details") }}
+
+      - name: account_type
+        description: |
+          {{ doc("int_client_wallets__account_type") }}

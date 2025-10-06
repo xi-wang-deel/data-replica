@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_salesforce_legalpad_products_pricebook
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Owner: Elijah Evans
+
+      Base view for transformed product with price data flowing from Salesforce
+
+    columns:
+      - name: product_id
+        description: |
+          {{ doc("product_id_lp") }}
+        data_tests:
+          - unique
+          - not_null

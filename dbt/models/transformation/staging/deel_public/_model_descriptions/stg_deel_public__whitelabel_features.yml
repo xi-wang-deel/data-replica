@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__whitelabel_features
+    config:
+      group: connectivity
+    description: |
+      This table holds Whitelabel feature settings.
+
+    columns:
+      - name: feature_setting_id
+        description: |
+          {{ doc("stg_deel_public__whitelabel_features__feature_setting_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: feature_id
+        description: |
+          {{ doc("stg_deel_public__whitelabel_feature_names__feature_id") }}
+
+      - name: whitelabel_setting_id
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_setting_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__whitelabel_features__profile_type") }}
+    
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public__whitelabel_features__is_enabled") }}
+
+      - name: feature_setting_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+      
+      - name: feature_setting_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: feature_setting_deleted_at
+        description: |
+          {{ doc("common_fields__deleted_at") }}

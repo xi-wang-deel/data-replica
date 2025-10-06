@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_deel_it_organization_log_events
+    config:
+      group: deel_it
+
+    description: |
+      Organization status change events from audit logs with proper ID mapping.
+      This model tracks organization lifecycle events and status changes over time.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_organization_log_events__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_organization_log_events__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organization_log_events__organization_id") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_organization_log_events__status") }}

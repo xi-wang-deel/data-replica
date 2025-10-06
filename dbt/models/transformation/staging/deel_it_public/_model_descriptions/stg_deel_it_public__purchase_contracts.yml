@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__purchase_contracts
+    config:
+      group: deel_it
+
+    description: Staging model for purchase contracts from the deel_it_public source. This model cleans and prepares the purchase contracts data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__status") }}'
+
+      - name: status_updated_at
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__status_updated_at") }}'
+
+      - name: created_at
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__created_at") }}'
+
+      - name: updated_at
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__updated_at") }}'
+
+      - name: updated_by
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__updated_by") }}'
+
+      - name: contract_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__contract_id") }}'
+
+      - name: variant_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__variant_id") }}'
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__organization_id") }}'
+
+      - name: hofy_subsidiary_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__hofy_subsidiary_id") }}'
+
+      - name: billing_entity_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__billing_entity_id") }}'
+
+      - name: billing_to_address_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__billing_to_address_id") }}'
+
+      - name: shipping_from_address_id
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__shipping_from_address_id") }}'
+
+      - name: pending_on
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__pending_on") }}'
+
+      - name: purchased_on
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__purchased_on") }}'
+
+      - name: cancelled_on
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__cancelled_on") }}'
+
+      - name: base_price_amount
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__base_price_amount") }}'
+
+      - name: base_price_currency
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__base_price_currency") }}'
+
+      - name: unit_price_amount
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__unit_price_amount") }}'
+
+      - name: unit_price_currency
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__unit_price_currency") }}'
+
+      - name: price_amount
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__price_amount") }}'
+
+      - name: price_currency
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__price_currency") }}'
+
+      - name: storefront_fee
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__storefront_fee") }}'
+
+      - name: country_multiplier
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__country_multiplier") }}'
+
+      - name: payment_schema
+        description: '{{ doc("stg_deel_it_public__purchase_contracts__payment_schema") }}' 

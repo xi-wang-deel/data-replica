@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__skill_options
+    config:
+      group: connectivity
+    description: |
+      This table holds skill options in People Assignment Manager in Deel Admin.
+
+    columns:
+      - name: skill_option_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: skill_option_name
+        description: |
+          {{ doc("stg_deel_public__skill_options__skill_option_name") }}
+
+      - name: skill_option_type
+        description: |
+          {{ doc("stg_deel_public__skill_options__skill_option_type") }}
+
+      - name: skill_option_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: skill_option_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

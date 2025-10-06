@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__questions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.questions source for downstream data modeling.
+      The model contains questions that are used in Forms, questions banks etc. These are used in the Deel Engage Learning or Surveys modules
+    columns:
+      - name: question_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__question_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__created_by_hris_organization_user_id") }}
+      
+      - name: lineage_uuid
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__lineage_uuid") }}
+      
+      - name: versioned_question_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__versioned_question_id") }}
+      
+      - name: recent_editor_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__recent_editor_hris_organization_user_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__organization_id") }}
+      
+      - name: published_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__published_by_hris_organization_user_id") }}
+      
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__duplicated_from_id") }}
+      
+      - name: text
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__text") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__description") }}
+      
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__questions___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__questions__created_at") }}
+      

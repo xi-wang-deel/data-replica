@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fact_mobility_agents
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
+
+      Table storing Deel Mobility agent data
+
+    columns:
+      - name: agent_id
+        description: |
+          {{ doc("deel_mobility_agents__agent_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_mobility_agents__profile_id") }}
+
+      - name: role
+        description: |
+          {{ doc("deel_mobility_agents__role") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_mobility_agents__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_mobility_agents__updated_at") }}

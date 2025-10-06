@@ -1,0 +1,97 @@
+--int_sales_headcount_region_monthly
+
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    tags = ['daily']
+) }}
+
+with users_daily as ( -- Pick out snapshots to use for each month:
+    select *
+    from {{ ref('int_salesforce_users_daily') }}
+    where
+        is_active and (sales_role not in ('AE', 'SDR') or products in ('Deel Core', 'EOR/IC'))
+        and partition_date = date_trunc('month', partition_date)
+),
+
+ramp_schedule as (
+    select * from {{ ref('sales_ramp_schedules') }}
+),
+
+salesforce_activities as (
+    select * from {{ ref('int_salesforce_activities') }}
+),
+
+users_daily_enhanced as ( -- Add manual role mapping and ramp timing to each user x headcount month
+    select
+        user_id,
+        date_trunc('month', partition_date) as reporting_month,
+        coalesce(region, 'no_region_attributed') as region,
+        coalesce(sub_region, 'no_sub_region_attributed') as sub_region,
+        segment,
+        sales_role,
+        datediff(months, user_created_at, reporting_month) as months_since_ramp_start
+    from users_daily
+),
+
+user_activities as ( -- Identify in which months each user has had at least one activity
+    select distinct
+        date_trunc('month', activity_date) as activity_month,
+        activity_owner_id
+    from salesforce_activities
+),
+
+users_daily_ramp as (
+    select
+        ude.user_id,
+        ude.reporting_month,
+        ude.region,
+        ude.sub_region,
+        ude.segment,
+        ude.sales_role,
+        -- If the user is not on ramp in the given month, set ramp_percentage to 1
+        min(coalesce(rs.ramp_percentage, 1)) as ramp_percentage
+    from
+        users_daily_enhanced as ude
+        -- Ramp percentages are set on monthly basis since ramp_start; get the right percentage for each headcount month
+        left join ramp_schedule as rs
+            on
+                ude.segment = rs.segment
+                and ude.sales_role = rs.sales_role
+                and ude.months_since_ramp_start >= rs.months_since_start_min
+                and ude.months_since_ramp_start <= rs.months_since_start_max
+    group by all
+),
+
+aggregated as ( -- Rollup subtotals on the final grain dims to get number of sales employees ramped + active
+    select
+        udr.reporting_month,
+        udr.region,
+        udr.sub_region,
+        udr.segment,
+        'no_business_unit_attributed' as business_unit,
+        'no_primary_product_attributed' as primary_product_code,
+        count(case when udr.sales_role = 'AE' and ua.activity_owner_id is not null then 1 end) as ae_active,
+        count(case when udr.sales_role = 'GWC' and ua.activity_owner_id is not null then 1 end) as gwc_active,
+        count(case when udr.sales_role = 'SDR' and ua.activity_owner_id is not null then 1 end) as sdr_active,
+        sum(case when udr.sales_role = 'AE' then udr.ramp_percentage end) as ae_ramped,
+        sum(case when udr.sales_role = 'GWC' then udr.ramp_percentage end) as gwc_ramped,
+        sum(case when udr.sales_role = 'SDR' then udr.ramp_percentage end) as sdr_ramped
+    from
+        users_daily_ramp as udr
+        left join user_activities as ua
+            on
+                udr.user_id = ua.activity_owner_id
+                and udr.reporting_month = ua.activity_month
+    group by all
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment', 'business_unit',
+            'primary_product_code']) }} as unique_key,
+        *
+    from aggregated
+)
+
+select * from final

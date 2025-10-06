@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__global_ledger_log_cycles
+    config:
+      group: payroll
+    description:  |
+
+      Staging table to map global ledge log to payroll cycle
+
+    columns:
+      - name: global_ledger_log_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_cycles__global_ledger_log_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_cycles__payroll_event_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_cycles__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_log_cycles__updated_at") }}

@@ -1,0 +1,77 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_comment_attachment
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Ticket Comment table shows all existing attachments in tickets - chats not included
+    Fivretran history documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/
+
+  columns:
+    # IDs
+  - name: attachment_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__attachment_id") }}
+    data_tests:
+    - unique
+    - not_null
+
+  - name: ticket_comment_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__ticket_comment_id") }}
+
+    # Strings
+  - name: attachment_name
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__attachment_name") }}
+
+  - name: content_url
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__content_url") }}
+      
+  - name: mapped_content_url
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__mapped_content_url") }}
+
+  - name: content_type
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__content_type") }}
+
+  - name: malware_scan_result
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__malware_scan_result") }}
+
+    # Numerics
+  - name: attachment_size
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__attachment_size") }}
+
+  - name: attachment_width
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__attachment_width") }}
+
+  - name: attachment_height
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__attachment_height") }}
+
+    # Booleans
+  - name: is_inline
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__is_inline") }}
+
+  - name: is_deleted
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__is_deleted") }}
+
+  - name: is_malware_override
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__is_malware_override") }}
+
+    #Timestamps
+  - name: fivetran_synced
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_comment_attachment__fivetran_synced") }}
+

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__activity_timeline
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.activity_timeline source.
+
+    columns:
+      - name: activity_timeline_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__activity_timeline_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: escalation_link
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__escalation_link") }}
+      
+      - name: duration_in_mins
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__duration_in_mins") }}
+      
+      - name: internal_participants
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__internal_participants") }}
+      
+      - name: external_participants
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__external_participants") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_gainsight_deel__activity_timeline__external_id") }}

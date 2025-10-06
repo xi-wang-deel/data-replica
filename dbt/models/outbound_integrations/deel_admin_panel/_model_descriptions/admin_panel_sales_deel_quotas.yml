@@ -1,0 +1,44 @@
+version: 2
+models:
+  - name: admin_panel_sales_deel_quotas
+    config:
+      group: sales
+      contract:
+        enforced: true
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+        data_type: varchar
+
+      - name: sf_user_id
+        data_type: varchar
+
+
+      - name: quota_category
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__quota_category") }}
+        data_type: varchar
+            
+      - name: quota_sub_category
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__quota_sub_category") }}
+        data_type: varchar
+                    
+      - name: monthly_quota_value
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_value") }}
+        data_type: float
+
+      - name: monthly_quota_weighting
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_weighting") }}
+        data_type: numeric
+
+      - name: monthly_quota_ramping
+        description: |
+          {{ doc("int_deel_sales_employee_quotas__monthly_quota_ramping") }}
+        data_type: numeric

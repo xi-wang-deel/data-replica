@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_outreach_call_disposition
+    config:
+      group: sales
+    columns:
+      - name: call_disposition_id
+        description: |
+          {{ doc("stg_outreach_call_disposition__call_disposition_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: call_disposition
+        description: |
+          {{ doc("stg_outreach_call_disposition__call_disposition") }}
+
+      - name: call_outcome
+        description: |
+          {{ doc("stg_outreach_call_disposition__call_outcome") }}

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__user
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.user source.
+
+    columns:
+      - name: gs_user_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: |
+          {{ doc("stg_gainsight_deel__user__email") }}
+
+      - name: sf_user_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
+        data_tests:
+          - unique

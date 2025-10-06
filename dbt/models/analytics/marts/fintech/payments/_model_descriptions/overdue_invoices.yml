@@ -1,0 +1,130 @@
+version: 2
+
+models:
+  - name: overdue_invoices
+    config:
+      group: payments
+    description: |
+
+        This invoicing model is focused on overdue invoices history. Each line in the table represents information relevant to 1 child invoice on a specific date.
+
+    columns:
+      - name: primary_key
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__cached_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_cached_overdue_invoices__invoice_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__organization_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__recipient_legal_entity_id") }}
+
+      - name: shield_agreement_datum_id
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__shield_agreement_datum_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__currency") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__invoice_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__contract_type") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__product_category") }}
+
+      - name: invoice_category
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__invoice_category") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__amount_lc") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__amount_usd") }}
+
+      - name: days_overdue
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__days_overdue") }}
+
+      - name: net_x_days
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__net_x_days") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__updated_at") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__issued_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_credit_control__cached_overdue_invoices__due_date") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_child_invoices__contract_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: status
+        description: |
+          {{ doc("int_child_invoices__status") }} 
+
+      - name: payment_method_type
+        description: |
+          {{ doc("int_child_invoices__payment_method_type") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("int_child_invoices__money_received_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_child_invoices__paid_at") }}
+
+      - name: payment_processed_at
+        description: |
+          {{ doc("int_child_invoices__payment_processed_at") }}
+
+      - name: is_written_off
+        description: |
+          {{ doc("int_child_invoices__is_written_off") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("int_cached_overdue_invoices__admin_dash_link") }}
+
+      - name: is_overdue_now
+        description: |
+          {{ doc("int_cached_overdue_invoices__is_overdue_now") }}
+
+      - name: is_latest_invoice_state
+        description: |
+          {{ doc("int_cached_overdue_invoices__is_latest_invoice_state") }}
+

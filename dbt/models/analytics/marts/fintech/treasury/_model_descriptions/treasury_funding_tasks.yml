@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: treasury_funding_tasks
+    config:
+      group: finance
+    description: |
+
+      Contains the information about the funding tasks per month per financial account and product.
+
+    columns:
+      - name: funding_tasks_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_tasks_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: financial_account_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__financial_account_id") }}
+
+      - name: transfer_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__transfer_id") }}
+
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__deel_legal_entity_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__payout_package_id") }}
+
+      - name: financial_account_name
+        description: |
+          {{ doc("int_treasury_account__name") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__legal_entity_name") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_payments__payment_packages__payment_type") }}
+
+      - name: country_code
+        description: |
+          {{ doc("deel_treasury__funding_tasks__country_code") }}
+
+      - name: funding_status
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_status") }}
+
+      - name: funding_type
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_type") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("deel_treasury__funding_tasks__payout_type") }}
+
+      - name: product
+        description: |
+          {{ doc("deel_treasury__funding_tasks__product") }}
+
+      - name: amount_total
+        description: |
+          {{ doc("deel_treasury__funding_tasks__amount_total") }}
+
+      - name: amount_paid
+        description: |
+          {{ doc("deel_treasury__funding_tasks__amount_paid") }}
+
+      - name: external_funded_amount
+        description: |
+          {{ doc("deel_treasury__funding_tasks__external_funded_amount") }}
+
+      - name: funded_amount
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funded_amount") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("deel_treasury__funding_tasks__funding_amount") }}
+
+      - name: buffer_percent
+        description: |
+          {{ doc("deel_treasury__funding_tasks__buffer_percent") }}
+
+      - name: previous_month_salaries_total
+        description: |
+          {{ doc("deel_treasury__funding_tasks__previous_month_salaries_total") }}
+
+      - name: previous_month_liabilities_total
+        description: |
+          {{ doc("deel_treasury__funding_tasks__previous_month_liabilities_total") }}
+
+      - name: mark_as_funded
+        description: |
+          {{ doc("deel_treasury__funding_tasks__mark_as_funded") }}
+
+      - name: cycle_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__cycle_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__due_at") }}
+
+      - name: external_funded_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__external_funded_at") }}
+
+      - name: payout_executing_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__payout_executing_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_treasury__funding_tasks__updated_at") }}

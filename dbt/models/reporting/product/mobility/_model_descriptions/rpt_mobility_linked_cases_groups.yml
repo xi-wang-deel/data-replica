@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: rpt_mobility_linked_cases_groups
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Table to group the linked cases metrics from immigration case management
+
+    columns:
+      - name: group_id
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__group_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: case_types
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__case_types") }}
+
+      - name: is_bulk_quote
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__is_bulk_quote") }}
+
+      - name: number_dependent_linked_cases
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__number_dependent_linked_cases") }}
+
+      - name: number_linked_cases
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__number_linked_cases") }}
+
+      - name: number_quotes
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__number_quotes") }}
+
+      - name: visa_types
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__visa_types") }}
+
+      - name: created_at
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("rpt_mobility_linked_cases_groups__updated_at") }}

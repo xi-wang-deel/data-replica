@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_deel_hr__data_change_request_fields
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table is a support for approval requests, it explodes the fields of each data change approval request.
+
+    columns:
+      - name: data_change_approval_request_field_id
+        description: |
+          '{{ doc("int_deel_hr__data_change_approval_request_field_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approval_request_id
+        description: |
+          '{{ doc("int_deel_hr__approval_request_id") }}'
+
+      - name: data_change_request_field
+        description: |
+          '{{ doc("int_deel_hr__data_change_request_field") }}'

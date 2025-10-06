@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: fact_cards_balances
+    config:
+      group: payments
+    description: |
+
+      Running total of all card balances.
+
+      As of November 21, 2023:
+      The data in this table is not reliable. The logic in the platform for this table is years old.
+      ENGINEERING RECOMMENDS TO NOT BUILD ANYTHING MEANINGFUL ON TOP OF THIS DATA.
+
+    columns:
+      - name: card_balance_id
+        description: |
+          {{ doc("stg_deel_cards__balances__card_balance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contractor_id
+        description: |
+          {{ doc("stg_deel_cards__users__contractor_id") }}
+
+      - name: holder
+        description: |
+          {{ doc("stg_deel_cards__balances__holder") }}
+
+      - name: balance
+        description: |
+          {{ doc("stg_deel_cards__balances__balance") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cards__balances__created_at") }}

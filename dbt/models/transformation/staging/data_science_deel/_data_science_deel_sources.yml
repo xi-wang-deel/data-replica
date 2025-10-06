@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: data_science
+    database: raw
+    tables:
+      - name: data_science_test_enriched
+      - name: deel_ai_conversation_chat_support_tag
+      - name: deel_ai_conversation_internal_tag
+      - name: deel_ai_conversation_tag
+      - name: org_churn_prediction
+      - name: product_complements
+      - name: product_recs_v1
+      - name: product_recs
+      - name: prospects_product_recs
+      - name: fincrime_duplicate_profiles
+      - name: fincrime_transaction_monitoring_payments_flagged
+      - name: fincrime_transaction_monitoring_withdrawals_flagged
+      - name: zd_summary
+      - name: contract_jobtitle_cleaned
+      - name: salary_insights_contracts
+      - name: salary_insights
+      - name: organization_product_recommendations_top5_daily
+      - name: risks_escalations_rca_groups
+      - name: deel_ai_sop_gaps_alerts
+      - name: ai_sat_score
+      - name: ai_sat_score_deel_ai
+      - name: deel_ai_root_cause
+      - name: agent_root_cause
+      - name: zd_l1_rca_groups
+      - name: deel_ai_tagging_contextual_root_cause_ai
+      - name: deel_ai_tagging_contextual_root_cause_agent
+      - name: deel_ai_tagging_contextual_root_cause_salesforce
+      - name: deel_ai_conversation_summary
+      - name: credit_control_analytics_prediction
+      - name: sales_product_recs
+      - name: zendesk_ticket_summary
+      - name: immigration_ticket_categorisation
+      - name: customer_conversation_interaction_sentiments
+      - name: salesforce_interaction_summary
+      - name: cih_organizations_summary
+      - name: gainsight_interaction_summary
+

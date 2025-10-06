@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: int_deferred_line_item_revenues
+    config:
+      group: finance
+    description: |
+      Intermediate model using the line items as source of revenues for deferred revenues. The deferred revenues 
+      are all the revenues that we receive the amount at once for subscriptions. When this happens, we split the whole amount 
+      by the period of the subscription equally. So for a one year subscription, we split the amount by 12 and recognize the amount 
+      monthly during the period of the subscription
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_advance_fee__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_advance_fee__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_advance_fee__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_common_fields__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_advance_fee__currency") }}          
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_advance_fee__invoice_status") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("rev_advance_fee__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("rev_advance_fee__amount_in_local_currency") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_advance_fee__revenue_in_usd") }}
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_advance_fee__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_advance_fee__sales_revenue_date") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_invoice_line_item__description") }}
+
+      - name: is_revenue_recognizable
+        description: |
+          {{ doc("int_rev_eor_monthly_fee__is_revenue_recognizable") }}

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__country_employer_checks
+    config:
+      group: contracts
+    description:  |
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table deel_public.countryemployerchecks.
+
+    columns:
+      - name: check_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null

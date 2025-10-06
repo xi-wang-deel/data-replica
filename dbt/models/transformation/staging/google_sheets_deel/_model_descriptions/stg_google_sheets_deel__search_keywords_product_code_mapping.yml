@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__search_keywords_product_code_mapping
+    config:
+      group: marketing
+    description: |
+
+      Ingestion of keywords product code mapping sheet (Keyword Mapping - Fivetran tab), owned by Paid Marketing team : 
+      https://docs.google.com/spreadsheets/d/1kcv5Wh1z2qzI5y6PmZAtC5sVSwFajf6copGWujUEhh0/edit?gid=1165208963#gid=1165208963
+
+    columns:
+      - name: keyword
+        description: |
+          {{ doc("stg_google_sheets_deel__search_keywords_product_code_mapping__keyword") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__search_keywords_product_code_mapping__primary_product_code") }}
+        data_tests:
+          - not_null
+    
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__search_keywords_product_code_mapping__business_unit") }}

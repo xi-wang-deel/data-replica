@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: stg_deel_wiki__conversation_content
+    config:
+      group: connectivity
+    description: |
+      This table shows the content of conversations on Deel AI.
+      Each row represents an individual message of a conversation.
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: case when extract(dow from current_date - interval '1 day') in (0,6) then 400 else 1400 end
+          max_value: 70000
+          row_condition: "created_at::date = current_date - interval '1 day'"
+          severity: warn
+          meta: {'slack_channel_id': 'C089V7M657X'}
+
+    columns:
+      - name: conversation_content_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+
+      - name: feedback
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: answer
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer") }}
+
+      - name: feedback_group
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_group") }}
+
+      - name: feedback_status
+        description: |
+          {{ doc("deel_wiki_conversation_content__status") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer_type") }}
+
+      - name: gpt_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__gpt_type") }}
+
+      - name: ai_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__ai_type") }}
+
+      - name: message_type
+        description: |
+          {{ doc("stg_deel_wiki_conversation_content__message_type") }}
+
+      - name: is_ai_bypassed
+        description: |
+          {{ doc("stg_deel_wiki_conversation_content__is_ai_bypassed") }}
+
+      - name: is_agent
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_agent") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("deel_wiki_conversation_content__agent_email") }}
+
+      - name: agent_name
+        description: |
+          {{ doc("deel_wiki_conversation_content__agent_name") }}
+
+      - name: escalation_score_status
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score_status") }}
+
+      - name: feedback_score
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_score") }}
+        data_tests:
+          - accepted_values:
+              values: [1, 2, 3, 4]
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: feedback_last_response_time
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_last_response_time") }}
+
+      - name: feedback_total_response_time
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_total_response_time") }}
+
+      - name: feedback_close_time
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_close_time") }}
+
+      - name: routing_cost
+        description: |
+          {{ doc("deel_wiki_conversation_content__routing_cost") }}
+
+      - name: answer_generation_cost
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer_generation_cost") }}
+
+      - name: cost_per_query
+        description: |
+          {{ doc("deel_wiki_conversation_content__cost_per_query") }}
+
+      - name: escalation_score
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score") }}
+      
+      - name: is_negative_feedback
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_negative_feedback") }}
+
+      - name: is_feedback_reviewed
+        description: |
+          {{ doc("deel_wiki_conversation_content__reviewed") }}
+
+      - name: is_question_answered
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_answered") }}
+
+      - name: is_gpt_type_advanced
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_advanced") }}
+
+      - name: is_answer_cached
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_cached") }}
+
+      - name: is_urgent_escalation
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_urgent_escalation") }}
+
+      - name: is_repetitive_escalation
+        description: |
+          {{ doc("deel_wiki_conversation_content__is_repetitive_escalation") }}
+
+      - name: feedback_opened_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_opened_at") }}
+
+      - name: feedback_review_started_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_started_at") }}
+
+      - name: feedback_review_resolved_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_resolved_at") }}
+
+      - name: feedback_review_closed_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__feedback_review_closed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__created_at") }}
+
+      - name: slack_message_sent_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__slack_message_sent_at") }}
+
+      - name: metadata
+        description: |
+          {{ doc("deel_wiki_conversation_content__metadata") }}
+
+      - name: deel_kb_pages
+        description: |
+          {{ doc("deel_wiki_conversation_content__deel_kb_pages") }}
+
+      - name: tool_name
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__tool_name") }}
+
+      - name: is_long_process_request
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__is_long_process_request") }}
+
+      - name: has_attachment
+        description: |
+          {{ doc("stg_deel_wiki__conversation_content__has_attachment") }}

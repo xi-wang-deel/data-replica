@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_profile_nationalities_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.hris_profile_nationalities_live source for downstream data modeling.
+    columns:
+      - name: hris_profile_nationality_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_nationalities_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_nationalities_live__hris_profile_id") }}
+      
+      - name: code
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_nationalities_live__code") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_nationalities_live__meta_op") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_nationalities_live__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_profile_nationalities_live__created_at") }}
+      

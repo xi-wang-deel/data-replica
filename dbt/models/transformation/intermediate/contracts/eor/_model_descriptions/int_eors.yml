@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_eors
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model consolidating data on EOR entities
+
+    columns:
+      - name: eor_id
+        data_tests:
+          - unique
+          - not_null

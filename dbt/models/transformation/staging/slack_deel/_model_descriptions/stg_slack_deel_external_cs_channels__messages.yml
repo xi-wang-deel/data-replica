@@ -1,0 +1,247 @@
+version: 2
+
+models:
+  - name: stg_slack_deel_external_cs_channels__messages
+    config:
+      group: ops
+    description:  |
+        Staging model for Slack CS messages from Deel's external Slack integration.
+
+    columns:
+      # PK
+      - name: unique_key
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      # IDs
+      - name: slack_cs_message_channel_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_channel_id") }}
+
+      - name: slack_cs_message_channel
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_channel") }}
+
+      - name: slack_cs_message_client_msg_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_client_msg_id") }}\
+
+      - name: slack_cs_message_user_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_user_id") }}
+
+      - name: slack_cs_message_inviter_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_inviter_id") }}
+
+      - name: slack_cs_message_parent_user_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_parent_user_id") }}
+
+      - name: slack_cs_message_bot_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_bot_id") }}
+
+      - name: slack_cs_message_app_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_app_id") }}
+
+      - name: slack_cs_message_tab_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_tab_id") }}
+
+      - name: slack_cs_message_tab_added_user_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_tab_added_user_id") }}
+
+      - name: slack_cs_message_trigger_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_trigger_id") }}
+
+      - name: slack_cs_message_team_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_team_id") }}
+
+      - name: slack_cs_message_source_team_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_source_team_id") }}
+
+      - name: slack_cs_message_user_team_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_user_team_id") }}
+
+      # Strings
+      - name: slack_cs_message_text
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_text") }}
+
+      - name: slack_cs_message_permalink
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_permalink") }}
+
+      - name: slack_cs_message_subtype
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_subtype") }}
+
+      - name: slack_cs_message_username
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_username") }}
+
+      - name: slack_cs_message_topic
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_topic") }}
+
+      - name: slack_cs_message_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_name") }}
+
+      - name: slack_cs_message_old_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_old_name") }}
+
+      - name: slack_cs_message_purpose
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_purpose") }}
+
+      - name: slack_cs_message_latest_reply
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_latest_reply") }}
+
+      - name: slack_cs_message_type
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_type") }}
+
+      # Numerics
+      - name: slack_cs_message_reply_count
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_reply_count") }}
+
+      - name: slack_cs_message_reply_users_count
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_reply_users_count") }}
+
+      # Booleans
+      - name: slack_cs_message_is_locked
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_is_locked") }}
+
+      - name: slack_cs_message_is_hidden
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_is_hidden") }}
+
+      - name: slack_cs_message_is_upload
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_is_upload") }}
+
+      - name: slack_cs_message_is_displayed_as_bot
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_is_displayed_as_bot") }}
+
+      - name: slack_cs_message_has_no_notifications
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_has_no_notifications") }}
+
+      - name: slack_cs_message_is_subscribed
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_is_subscribed") }}
+
+      # Timestamps
+      - name: slack_cs_message_filter_from_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_filter_from_at") }}
+
+      - name: slack_cs_message_filter_to_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_filter_to_at") }}
+
+      - name: slack_cs_message_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_at") }}
+
+      - name: slack_cs_message_thread_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_thread_at") }}
+
+      # JSON / Variants
+      - name: slack_cs_message_canvas_update_section_ids
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_canvas_update_section_ids") }}
+
+      - name: slack_cs_message_canvas_update_user_ids
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_canvas_update_user_ids") }}
+
+      - name: slack_cs_message_canvas_update_canvas_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_canvas_update_canvas_id") }}
+
+      - name: slack_cs_message_canvas_update_ai_summary_blocks
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_canvas_update_ai_summary_blocks") }}
+
+      - name: slack_cs_message_attachments
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_attachments") }}
+
+      - name: slack_cs_message_pinned_to
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_pinned_to") }}
+
+      - name: slack_cs_message_blocks
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_blocks") }}
+
+      - name: slack_cs_message_reply_users
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_reply_users") }}
+
+      - name: slack_cs_message_reactions
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_reactions") }}
+
+      - name: slack_cs_message_files
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_files") }}
+
+      - name: slack_cs_message_x_files
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_x_files") }}
+
+      - name: slack_cs_message_pinned_info
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_pinned_info") }}
+
+      - name: slack_cs_message_user_profile
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_user_profile") }}
+
+      - name: slack_cs_message_bot_profile
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_bot_profile") }}
+
+      - name: slack_cs_message_language
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_language") }}
+
+      - name: slack_cs_message_root
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_root") }}
+
+      - name: slack_cs_message_edited
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_edited") }}
+
+      - name: slack_cs_message_icons
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_icons") }}
+
+      - name: slack_cs_message_room
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_room") }}
+
+      - name: slack_cs_message_metadata
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__messages__slack_cs_message_metadata") }}

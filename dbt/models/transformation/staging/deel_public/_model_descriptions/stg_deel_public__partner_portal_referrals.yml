@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_public__partner_portal_referrals
+    config:
+      group: connectivity
+    description: |
+      This model shows Partner Portal referrals for Deel's partner organizations.
+
+    columns:
+      - name: referral_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__partner_organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: referral_organization_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_organization_id") }}
+
+      - name: salesforce_account_id
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__salesforce_account_id") }}
+
+      - name: referral_status
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_status") }}
+        data_tests:
+          - accepted_values:
+              values: ['accepted', 'registered', 'submitted']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C089V7M657X'}
+
+      - name: referral_company_name
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_company_name") }}
+
+      - name: referral_hq_country
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_hq_country") }}
+
+      - name: referral_contact_email
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_contact_email") }}
+
+      - name: revenue_share
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__revenue_share") }}
+
+      - name: referral_accepted_at
+        description: |
+          {{ doc("stg_deel_public__partner_portal_referrals__referral_accepted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }} 

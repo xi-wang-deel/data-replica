@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_deel_it_item_latest_rental_contract
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that identifies the latest rental contract for each item and determines 
+      whether that contract has ended. This model provides insights into item rental history 
+      and current rental contract status.
+
+    columns:
+
+      - name: item_id
+        description: |
+          {{ doc("int_deel_it_item_latest_rental_contract__item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_latest_rental_contract_ended
+        description: |
+          {{ doc("int_deel_it_item_latest_rental_contract__is_latest_rental_contract_ended") }}

@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: fact_peo_garnishments
+    config:
+      group: eor
+    description:  |
+
+      Table to store PEO garnishments
+
+    columns:
+
+      - name: peo_garnishment_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__peo_garnishment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_requested_profile_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__deel_requested_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__organization_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__peo_contract_id") }}
+
+      - name: peo_file_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__peo_file_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__public_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__name") }}
+
+      - name: reject_reason
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__reject_reason") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__status") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__activated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__created_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__rejected_at") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__requested_at") }}
+
+      - name: settled_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__settled_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__updated_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}

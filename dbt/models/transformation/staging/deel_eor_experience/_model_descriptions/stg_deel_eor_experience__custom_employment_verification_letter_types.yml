@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__custom_employment_verification_letter_types
+    config:
+      group: eor
+    description:  |
+
+      Table containing data on Custom Employment Verification Letter Types. The primary data point to note here is the Name of each type.
+
+    columns:
+      - name: custom_employment_verification_letter_type_id
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_employment_verification_letter_types__custom_employment_verification_letter_type_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_employment_verification_letter_types__country") }}
+
+      - name: key
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_employment_verification_letter_types__key") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_employment_verification_letter_types__name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__custom_employment_verification_letter_types__created_at") }}

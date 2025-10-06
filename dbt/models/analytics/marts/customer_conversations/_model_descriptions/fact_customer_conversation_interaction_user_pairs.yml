@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: fact_customer_conversation_interaction_user_pairs
+    config:
+      group: eor
+    description:  |
+
+      Table containing all pairs of Deel + Non-Deel participants in all interactions. 
+      One row corresponds to one Deel and one non-Deel participant in a single interaction.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_interaction_user_pairs__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: interaction_key
+        description: |
+          {{ doc("fact_customer_conversation_interactions__interaction_key") }}
+        data_tests:
+          - not_null
+
+      - name: conversation_key
+        description: |
+          {{ doc("fact_customer_conversation_interactions__conversation_key") }}
+
+      - name: client_organization_id
+        description: |
+          {{ doc("fact_customer_conversation_interactions__organization_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("fact_customer_conversation_interactions__channel") }}
+
+      - name: deel_participant_email
+        description: |
+          {{ doc("int_interaction_user_pairs__deel_participant_email") }}
+
+      - name: client_participant_email
+        description: |
+          {{ doc("int_interaction_user_pairs__client_participant_email") }}
+
+      - name: deel_participant_profile_id
+        description: |
+          {{ doc("int_interaction_user_pairs__deel_participant_profile_id") }}
+
+      - name: deel_participant_profile_type
+        description: |
+          {{ doc("int_interaction_user_pairs__deel_participant_profile_type") }}
+
+      - name: deel_participant_profile_category
+        description: |
+          {{ doc("int_interaction_user_pairs__deel_participant_profile_category") }}
+
+      - name: deel_participant_contract_oid
+        description: |
+          {{ doc("int_interaction_user_pairs__deel_participant_contract_oid") }}
+
+      - name: deel_participant_job_title
+        description: |
+          {{ doc("int_interaction_user_pairs__deel_participant_job_title") }}
+
+      - name: client_participant_profile_id
+        description: |
+          {{ doc("int_interaction_user_pairs__client_participant_profile_id") }}
+
+      - name: client_participant_profile_type
+        description: |
+          {{ doc("int_interaction_user_pairs__client_participant_profile_type") }}
+
+      - name: client_participant_profile_category
+        description: |
+          {{ doc("int_interaction_user_pairs__client_participant_profile_category") }}
+
+      - name: client_participant_contract_oid
+        description: |
+          {{ doc("int_interaction_user_pairs__client_participant_contract_oid") }}
+
+      - name: client_participant_job_title
+        description: |
+          {{ doc("int_interaction_user_pairs__client_participant_job_title") }}

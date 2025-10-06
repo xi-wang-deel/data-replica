@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: rpt_fintech_revenue_monthly_rev_stream_diff
+    config:
+      group: finance
+    description: |
+
+      This reporting model aggregates per month the fintech revenue MoM change.
+      It explains the variation for all revenue streams + a FX spread breakdown
+
+    columns:
+      - name: month
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fx_impact_fx_gmv_ratio_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fx_impact_fx_gmv_ratio_usd") }}
+
+      - name: fx_impact_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fx_impact_gmv_usd") }}
+
+      - name: fx_impact_revenue_fx_ratio_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fx_impact_revenue_fx_ratio_usd") }}
+
+      - name: fx_residual_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fx_residual_usd") }}
+
+      - name: hypothetical_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__hypothetical_gmv_usd") }}
+
+      - name: impact_fx_spread_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__impact_fx_spread_usd") }}
+
+      - name: impact_late_payment_fee_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__impact_late_payment_fee_usd") }}
+
+      - name: impact_not_paid_invoices_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__impact_not_paid_invoices_usd") }}
+
+      - name: impact_provider_fixed_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__impact_provider_fixed_usd") }}
+
+      - name: impact_provider_variable_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__impact_provider_variable_usd") }}
+
+      - name: impact_refund_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__impact_refund_usd") }}
+
+      - name: previous_fintech_revenue_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_fintech_revenue_usd") }}
+
+      - name: previous_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_fx_gmv_usd") }}
+
+      - name: previous_fx_spread_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_fx_spread_usd") }}
+
+      - name: previous_late_payment_fee_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_late_payment_fee_usd") }}
+
+      - name: previous_month
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_month") }}
+
+      - name: previous_not_paid_invoices_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_not_paid_invoices_usd") }}
+
+      - name: previous_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_gmv_usd") }}
+
+      - name: previous_provider_fixed_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_provider_fixed_usd") }}
+
+      - name: previous_provider_variable_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_provider_variable_usd") }}
+
+      - name: previous_ratio_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_ratio_fx_gmv_usd") }}
+
+      - name: previous_ratio_fx_revenue_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_ratio_fx_revenue_fx_gmv_usd") }}
+
+      - name: previous_refund_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__previous_refund_usd") }}
+
+      - name: fintech_revenue_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fintech_revenue_usd") }}
+
+      - name: fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fx_gmv_usd") }}
+
+      - name: fx_spread_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__fx_spread_usd") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__gmv_usd") }}
+
+      - name: late_payment_fee_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__late_payment_fee_usd") }}
+
+      - name: not_paid_invoices_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__not_paid_invoices_usd") }}
+
+      - name: provider_fixed_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__provider_fixed_usd") }}
+
+      - name: provider_variable_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__provider_variable_usd") }}
+
+      - name: ratio_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__ratio_fx_gmv_usd") }}
+
+      - name: ratio_fx_revenue_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__ratio_fx_revenue_fx_gmv_usd") }}
+
+      - name: refund_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__refund_usd") }}
+
+      - name: rev_stream_residual_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__rev_stream_residual_usd") }}
+
+      - name: revenue_diff_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_stream_diff__revenue_diff_usd") }}
+            

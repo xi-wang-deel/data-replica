@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_survey_submissions
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This table contains data about survey submissions within deel engage
+
+    columns:
+      - name: submission_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__assignments__assignment_id") }}
+
+      - name: supplmentary_assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_settings__survey_id") }}
+
+      - name: submitted_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submitted_by_hris_organization_user_id") }}
+
+      - name: submitted_date
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__submitted_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__created_date") }}
+
+      - name: updated_date
+        description: |
+          {{ doc("stg_deel_hr_suite__survey_submissions__updated_date") }}
+
+
+

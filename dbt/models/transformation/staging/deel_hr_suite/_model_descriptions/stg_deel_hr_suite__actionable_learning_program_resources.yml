@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__actionable_learning_program_resources
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.actionable_learning_program_resources source for downstream data modeling.
+    columns:
+      
+      - name: actionable_learning_program_resources_id
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__actionable_learning_program_resources_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__assignment_id") }}
+      
+      - name: recipient_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__recipient_hris_organization_user_id") }}
+      
+      - name: learning_program_resource_id
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__learning_program_resource_id") }}
+   
+      - name: due_at
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__due_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__actionable_learning_program_resources__updated_at") }}
+      

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payslip_approvals
+    config:
+      group: payroll
+    description:  |
+
+      Staging file containing approval data for payslips
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__payslip_approvals__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: approver_user_id
+        description: |
+          {{ doc("stg_deel_public__payslip_approvals__approver_user_id") }}
+
+      - name: payslip_id
+        description: |
+          {{ doc("stg_deel_public__payslip_approvals__payslip_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__payslip_approvals__created_at") }}

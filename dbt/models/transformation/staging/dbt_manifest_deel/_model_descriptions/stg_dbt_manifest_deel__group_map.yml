@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__group_map
+    config:
+      group: data_platform
+    description: |
+      A table that maps group names to their resource nodes. This allows for quick lookup of all resources associated with a given group.
+
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__group_map__unique_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: group_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__group_map__group_id") }}
+
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__group_map__node_id") }}
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__group_map__invocation_id") }}          

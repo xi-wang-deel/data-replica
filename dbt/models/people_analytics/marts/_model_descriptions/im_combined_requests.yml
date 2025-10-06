@@ -1,0 +1,164 @@
+version: 2
+
+models:
+  - name: im_combined_requests
+    config:
+      group: people
+    description: |
+      Table that combines the requests coming from the HCP and IPO sources.
+
+    columns:
+      - name: key
+        description: |
+          {{ doc('im_combined_requests__key') }}
+        tests:
+          - unique
+          - not_null
+        config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: request_type
+        description: |
+          {{ doc('im_combined_requests__request_type') }}
+
+      - name: req_id
+        description: |
+          {{ doc('stg_deel__ipo_requests__req_id') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+
+      - name: summary
+        description: |
+          {{ doc('stg_deel__ipo_requests__summary') }}
+
+      - name: type_of_change_to_existing_approved_headcount
+        description: |
+          {{ doc('stg_deel__ipo_requests__type_of_change_to_existing_approved_headcount') }}
+
+      - name: hiring_manager
+        description: |
+          {{ doc('stg_deel__ipo_requests__hiring_manager') }}
+
+      - name: department_head
+        description: |
+          {{ doc('dim_department_lookup__dept_head') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: sales_product_line
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_product_line') }}
+
+      - name: sales_sub_region
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_subregion') }}
+
+      - name: status
+        description: |
+          {{ doc('stg_deel__ipo_requests__status') }}
+
+      - name: updated_month
+        description: |
+          {{ doc('stg_deel__ipo_requests__updated_month') }}
+
+      - name: region
+        description: |
+          {{ doc('stg_deel__ipo_requests__region') }}
+
+      - name: sales_region
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_region') }}
+
+      - name: team_member_full_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: backfill_type
+        description: |
+          {{ doc('stg_deel__ipo_requests__backfill_type') }}
+
+      - name: resolved_at
+        description: |
+          {{ doc('stg_deel__ipo_requests__resolved_at') }}
+
+      - name: current_department
+        description: |
+          {{ doc('stg_deel__ipo_requests__current_department') }}
+
+      - name: created_at
+        description: |
+          {{ doc('stg_deel__ipo_requests__created_at') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: country
+        description: |
+          {{ doc('stg_deel__ipo_requests__country') }}
+
+      - name: sales_segment
+        description: |
+          {{ doc('dim_deel_employees_hris__sales_segment') }}
+
+      - name: number_of_headcount_requested
+        description: |
+          {{ doc('stg_deel__ipo_requests__number_of_headcount_requested') }}
+
+      - name: _row
+        description: |
+          {{ doc('stg_deel__ipo_requests___row') }}
+
+      - name: market_tier
+        description: |
+          {{ doc('stg_deel__ipo_requests__market_tier') }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc('stg_deel__ipo_requests___fivetran_synced') }}
+
+      - name: linked_issues
+        description: |
+          {{ doc('stg_deel__ipo_requests__linked_issues') }}
+
+      - name: reason_for_role
+        description: |
+          {{ doc('stg_deel__ipo_requests__reason_for_role') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('ddd_int_workers__manager_preferred_name') }}
+
+      - name: department_chain
+        description: |
+          {{ doc('im_combined_requests__department_chain') }}
+
+      - name: chain_length
+        description: |
+          {{ doc('im_combined_requests__chain_length') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: days_to_resolution
+        description: |
+          {{ doc('im_combined_requests__days_to_resolution') }}
+

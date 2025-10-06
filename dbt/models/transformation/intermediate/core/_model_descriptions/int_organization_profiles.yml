@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_organization_profiles
+    config:
+      group: data_platform
+    columns:
+      - name: organization_profile_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: |
+          {{ doc("int_organization_profiles__user_id") }}

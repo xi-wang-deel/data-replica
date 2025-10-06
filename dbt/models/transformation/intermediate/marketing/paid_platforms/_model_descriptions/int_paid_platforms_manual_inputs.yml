@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_paid_platforms_manual_inputs
+    config:
+      group: marketing
+    description: |
+
+      This holds manually entered platform data on a granularity of date, source, medium, campaign join key (name or ID), ad and country.
+
+    columns:
+      - name: date_campaign_country_id
+        description: |
+          {{ doc("int_paid_platforms__date_campaign_country_id") }}
+        data_tests:
+          - unique
+          - not_null

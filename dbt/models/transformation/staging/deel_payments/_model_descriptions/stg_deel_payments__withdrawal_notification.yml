@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__withdrawal_notification
+    config:
+      group: payments
+    description: |
+
+      This staging table is for surfacing the data from the deel_payments.withdrawalnotification source.
+
+    columns:
+      - name: withdrawal_notification_id
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__withdrawal_notification_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_id") }}
+
+      - name: external_ref
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__external_ref") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider") }}
+
+      - name: notification_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
+        data_tests:
+          - accepted_values:
+              values:
+                [
+                  "UPDATE",
+                  "RFI",
+                  "STATUS_UPDATE",
+                  "ETA_UPDATE",
+                  "FAILURE",
+                  "PROVIDER_DELAY",
+                ]
+              config:
+                severity: warn
+
+      - name: ops_review_status
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
+        data_tests:
+          - accepted_values:
+              values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
+              config:
+                severity: warn
+
+      - name: notes
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__notes") }}
+
+      - name: rfi_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__rfi_type") }}
+
+      - name: payment_status
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_status") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__payment_type") }}
+
+      - name: provider_delay_duration
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__provider_delay_duration") }}
+
+      - name: is_known_error
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__is_known_error") }}
+
+      - name: eta_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__eta_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__updated_at") }}
+
+      - name: data
+        description: |
+          {{ doc("stg_deel_payments__withdrawal_notification__data") }}

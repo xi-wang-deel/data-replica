@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: ddd_immigration
+    database: "{{ env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB') }}"
+    tables:
+      - name: dim_immigration_cases_source
+      - name: dim_immigration_wallets_source
+  - name: ddd_equity
+    database: "{{ env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB')}}"
+    tables:
+      - name: dim_equity_source

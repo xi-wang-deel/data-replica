@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: dim_product_usage
+    config:
+      group: data_platform
+    columns:
+      - name: unique_key

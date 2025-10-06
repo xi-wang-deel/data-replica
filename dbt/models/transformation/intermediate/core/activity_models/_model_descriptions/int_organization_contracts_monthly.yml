@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: int_organization_contracts_monthly
+    config:
+      group: data_platform
+    description: |
+      This model is intended to aggegate Contract activity at the month, organization, business unit, and product code granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_contracts_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_organization_contracts_monthly__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_contracts_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}          
+
+      - name: contracts_active_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
+
+      - name: contracts_active_eom
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_active_eom") }}
+
+      - name: contracts_new
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_new") }}
+
+      - name: contracts_ended
+        description: |
+          {{ doc("int_organization_contracts_daily__contracts_ended") }}          
+
+      - name: contract_addons_active_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contract_addons_active_monthly") }}
+
+      - name: terminations_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_executed") }}
+
+      - name: terminations_addressable_executed
+        description: |
+          {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
+
+      - name: contracts_payable_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__contracts_payable_monthly") }}
+
+      - name: is_organization_payable_monthly
+        description: |
+          {{ doc("int_organization_contracts_monthly__is_organization_payable_monthly") }}

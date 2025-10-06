@@ -1,0 +1,50 @@
+version: 2
+
+models:
+
+  - name: stg_deel_payroll_processing_api__vendor_mapping_history
+    config:
+      group: payroll
+    description: |
+        
+        Staging model with history of vendor mapping
+
+    columns:
+      - name: vendor_mapping_history_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_mapping_history_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: history
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__history") }}
+
+      - name: operation
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__operation") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__created_at") }}
+
+      - name: home_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__home_id") }}
+
+      - name: home_table
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__home_table") }}          
+
+      - name: vendor_entity
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_entity") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_id") }}

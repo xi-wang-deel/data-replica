@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_deel_notifications__template_versions
+    config:
+      group: connectivity
+    description: |
+      This model returns notification templates versions.
+
+    columns:
+      - name: template_version_id
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_version_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_id") }}
+        data_tests:
+          - not_null
+
+      - name: template_title
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_title") }}
+
+      - name: email_subject
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__email_subject") }}
+
+      - name: version_status
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__version_status") }}
+
+      - name: channels
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__channels") }}
+
+      - name: in_app_message
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_message") }}
+
+      - name: in_app_cta_link
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_cta_link") }}
+
+      - name: version_number
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__version_number") }}
+
+      - name: is_current_version
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__is_current_version") }}
+
+      - name: version_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: version_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}

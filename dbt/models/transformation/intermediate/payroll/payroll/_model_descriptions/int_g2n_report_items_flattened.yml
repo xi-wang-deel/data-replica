@@ -1,0 +1,314 @@
+version: 2
+
+models:
+  - name: int_g2n_report_items_flattened
+    config:
+      group: payroll
+    description: |
+        
+        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models.
+
+    columns:
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__g2n_report_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_g2n_report_items_flattened__contract_oid") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__g2n_report_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__payroll_event_external_id") }}          
+
+      - name: base_salary
+        description: |
+          {{ doc("int_g2n_report_items_flattened__base_salary") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employee_name") }}
+
+      - name: employer_contribution
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employer_contribution") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("int_g2n_report_items_flattened__employer_cost") }}
+
+      - name: eor_ops_severance_payout
+        description: |
+          {{ doc("int_g2n_report_items_flattened__eor_ops_severance_payout") }}
+
+      - name: eor_ops_vacation_accrual_payout
+        description: |
+          {{ doc("int_g2n_report_items_flattened__eor_ops_vacation_accrual_payout") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("int_g2n_report_items_flattened__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened__gross_pay") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("int_g2n_report_items_flattened__not_paid_through_deel") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("int_g2n_report_items_flattened__paid_through_deel") }}
+
+      - name: total_severance_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened__total_severance_pay") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_g2n_report_items_flattened__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_g2n_report_items_flattened__updated_at") }}           
+
+      - name: bonus___country_specific
+        description: |
+          {{ doc("int_g2n_report_items_flattened__bonus___country_specific") }}
+
+      - name: eor_ops_employer_contributions
+        description: |
+          {{ doc("int_g2n_report_items_flattened__eor_ops_employer_contributions") }}
+
+      - name: wage_additions___country_specific
+        description: |
+          {{ doc("int_g2n_report_items_flattened__wage_additions___country_specific") }}
+
+      - name: expense_reimbursement_not_taxable
+        description: |
+          {{ doc("int_g2n_report_items_flattened__expense_reimbursement_not_taxable") }}
+
+      - name: net_addition
+        description: |
+          {{ doc("int_g2n_report_items_flattened__net_addition") }}
+
+      - name: remote_working_expenses
+        description: |
+          {{ doc("int_g2n_report_items_flattened__remote_working_expenses") }}
+
+      - name: private_medical_insurance
+        description: |
+          {{ doc("int_g2n_report_items_flattened__private_medical_insurance") }}
+
+      - name: health_and_safety_training
+        description: |
+          {{ doc("int_g2n_report_items_flattened__health_and_safety_training") }}
+
+      - name: _13th_14th_month
+        description: |
+          {{ doc("int_g2n_report_items_flattened___13th_14th_month") }}
+
+      - name: bonus___other
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bonus___other") }}
+
+      - name: sign_on_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___sign_on_bonus") }}
+
+      - name: bonus_payment
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bonus_payment") }}
+
+      - name: allowance___other
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance___other") }}
+
+      - name: other_taxes_er
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_taxes_er") }}          
+
+      - name: er___social_security
+        description: |
+          {{ doc("int_g2n_report_items_flattened___er___social_security") }}
+
+      - name: health__wellness_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance") }}
+
+      - name: remote_work_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___remote_work_allowance") }}
+
+      - name: life_insurance_benefit
+        description: |
+          {{ doc("int_g2n_report_items_flattened___life_insurance_benefit") }}
+
+      - name: expenses
+        description: |
+          {{ doc("int_g2n_report_items_flattened___expenses") }}
+
+      - name: healthcare_benefit_in_kind
+        description: |
+          {{ doc("int_g2n_report_items_flattened___healthcare_benefit_in_kind") }}
+
+      - name: life_insurance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___life_insurance") }}
+
+      - name: expenses_net
+        description: |
+          {{ doc("int_g2n_report_items_flattened___expenses_net") }}  
+
+      - name: notice_pay
+        description: |
+          {{ doc("int_g2n_report_items_flattened___notice_pay") }}  
+
+      - name: allianz_health_ins
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allianz_health_ins") }}  
+
+      - name: allianz_life_ins
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allianz_life_ins") }}            
+
+      - name: allowance_txb
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance_txb") }}            
+
+      - name: er_rrsp
+        description: |
+          {{ doc("int_g2n_report_items_flattened___er_rrsp") }}     
+
+      - name: fixed_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___fixed_allowance") }}               
+
+      - name: childcare_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___childcare_allowance") }}     
+
+      - name: meal_allowances
+        description: |
+          {{ doc("int_g2n_report_items_flattened___meal_allowances") }}     
+
+      - name: bik_deduction
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bik_deduction") }}               
+
+      - name: worker_and_contribution
+        description: |
+          {{ doc("int_g2n_report_items_flattened___worker_and_contribution") }}               
+
+      - name: wfh_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___wfh_allowance") }}     
+
+      - name: allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance") }}     
+
+      - name: child_care_and_education_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___child_care_and_education_allowance") }}     
+
+      - name: discretionary_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___discretionary_bonus") }}
+
+      - name: gross_deduction
+        description: |
+          {{ doc("int_g2n_report_items_flattened___gross_deduction") }}
+
+      - name: phone_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___phone_allowance_allowance") }}
+
+      - name: internet_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___internet_allowance_allowance") }}
+
+      - name: net_pay_without_expenses
+        description: |
+          {{ doc("int_g2n_report_items_flattened___net_pay_without_expenses") }}
+
+      - name: vacation_pay_current_month
+        description: |
+          {{ doc("int_g2n_report_items_flattened___vacation_pay_current_month") }}
+
+      - name: odp_offset
+        description: |
+          {{ doc("int_g2n_report_items_flattened___odp_offset") }}
+
+      - name: other_adjustments
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_adjustments") }}
+
+      - name: g2n_subcategory_pay_rate
+        description: |
+          {{ doc("int_g2n_report_items_flattened___g2n_subcategory_pay_rate") }}
+
+      - name: g2n_gross_deductions
+        description: |
+          {{ doc("int_g2n_report_items_flattened___g2n_gross_deductions") }}
+
+      - name: allowance_non_taxable
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance_non_taxable") }}
+
+      - name: vacation_payout
+        description: |
+          {{ doc("int_g2n_report_items_flattened___vacation_payout") }}
+
+      - name: other_wage_additions
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_wage_additions") }}
+
+      - name: northern_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___northern_allowance") }}
+
+      - name: statutory_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___statutory_bonus") }}
+
+      - name: bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bonus") }}
+
+      - name: health__wellness_allowance_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance_allowance") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("stg_deel_public__g2n_report_items__fivetran_synced_at") }}
+
+      - name: backdated_salary
+        description: |
+          {{ doc("int_g2n_report_items_flattened___backdated_salary") }}
+
+      - name: severance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___severance") }}
+
+      - name: other_pay_rates
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_pay_rates") }}          
+

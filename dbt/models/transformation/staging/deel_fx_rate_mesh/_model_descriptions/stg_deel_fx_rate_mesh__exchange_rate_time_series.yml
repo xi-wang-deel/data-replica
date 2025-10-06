@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_deel_fx_rate_mesh__exchange_rate_time_series
+    config:
+      group: finance
+    description: |
+
+        Exchange rate for a source/destination currency pair for a date.
+        It has a date | currency - only one record by pair and currency.
+        The source of this data is treasury
+
+    columns:
+      - name: exchange_rate_time_series_id
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__exchange_rate_time_series_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: source_currency
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__source_currency") }}
+
+      - name: destination_currency
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__destination_currency") }}
+
+      - name: provider
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__provider") }}       
+
+      - name: bid
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__bid") }}
+
+      - name: ask
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__ask") }}
+
+      - name: mid
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__mid") }}
+
+      - name: exchange_rate_at
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__exchange_rate_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__updated_at") }}  
+
+      - name: created_at
+        description: |
+          {{ doc("deel_fx_rate__exchange_rate_time_series__created_at") }}            

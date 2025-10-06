@@ -1,0 +1,33 @@
+version: 2
+
+snapshots:
+  - name: eor_deposit_accruals_snapshot
+    description: EOR deposit accrial snapshot
+
+    columns:
+      - name: deposit_accrual_id
+        description: Technical ID
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+
+      - name: eor_contract_id
+        description: Link to eor_contracts table
+
+      - name: created_at
+        description: Date of transaction
+
+      - name: updated_at
+        description: Date transaction row was last updated
+
+      - name: total_months
+        description: Total months to accrue
+
+      - name: months_left
+        description: Months left to accrue
+
+      - name: status
+        description: Active, cancelled, or pending
+        # data_tests:
+        #   - accepted_values:
+        #       values: ['active', 'cancelled', 'pending']

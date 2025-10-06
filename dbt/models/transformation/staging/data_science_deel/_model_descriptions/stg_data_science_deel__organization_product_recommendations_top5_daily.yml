@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__organization_product_recommendations_top5_daily
+    config:
+      group: data_science
+    description: |
+      This model holds the TOP 5 features recommended to the clients as part of recommendation engine.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__organization_product_recommendations_top5_dail__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_data_science_deel__organization_product_recommendations_top5_daily__organization_id") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_data_science_deel__organization_product_recommendations_top5_daily__product") }}
+
+      - name: adoption_status
+        description: |
+          {{ doc("stg_data_science_deel__organization_product_recommendations_top5_daily__adoption_status") }}
+
+      - name: rank
+        description: |
+          {{ doc("stg_data_science_deel__organization_product_recommendations_top5_daily__rank") }}
+
+      - name: saved_date
+        description: |
+          {{ doc("stg_data_science_deel__organization_product_recommendations_top5_daily__saved_date") }}
+
+
+
+
+
+

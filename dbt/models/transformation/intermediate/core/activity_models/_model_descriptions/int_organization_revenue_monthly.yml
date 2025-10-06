@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: int_organization_revenue_monthly
+    config:
+      group: data_platform
+    description: |
+      This model is intended to aggegate Revenue activity at the month, organization, business unit, and product code granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_revenue_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_revenue_monthly__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_contract_revenue_daily__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: contracts_generating_revenue
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
+
+      - name: saas_revenue_deel_governed_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_deel_governed_usd") }}
+
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
+      - name: recurring_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__recurring_revenue_usd") }}
+
+      - name: unrealized_commitment_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__unrealized_commitment_revenue_usd") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: arr_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__arr_usd") }}
+
+      - name: is_organization_new
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_new") }}
+
+      - name: is_organization_generating_saas_service_revenue_monthly
+        description: |
+          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}
+
+      - name: is_organization_cross_sell
+        description: |
+          {{ doc("fact_organization_product_monthly__is_organization_cross_sell") }}
+
+      - name: new_logo_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_revenue_usd") }}
+
+      - name: cross_sell_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_revenue_usd") }}
+
+      - name: existing_business_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd") }}
+
+      - name: new_logo_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__new_logo_saas_revenue_usd") }}
+
+      - name: cross_sell_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__cross_sell_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd") }}
+
+      - name: existing_business_saas_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_saas_revenue_usd_mom") }}
+
+      - name: existing_business_revenue_usd_mom
+        description: |
+          {{ doc("fact_organization_product_monthly__existing_business_revenue_usd_mom") }}

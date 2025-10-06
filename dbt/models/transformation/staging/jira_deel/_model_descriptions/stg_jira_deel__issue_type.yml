@@ -1,0 +1,58 @@
+version: 2
+
+models:
+- name: stg_jira_deel__issue_type
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's issue_type table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: id
+    description: |
+      {{ doc("stg_jira_deel__issue_type__id") }}
+    data_tests:
+    - not_null
+    - unique
+
+    # Strings
+  - name: name
+    description: |
+      {{ doc("stg_jira_deel__issue_type__name") }}
+
+  - name: issue_type
+    description: |
+      {{ doc("stg_jira_deel__issue_type__issue_type") }}
+
+  - name: ops_sd_subcategory
+    description: |
+      {{ doc("stg_jira_deel__issue_type__ops_sd_subcategory") }}
+
+  - name: description
+    description: |
+      {{ doc("stg_jira_deel__issue_type__description") }}
+
+  - name: subtask
+    description: |
+      {{ doc("stg_jira_deel__issue_type__subtask") }}
+
+    # Strings
+
+    # Numerics
+
+    # Booleans
+
+    # Dates
+
+    # Timestamps
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__issue_type___fivetran_synced") }}
+
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__issue_type___record_synced_at") }}
+
+    # Semi-structured data

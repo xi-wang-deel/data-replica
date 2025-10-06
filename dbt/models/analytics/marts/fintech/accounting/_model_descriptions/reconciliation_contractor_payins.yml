@@ -1,0 +1,192 @@
+version: 2
+
+models:
+  - name: reconciliation_contractor_payins
+    config:
+      group: finance
+    description:  |
+
+      This table reconciles contractor payins data with NetSuite transaction lines, providing transaction details, currency,
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: surrogate_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: has_same_profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__has_same_profile_id") }}
+
+      - name: ns_is_ns_automated_creation
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_is_ns_automated_creation") }}
+
+      - name: ns_profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_profile_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_journal_entry_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__profile_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__invoice_id") }}
+
+      - name: amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__amount_lc") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__amount_usd") }}
+
+      - name: diff_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__diff_lc") }}
+
+      - name: diff_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__diff_usd") }}
+
+      - name: is_amount_consistent
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__is_amount_consistent") }}
+
+      - name: source
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__source") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__match_case_description") }}
+
+      - name: ns_amount_lc
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_amount_lc") }}
+
+      - name: ns_amount_usd
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_amount_usd") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__transaction_currency") }}
+
+      - name: contract_contractor_type
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__contract_contractor_type") }}
+
+      - name: ns_currency
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_currency") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_date") }}
+
+      - name: ns_reversal_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_reversal_date") }}
+
+      - name: platform_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__platform_date") }}
+
+      - name: ns_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_id") }}
+
+      - name: ns_transaction_line_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_transaction_line_id") }}
+
+      - name: ns_external_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_external_id") }}
+
+      - name: ns_list_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_list_transaction_id") }}
+
+      - name: ns_journal_entry_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_journal_entry_id") }}
+
+      - name: ns_advance_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_advance_id") }}
+
+      - name: ns_invoice_paid_to_contractor_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_invoice_paid_to_contractor_id") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__paid_at") }}
+
+      - name: paid_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__paid_date") }}
+
+      - name: invoice_paid_at
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__invoice_paid_at") }}
+
+      - name: invoice_paid_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__invoice_paid_date") }}
+
+      - name: is_date_match
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__is_date_match") }}
+
+      - name: tms_transaction_date
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__tms_transaction_date") }}
+
+      - name: is_tms_reconciled
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__is_tms_reconciled") }}
+
+      - name: is_contractor_blocked
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__is_contractor_blocked") }}
+
+      - name: tms_reconciliation_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__tms_reconciliation_id") }}
+
+      - name: ns_invoice_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__ns_invoice_id") }}
+
+      - name: dbt_valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}
+
+      - name: dbt_valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: common_fields__dbt_updated_at
+        description: |
+          {{ doc("common_fields__dbt_updated_at") }}
+
+      - name: report_type
+        description: |
+          {{ doc("reconciliation_account_receivable__report_type") }}      
+
+      - name: return_financial_transaction_id
+        description: |
+          {{ doc("int_netsuite_reconciliation_contractor_payins__return_financial_transaction_id") }}

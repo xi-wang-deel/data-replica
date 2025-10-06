@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_advance_user
+    config:
+      group: payments
+    description: |
+
+      Table which stores timestamps for cohort analysis in Looker.
+
+    columns:
+      - name: contractor_id
+        description: |
+          {{ doc("dim_advance_user__contractor_id") }}
+        data_tests:
+          - unique
+          - not_null
+    columns:
+      - name: first_approved_at
+        description: |
+          {{ doc("dim_advance_user__first_approved_at") }}
+
+    columns:
+      - name: first_paid_at
+        description: |
+          {{ doc("dim_advance_user__first_paid_at") }}

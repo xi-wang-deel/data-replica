@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_admin_profiles
+    config:
+      group: connectivity
+    description: |
+      This model shows active profiles in Deel Admin, with row per admin_profile_id.
+
+    columns:
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile__user_id") }}
+
+      - name: admin_profile_full_name
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_full_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_profile__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_profile__updated_at") }}

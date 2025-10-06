@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_opportunity
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to send opportunity QSC data from admin to sync to the Opportunity object in Salesforce. 
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__account_id") }}
+
+      - name: qualifying_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__qualifying_source_category") }}
+
+      - name: horseman
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__horseman") }}
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: solution_consultant_referral_source_category
+        description: |
+          {{ doc("int_salesforce_opportunity_qualifying_source_category__solution_consultant_referral_source_category") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("outbound_salesforce_opportunity__updated_at") }}

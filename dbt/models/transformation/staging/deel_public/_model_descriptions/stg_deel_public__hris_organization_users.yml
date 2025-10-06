@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_organization_users
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.hris_organization_users source for downstream data modeling. 
+      It is a representation of a unique user in an organization and is used for Deel Engage
+    columns:
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__hris_organization_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: last_user_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__last_user_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__hris_profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__organization_id") }}
+      
+      - name: last_hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__last_hris_profile_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__user_id") }}
+      
+      - name: last_profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__last_profile_id") }}
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__profile_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__type") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__created_at") }}
+      
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users__deactivated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hris_organization_users___fivetran_synced") }}
+      

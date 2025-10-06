@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__deal_hub_quote_workflows
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Staging model for Quote Workflows tracked in Dealhub, synced from Salesforce. Each quote can be associated with 
+      multiple approvals and rejections, for different reasons which are generally tracked through dealhub_workflow_comment
+      and dealhub_workflow_reason, both available in this model
+
+    columns:
+      - name: dealhub_workflow_id
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+
+      - name: dealhub_workflow_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_user_id") }}
+
+      - name: dealhub_workflow_user_name
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_user_name") }}
+
+      - name: dealhub_workflow_comment
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_comment") }}
+
+      - name: dealhub_workflow_reasons
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_reasons") }}
+
+      - name: dealhub_workflow_status
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_status") }}
+
+      - name: quote_auto_approver
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__quote_auto_approver") }}
+
+      - name: is_auto_approved
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__is_auto_approved") }}
+
+      - name: dealhub_workflow_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_created_at") }}
+
+      - name: dealhub_workflow_status_changed_at
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_status_changed_at") }}

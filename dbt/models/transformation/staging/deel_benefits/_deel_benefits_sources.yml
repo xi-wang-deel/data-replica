@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: deel_benefits_stream
+    database: raw
+    tables:
+      - name: benefits
+      - name: benefit_dependents
+      - name: benefit_exceptions
+      - name: benefit_providers
+      - name: benefit_provider_plans
+      - name: benefit_provider_plan_contribution_rules
+      - name: benefit_settings
+      - name: contract_benefits
+      - name: contract_benefit_ingests
+      - name: contract_benefit_dependents
+      - name: contract_benefit_offerings
+      - name: discrimination_benefits
+      - name: open_enrollments
+      - name: qualifying_life_events
+      - name: off_cycle_ingests
+      - name: contract_benefits_snapshots_history
+  
+  - name: deel_benefits
+    database: raw
+    tables:
+      - name: discrimination_benefits
+      - name: benefit_settings

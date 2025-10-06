@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: int_deposit_refunds_contract_termination
+    config:
+      group: finance
+    description: |
+
+      Provide for each contract the date from which we are expecting to have deposit's refund due to contact's ending. 
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deposit_refunds_contract_termination__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_deposit_refunds_contract_termination__contract_type_main") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_deposit_refunds_contract_termination__contract_type") }}
+
+      - name: refund_for_contract_termination_from_description
+        description: |
+          {{ doc("int_deposit_refunds_contract_termination__refund_for_contract_termination_from_description") }}
+
+      - name: refund_for_contract_termination_from_date
+        description: |
+          {{ doc("int_deposit_refunds_contract_termination__refund_for_contract_termination_from_date") }}

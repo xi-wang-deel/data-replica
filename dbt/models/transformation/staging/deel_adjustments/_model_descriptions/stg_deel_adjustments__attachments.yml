@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__attachments
+    config:
+      group: payments
+    description: |
+      
+      Table which stores all Deel attachments related to adjustments
+
+    columns:
+      - name: attachment_id
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__attachment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legacy_attachment_id
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__legacy_attachment_id") }}
+
+      - name: file_key
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__file_key") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__name") }}
+
+      - name: path
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__path") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__attachments__created_at") }}

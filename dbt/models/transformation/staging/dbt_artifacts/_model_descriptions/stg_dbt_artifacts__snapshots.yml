@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_dbt_artifacts__snapshots
+    config:
+      group: data_platform
+    description: |
+      Staging model for Snapshots in dbt_artifacts, docs: 
+
+      https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.snapshots
+
+    columns:
+      - name: invocation_id
+      - name: schema
+      - name: model
+      - name: node_id
+      - name: database
+      - name: folder
+      - name: materialization
+      - name: tags
+      - name: depends_on_nodes

@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: credit_control_analytics_prediction_s3
+    config:
+      group: data_science
+    description:  |
+
+      This table exposes the stg model to analytics to be used in looker. Stores monthly credit control analytics default prediction for legal entities
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_data_science_deel__credit_control_analytics_prediction__legal_entity_id") }}
+
+      - name: analysed_month
+        description: |
+          {{ doc("stg_data_science_deel__credit_control_analytics_prediction__analysed_month") }}
+
+      - name: default_predicted_probability
+        description: |
+          {{ doc("stg_data_science_deel__credit_control_analytics_prediction__default_predicted_probability") }}
+
+      - name: default_prediction
+        description: |
+          {{ doc("stg_data_science_deel__credit_control_analytics_prediction__default_prediction") }}
+
+      - name: credit_predicted_at
+        description: |
+          {{ doc("stg_data_science_deel__credit_control_analytics_prediction__credit_predicted_at") }}

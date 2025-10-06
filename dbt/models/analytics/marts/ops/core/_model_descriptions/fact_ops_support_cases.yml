@@ -1,0 +1,328 @@
+version: 2
+
+models:
+  - name: fact_ops_support_cases
+    config:
+      group: ops
+    description:  |
+
+      Table description
+
+    columns:
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__deel_ai_conversation_id") }}
+
+      - name: final_linked_id
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__last_movement_linked_id") }}
+
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__via_channel") }}
+
+      - name: channel_category
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__via_channel_category") }}
+
+      - name: zd_csat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__csat_total_score") }}
+
+      - name: zd_csats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__csats_submitted") }}
+
+      - name: distinct_agents
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_agents") }}
+
+      - name: distinct_agents_root_ticket
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_agents_root_ticket") }}
+
+      - name: distinct_agents_escalated_tickets
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_agents_escalated_tickets") }}
+
+      - name: distinct_jira_issues
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_issues_involved") }}
+
+      - name: distinct_zd_tickets
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_tickets_involved") }}
+
+      - name: distinct_wb_tasks_involved
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__distinct_wb_tasks_involved") }}
+
+      - name: escalated_groups_list
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__groups_list") }}
+
+      - name: escalations
+        description: "TBD"
+
+      - name: final_escalation_group
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__last_movement_to_group") }}
+
+      - name: final_group_category
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__last_group_category") }}
+
+      - name: final_tool
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__last_movement_to_tool") }}
+
+      - name: frt_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_business_seconds") }}
+
+      - name: frt_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__first_reply_time_calendar_seconds") }}
+
+      - name: issue_keys
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__issue_keys") }}
+
+      - name: movements
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__movements") }}
+
+      - name: negative_zd_csats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_csats_submitted") }}
+
+      - name: support_case_id
+        description: |
+          {{ doc("fact_ops_support_cases__support_case_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_type
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__profile_type") }}
+
+      - name: support_case_closed_by
+        description: |
+          {{ doc("fact_ops_support_cases__support_case_closed_by") }}
+
+      - name: support_case_initiated_with
+        description: |
+          {{ doc("fact_ops_support_cases__support_case_initiated_with") }}
+
+      - name: support_root_cause
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__root_cause_support") }}
+
+      - name: ticket_ids
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
+
+      - name: time_to_close_business_seconds
+        description: |
+          {{ doc("fact_ops_support_cases__time_to_close_business_seconds") }}
+
+      - name: time_to_close_calendar_seconds
+        description: |
+          {{ doc("fact_ops_support_cases__time_to_close_calendar_seconds") }}
+
+      - name: tpt_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__processing_time_business_seconds") }}
+
+      - name: tpt_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__processing_time_calendar_seconds") }}
+
+      - name: total_nrt_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_business_seconds") }}
+
+      - name: total_nrt_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__total_next_reply_time_calendar_seconds") }}
+
+      - name: nrt_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__support_case_metrics__next_reply_time_instances") }}
+
+      - name: pending_calendar_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__pending_calendar_seconds") }}
+
+      - name: pending_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__pending_business_seconds") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__solved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__created_at") }}
+
+      - name: escalated_to_agent_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__escalated_to_zd_at") }}
+
+      - name: is_outbound
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__is_outbound") }}
+
+      - name: agent_aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_aisat_total_score") }}
+
+      - name: agent_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_aisats_submitted") }}
+
+      - name: negative_agent_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_agent_aisats_submitted") }}
+
+      - name: ai_aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_aisat_total_score") }}
+
+      - name: ai_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_aisats_submitted") }}
+
+      - name: negative_ai_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_ai_aisats_submitted") }}
+
+      - name: aisat_total_score
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisat_total_score") }}
+
+      - name: aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__aisats_submitted") }}
+
+      - name: negative_aisats_submitted
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__negative_aisats_submitted") }}
+
+      - name: conversation_ai_cost_usd
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__conversation_ai_cost_usd") }}
+
+      - name: agent_support_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__agent_support_started_at") }}
+
+      - name: agent_support_closed_at
+        description: "TBD"
+
+      - name: ai_support_started_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_support_started_at") }}
+
+      - name: ai_support_closed_at
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__ai_support_closed_at") }}
+
+      - name: agent_time_to_close_business_seconds
+        description: "TBD"
+
+      - name: agent_time_to_close_calendar_seconds
+        description: "TBD"
+
+      - name: ai_time_to_close_business_seconds
+        description: "TBD"
+
+      - name: ai_time_to_close_calendar_seconds
+        description: "TBD"
+
+      - name: case_type
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__case_type") }}
+
+      - name: follow_ups_by_end_user
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__follow_ups_by_end_user") }}
+
+      - name: reopenings_by_end_user
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__reopenings_by_end_user") }}
+
+      - name: openings_from_hold
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__openings_from_hold") }}
+          
+      - name: ai_ticket_issue_summary
+        description: |
+          {{ doc("fact_ops_support_cases__ai_ticket_issue_summary") }}
+
+      - name: ai_ticket_issue_itemised
+        description: |
+          {{ doc("fact_ops_support_cases__ai_ticket__issue_itemised") }}
+
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: zd_number_of_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_public_comments") }}
+
+      - name: zd_number_of_agent_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_public_comments") }}
+
+      - name: zd_number_of_requester_public_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_public_comments") }}
+
+      - name: zd_number_of_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_internal_comments") }}
+
+      - name: zd_number_of_agent_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_agent_internal_comments") }}
+
+      - name: zd_number_of_requester_internal_comments
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_comments_aggregated__number_of_requester_internal_comments") }}
+
+      - name: jira_number_of_agent_internal_comments
+        description: |
+          {{ doc("int_jira_deel_issues__number_of_comments") }}  
+
+      - name: ai_number_of_requester_public_comments
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__messages") }}
+
+      - name: first_requester_public_comment
+        description: |
+          {{ doc("fact_ops_support_cases__first_requester_public_comment") }}
+
+      - name: length_first_requester_public_comment
+        description: |
+          {{ doc("fact_ops_support_cases__length_first_requester_public_comment") }}
+
+      - name: requester_contact_number_rolling_30d
+        description: |
+          {{ doc("fact_ops_support_cases__requester_contact_number_rolling_30d") }}
+
+      - name: is_linked_in_deel_inbox
+        description: |
+          {{ doc("int_zendesk_support_deel__support_cases__is_linked_in_deel_inbox") }}
+

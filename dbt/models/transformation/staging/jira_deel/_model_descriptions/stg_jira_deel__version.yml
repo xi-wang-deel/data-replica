@@ -1,0 +1,59 @@
+version: 2
+
+models:
+- name: stg_jira_deel__version
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the version for the JIRA's table from Deel's instance.
+
+  columns:
+    # IDs
+  - name: version_id
+    description: |
+      {{ doc("stg_jira_deel__version__version_id") }}
+    data_tests:
+    - unique
+    - not_null
+
+  - name: project_id
+    description: |
+      {{ doc("stg_jira_deel__version__project_id") }}
+
+    # Strings
+  - name: version_name
+    description: |
+      {{ doc("stg_jira_deel__version__version_name") }}
+
+  - name: version_description
+    description: |
+      {{ doc("stg_jira_deel__version__version_description") }}
+
+    # Numerics
+
+    # Booleans
+  - name: is_archived
+    description: |
+      {{ doc("stg_jira_deel__version__is_archived") }}
+
+  - name: is_released
+    description: |
+      {{ doc("stg_jira_deel__version__is_released") }}
+
+  - name: is_overdue
+    description: |
+      {{ doc("stg_jira_deel__version__is_overdue") }}
+
+    # Dates
+
+    # Timestamps
+  - name: start_date
+    description: |
+      {{ doc("stg_jira_deel__version__start_date") }}
+
+  - name: release_date
+    description: |
+      {{ doc("stg_jira_deel__version__release_date") }}
+
+    # Semi-structured data

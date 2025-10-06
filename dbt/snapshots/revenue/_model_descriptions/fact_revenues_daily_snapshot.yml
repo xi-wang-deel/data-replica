@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fact_revenues_daily_snapshot
+    config:
+      group: finance
+    description: Revenue records
+    columns:
+      - name: revenue_key
+        description: Revenue snapshot surrogate key
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null

@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: immigration_cases__us_west
+    config:
+      group: data_platform
+    description: |
+      Each line in this table represents 1 immigration case
+
+    columns:
+      - name: case_id
+        description: |
+          {{ doc("dim_immigration_cases_source__case_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_immigration_cases_source__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_immigration_cases_source__contract_id") }}    
+
+      - name: applicant_deel_people_id
+        description: |
+          {{ doc("dim_immigration_cases_source__applicant_deel_people_id") }}
+
+      - name: case_type
+        description: |
+          {{ doc("dim_immigration_cases_source__case_type") }}
+
+      - name: visa_type
+        description: |
+          {{ doc("dim_immigration_cases_source__visa_type") }}
+
+      - name: country_name
+        description: |
+          {{ doc("dim_immigration_cases_source__country_name") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_immigration_cases_source__status") }}
+
+      - name: expected_completion_date
+        description: |
+          {{ doc("dim_immigration_cases_source__expected_completion_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("dim_immigration_cases_source__created_date") }}
+
+      - name: closure_date
+        description: |
+          {{ doc("dim_immigration_cases_source__closure_date") }}
+
+      - name: closure_reason_type
+        description: |
+          {{ doc("dim_immigration_cases_source__closure_reason_type") }}
+
+      - name: closure_note
+        description: |
+          {{ doc("dim_immigration_cases_source__closure_note") }}

@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__feedbacks
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.feedbacks source for downstream data modeling.
+      This is a table containing feedback details for every review - used in the Performance module, Deel Engage
+    columns:
+      - name: feedback_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__feedback_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: shared_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__shared_by_hris_organization_user_id") }}
+      
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__form_id") }}
+      
+      - name: reviewee_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__reviewee_hris_organization_user_id") }}
+      
+      - name: approved_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__approved_by_hris_organization_user_id") }}
+      
+      - name: review_cycle_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__review_cycle_id") }}
+      
+      - name: review_cycle_feedback_type_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__review_cycle_feedback_type_id") }}
+      
+      - name: reviewer_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__reviewer_hris_organization_user_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__created_by_hris_organization_user_id") }}
+      
+      - name: type_slug
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__type_slug") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks___fivetran_synced") }}
+      
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__submitted_at") }}
+      
+      - name: rejected_by_reviewer_hris_organization_user_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__rejected_by_reviewer_hris_organization_user_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__updated_at") }}
+      
+      - name: shared_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__shared_at") }}
+      
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__approved_at") }}
+      
+      - name: approved_by_reviewer_hris_organization_user_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__approved_by_reviewer_hris_organization_user_at") }}
+      
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_hr_suite__feedbacks__rejected_at") }}
+      

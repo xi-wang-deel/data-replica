@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: rpt_organizations_cleaning_missing_salesforce_link
+
+    config:
+      group: data_platform
+    description: |   
+      Model at the organization grain used to identify missing links to Salesforce. Only contains organizations that 
+      have at least one in progress contract. Test organizations are exluded. 
+      Based on https://docs.google.com/document/d/162SO6cgwuPQrU-Xgg2d94wtI8hBnCU3GR9jW5tpwbIg/edit?tab=t.0
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nb_distinct_admin_email_domain
+        description: |
+          {{ doc("rpt_organizations_cleaning_missing_salesforce_link__nb_distinct_admin_email_domain") }}
+
+      - name: most_frequent_admin_email_domain
+        description: |
+          {{ doc("rpt_organizations_cleaning_missing_salesforce_link__most_frequent_admin_email_domain") }}
+
+      - name: total_nb_profiles_w_email_domain
+        description: |
+          {{ doc("rpt_organizations_cleaning_missing_salesforce_link__total_nb_profiles_w_email_domain") }}
+
+      - name: nb_distinct_organizations_from_profiles
+        description: |
+          {{ doc("rpt_organizations_cleaning_missing_salesforce_link__nb_distinct_organizations_from_profiles") }}
+
+      - name: most_frequent_organization_id_from_profiles
+        description: |
+          {{ doc("rpt_organizations_cleaning_missing_salesforce_link__most_frequent_organization_id_from_profiles") }}
+

@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__deel_platform_oid
+    config:
+      group: finance
+    description: |
+
+      Table holding data for matching between reconciliation platform id and platform oid
+
+    columns:
+      - name: deel_platform_id
+        description: |
+          {{ doc("deel_treasury__deel_platform_oid__deel_platform_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_platform_oid
+        description: |
+          {{ doc("deel_treasury__deel_platform_oid__deel_platform_oid") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_treasury__deel_platform_oid__created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields__fivetran_synced") }}

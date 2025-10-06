@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__dse_assessment_results
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.dse_assessment_results source for downstream data modeling.
+      It cleans and transforms DSE assessment data including date casting for submission dates.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__dse_assessment_results__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_it_public__dse_assessment_results__submitted_at") }}
+      
+      - name: submitted_date
+        description: |
+          {{ doc("stg_deel_it_public__dse_assessment_results__submitted_date") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_it_public__dse_assessment_results__user_id") }} 

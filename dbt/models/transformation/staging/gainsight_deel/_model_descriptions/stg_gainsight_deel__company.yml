@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__company
+    config:
+      group: customer_success
+    description: |
+      This model is for staging the gainsight_customer_success.company source.
+
+    columns:
+      - name: gs_company_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__gs_company_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+        data_tests:
+          - unique
+      
+      - name: organization_name
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_name") }}
+
+      - name: stakeholder_seniority_level_finance
+        description: |
+          {{ doc("stg_gainsight_deel__company__stakeholder_seniority_level_finance") }}
+
+      - name: stakeholder_seniority_level_hr
+        description: |
+          {{ doc("stg_gainsight_deel__company__stakeholder_seniority_level_hr") }}
+
+      - name: csm_journey
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
+
+      - name: collections_handover_reason
+        description: |
+          {{ doc("stg_gainsight_deel__company__collections_handover_reason") }}
+      
+      - name: key_client_tier_exception
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+      
+      - name: key_client_tier_exception_dropdown
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception_dropdown") }}
+
+      - name: hris
+        description: |
+          {{ doc("stg_gainsight_deel__company__hris") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_gainsight_deel__company__status") }}
+      
+      - name: region_rev_ops
+        description: |
+          {{ doc("stg_gainsight_deel__company__region_rev_ops") }}
+      
+      - name: csm_manager
+        description: |
+          {{ doc("stg_gainsight_deel__company__csm_manager") }}
+
+      - name: contractor_eor_provider
+        description: |
+          {{ doc("stg_gainsight_deel__company__contractor_eor_provider") }}
+
+      - name: global_payroll
+        description: |
+          {{ doc("stg_gainsight_deel__company__global_payroll") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_gainsight_deel__company__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_gainsight_deel__company__created_at") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__company__created_date") }}
+      
+      - name: gs_onboarding_stage
+        description: |
+          {{ doc("stg_gainsight_deel__company__gs_onboarding_stage") }}
+      
+      - name: total_workforce
+        description: |
+          {{ doc("stg_gainsight_deel__company__total_workforce") }}
+      
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__sf_account_id") }}
+          
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_gainsight_deel__company___fivetran_synced") }}
+      
+      - name: domestic_payroll
+        description: |
+          {{ doc("stg_gainsight_deel__company___domestic_payroll") }}
+      
+      - name: csm_pulse
+        description: |
+          {{ doc("stg_gainsight_deel__company___csm_pulse") }}

@@ -1,0 +1,2 @@
+drop table analytics.marketing.acquisition_marketing_performance;
+drop table analytics.marketing.acquisition_marketing_performance_by_product;

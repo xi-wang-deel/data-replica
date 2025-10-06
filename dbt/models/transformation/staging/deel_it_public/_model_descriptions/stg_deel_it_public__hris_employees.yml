@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__hris_employees
+    config:
+      group: deel_it
+
+    description: |
+      This staging file is for preparing the raw.deel_it_public.hris_employees source for downstream data modeling.
+      Includes business logic for standardizing HRIS employee data and mapping to consistent field names.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__created_at") }}
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__updated_at") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__country") }}
+
+      - name: hris_platform
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__hris_platform") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__user_id") }}
+
+      - name: team
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__team") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__is_active") }}
+
+      - name: start_on
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__start_on") }}
+
+      - name: imported_at
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__imported_at") }}
+
+      - name: termination_on
+        description: |
+          {{ doc("stg_deel_it_public__hris_employees__termination_on") }}

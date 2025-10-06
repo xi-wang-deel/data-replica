@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: fact_payroll_adjustments
+    config:
+      group: payroll
+    description:  |
+
+      Stg model surfacing the data from table public.payroll_adjustments that have adjustment data that come from external integrations
+
+    columns:
+      - name: payroll_adjustments_id
+        description: |
+          {{ doc("fact_payroll_adjustments__payroll_adjustments_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_adjustments_public_id
+        description: |
+          {{ doc("fact_payroll_adjustments__payroll_adjustments_public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payroll_adjustments__contract_id") }}
+
+      - name: category_id
+        description: |
+          {{ doc("fact_payroll_adjustments__category_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_payroll_adjustments__payroll_event_id") }}
+
+      - name: title
+        description: |
+          {{ doc("fact_payroll_adjustments__title") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_payroll_adjustments__description") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_payroll_adjustments__status") }}
+
+      - name: app_name
+        description: |
+          {{ doc("fact_payroll_adjustments__app_name") }}
+
+      - name: logo_url
+        description: |
+          {{ doc("fact_payroll_adjustments__logo_url") }}
+
+      - name: amount
+        description: |
+          {{ doc("fact_payroll_adjustments__amount") }}
+
+      - name: date_of_adjustment
+        description: |
+          {{ doc("fact_payroll_adjustments__date_of_adjustment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_payroll_adjustments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_payroll_adjustments__updated_at") }}

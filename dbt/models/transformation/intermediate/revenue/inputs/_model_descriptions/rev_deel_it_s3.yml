@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: rev_deel_it_s3
+    config:
+      group: finance
+    description: |
+      Data Owner: Pete Owlett
+
+      Slack Channel ID: C07GASGF128
+
+      Hofy revenue data merged with Deel organization ids for merging with other revenue sources in `int_revenue_union`.
+      This model will be removed once the table reference switch is complete.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('common_fields__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc('stg_hofy_s3__hofy_organization_id') }}
+        data_tests:
+          - not_null:
+              where: "revenue_stream_id != 118"
+              config:
+                severity: warn
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_deel_revenue__revenue_stream_id") }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: revenue_date
+        description: |
+          {{ doc('int_deel_it_invoice_entries__revenue_date') }}
+        data_tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+        data_tests:
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("int_deel_it_invoice_entries__invoice_entry_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_deel_it_invoice_entries__invoicing_subsidiary_currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("int_deel_it_invoice_entries__invoicing_subsidiary_exchange_rate") }}

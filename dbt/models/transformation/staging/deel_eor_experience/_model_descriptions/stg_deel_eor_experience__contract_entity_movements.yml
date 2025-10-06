@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__contract_entity_movements
+    config:
+      group: eor
+    description: |
+
+      Table containing details about entity movements made by clients. This is the client legal entity that is linked to the MSA.
+      One row per entity movement.
+
+    columns:
+      - name: contract_entity_movement_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__contract_entity_movement_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: destination_legal_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__destination_legal_entity_id") }}
+
+      - name: entity_agreement_template_instance_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__entity_agreement_template_instance_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__organization_id") }}
+
+      - name: requester_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__requester_profile_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__status") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__updated_at") }}

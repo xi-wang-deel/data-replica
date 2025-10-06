@@ -1,0 +1,469 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_output_daily_payout
+    config:
+      group: finance
+    description: |
+      
+      Table providing IC's payout forecast per agg_type (financial_account or currency_and_method) agg_column (one financial account id or one combination of currency and payment method) forecast_date (the day of the actual forecast).
+
+    columns:
+      - name: ic_payout_forecast_id
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__ic_payout_forecast_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__agg_type") }}
+        data_tests:
+          - not_null
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__agg_column") }}
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: agg_column_display_name
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__agg_column_display_name") }}
+
+      - name: one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_actual_usd") }}
+
+      - name: three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_actual_usd") }}
+
+      - name: forecast_local_currency_code
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__forecast_local_currency_code") }}
+
+      - name: fx_rate_to_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__fx_rate_to_lc") }}
+
+      - name: fx_rate_used
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__fx_rate_used") }}
+      
+      - name: one_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_actual_usd") }}
+
+      - name: one_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_forecast_lc") }}
+
+      - name: one_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_actual_lc") }}
+
+      - name: two_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__two_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__two_day_actual_usd") }}
+
+      - name: two_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__two_day_forecast_lc") }}
+
+      - name: two_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__two_day_actual_lc") }}
+
+      - name: three_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_actual_usd") }}
+
+      - name: three_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_forecast_lc") }}
+
+      - name: three_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_actual_lc") }}
+
+      - name: four_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__four_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__four_day_actual_usd") }}
+
+      - name: four_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__four_day_forecast_lc") }}
+
+      - name: four_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__four_day_actual_lc") }}
+
+      - name: five_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__five_day_forecast_usd") }}
+        data_tests:
+          - not_null
+      - name: five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__five_day_actual_usd") }}
+
+      - name: five_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__five_day_forecast_lc") }}
+
+      - name: five_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__five_day_actual_lc") }}
+
+      - name: six_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__six_day_forecast_usd") }}
+        data_tests:
+          - not_null
+      - name: six_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__six_day_actual_usd") }}
+
+      - name: six_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__six_day_forecast_lc") }}
+
+      - name: six_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__six_day_actual_lc") }}
+
+      - name: seven_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: seven_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_usd") }}
+
+      - name: seven_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_lc") }}
+
+      - name: seven_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_lc") }}
+
+      - name: height_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: height_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_usd") }}
+
+      - name: height_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_lc") }}
+
+      - name: height_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_lc") }}
+
+      - name: nine_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: nine_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_usd") }}
+
+      - name: nine_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_lc") }}
+
+      - name: nine_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_lc") }}
+
+      - name: ten_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: ten_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_usd") }}
+
+      - name: ten_day_forecast_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_forecast_lc") }}
+
+      - name: ten_day_actual_lc
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__seven_day_actual_lc") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__forecast_date") }}
+        data_tests:
+          - not_null
+
+      - name: saved_at
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__saved_at") }}
+        data_tests:
+          - not_null
+
+      - name: buffer_one_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_one_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_two_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_two_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_two_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_two_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_three_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_three_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_three_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_three_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_three_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_three_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_four_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_four_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_four_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_four_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_four_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_four_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_four_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_four_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_five_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_five_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_five_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_five_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_five_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_five_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_five_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_five_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_five_day_forecast_five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_five_day_forecast_five_day_actual_usd") }}
+
+      - name: buffer_six_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_six_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_six_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_six_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_six_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_six_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_six_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_six_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_six_day_forecast_five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_six_day_forecast_five_day_actual_usd") }}
+
+      - name: buffer_six_day_forecast_six_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_six_day_forecast_six_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_five_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_six_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_six_day_actual_usd") }}
+
+      - name: buffer_seven_day_forecast_seven_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_five_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_six_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_six_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_seven_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_height_day_forecast_height_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_five_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_six_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_six_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_seven_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_height_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_nine_day_forecast_nine_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_one_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_two_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_two_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_three_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_four_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_four_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_five_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_five_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_six_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_six_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_seven_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_height_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_nine_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: buffer_ten_day_forecast_ten_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__buffer_seven_day_forecast_seven_day_actual_usd") }}
+
+      - name: manual_adjustment_buffer
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__manual_adjustment_buffer") }}

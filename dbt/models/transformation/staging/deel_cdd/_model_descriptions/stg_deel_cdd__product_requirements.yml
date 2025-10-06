@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_cdd__product_requirements
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_cdd.product_requirements source for downstream data modeling.
+    columns:
+      - name: product_requirement_id
+        description: |
+          {{ doc("stg_deel_cdd__product_requirements__product_requirement_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_cdd__product_requirements___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_cdd__product_requirements__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_cdd__product_requirements__created_at") }}
+      
+      - name: products_config
+        description: |
+          {{ doc("stg_deel_cdd__product_requirements__products_config") }}
+      

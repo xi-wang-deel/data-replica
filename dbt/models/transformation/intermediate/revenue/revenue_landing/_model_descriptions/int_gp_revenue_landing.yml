@@ -1,0 +1,31 @@
+models:
+  - name: int_gp_revenue_landing
+    config:
+      group: revenue
+    description: | 
+      On this model, we have the final gp revenue landing forecast at msa contract level
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: landing_forecast_month
+        description: |
+          {{ doc("int_gp_revenue_landing__landing_forecast_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_gp_revenue_landing__contract_id") }}
+
+      - name: new_revenue_stream
+        description: |
+          {{ doc("int_gp_revenue_landing__new_revenue_stream") }}
+
+      - name: landing_forecast_amount_usd
+        description: |
+          {{ doc("int_gp_revenue_landing__landing_forecast_amount_usd") }}
+
+      - name: realized_revenue_usd
+        description: |
+          {{ doc("int_gp_revenue_landing__realized_revenue_usd") }}

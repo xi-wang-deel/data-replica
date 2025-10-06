@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: base_salesforce_deel__accounts
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null

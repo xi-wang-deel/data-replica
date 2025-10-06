@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: int_github_copilot_metrics
+    config:
+      group: ops
+    description:  |
+
+      Table containing aggregated metrics for GitHub Copilot usage, with one row per date.
+
+    columns:
+      - name: chat_copy_events
+        description: |
+          {{ doc("int_github_copilot_metrics__chat_copy_events") }}
+
+      - name: chat_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_chat_engaged_users") }}
+
+      - name: chat_insertion_events
+        description: |
+          {{ doc("int_github_copilot_metrics__chat_insertion_events") }}
+
+      - name: chat_lines_accepted
+        description: |
+          {{ doc("int_github_copilot_metrics__chat_lines_accepted") }}
+
+      - name: code_completions_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__ide_code_completions_engaged_users") }}
+
+      - name: completions_code_acceptances
+        description: |
+          {{ doc("int_github_copilot_metrics__completions_code_acceptances") }}
+
+      - name: completions_code_suggestions
+        description: |
+          {{ doc("int_github_copilot_metrics__completions_code_suggestions") }}
+
+      - name: completions_lines_accepted
+        description: |
+          {{ doc("int_github_copilot_metrics__completions_lines_accepted") }}
+
+      - name: completions_lines_suggested
+        description: |
+          {{ doc("int_github_copilot_metrics__completions_lines_suggested") }}
+
+      - name: date
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__date") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: dotcom_chat_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__dotcom_chat_engaged_users") }}
+
+      - name: pr_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__dotcom_pr_engaged_users") }}
+
+      - name: pr_summaries_created
+        description: |
+          {{ doc("int_github_copilot_metrics__pr_summaries_created") }}
+
+      - name: total_active_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__total_active_users") }}
+
+      - name: total_chats
+        description: |
+          {{ doc("int_github_copilot_metrics__total_chats") }}
+
+      - name: total_dotcom_chats
+        description: |
+          {{ doc("int_github_copilot_metrics__total_dotcom_chats") }}
+
+      - name: total_engaged_users
+        description: |
+          {{ doc("stg_api__github_copilot_metrics__total_engaged_users") }}
+
+      - name: total_lines_accepted
+        description: |
+          {{ doc("int_github_copilot_metrics__total_lines_accepted") }}

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_agreements
+    config:
+      group: contracts
+    description:  |
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table to store PEO Agreements from Profile
+
+    columns:
+      - name: peo_agreement_id
+        description: |
+          {{ doc("deel_peo_agreements__peo_agreement_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: peo_agreement_public_id
+        description: |
+          {{ doc("deel_peo_agreements__peo_agreement_public_id") }}
+
+      - name: signature_id
+        description: |
+          {{ doc("deel_peo_agreements__signature_id") }}
+
+      - name: file_submission_id
+        description: |
+          {{ doc("deel_peo_agreements__file_submission_id") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("deel_peo_agreements__employee_profile_id") }}
+
+      - name: peo_agreement_type
+        description: |
+          {{ doc("deel_peo_agreements__peo_agreement_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_peo_agreements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_peo_agreements__updated_at") }}

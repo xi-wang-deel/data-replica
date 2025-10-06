@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_landing__deel_payroll_management__cycles
+    config:
+      group: payroll
+    description:  |
+
+      Staging model to store data from landing.deel_payroll_management_stream.cycles database
+
+    columns:
+      - name: uuid
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__uuid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: calendar_id
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__calendar_id") }}
+
+      - name: cycle_id
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__cycle_id") }}
+
+      - name: group_id
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__group_id") }}
+
+      - name: estuary_meta_operation
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__estuary_meta_operation") }}
+
+      - name: state
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__state") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__created_at") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__cycle_start_date") }}
+
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__flow_published_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_landing__deel_payroll_management__cycles__updated_at") }}

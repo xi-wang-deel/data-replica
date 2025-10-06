@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_workforce_sizes
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.organization_workforce_sizes source for downstream data modeling.
+    columns:
+      - name: organization_workforce_sizes_id
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_sizes__organization_workforce_sizes_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        data_tests:
+          - unique
+
+      - name: workforce_size_filing_skips
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_sizes__workforce_size_filing_skips") }}
+      
+      - name: size
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_sizes__size") }}
+
+      - name: is_workforce_size_filing_required
+        description: |
+          {{ doc("stg_deel_public__organization_workforce_sizes__is_workforce_size_filing_required") }}

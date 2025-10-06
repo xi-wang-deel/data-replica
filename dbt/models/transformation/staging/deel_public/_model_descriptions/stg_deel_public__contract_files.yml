@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_files
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Herman Havrysh (Contracts Team)
+
+      SENSITIVE Contractor compliance doc file name.
+
+    columns:
+      - name: contract_file_id
+        description: |
+          {{ doc("deel_public_contract_files__contract_file_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_contract_files__contract_id") }}
+
+      - name: contract_requirement_id
+        description: |
+          {{ doc("deel_public_contract_files__contract_requirement_id") }}
+
+      - name: owner_profile_id
+        description: |
+          {{ doc("deel_public_contract_files__owner_profile_id") }}
+
+      - name: file_name
+        description: |
+          {{ doc("deel_public_contract_files__file_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_contract_files__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_contract_files__updated_at") }}

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__quotes_daily
+    config:
+      group: marketing
+    description: |
+
+      Slack Channel ID: C04SEHYPA85
+
+      This table contains daily snapshots of the Quotes object in Salesforce.
+
+    columns:
+      - name: id
+        data_tests:
+          - unique:
+              config:
+                where: "partition_date = current_date - 1"
+          - not_null

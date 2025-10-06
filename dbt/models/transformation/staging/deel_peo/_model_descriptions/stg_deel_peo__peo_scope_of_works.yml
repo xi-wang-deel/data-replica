@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_peo__peo_scope_of_works
+    config:
+      group: eor
+    description:  |
+
+      Table to store the peo scope of works
+
+    columns:
+
+      - name: peo_scope_of_work_id
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__peo_scope_of_work_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__peo_contract_id") }}
+
+      - name: peo_scope_of_work_public_id
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__peo_scope_of_work_public_id") }}
+
+      - name: scope_id
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__scope_id") }}
+
+      - name: seniority_id
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__seniority_id") }}
+
+      - name: holidays
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__holidays") }}
+
+      - name: time_off_type
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__time_off_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo__peo_scope_of_works__updated_at") }}
+

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__eor_contract_copyright_tax_reliefs
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.deel_eor_experience.eor_contract_copyright_tax_reliefs source for downstream data modeling.
+    columns:
+
+      - name: eor_contract_copyright_tax_relief_id
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__eor_contract_copyright_tax_relief_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_builder_submission_id
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__form_builder_submission_id") }}
+      
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__eor_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__status") }}
+      
+      - name: tax_percentage
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__tax_percentage") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__eor_contract_copyright_tax_reliefs__updated_at") }}
+      

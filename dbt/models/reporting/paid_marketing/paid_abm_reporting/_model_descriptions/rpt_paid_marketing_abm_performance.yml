@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: rpt_paid_marketing_abm_performance
+    config:
+      group: marketing
+    description: |
+      Data Owner: Max Schlafli, Revenue & Growth
+
+      Aggregated model which combines cost / click / impression data from paid platforms related to ABM marketing.
+      Data model is on a date / campaign / company level. This model will be updated to include ABM data from other
+      marketing channels, as well as attributed conversion data relevant to ABM marketing efforts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__reporting_date") }}
+
+      - name: campaign_join_key
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__campaign_join_key") }}
+
+      - name: traffic_source
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__traffic_source") }}
+
+      - name: marketing_program
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__marketing_program") }}
+
+      - name: account_name
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__account_name") }}
+
+      - name: num_engagements
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_engagements") }}
+
+      - name: num_clicks
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_clicks") }}
+
+      - name: num_lp_clicks
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_lp_clicks") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_impressions") }}
+
+      - name: cost
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__cost") }}

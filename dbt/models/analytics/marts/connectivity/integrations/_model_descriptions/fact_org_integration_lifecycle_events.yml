@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_org_integration_lifecycle_events
+    config:
+      group: connectivity
+    description: |
+      This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month.
+      It classifies each month as one of ne`, reactivation, retention, churn, or inactive.  
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: activity_month
+        description: |
+          {{ doc("common_fields__activity_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: is_active
+        description: |
+          {{ doc("fact_org_integration_lifecycle_events__is_active") }}
+
+      - name: lifecycle_status
+        description: |
+          {{ doc("fact_org_integration_lifecycle_events__lifecycle_status") }}
+
+      - name: first_active_month
+        description: |
+          {{ doc("common_fields__first_active_month") }}
+
+      - name: last_active_month
+        description: |
+          {{ doc("common_fields__last_active_month") }}
+
+      - name: activity_details
+        description: |
+          {{ doc("fact_org_integration_lifecycle_events__activity_details") }}

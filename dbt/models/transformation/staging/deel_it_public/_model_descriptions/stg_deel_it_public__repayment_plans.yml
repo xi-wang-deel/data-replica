@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__repayment_plans
+    config:
+      group: deel_it
+
+    description: Staging model for repayment plans from the deel_it_public source. This model cleans and prepares the repayment plan data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__repayment_plans__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: two_id
+        description: '{{ doc("stg_deel_it_public__repayment_plans__two_id") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__repayment_plans__status") }}'
+
+      - name: hofy_subsidiary_id
+        description: '{{ doc("stg_deel_it_public__repayment_plans__hofy_subsidiary_id") }}'
+
+      - name: billing_entity_id
+        description: '{{ doc("stg_deel_it_public__repayment_plans__billing_entity_id") }}'
+
+      - name: funding_checked_at
+        description: '{{ doc("stg_deel_it_public__repayment_plans__funding_checked_at") }}'
+
+      - name: number_of_periods
+        description: '{{ doc("stg_deel_it_public__repayment_plans__number_of_periods") }}'
+
+      - name: initial_amount
+        description: '{{ doc("stg_deel_it_public__repayment_plans__initial_amount") }}'
+
+      - name: initial_amount_currency
+        description: '{{ doc("stg_deel_it_public__repayment_plans__initial_amount_currency") }}'
+
+      - name: final_amount
+        description: '{{ doc("stg_deel_it_public__repayment_plans__final_amount") }}'
+
+      - name: final_amount_currency
+        description: '{{ doc("stg_deel_it_public__repayment_plans__final_amount_currency") }}'
+
+      - name: is_one_off
+        description: '{{ doc("stg_deel_it_public__repayment_plans__is_one_off") }}'
+
+      - name: cancelled_amount
+        description: '{{ doc("stg_deel_it_public__repayment_plans__cancelled_amount") }}'
+
+      - name: cancelled_amount_currency
+        description: '{{ doc("stg_deel_it_public__repayment_plans__cancelled_amount_currency") }}'
+
+      - name: cancel_on
+        description: '{{ doc("stg_deel_it_public__repayment_plans__cancel_on") }}'
+
+      - name: fulfilled_on
+        description: '{{ doc("stg_deel_it_public__repayment_plans__fulfilled_on") }}'
+
+      - name: type
+        description: '{{ doc("stg_deel_it_public__repayment_plans__type") }}'
+
+      - name: deleted_at
+        description: '{{ doc("stg_deel_it_public__repayment_plans__deleted_at") }}' 

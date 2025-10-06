@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hiring_salary_insight_reports
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.deel_public.hiring_salary_insight_reports source for downstream data modeling.
+    columns:
+      - name: hiring_salary_insight_report_id
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__hiring_salary_insight_report_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__organization_id") }}
+      
+      - name: upload_type
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__upload_type") }}
+      
+      - name: url
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__url") }}
+      
+      - name: report_status
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__report_status") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__updated_at") }}
+      
+      - name: sent_at
+        description: |
+          {{ doc("stg_deel_public__hiring_salary_insight_reports__sent_at") }}
+      

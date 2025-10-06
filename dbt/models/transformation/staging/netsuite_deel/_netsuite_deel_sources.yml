@@ -1,0 +1,56 @@
+version: 2
+
+sources:
+  - name: netsuite
+    database: RAW
+    tables:
+      - name: accounting_books
+      - name: accounting_periods
+      - name: accounts
+        columns:
+          - name: accounting_period_id
+      - name: classes
+      - name: consolidated_exchange_rates
+      - name: currencies
+      - name: customers
+      - name: departments
+      - name: expense_accounts
+      - name: income_accounts
+      - name: invoice_type
+      - name: items
+      - name: journal_type
+      - name: locations
+      - name: subsidiaries
+      - name: transaction_lines
+      - name: transactions
+      - name: vendor_types
+      - name: vendors
+
+  - name: netsuite_pg_public
+    database: RAW
+    tables:
+      - name: invoice_events
+
+  - name: netsuite_pg_dbutils
+    database: RAW
+    tables:
+      - name: database_model_details
+
+  - name: netsuite2
+    database: RAW
+    tables:
+      - name: transaction
+      - name: transactionline
+      - name: account
+      - name: accountingperiod
+      - name: approvalstatus
+      - name: customer
+      - name: currencyRate
+      - name: currency
+      - name: employee
+      - name: transactionaccountingline
+      - name: subsidiary
+      - name: previoustransactionaccountinglinelink
+      - name: vendor
+      - name: accountingbook
+      - name: accountingbooksubsidiaries

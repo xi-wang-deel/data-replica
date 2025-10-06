@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: cih_organizations_profiles
+    config:
+      group: sales
+      contract:
+          enforced: true
+
+    columns:
+      - name: organization_profile_id
+        data_tests:
+          - unique
+          - not_null
+        data_type: text
+
+      - name: organization_id
+        data_type: number
+
+      - name: profile_name
+        data_type: string
+
+      - name: profile_job_title
+        data_type: string
+
+      - name: profile_department
+        data_type: string
+
+      - name: profile_email
+        data_type: string
+
+      - name: profile_management_level
+        data_type: string
+
+      - name: profile_mobile_phone_number
+        data_type: string
+
+      - name: profile_linkedin_url
+        data_type: string
+
+      - name: profile_country
+        data_type: string

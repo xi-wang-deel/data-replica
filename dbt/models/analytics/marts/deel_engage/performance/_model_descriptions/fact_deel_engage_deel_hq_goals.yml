@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: fact_deel_engage_deel_hq_goals
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      The model contains Deel HQ goal data e.g. OKRS. This is for the Deel Engage Performance module
+    columns:
+      - name: goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__goal_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__created_by_hris_organization_user_id") }}
+      
+      - name: goal_status_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__goal_status_id") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__title") }}
+      
+      - name: path
+        description: |
+          {{ doc("stg_deel_hr_suite__goals__path") }}
+      
+      - name: goal_1_title
+        description: |
+          {{ doc("int_deel_engage_deel_hq_goals__goal_1_title") }}
+      
+      - name: goal_2_title
+        description: |
+          {{ doc("int_deel_engage_deel_hq_goals__goal_2_title") }}
+      
+      - name: goal_3_title
+        description: |
+          {{ doc("int_deel_engage_deel_hq_goals__goal_3_title") }}
+      
+      - name: goal_4_title
+        description: |
+          {{ doc("int_deel_engage_deel_hq_goals__goal_4_title") }}
+      
+      - name: goal_5_title
+        description: |
+          {{ doc("int_deel_engage_deel_hq_goals__goal_5_title") }}
+      
+      - name: goal_6_title
+        description: |
+          {{ doc("int_deel_engage_deel_hq_goals__goal_6_title") }}

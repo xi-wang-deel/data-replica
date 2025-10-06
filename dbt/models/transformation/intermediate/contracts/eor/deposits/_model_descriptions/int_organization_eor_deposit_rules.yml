@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_organization_eor_deposit_rules
+    config:
+      group: eor
+    description:  |
+      Dev Owner: None
+      
+      This intermediate model consolidates data on country-wide deposit exceptions per organization, and shows how many EOR contracts
+      each exception applies to.
+
+    columns:
+      - name: eor_deposit_unique_id
+        description: |
+          {{ doc("organization_eor_deposit_rules__eor_deposit_unique_id") }}
+        data_tests:
+          - unique
+          - not_null

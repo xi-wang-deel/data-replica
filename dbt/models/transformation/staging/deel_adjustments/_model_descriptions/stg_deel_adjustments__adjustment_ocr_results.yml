@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__adjustment_ocr_results
+    config:
+      group: payroll
+    description:  |
+
+      Staging model that contains the OCR results from adjustments
+
+    columns:
+      - name: adjustment_ocr_result_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_results__adjustment_ocr_result_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: attachment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_results__attachment_id") }}
+
+      - name: ocr_result
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_results__ocr_result") }}
+
+      - name: ocr_result_key
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_results__ocr_result_key") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_results__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_adjustments__adjustment_ocr_results__updated_at") }}

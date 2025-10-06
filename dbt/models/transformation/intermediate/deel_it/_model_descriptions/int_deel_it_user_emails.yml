@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_deel_it_user_emails
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that consolidates user email information by pivoting work and personal emails
+      for each identity. This model provides the latest work and personal email addresses along with
+      work email domain for each user identity.
+
+    columns:
+      - name: identity_id
+        description: |
+          {{ doc("int_deel_it_user_emails__identity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: work_email
+        description: |
+          {{ doc("int_deel_it_user_emails__work_email") }}
+
+      - name: personal_email
+        description: |
+          {{ doc("int_deel_it_user_emails__personal_email") }}
+
+      - name: work_email_domain
+        description: |
+          {{ doc("int_deel_it_user_emails__work_email_domain") }} 

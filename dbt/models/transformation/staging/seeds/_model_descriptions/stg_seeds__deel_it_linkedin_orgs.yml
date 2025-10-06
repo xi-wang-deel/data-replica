@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_linkedin_orgs
+    config:
+      group: deel_it
+    description: |
+
+      Staging model for Deel IT LinkedIn organization data with duplicate removal.
+
+    columns:
+      - name: salesforce_id
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__salesforce_id") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: company_name
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__company_name") }}'
+
+      - name: headquarters_country
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__headquarters_country") }}'
+
+      - name: company_size
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__company_size") }}'
+
+      - name: employee_count
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__employee_count") }}'
+
+      - name: employee_growth
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__employee_growth") }}'
+
+      - name: target_employee_count
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__target_employee_count") }}'
+
+      - name: target_employee_growth
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__target_employee_growth") }}'
+
+      - name: jobs_posted
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__jobs_posted") }}'
+
+      - name: industry_l1
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__industry_l1") }}'
+
+      - name: industry_l2
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__industry_l2") }}'
+
+      - name: is_customer
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__is_customer") }}'
+
+      - name: duplicate_count
+        description: '{{ doc("stg_seeds__deel_it_linkedin_orgs__duplicate_count") }}' 

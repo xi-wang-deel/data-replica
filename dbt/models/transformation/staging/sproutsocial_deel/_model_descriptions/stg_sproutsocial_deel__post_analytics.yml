@@ -1,0 +1,263 @@
+version: 2
+
+models:
+  - name: stg_sproutsocial_deel__post_analytics
+    config:
+      group: marketing
+    description: |
+      Staging model for Sprout Social post-level analytics across networks.
+      API Documentation: https://api.sproutsocial.com/docs/#post-types
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__profile_id") }}
+        data_tests:
+          - not_null
+
+      - name: post_id
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_id") }}
+        data_tests:
+          - not_null
+
+      - name: platform_source
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__platform_source") }}
+
+      - name: post_category
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_category") }}
+
+      - name: post_type
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_type") }}
+
+      - name: post_content_category
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_content_category") }}
+
+      - name: post_hashtags
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_hashtags") }}
+
+      - name: post_tags_internal
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_tags_internal") }}
+
+      - name: facebook_post_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: facebook_post_paid_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: facebook_post_organic_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: facebook_post_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_comments") }}
+
+      - name: facebook_post_reactions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_reactions") }}
+
+      - name: facebook_post_shares
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_shares") }}
+
+      - name: facebook_post_clicks
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_clicks") }}
+
+      - name: facebook_post_other_clicks
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_other_clicks") }}
+
+      - name: facebook_post_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: facebook_post_paid_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: facebook_post_organic_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: instagram_post_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: instagram_post_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_comments") }}
+
+      - name: instagram_post_likes
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_likes") }}
+
+      - name: instagram_post_saves
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_saves") }}
+
+      - name: instagram_post_shares
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_shares") }}
+
+      - name: instagram_post_story_replies
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_story_replies") }}
+
+      - name: instagram_post_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: linkedin_post_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: linkedin_post_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_comments") }}
+
+      - name: linkedin_post_clicks
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_clicks") }}
+
+      - name: linkedin_post_reactions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_reactions") }}
+
+      - name: linkedin_post_shares
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_shares") }}
+
+      - name: linkedin_post_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: tiktok_post_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: tiktok_post_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_comments") }}
+
+      - name: tiktok_post_likes
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_likes") }}
+
+      - name: tiktok_post_shares
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_shares") }}
+
+      - name: tiktok_post_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: twitter_post_impressions
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_impressions") }}
+
+      - name: twitter_post_likes
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_likes") }}
+
+      - name: twitter_post_reposts
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_reposts") }}
+
+      - name: twitter_post_clicks
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_clicks") }}
+
+      - name: twitter_post_other_clicks
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_other_clicks") }}
+
+      - name: twitter_post_other_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_other_engagements") }}
+
+      - name: twitter_post_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: twitter_post_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_comments") }}
+
+      - name: youtube_post_shares
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_shares") }}
+
+      - name: youtube_post_subscribers_gained
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_subscribers_gained") }}
+
+      - name: youtube_post_comments
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_comments") }}
+
+      - name: youtube_post_dislikes
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_dislikes") }}
+
+      - name: youtube_post_likes
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_likes") }}
+
+      - name: youtube_post_video_views
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_video_views") }}
+
+      - name: youtube_post_clicks
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__network_post_clicks") }}
+
+      - name: facebook_post_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: instagram_post_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: linkedin_post_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: tiktok_post_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: twitter_post_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: youtube_post_engagements
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__network_profile_engagements") }}
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_sproutsocial_deel__profile_analytics__traffic_date") }}
+        data_tests:
+          - not_null
+
+      - name: post_created_time
+        description: |
+          {{ doc("stg_sproutsocial_deel__post_analytics__post_created_time") }}

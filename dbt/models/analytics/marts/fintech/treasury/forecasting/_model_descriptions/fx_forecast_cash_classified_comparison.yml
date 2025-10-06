@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: fx_forecast_cash_classified_comparison
+    config:
+      group: finance
+    description:  |
+
+      Table comparing fx forecast and cash classified. Aggrgated at a different level than the rest of the fx forecast.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__currency") }}
+
+      - name: direction
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__direction") }}
+
+      - name: forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__forecast_amount_usd") }}
+
+      - name: fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__fact_amount_usd") }}
+
+      - name: tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__tms_cash_amount_usd") }}
+
+      - name: forecast_type_aggregated
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__forecast_type_aggregated") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__forecast_date") }}
+
+      - name: one_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: two_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: three_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: four_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: five_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: six_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: seven_day_rolling_fact_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_fact_amount_usd") }}
+
+      - name: one_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+
+      - name: two_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+
+      - name: three_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+
+      - name: four_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+
+      - name: five_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+
+      - name: six_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+
+      - name: seven_day_rolling_forecast_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_forecast_amount_usd") }}
+          
+      - name: one_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}
+
+      - name: two_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}
+
+      - name: three_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}
+
+      - name: four_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}
+
+      - name: five_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}
+
+      - name: six_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}
+
+      - name: seven_day_rolling_tms_cash_amount_usd
+        description: |
+          {{ doc("fx_forecast_cash_classified_comparison__rolling_tms_cash_amount_usd") }}

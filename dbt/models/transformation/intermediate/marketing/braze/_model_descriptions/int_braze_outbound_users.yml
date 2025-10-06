@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: int_braze_outbound_users
+    config:
+      group: sales
+    description: |
+      
+      Intermediate for enrichment info on contact (account user) level, for purpose of populating braze outbound models
+
+    columns:
+      - name: user_profile_org_key
+        description: |
+          {{ doc("int_braze_outbound_user__user_profile_org_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__profile__user_id") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public__profile__profile_type") }}
+
+      - name: is_employee
+        description: |
+          {{ doc("stg_deel_public__profile__is_employee") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__profile__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public__profile__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public__profile__last_name") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_public__profile__country") }}
+
+      - name: is_eligible_for_advance
+        description: |
+          {{ doc("int_profile__is_eligible_for_advance") }}
+
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public__profile__kyc") }}
+
+      - name: tax_residence_country
+        description: |
+          {{ doc("stg_deel_public__profile__tax_residence_country") }}
+
+      - name: job_title_enriched
+        description: |
+          {{ doc("int_account_user_enriched__job_title_enriched") }}
+
+      - name: management_level_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_management_level") }}
+
+      - name: direct_phone_number_enriched
+        description: |
+          {{ doc("int_account_user_enriched__zoominfo_direct_phone_number") }}
+
+      - name: department_enriched
+        description: |
+          {{ doc("int_account_user_enriched__department_enriched") }}
+
+      - name: city_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_city") }}
+
+      - name: country_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_country") }}
+
+      - name: linkedin_profile_url_enriched
+        description: |
+          {{ doc("stg_zoominfo_deel_contacts__zoominfo_linkedin_profile_url") }}
+
+      - name: hire_date_enriched
+        description: |
+          {{ doc("stg_cognism_account_user__cognism_prospect_current_position_start_date") }}

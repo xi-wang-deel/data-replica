@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fact_deel_local_payroll_cycles
+    config:
+      group: payroll
+    description:  |
+
+      Fact model with aggregated metrics for payroll cycle from provider system
+
+    columns:
+      - name: payroll_run_id
+        description: |
+          {{ doc("stg_deel_payroll_data_sync_hub__provider_change_logs__payroll_run_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: count_api_inputs
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__count_api_inputs") }}
+
+      - name: count_inputs
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__count_inputs") }}
+
+      - name: count_screen_inputs
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__count_screen_inputs") }}
+
+      - name: count_upload_inputs
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__count_upload_inputs") }}
+
+      - name: delta_first_last_timestamp_days
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__delta_first_last_timestamp_days") }}
+
+      - name: first_input_timestamp
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__first_input_timestamp") }}
+
+      - name: is_cycle_automated
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__is_cycle_automated") }}
+
+      - name: last_input_timestamp
+        description: |
+          {{ doc("fact_deel_local_payroll_cycles__last_input_timestamp") }}

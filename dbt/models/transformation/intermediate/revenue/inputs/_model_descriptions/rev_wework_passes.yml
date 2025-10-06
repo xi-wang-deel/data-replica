@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: rev_wework_passes
+    config:
+      group: finance
+    columns:
+      - name: report_id
+        data_tests:
+          - unique
+          - not_null

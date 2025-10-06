@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__inv_l2_invoice_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.inv_l2_invoice_live source for downstream data modeling.
+    columns:
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live___id") }}
+      
+      - name: bill_from_entity_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__bill_from_entity_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__transaction_id") }}
+      
+      - name: line_item_ids
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__line_item_ids") }}
+      
+      - name: paid_at
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__paid_at") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__organization_id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__worker_id") }}
+      
+      - name: invoice_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__contract_id") }}
+      
+      - name: bill_to_entity_id
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__bill_to_entity_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__status") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__source_table") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__label") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__source_schema") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__amount") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__currency") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__version") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__description") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__type") }}
+      
+      - name: issued_at
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__issued_at") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__due_date") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__source_system_timestamp") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__inv_l2_invoice_live__processing_timestamp") }}
+      

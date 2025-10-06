@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_master_eor_deposits
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model serving as a source of truth for all EOR deposits related data.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        data_tests:
+          - unique
+          - not_null

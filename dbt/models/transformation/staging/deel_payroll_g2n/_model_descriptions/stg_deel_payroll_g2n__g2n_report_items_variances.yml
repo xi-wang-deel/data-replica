@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_g2n__g2n_report_items_variances
+    config:
+      group: payroll
+    description:  |
+
+      Staging model referencing the postgres table deel.payroll_g2n.g2n_report_items_variances with G2N report item variances between current cycle and last cycle.
+      The data can be find in https://admin.deel.network/payroll/g2n-variances
+
+    columns:
+      - name: g2n_report_item_variance_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__g2n_report_item_variance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__contract_oid") }}
+
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__g2n_report_item_id") }}
+
+      - name: last_g2n_report_item_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__last_g2n_report_item_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__payroll_event_id") }}
+
+      - name: payroll_report_column_id
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__payroll_report_column_id") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__category") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__currency") }}
+
+      - name: difference
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__difference") }}
+
+      - name: label
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__label") }}
+
+      - name: last_value
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__last_value") }}
+
+      - name: percentual_difference
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__percentual_difference") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__status") }}
+
+      - name: subcategory
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__subcategory") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__value") }}
+
+      - name: automated_explanation_ran_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__automated_explanation_ran_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_report_items_variances__updated_at") }}

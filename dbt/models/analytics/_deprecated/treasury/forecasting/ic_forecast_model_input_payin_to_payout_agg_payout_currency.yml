@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_payin_to_payout_agg_payout_currency
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Density function mapping for each day of the week, the percentage of payin transformed to payout in the following days.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg_payout_currency__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: previous_payout_currency
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg_payout_currency__previous_payout_currency") }}
+
+      - name: diff_day_payin_to_payout
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg_payout_currency__diff_day_payin_to_payout") }}
+
+      - name: pct_payout_per_day
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg_payout_currency__pct_payout_per_day") }}
+
+      - name: pay_in_week_day
+        description: |
+          {{ doc("ic_forecast_model_input_payin_to_payout_agg_payout_currency__pay_in_week_day") }}

@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_snowflake_public__roles
+    config:
+      group: data_platform
+    description: |
+      This table contains the Snowflake existing roles.
+
+    columns:
+      - name: role_id
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_id') }}
+        data_type: integer
+        data_tests:
+          - unique
+          - not_null
+
+      - name: role_instance_id
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_instance_id') }}
+        data_type: integer
+
+      - name: role_name
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_name') }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: role_type
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_type') }}
+        data_type: varchar
+        data_tests:
+          - not_null
+
+      - name: role_comment
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_comment') }}
+        data_type: varchar
+
+      - name: role_owner
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_owner') }}
+        data_type: varchar
+
+      - name: owner_role_type
+        description: |
+          {{ doc('stg_snowflake_public__roles__owner_role_type') }}
+        data_type: varchar
+
+      - name: role_database_name
+        description: |
+          {{ doc('stg_snowflake_public__roles__role_database_name') }}
+        data_type: varchar
+
+      - name: created_on
+        description: |
+          {{ doc("stg_snowflake_public__roles__created_on") }}
+        data_type: timestamp
+        data_tests:
+          - not_null
+
+      - name: is_active
+        description: |
+          {{ doc("stg_snowflake_public__roles__is_active") }}
+        data_type: boolean
+        data_tests:
+          - not_null   
+
+      - name: deleted_on
+        description: |
+          {{ doc("stg_snowflake_public__roles__deleted_on") }}
+        data_type: timestamp
+
+        

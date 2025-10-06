@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: fact_deel_it_storage_assignments
+    config:
+      group: deel_it
+    description:  |
+
+      We offer our customers the ability to store and reuse items. If a customers employee leaves, they can ship the laptop back to us and well hold it, refresh it and ship it to a new employee when they start. All items being help in storage are tracked as storage assignments.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: item_id
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__item_id") }}
+
+      - name: management_contract_id
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__management_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__organization_id") }}
+
+      - name: activation_fee_amount
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__activation_fee_amount") }}
+
+      - name: activation_fee_currency
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__activation_fee_currency") }}
+
+      - name: activation_fee_gbp
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__activation_fee_gbp") }}
+
+      - name: at_warehouse_on
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__at_warehouse_on") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__billing_entity_name") }}
+
+      - name: collection_country
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__collection_country") }}
+
+      - name: collection_with_courier_on
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__collection_with_courier_on") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__contract_type") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__delivered_on") }}
+
+      - name: delivery_country
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__delivery_country") }}
+
+      - name: delivery_with_courier_on
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__delivery_with_courier_on") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__hofy_subsidiary_name") }}
+
+      - name: management_contract_country
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__management_contract_country") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__organization_name") }}
+
+      - name: ownership
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__ownership") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__product_brand") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__product_name") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__status") }}
+
+      - name: storage_assignment_sequence
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__storage_assignment_sequence") }}
+
+      - name: storage_monthly_fee_amount
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__storage_monthly_fee_amount") }}
+
+      - name: storage_monthly_fee_currency
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__storage_monthly_fee_currency") }}
+
+      - name: storage_monthly_fee_gbp
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__storage_monthly_fee_gbp") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__warehouse_name") }}
+
+      - name: collection_cancelled_at
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__collection_cancelled_at") }}
+
+      - name: collection_pending_at
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__collection_pending_at") }}
+
+      - name: delivery_pending_at
+        description: |
+          {{ doc("fact_deel_it_storage_assignments__delivery_pending_at") }}
+

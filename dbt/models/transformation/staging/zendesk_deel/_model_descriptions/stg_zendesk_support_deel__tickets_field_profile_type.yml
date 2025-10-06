@@ -1,0 +1,37 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_field_profile_type
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Returns a list of fields for the custom drop-down profile_type.
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__unique_key") }}
+    data_tests:
+      - unique
+      - not_null
+
+  - name: profile_type_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__profile_type_id") }}
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__ticket_id") }}
+
+    # Strings
+  - name: value
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__value") }}
+
+    # Numerics
+  - name: index
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_profile_type__index") }}

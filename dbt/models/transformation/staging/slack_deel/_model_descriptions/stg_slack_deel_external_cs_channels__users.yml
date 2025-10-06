@@ -1,0 +1,158 @@
+version: 2
+
+models:
+  - name: stg_slack_deel_external_cs_channels__users
+    config:
+      group: ops
+    description:  |
+        Staging model for Slack CS users from Deel's external Slack integration.
+
+    columns:
+      # IDs
+      - name: slack_cs_user_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_cs_user_team_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_team_id") }}
+
+      - name: slack_cs_user_theme_color_id
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_theme_color_id") }}
+
+      - name: slack_cs_user_profile_avatar_hash
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_avatar_hash") }}
+
+      # Strings
+      - name: slack_cs_user_real_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_real_name") }}
+
+      - name: slack_cs_user_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_name") }}
+
+      - name: slack_cs_user_timezone
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_timezone") }}
+
+      - name: slack_cs_user_timezone_label
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_timezone_label") }}
+
+      - name: slack_cs_user_profile_status_emoji
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_status_emoji") }}
+
+      - name: slack_cs_user_profile_status_text
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_status_text") }}
+
+      - name: slack_cs_user_profile_display_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_display_name") }}
+
+      - name: slack_cs_user_profile_display_name_normalized
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_display_name_normalized") }}
+
+      - name: slack_cs_user_profile_real_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_real_name") }}
+
+      - name: slack_cs_user_profile_real_name_normalized
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_real_name_normalized") }}
+
+      - name: slack_cs_user_profile_title
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_title") }}
+
+      - name: slack_cs_user_profile_last_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_last_name") }}
+
+      - name: slack_cs_user_profile_first_name
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_first_name") }}
+
+      - name: slack_cs_user_profile_team
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_team") }}
+
+      - name: slack_cs_user_profile_skype
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_skype") }}
+
+      - name: slack_cs_user_profile_phone
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_phone") }}
+
+      - name: slack_cs_user_profile_email
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_email") }}
+
+      - name: slack_cs_user_profile_image_original
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_profile_image_original") }}
+
+      # Numerics
+      - name: utc_offset_hours
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__utc_offset_hours") }}
+
+      # Booleans
+      - name: slack_cs_user_is_admin
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_admin") }}
+
+      - name: slack_cs_user_has_2fa
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_has_2fa") }}
+
+      - name: slack_cs_user_is_owner
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_owner") }}
+
+      - name: slack_cs_user_is_primary_owner
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_primary_owner") }}
+
+      - name: slack_cs_user_is_restricted
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_restricted") }}
+
+      - name: slack_cs_user_is_ultra_restricted
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_ultra_restricted") }}
+
+      - name: slack_cs_user_is_bot
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_bot") }}
+
+      - name: slack_cs_user_is_app_user
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_app_user") }}
+
+      - name: slack_cs_user_is_deleted
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_is_deleted") }}
+
+      # Timestamps
+      - name: slack_cs_user_published_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_published_at") }}
+
+      - name: slack_cs_user_updated_at
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_updated_at") }}
+
+      # JSON
+      - name: slack_cs_user_flow_document
+        description: |
+          {{ doc("stg_slack_deel_external_cs_channels__users__slack_cs_user_flow_document") }}

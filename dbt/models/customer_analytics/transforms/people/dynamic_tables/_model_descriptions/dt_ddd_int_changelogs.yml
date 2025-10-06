@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dt_ddd_int_changelogs
+    config:
+      group: data_platform
+    description: |
+      This model gathers all changelogs.
+
+    columns:
+      - name: worker_profile_id
+        description: |
+          {{ doc("dt_ddd_int_changelogs__worker_profile_id") }}
+
+      - name: changed_at
+        description: |
+          {{ doc("dt_ddd_int_changelogs__changed_at") }}
+
+      - name: changed_key
+        description: |
+          {{ doc("dt_ddd_int_changelogs__changed_key") }}
+
+      - name: array_index
+        description: |
+          {{ doc("dt_ddd_int_changelogs__array_index") }}
+
+      - name: current_key
+        description: |
+          {{ doc("dt_ddd_int_changelogs__current_key") }}
+
+      - name: key_value
+        description: |
+          {{ doc("dt_ddd_int_changelogs__key_value") }}
+
+      - name: value_type
+        description: |
+          {{ doc("dt_ddd_int_changelogs__value_type") }}
+
+      - name: change_reason
+        description: |
+          {{ doc("dt_ddd_int_changelogs__change_reason") }}
+
+      - name: change_reason_description
+        description: |
+          {{ doc("dt_ddd_int_changelogs__change_reason_description") }}

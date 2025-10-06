@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: eor_termination_next_employer_trackers
+    config:
+      group: eor
+    description:  |
+
+      Table to track “Take Deel to your next employer” initiative after termination
+
+    columns:
+      - name: next_employer_tracker_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__next_employer_tracker_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__eor_contract_id") }}
+
+      - name: referral_invitation_id
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__referral_invitation_id") }}
+
+      - name: employee_personal_email
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__employee_personal_email") }}
+
+      - name: employee_shared_contact
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__has_employee_shared_contact") }}
+
+      - name: feedback_comment
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__feedback_comment") }}
+
+      - name: feedback_rating
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__feedback_rating") }}
+
+      - name: next_contact_email
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__next_contact_email") }}
+
+      - name: next_contact_name
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__next_contact_name") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__organization_name") }}
+
+      - name: organization_website
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__organization_website") }}
+
+      - name: reason_for_leaving
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__reason_for_leaving") }}
+
+      - name: reward_amount
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__reward_amount") }}
+
+      - name: reward_method
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__reward_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__status") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__termination_next_employer_trackers__updated_at") }}

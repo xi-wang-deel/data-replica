@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__subscriptions
+    config:
+      group: deel_it
+    description: |
+      Staging model for billing entities from Deel IT public stream.
+      Contains billing data with pricing, quantities, and billing frequency information.
+    columns:
+      - name: subscription_id
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__subscription_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__organization_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__created_by") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__updated_by") }}
+
+      - name: billing_frequency
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__billing_frequency") }}
+
+      - name: billing_type
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__billing_type") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__price_currency") }}
+
+      - name: unit_price_currency
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__unit_price_currency") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__version") }}
+
+      - name: billed_amount
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__billed_amount") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__price_amount") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__quantity") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__unit_price_amount") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_it_public__subscriptions__deleted_at") }}

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_deel_it_servicing_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates servicing costs for rental and purchase contracts.
+      This model handles both bundled service costs (included in rental) and unbundled
+      service addon costs (purchased separately).
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_servicing_costs__rental_contract_id") }}
+        data_tests:
+          - unique
+
+          
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_servicing_costs__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_servicing_costs__contract_addon_id") }}
+
+      - name: service_cost_type
+        description: |
+          {{ doc("int_deel_it_servicing_costs__service_cost_type") }}
+
+      - name: service_cost_usd
+        description: |
+          {{ doc("int_deel_it_servicing_costs__service_cost_usd") }}
+

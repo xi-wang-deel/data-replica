@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: im_ashby_referrals
+    config:
+      group: people
+    description: |
+      Information Mart table containing Ashby referral data, joining workers, applications, and referral metadata for analytics and reporting.
+    columns:
+      - name: referred_name
+        description: |
+          {{ doc('ddd_int_workers__full_name') }}
+
+      - name: referred_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+
+      - name: referrer_email
+        description: |
+          {{ doc('stg_ashby_deel__app_users__email') }}
+
+      - name: referral_date
+        description: |
+          {{ doc('stg_ashby_deel__referrals__referral_created_at') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        tests:
+          - not_null
+
+      - name: worker_status
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_status') }}
+
+      - name: worker_start_date
+        description: |
+          {{ doc('ddd_int_workers__start_date') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level') }}
+
+      - name: source_title
+        description: |
+          {{ doc('stg_ashby_deel__sources__source_title') }}
+
+      - name: source_type_title
+        description: |
+          {{ doc('stg_ashby_deel__source_types__source_type_title') }}
+
+      - name: application_status
+        description: |
+          {{ doc('stg_ashby_deel__applications__application_status') }}

@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: accounting_vendors_snapshot
+    description: "Clean accounting.vendors table on transformation DB"
+
+    columns:
+      - name: vendor_id
+        description: Technical id for the vendor
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

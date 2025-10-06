@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: stg_deel_expense_cards__expense_events
+    config:
+      group: payments
+    description: |
+
+      The expense cards pos transaction events to adjustments history table
+
+    columns:
+      - name: cards_tx_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__cards_tx_id") }}
+      
+      - name: expense_event_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__expense_event_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: provider_tx_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__provider_tx_id") }}
+      
+      - name: network_transaction_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__network_transaction_id") }}
+      
+      - name: parent_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__parent_id") }}
+      
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__adjustment_id") }}
+      
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__event_id") }}
+      
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__employee_id") }}
+      
+      - name: merchant_category_code
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__merchant_category_code") }}
+      
+      - name: account_currency
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__account_currency") }}
+      
+      - name: event_type
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__event_type") }}
+      
+      - name: transaction_currency
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__transaction_currency") }}
+      
+      - name: merchant_name
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__merchant_name") }}
+      
+      - name: merchant_country
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__merchant_country") }}
+      
+      - name: merchant_city
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__merchant_city") }}
+      
+      - name: transaction_amount
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__transaction_amount") }}
+      
+      - name: account_amount
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__account_amount") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events___fivetran_synced") }}
+      
+      - name: event
+        description: |
+          {{ doc("stg_deel_expense_cards__expense_events__event") }}

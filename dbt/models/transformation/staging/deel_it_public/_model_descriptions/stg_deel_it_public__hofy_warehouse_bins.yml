@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__hofy_warehouse_bins
+    config:
+      group: deel_it
+    description: |
+      Staging model for Hofy warehouse bins. Contains bin/location information
+      within Hofy warehouses for item storage and organization.
+    columns:
+      - name: id
+        description: |
+          {{ doc('stg_deel_it_public__hofy_warehouse_bins__id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hofy_warehouse_id
+        description: |
+          {{ doc('stg_deel_it_public__hofy_warehouse_bins__hofy_warehouse_id') }}
+        data_tests:
+          - not_null
+      
+      - name: identifier
+        description: |
+          {{ doc('stg_deel_it_public__hofy_warehouse_bins__identifier') }}
+        data_tests:
+          - not_null 

@@ -1,0 +1,925 @@
+Job Title,Salary,YoY,Country
+Accountant,"$ 57,445",1.2%,US
+Administrative Assistant,"$ 41,753",1.5%,US
+Attorney,"$ 98,543",-0.8%,US
+Bank Teller,"$ 32,206",3.2%,US
+Barista,"$ 25,752",2.9%,US
+Bartender,"$ 35,201",0.8%,US
+Business Analyst,"$ 66,810",1.8%,US
+Business Development Manager,"$ 68,864",-4.1%,US
+Buyer,"$ 58,224",0.3%,US
+Cashier,"$ 28,396",3.0%,US
+Certified Nursing Assistant,"$ 29,251",3.3%,US
+Civil Engineer,"$ 71,053",2.6%,US
+Claims Adjuster,"$ 54,234",1.8%,US
+Communications Manager,"$ 70,249",2.3%,US
+Construction Laborer,"$ 41,560",4.4%,US
+Consultant,"$ 74,331",0.6%,US
+Customer Service Manager,"$ 55,127",1.0%,US
+Customer Service Representative,"$ 38,359",3.6%,US
+Data Analyst,"$ 62,544",2.7%,US
+Data Scientist,"$ 98,330",1.7%,US
+Delivery Driver,"$ 41,032",2.3%,US
+Design Engineer,"$ 73,789",0.9%,US
+Electrical Engineer,"$ 79,921",1.7%,US
+Emergency Medical Technician,"$ 35,622",2.9%,US
+Field Engineer,"$ 71,993",3.8%,US
+Financial Advisor,"$ 55,301",0.7%,US
+Financial Analyst,"$ 64,546",1.3%,US
+Graphic Designer,"$ 46,221",1.1%,US
+Human Resources Manager,"$ 70,262",-0.5%,US
+Insurance Agent,"$ 41,122",0.6%,US
+IT Manager,"$ 85,419",1.4%,US
+Java Developer,"$ 77,025",0.2%,US
+Licensed Practical Nurse,"$ 44,213",2.1%,US
+Loan Officer,"$ 47,514",-0.1%,US
+Machine Operator,"$ 40,626",4.2%,US
+Maintenance Technician,"$ 45,528",3.8%,US
+Maintenance Worker,"$ 40,727",-2.3%,US
+Manufacturing Engineer,"$ 75,084",2.0%,US
+Marketing Manager,"$ 69,286",2.9%,US
+Material Handler,"$ 36,586",1.2%,US
+Mechanical Engineer,"$ 76,598",1.5%,US
+Medical Assistant,"$ 33,835",1.8%,US
+Medical Technologist,"$ 55,206",1.9%,US
+Office Manager,"$ 48,221",2.5%,US
+Operations Analyst,"$ 56,528",0.9%,US
+Operations Manager,"$ 70,094",1.3%,US
+Paralegal,"$ 50,732",2.4%,US
+Pharmacist,"$ 125,441",-1.6%,US
+Pharmacy Technician,"$ 32,254",5.2%,US
+Physical Therapist,"$ 76,547",3.2%,US
+Process Engineer,"$ 80,527",1.7%,US
+Producer,"$ 52,654",2.7%,US
+Product Manager,"$ 97,476",2.1%,US
+Production Manager,"$ 68,768",2.2%,US
+Professor,"$ 88,529",1.4%,US
+Program Manager,"$ 76,869",1.9%,US
+Programmer Analyst,"$ 70,994",1.1%,US
+Project Manager,"$ 76,076",1.2%,US
+Property Manager,"$ 51,730",0.0%,US
+Quality Engineer,"$ 74,721",2.6%,US
+Recruiter,"$ 52,599",2.2%,US
+Registered Nurse,"$ 68,274",1.6%,US
+Research Assistant,"$ 30,718",2.2%,US
+Restaurant Cook,"$ 29,139",1.7%,US
+Restaurant Manager,"$ 50,553",2.3%,US
+Retail Key Holder,"$ 30,225",1.8%,US
+Sales Manager,"$ 64,886",2.5%,US
+Sales Representative,"$ 49,904",3.9%,US
+Security Officer,"$ 36,159",4.6%,US
+Server,"$ 34,326",1.6%,US
+Software Engineer,"$ 89,849",2.3%,US
+Solutions Architect,"$ 108,564",2.2%,US
+Store Manager,"$ 50,162",1.8%,US
+Systems Engineer,"$ 80,936",2.1%,US
+Tax Manager,"$ 94,006",1.6%,US
+Teacher,"$ 48,075",2.2%,US
+Technical Editor,"$ 51,598",1.9%,US
+Technical Support,"$ 47,699",2.9%,US
+Technician,"$ 47,201",2.2%,US
+Truck Driver,"$ 56,252",4.2%,US
+UX Designer,"$ 76,844",-0.3%,US
+Warehouse Associate,"$ 44,257",5.0%,US
+Web Designer,"$ 53,628",-0.5%,US
+Web Developer,"$ 67,484",2.3%,US
+Accountant,"$ 59,444",2.0%,US
+Administrative Assistant,"$ 43,909",2.2%,US
+Attorney,"$ 105,712",-0.0%,US
+Bank Teller,"$ 33,261",3.9%,US
+Barista,"$ 23,612",3.7%,US
+Bartender,"$ 36,528",1.6%,US
+Business Analyst,"$ 73,806",2.6%,US
+Business Development Manager,"$ 73,263",-3.3%,US
+Buyer,"$ 59,620",1.1%,US
+Cashier,"$ 26,884",3.8%,US
+Certified Nursing Assistant,"$ 27,053",4.0%,US
+Civil Engineer,"$ 71,422",3.3%,US
+Claims Adjuster,"$ 50,906",2.6%,US
+Communications Manager,"$ 76,893",3.1%,US
+Construction Laborer,"$ 37,909",5.2%,US
+Consultant,"$ 86,120",1.4%,US
+Customer Service Manager,"$ 56,082",1.8%,US
+Customer Service Representative,"$ 39,549",4.4%,US
+Data Analyst,"$ 67,342",3.5%,US
+Data Scientist,"$ 102,276",2.5%,US
+Delivery Driver,"$ 39,834",3.1%,US
+Design Engineer,"$ 74,443",1.7%,US
+Electrical Engineer,"$ 79,746",2.4%,US
+Emergency Medical Technician,"$ 37,985",3.7%,US
+Field Engineer,"$ 69,647",4.6%,US
+Financial Advisor,"$ 54,401",1.4%,US
+Financial Analyst,"$ 66,944",2.1%,US
+Graphic Designer,"$ 51,797",1.9%,US
+Human Resources Manager,"$ 77,211",0.3%,US
+Insurance Agent,"$ 36,297",1.4%,US
+IT Manager,"$ 102,262",2.2%,US
+Java Developer,"$ 80,207",0.9%,US
+Licensed Practical Nurse,"$ 45,575",2.9%,US
+Loan Officer,"$ 45,448",0.7%,US
+Machine Operator,"$ 38,686",5.0%,US
+Maintenance Technician,"$ 48,425",4.5%,US
+Maintenance Worker,"$ 38,657",-1.6%,US
+Manufacturing Engineer,"$ 75,409",2.8%,US
+Marketing Manager,"$ 77,911",3.7%,US
+Material Handler,"$ 35,086",1.9%,US
+Mechanical Engineer,"$ 76,766",2.3%,US
+Medical Assistant,"$ 34,560",2.5%,US
+Medical Technologist,"$ 58,995",2.7%,US
+Office Manager,"$ 49,745",3.3%,US
+Operations Analyst,"$ 58,450",1.7%,US
+Operations Manager,"$ 74,128",2.0%,US
+Paralegal,"$ 56,426",3.1%,US
+Pharmacist,"$ 117,856",-0.8%,US
+Pharmacy Technician,"$ 31,087",6.0%,US
+Physical Therapist,"$ 79,148",4.0%,US
+Process Engineer,"$ 80,197",2.5%,US
+Producer,"$ 61,736",3.5%,US
+Product Manager,"$ 104,730",2.9%,US
+Production Manager,"$ 70,652",2.9%,US
+Professor,"$ 92,726",2.2%,US
+Program Manager,"$ 84,299",2.6%,US
+Programmer Analyst,"$ 75,886",1.9%,US
+Project Manager,"$ 81,428",2.0%,US
+Property Manager,"$ 56,021",0.8%,US
+Quality Engineer,"$ 73,560",3.4%,US
+Recruiter,"$ 54,418",3.0%,US
+Registered Nurse,"$ 67,138",2.4%,US
+Research Assistant,"$ 31,170",3.0%,US
+Restaurant Cook,"$ 27,660",2.5%,US
+Restaurant Manager,"$ 52,536",3.1%,US
+Retail Key Holder,"$ 30,566",2.6%,US
+Sales Manager,"$ 70,406",3.3%,US
+Sales Representative,"$ 52,994",4.7%,US
+Security Officer,"$ 33,848",5.4%,US
+Server,"$ 34,575",2.3%,US
+Software Engineer,"$ 87,470",3.1%,US
+Solutions Architect,"$ 119,507",3.0%,US
+Store Manager,"$ 52,368",2.5%,US
+Systems Engineer,"$ 81,719",2.9%,US
+Tax Manager,"$ 99,196",2.3%,US
+Teacher,"$ 49,829",3.0%,US
+Technical Editor,"$ 53,350",2.7%,US
+Technical Support,"$ 47,198",3.7%,US
+Technician,"$ 46,166",3.0%,US
+Truck Driver,"$ 55,118",5.0%,US
+UX Designer,"$ 83,561",0.5%,US
+Warehouse Associate,"$ 41,862",5.8%,US
+Web Designer,"$ 61,884",0.2%,US
+Web Developer,"$ 77,516",3.1%,US
+Accountant,"$ 65,879",1.9%,US
+Administrative Assistant,"$ 52,342",2.1%,US
+Attorney,"$ 129,165",-0.1%,US
+Bank Teller,"$ 36,241",3.9%,US
+Barista,"$ 29,397",3.6%,US
+Bartender,"$ 40,790",1.5%,US
+Business Analyst,"$ 82,420",2.5%,US
+Business Development Manager,"$ 82,600",-3.4%,US
+Buyer,"$ 72,150",1.0%,US
+Cashier,"$ 30,420",3.7%,US
+Certified Nursing Assistant,"$ 37,777",4.0%,US
+Civil Engineer,"$ 80,621",3.3%,US
+Claims Adjuster,"$ 59,256",2.5%,US
+Communications Manager,"$ 89,330",3.0%,US
+Construction Laborer,"$ 50,797",5.1%,US
+Consultant,"$ 92,147",1.3%,US
+Customer Service Manager,"$ 62,819",1.7%,US
+Customer Service Representative,"$ 45,224",4.3%,US
+Data Analyst,"$ 73,967",3.4%,US
+Data Scientist,"$ 116,807",2.4%,US
+Delivery Driver,"$ 42,761",3.0%,US
+Design Engineer,"$ 81,358",1.6%,US
+Electrical Engineer,"$ 82,860",2.4%,US
+Emergency Medical Technician,"$ 40,652",3.6%,US
+Field Engineer,"$ 78,643",4.5%,US
+Financial Advisor,"$ 61,803",1.4%,US
+Financial Analyst,"$ 78,282",2.0%,US
+Graphic Designer,"$ 59,751",1.8%,US
+Human Resources Manager,"$ 89,493",0.2%,US
+Insurance Agent,"$ 42,005",1.3%,US
+IT Manager,"$ 109,040",2.1%,US
+Java Developer,"$ 88,269",0.9%,US
+Licensed Practical Nurse,"$ 55,562",2.8%,US
+Loan Officer,"$ 49,944",0.6%,US
+Machine Operator,"$ 42,356",4.9%,US
+Maintenance Technician,"$ 48,353",4.5%,US
+Maintenance Worker,"$ 40,827",-1.7%,US
+Manufacturing Engineer,"$ 76,372",2.7%,US
+Marketing Manager,"$ 87,140",3.6%,US
+Material Handler,"$ 40,287",1.8%,US
+Mechanical Engineer,"$ 78,899",2.2%,US
+Medical Assistant,"$ 38,815",2.4%,US
+Medical Technologist,"$ 64,572",2.6%,US
+Office Manager,"$ 59,596",3.2%,US
+Operations Analyst,"$ 73,706",1.6%,US
+Operations Manager,"$ 81,668",2.0%,US
+Paralegal,"$ 59,955",3.1%,US
+Pharmacist,"$ 121,365",-0.9%,US
+Pharmacy Technician,"$ 32,695",5.9%,US
+Physical Therapist,"$ 80,670",3.9%,US
+Process Engineer,"$ 85,662",2.4%,US
+Producer,"$ 78,499",3.4%,US
+Product Manager,"$ 115,851",2.8%,US
+Production Manager,"$ 81,301",2.9%,US
+Professor,"$ 115,148",2.1%,US
+Program Manager,"$ 93,244",2.6%,US
+Programmer Analyst,"$ 84,962",1.8%,US
+Project Manager,"$ 89,734",1.9%,US
+Property Manager,"$ 67,855",0.7%,US
+Quality Engineer,"$ 78,220",3.3%,US
+Recruiter,"$ 64,502",2.9%,US
+Registered Nurse,"$ 88,421",2.3%,US
+Research Assistant,"$ 37,766",2.9%,US
+Restaurant Cook,"$ 33,290",2.4%,US
+Restaurant Manager,"$ 59,321",3.0%,US
+Retail Key Holder,"$ 36,145",2.5%,US
+Sales Manager,"$ 80,706",3.2%,US
+Sales Representative,"$ 58,880",4.6%,US
+Security Officer,"$ 40,760",5.3%,US
+Server,"$ 35,973",2.2%,US
+Software Engineer,"$ 109,772",3.0%,US
+Solutions Architect,"$ 124,491",2.9%,US
+Store Manager,"$ 60,624",2.4%,US
+Systems Engineer,"$ 89,889",2.8%,US
+Tax Manager,"$ 121,650",2.2%,US
+Teacher,"$ 66,807",2.9%,US
+Technical Editor,"$ 61,748",2.6%,US
+Technical Support,"$ 59,138",3.6%,US
+Technician,"$ 53,807",2.9%,US
+Truck Driver,"$ 59,291",4.9%,US
+UX Designer,"$ 92,700",0.4%,US
+Warehouse Associate,"$ 42,843",5.8%,US
+Web Designer,"$ 67,691",0.2%,US
+Web Developer,"$ 86,859",3.0%,US
+Accountant,"$ 63,652",2.3%,US
+Administrative Assistant,"$ 50,596",2.5%,US
+Attorney,"$ 132,015",0.3%,US
+Bank Teller,"$ 34,993",4.2%,US
+Barista,"$ 28,944",4.0%,US
+Bartender,"$ 37,453",1.9%,US
+Business Analyst,"$ 77,651",2.9%,US
+Business Development Manager,"$ 79,962",-3.1%,US
+Buyer,"$ 64,936",1.4%,US
+Cashier,"$ 32,176",4.1%,US
+Certified Nursing Assistant,"$ 36,227",4.3%,US
+Civil Engineer,"$ 84,682",3.6%,US
+Claims Adjuster,"$ 60,516",2.9%,US
+Communications Manager,"$ 87,373",3.4%,US
+Construction Laborer,"$ 44,975",5.4%,US
+Consultant,"$ 92,380",1.7%,US
+Customer Service Manager,"$ 64,144",2.1%,US
+Customer Service Representative,"$ 45,777",4.7%,US
+Data Analyst,"$ 74,457",3.8%,US
+Data Scientist,"$ 119,746",2.7%,US
+Delivery Driver,"$ 44,784",3.4%,US
+Design Engineer,"$ 87,120",2.0%,US
+Electrical Engineer,"$ 90,241",2.7%,US
+Emergency Medical Technician,"$ 36,591",4.0%,US
+Field Engineer,"$ 78,852",4.9%,US
+Financial Advisor,"$ 60,630",1.7%,US
+Financial Analyst,"$ 73,555",2.4%,US
+Graphic Designer,"$ 59,288",2.2%,US
+Human Resources Manager,"$ 87,636",0.6%,US
+Insurance Agent,"$ 46,161",1.7%,US
+IT Manager,"$ 111,276",2.5%,US
+Java Developer,"$ 89,610",1.2%,US
+Licensed Practical Nurse,"$ 51,814",3.2%,US
+Loan Officer,"$ 50,146",0.9%,US
+Machine Operator,"$ 40,314",5.3%,US
+Maintenance Technician,"$ 48,532",4.8%,US
+Maintenance Worker,"$ 45,066",-1.3%,US
+Manufacturing Engineer,"$ 83,916",3.1%,US
+Marketing Manager,"$ 87,476",4.0%,US
+Material Handler,"$ 38,681",2.2%,US
+Mechanical Engineer,"$ 86,062",2.6%,US
+Medical Assistant,"$ 37,868",2.8%,US
+Medical Technologist,"$ 64,697",3.0%,US
+Office Manager,"$ 59,792",3.6%,US
+Operations Analyst,"$ 64,913",2.0%,US
+Operations Manager,"$ 79,943",2.3%,US
+Paralegal,"$ 65,983",3.4%,US
+Pharmacist,"$ 136,515",-0.6%,US
+Pharmacy Technician,"$ 38,894",6.3%,US
+Physical Therapist,"$ 94,606",4.3%,US
+Process Engineer,"$ 87,518",2.8%,US
+Producer,"$ 79,232",3.8%,US
+Product Manager,"$ 112,079",3.2%,US
+Production Manager,"$ 83,642",3.2%,US
+Professor,"$ 110,527",2.5%,US
+Program Manager,"$ 94,431",2.9%,US
+Programmer Analyst,"$ 83,026",2.2%,US
+Project Manager,"$ 88,393",2.3%,US
+Property Manager,"$ 63,686",1.1%,US
+Quality Engineer,"$ 85,444",3.7%,US
+Recruiter,"$ 63,494",3.3%,US
+Registered Nurse,"$ 92,600",2.7%,US
+Research Assistant,"$ 34,474",3.3%,US
+Restaurant Cook,"$ 34,182",2.7%,US
+Restaurant Manager,"$ 59,574",3.3%,US
+Retail Key Holder,"$ 35,647",2.9%,US
+Sales Manager,"$ 78,314",3.6%,US
+Sales Representative,"$ 58,175",5.0%,US
+Security Officer,"$ 40,155",5.7%,US
+Server,"$ 34,985",2.6%,US
+Software Engineer,"$ 103,099",3.4%,US
+Solutions Architect,"$ 123,410",3.3%,US
+Store Manager,"$ 62,548",2.8%,US
+Systems Engineer,"$ 94,248",3.1%,US
+Tax Manager,"$ 110,949",2.6%,US
+Teacher,"$ 63,847",3.3%,US
+Technical Editor,"$ 60,469",3.0%,US
+Technical Support,"$ 56,682",4.0%,US
+Technician,"$ 53,981",3.3%,US
+Truck Driver,"$ 58,449",5.3%,US
+UX Designer,"$ 91,290",0.8%,US
+Warehouse Associate,"$ 46,612",6.2%,US
+Web Designer,"$ 65,696",0.5%,US
+Web Developer,"$ 83,211",3.3%,US
+Accountant,"$ 59,952",0.6%,US
+Administrative Assistant,"$ 44,817",0.8%,US
+Attorney,"$ 108,493",-1.4%,US
+Bank Teller,"$ 33,117",2.5%,US
+Barista,"$ 24,070",2.3%,US
+Bartender,"$ 37,187",0.2%,US
+Business Analyst,"$ 70,385",1.2%,US
+Business Development Manager,"$ 70,859",-4.7%,US
+Buyer,"$ 60,576",-0.3%,US
+Cashier,"$ 27,403",2.4%,US
+Certified Nursing Assistant,"$ 32,088",2.6%,US
+Civil Engineer,"$ 75,515",1.9%,US
+Claims Adjuster,"$ 54,349",1.1%,US
+Communications Manager,"$ 77,726",1.7%,US
+Construction Laborer,"$ 45,214",3.7%,US
+Consultant,"$ 82,252",-0.0%,US
+Customer Service Manager,"$ 57,558",0.3%,US
+Customer Service Representative,"$ 41,997",2.9%,US
+Data Analyst,"$ 65,585",2.1%,US
+Data Scientist,"$ 103,873",1.0%,US
+Delivery Driver,"$ 41,530",1.6%,US
+Design Engineer,"$ 75,630",0.3%,US
+Electrical Engineer,"$ 83,015",1.0%,US
+Emergency Medical Technician,"$ 38,648",2.2%,US
+Field Engineer,"$ 70,004",3.1%,US
+Financial Advisor,"$ 61,548",0.0%,US
+Financial Analyst,"$ 65,373",0.7%,US
+Graphic Designer,"$ 50,605",0.5%,US
+Human Resources Manager,"$ 78,156",-1.1%,US
+Insurance Agent,"$ 41,956",-0.0%,US
+IT Manager,"$ 100,503",0.8%,US
+Java Developer,"$ 81,050",-0.4%,US
+Licensed Practical Nurse,"$ 54,483",1.5%,US
+Loan Officer,"$ 45,172",-0.7%,US
+Machine Operator,"$ 44,287",3.5%,US
+Maintenance Technician,"$ 47,163",3.1%,US
+Maintenance Worker,"$ 39,199",-2.9%,US
+Manufacturing Engineer,"$ 77,083",1.4%,US
+Marketing Manager,"$ 78,914",2.2%,US
+Material Handler,"$ 37,846",0.5%,US
+Mechanical Engineer,"$ 78,946",0.9%,US
+Medical Assistant,"$ 35,456",1.1%,US
+Medical Technologist,"$ 59,997",1.2%,US
+Office Manager,"$ 53,549",1.8%,US
+Operations Analyst,"$ 61,256",0.2%,US
+Operations Manager,"$ 74,150",0.6%,US
+Paralegal,"$ 53,231",1.7%,US
+Pharmacist,"$ 118,559",-2.2%,US
+Pharmacy Technician,"$ 30,822",4.5%,US
+Physical Therapist,"$ 79,259",2.6%,US
+Process Engineer,"$ 83,507",1.0%,US
+Producer,"$ 58,366",2.1%,US
+Product Manager,"$ 100,656",1.5%,US
+Production Manager,"$ 69,411",1.5%,US
+Professor,"$ 98,606",0.7%,US
+Program Manager,"$ 82,022",1.2%,US
+Programmer Analyst,"$ 75,075",0.4%,US
+Project Manager,"$ 79,898",0.6%,US
+Property Manager,"$ 59,536",-0.6%,US
+Quality Engineer,"$ 78,900",2.0%,US
+Recruiter,"$ 54,216",1.6%,US
+Registered Nurse,"$ 74,663",1.0%,US
+Research Assistant,"$ 31,482",1.6%,US
+Restaurant Cook,"$ 31,118",1.0%,US
+Restaurant Manager,"$ 52,408",1.6%,US
+Retail Key Holder,"$ 31,212",1.2%,US
+Sales Manager,"$ 71,430",1.9%,US
+Sales Representative,"$ 53,840",3.2%,US
+Security Officer,"$ 36,054",3.9%,US
+Server,"$ 35,840",0.9%,US
+Software Engineer,"$ 88,222",1.7%,US
+Solutions Architect,"$ 115,770",1.6%,US
+Store Manager,"$ 54,603",1.1%,US
+Systems Engineer,"$ 82,173",1.4%,US
+Tax Manager,"$ 100,582",0.9%,US
+Teacher,"$ 53,116",1.6%,US
+Technical Editor,"$ 54,488",1.2%,US
+Technical Support,"$ 51,724",2.2%,US
+Technician,"$ 49,676",1.6%,US
+Truck Driver,"$ 61,110",3.5%,US
+UX Designer,"$ 77,284",-0.9%,US
+Warehouse Associate,"$ 44,058",4.4%,US
+Web Designer,"$ 56,317",-1.1%,US
+Web Developer,"$ 73,272",1.6%,US
+Accountant,"$ 61,022",1.7%,US
+Administrative Assistant,"$ 44,925",2.0%,US
+Attorney,"$ 122,557",-0.3%,US
+Bank Teller,"$ 31,651",3.7%,US
+Barista,"$ 23,314",3.4%,US
+Bartender,"$ 38,731",1.3%,US
+Business Analyst,"$ 73,632",2.3%,US
+Business Development Manager,"$ 77,303",-3.6%,US
+Buyer,"$ 60,857",0.8%,US
+Cashier,"$ 27,209",3.5%,US
+Certified Nursing Assistant,"$ 28,436",3.8%,US
+Civil Engineer,"$ 78,579",3.1%,US
+Claims Adjuster,"$ 52,576",2.3%,US
+Communications Manager,"$ 76,025",2.9%,US
+Construction Laborer,"$ 40,222",4.9%,US
+Consultant,"$ 84,246",1.1%,US
+Customer Service Manager,"$ 55,523",1.5%,US
+Customer Service Representative,"$ 39,055",4.1%,US
+Data Analyst,"$ 66,568",3.2%,US
+Data Scientist,"$ 113,412",2.2%,US
+Delivery Driver,"$ 39,203",2.8%,US
+Design Engineer,"$ 84,142",1.4%,US
+Electrical Engineer,"$ 86,183",2.2%,US
+Emergency Medical Technician,"$ 38,696",3.4%,US
+Field Engineer,"$ 74,299",4.3%,US
+Financial Advisor,"$ 54,413",1.2%,US
+Financial Analyst,"$ 71,350",1.8%,US
+Graphic Designer,"$ 49,189",1.6%,US
+Human Resources Manager,"$ 82,721",0.0%,US
+Insurance Agent,"$ 37,089",1.1%,US
+IT Manager,"$ 101,202",2.0%,US
+Java Developer,"$ 84,305",0.7%,US
+Licensed Practical Nurse,"$ 48,190",2.6%,US
+Loan Officer,"$ 45,534",0.4%,US
+Machine Operator,"$ 41,376",4.7%,US
+Maintenance Technician,"$ 44,533",4.3%,US
+Maintenance Worker,"$ 39,777",-1.8%,US
+Manufacturing Engineer,"$ 78,995",2.5%,US
+Marketing Manager,"$ 75,844",3.4%,US
+Material Handler,"$ 36,422",1.7%,US
+Mechanical Engineer,"$ 84,646",2.0%,US
+Medical Assistant,"$ 35,532",2.3%,US
+Medical Technologist,"$ 57,041",2.4%,US
+Office Manager,"$ 52,191",3.0%,US
+Operations Analyst,"$ 65,393",1.4%,US
+Operations Manager,"$ 74,137",1.8%,US
+Paralegal,"$ 56,727",2.9%,US
+Pharmacist,"$ 114,387",-1.1%,US
+Pharmacy Technician,"$ 34,105",5.7%,US
+Physical Therapist,"$ 78,847",3.7%,US
+Process Engineer,"$ 93,671",2.2%,US
+Producer,"$ 57,080",3.2%,US
+Product Manager,"$ 103,909",2.6%,US
+Production Manager,"$ 72,634",2.7%,US
+Professor,"$ 99,931",1.9%,US
+Program Manager,"$ 79,873",2.4%,US
+Programmer Analyst,"$ 73,425",1.6%,US
+Project Manager,"$ 86,784",1.7%,US
+Property Manager,"$ 56,181",0.5%,US
+Quality Engineer,"$ 77,659",3.1%,US
+Recruiter,"$ 55,037",2.8%,US
+Registered Nurse,"$ 73,190",2.1%,US
+Research Assistant,"$ 31,017",2.7%,US
+Restaurant Cook,"$ 27,488",2.2%,US
+Restaurant Manager,"$ 52,865",2.8%,US
+Retail Key Holder,"$ 30,407",2.3%,US
+Sales Manager,"$ 71,408",3.0%,US
+Sales Representative,"$ 51,552",4.4%,US
+Security Officer,"$ 35,671",5.1%,US
+Server,"$ 30,722",2.0%,US
+Software Engineer,"$ 87,088",2.8%,US
+Solutions Architect,"$ 109,982",2.7%,US
+Store Manager,"$ 52,639",2.3%,US
+Systems Engineer,"$ 77,337",2.6%,US
+Tax Manager,"$ 101,569",2.1%,US
+Teacher,"$ 53,627",2.7%,US
+Technical Editor,"$ 54,574",2.4%,US
+Technical Support,"$ 49,746",3.4%,US
+Technician,"$ 49,923",2.7%,US
+Truck Driver,"$ 57,045",4.7%,US
+UX Designer,"$ 76,604",0.2%,US
+Warehouse Associate,"$ 43,053",5.6%,US
+Web Designer,"$ 56,745",-0.0%,US
+Web Developer,"$ 71,845",2.8%,US
+Accountant,"$ 64,399",1.7%,US
+Administrative Assistant,"$ 51,577",2.0%,US
+Attorney,"$ 117,859",-0.2%,US
+Bank Teller,"$ 35,829",3.7%,US
+Barista,"$ 31,014",3.5%,US
+Bartender,"$ 41,966",1.3%,US
+Business Analyst,"$ 79,797",2.4%,US
+Business Development Manager,"$ 84,741",-3.6%,US
+Buyer,"$ 69,826",0.9%,US
+Cashier,"$ 35,361",3.6%,US
+Certified Nursing Assistant,"$ 37,113",3.8%,US
+Civil Engineer,"$ 80,445",3.1%,US
+Claims Adjuster,"$ 55,902",2.3%,US
+Communications Manager,"$ 88,453",2.9%,US
+Construction Laborer,"$ 53,088",4.9%,US
+Consultant,"$ 90,134",1.2%,US
+Customer Service Manager,"$ 63,218",1.5%,US
+Customer Service Representative,"$ 46,026",4.1%,US
+Data Analyst,"$ 73,784",3.3%,US
+Data Scientist,"$ 128,897",2.2%,US
+Delivery Driver,"$ 48,508",2.8%,US
+Design Engineer,"$ 86,503",1.4%,US
+Electrical Engineer,"$ 92,694",2.2%,US
+Emergency Medical Technician,"$ 42,281",3.4%,US
+Field Engineer,"$ 77,046",4.4%,US
+Financial Advisor,"$ 59,053",1.2%,US
+Financial Analyst,"$ 75,424",1.9%,US
+Graphic Designer,"$ 61,292",1.7%,US
+Human Resources Manager,"$ 87,142",0.1%,US
+Insurance Agent,"$ 41,878",1.2%,US
+IT Manager,"$ 110,595",2.0%,US
+Java Developer,"$ 90,283",0.7%,US
+Licensed Practical Nurse,"$ 54,912",2.7%,US
+Loan Officer,"$ 51,781",0.4%,US
+Machine Operator,"$ 45,708",4.7%,US
+Maintenance Technician,"$ 52,685",4.3%,US
+Maintenance Worker,"$ 51,497",-1.8%,US
+Manufacturing Engineer,"$ 82,004",2.6%,US
+Marketing Manager,"$ 90,233",3.4%,US
+Material Handler,"$ 41,657",1.7%,US
+Mechanical Engineer,"$ 87,316",2.0%,US
+Medical Assistant,"$ 45,692",2.3%,US
+Medical Technologist,"$ 66,910",2.4%,US
+Office Manager,"$ 59,672",3.0%,US
+Operations Analyst,"$ 69,382",1.4%,US
+Operations Manager,"$ 81,027",1.8%,US
+Paralegal,"$ 65,836",2.9%,US
+Pharmacist,"$ 126,394",-1.1%,US
+Pharmacy Technician,"$ 43,188",5.7%,US
+Physical Therapist,"$ 79,876",3.8%,US
+Process Engineer,"$ 91,823",2.2%,US
+Producer,"$ 77,019",3.3%,US
+Product Manager,"$ 118,814",2.7%,US
+Production Manager,"$ 71,927",2.7%,US
+Professor,"$ 104,815",1.9%,US
+Program Manager,"$ 100,470",2.4%,US
+Programmer Analyst,"$ 88,111",1.6%,US
+Project Manager,"$ 87,279",1.8%,US
+Property Manager,"$ 64,068",0.5%,US
+Quality Engineer,"$ 84,801",3.2%,US
+Recruiter,"$ 63,805",2.8%,US
+Registered Nurse,"$ 78,955",2.2%,US
+Research Assistant,"$ 34,323",2.8%,US
+Restaurant Cook,"$ 36,229",2.2%,US
+Restaurant Manager,"$ 54,932",2.8%,US
+Retail Key Holder,"$ 36,661",2.4%,US
+Sales Manager,"$ 77,654",3.1%,US
+Sales Representative,"$ 57,054",4.5%,US
+Security Officer,"$ 46,723",5.1%,US
+Server,"$ 38,474",2.1%,US
+Software Engineer,"$ 117,351",2.9%,US
+Solutions Architect,"$ 122,172",2.8%,US
+Store Manager,"$ 59,309",2.3%,US
+Systems Engineer,"$ 94,451",2.6%,US
+Tax Manager,"$ 103,714",2.1%,US
+Teacher,"$ 58,275",2.8%,US
+Technical Editor,"$ 78,145",2.4%,US
+Technical Support,"$ 56,314",3.4%,US
+Technician,"$ 55,432",2.8%,US
+Truck Driver,"$ 60,804",4.8%,US
+UX Designer,"$ 98,427",0.3%,US
+Warehouse Associate,"$ 52,056",5.6%,US
+Web Designer,"$ 67,439",0.0%,US
+Web Developer,"$ 88,953",2.8%,US
+Accountant,"$ 74,289",2.5%,US
+Administrative Assistant,"$ 59,156",2.8%,US
+Attorney,"$ 152,159",0.5%,US
+Bank Teller,"$ 37,580",4.5%,US
+Barista,"$ 32,243",4.2%,US
+Bartender,"$ 42,290",2.1%,US
+Business Analyst,"$ 89,637",3.1%,US
+Business Development Manager,"$ 93,166",-2.8%,US
+Buyer,"$ 79,753",1.6%,US
+Cashier,"$ 35,444",4.4%,US
+Certified Nursing Assistant,"$ 41,454",4.6%,US
+Civil Engineer,"$ 92,293",3.9%,US
+Claims Adjuster,"$ 66,772",3.1%,US
+Communications Manager,"$ 106,699",3.6%,US
+Construction Laborer,"$ 56,989",5.7%,US
+Consultant,"$ 98,205",1.9%,US
+Customer Service Manager,"$ 72,121",2.3%,US
+Customer Service Representative,"$ 50,969",4.9%,US
+Data Analyst,"$ 92,404",4.1%,US
+Data Scientist,"$ 143,291",3.0%,US
+Delivery Driver,"$ 51,302",3.6%,US
+Design Engineer,"$ 98,123",2.2%,US
+Electrical Engineer,"$ 105,182",3.0%,US
+Emergency Medical Technician,"$ 45,487",4.2%,US
+Field Engineer,"$ 82,097",5.1%,US
+Financial Advisor,"$ 70,122",2.0%,US
+Financial Analyst,"$ 86,158",2.6%,US
+Graphic Designer,"$ 73,021",2.4%,US
+Human Resources Manager,"$ 101,511",0.8%,US
+Insurance Agent,"$ 50,156",1.9%,US
+IT Manager,"$ 125,097",2.8%,US
+Java Developer,"$ 102,623",1.5%,US
+Licensed Practical Nurse,"$ 63,645",3.4%,US
+Loan Officer,"$ 57,462",1.2%,US
+Machine Operator,"$ 53,136",5.5%,US
+Maintenance Technician,"$ 60,891",5.1%,US
+Maintenance Worker,"$ 53,412",-1.1%,US
+Manufacturing Engineer,"$ 96,955",3.4%,US
+Marketing Manager,"$ 104,626",4.2%,US
+Material Handler,"$ 45,288",2.5%,US
+Mechanical Engineer,"$ 99,206",2.8%,US
+Medical Assistant,"$ 50,954",3.1%,US
+Medical Technologist,"$ 74,832",3.2%,US
+Office Manager,"$ 69,490",3.8%,US
+Operations Analyst,"$ 76,636",2.2%,US
+Operations Manager,"$ 93,775",2.6%,US
+Paralegal,"$ 75,130",3.7%,US
+Pharmacist,"$ 142,302",-0.3%,US
+Pharmacy Technician,"$ 47,381",6.5%,US
+Physical Therapist,"$ 101,294",4.6%,US
+Process Engineer,"$ 101,868",3.0%,US
+Producer,"$ 84,741",4.1%,US
+Product Manager,"$ 136,835",3.4%,US
+Production Manager,"$ 92,163",3.5%,US
+Professor,"$ 126,997",2.7%,US
+Program Manager,"$ 105,568",3.2%,US
+Programmer Analyst,"$ 94,840",2.4%,US
+Project Manager,"$ 98,989",2.5%,US
+Property Manager,"$ 73,045",1.3%,US
+Quality Engineer,"$ 95,678",3.9%,US
+Recruiter,"$ 77,682",3.6%,US
+Registered Nurse,"$ 118,831",3.0%,US
+Research Assistant,"$ 41,361",3.6%,US
+Restaurant Cook,"$ 38,658",3.0%,US
+Restaurant Manager,"$ 64,100",3.6%,US
+Retail Key Holder,"$ 39,622",3.1%,US
+Sales Manager,"$ 87,371",3.9%,US
+Sales Representative,"$ 66,192",5.2%,US
+Security Officer,"$ 51,028",5.9%,US
+Server,"$ 39,944",2.9%,US
+Software Engineer,"$ 126,437",3.6%,US
+Solutions Architect,"$ 135,471",3.6%,US
+Store Manager,"$ 67,981",3.1%,US
+Systems Engineer,"$ 104,859",3.4%,US
+Tax Manager,"$ 121,068",2.9%,US
+Teacher,"$ 68,832",3.5%,US
+Technical Editor,"$ 65,659",3.2%,US
+Technical Support,"$ 68,283",4.2%,US
+Technician,"$ 59,867",3.6%,US
+Truck Driver,"$ 70,032",5.5%,US
+UX Designer,"$ 108,555",1.0%,US
+Warehouse Associate,"$ 59,991",6.4%,US
+Web Designer,"$ 82,272",0.8%,US
+Web Developer,"$ 103,660",3.6%,US
+Accountant,"$ 62,076",1.4%,US
+Administrative Assistant,"$ 47,609",1.7%,US
+Attorney,"$ 113,171",-0.6%,US
+Bank Teller,"$ 32,680",3.4%,US
+Barista,"$ 26,889",3.1%,US
+Bartender,"$ 38,727",1.0%,US
+Business Analyst,"$ 75,539",2.1%,US
+Business Development Manager,"$ 72,010",-3.9%,US
+Buyer,"$ 64,802",0.5%,US
+Cashier,"$ 29,514",3.2%,US
+Certified Nursing Assistant,"$ 30,878",3.5%,US
+Civil Engineer,"$ 76,242",2.8%,US
+Claims Adjuster,"$ 56,770",2.0%,US
+Communications Manager,"$ 80,894",2.6%,US
+Construction Laborer,"$ 45,060",4.6%,US
+Consultant,"$ 87,548",0.9%,US
+Customer Service Manager,"$ 60,782",1.2%,US
+Customer Service Representative,"$ 42,847",3.8%,US
+Data Analyst,"$ 66,970",3.0%,US
+Data Scientist,"$ 104,652",1.9%,US
+Delivery Driver,"$ 43,017",2.5%,US
+Design Engineer,"$ 78,090",1.1%,US
+Electrical Engineer,"$ 83,000",1.9%,US
+Emergency Medical Technician,"$ 33,943",3.1%,US
+Field Engineer,"$ 71,520",4.0%,US
+Financial Advisor,"$ 57,137",0.9%,US
+Financial Analyst,"$ 68,953",1.5%,US
+Graphic Designer,"$ 52,732",1.3%,US
+Human Resources Manager,"$ 82,419",-0.2%,US
+Insurance Agent,"$ 41,367",0.8%,US
+IT Manager,"$ 104,715",1.7%,US
+Java Developer,"$ 83,385",0.4%,US
+Licensed Practical Nurse,"$ 52,997",2.3%,US
+Loan Officer,"$ 44,456",0.1%,US
+Machine Operator,"$ 42,292",4.4%,US
+Maintenance Technician,"$ 47,862",4.0%,US
+Maintenance Worker,"$ 44,898",-2.1%,US
+Manufacturing Engineer,"$ 77,406",2.3%,US
+Marketing Manager,"$ 82,516",3.1%,US
+Material Handler,"$ 37,224",1.4%,US
+Mechanical Engineer,"$ 77,563",1.7%,US
+Medical Assistant,"$ 36,632",2.0%,US
+Medical Technologist,"$ 56,508",2.1%,US
+Office Manager,"$ 53,730",2.7%,US
+Operations Analyst,"$ 63,500",1.1%,US
+Operations Manager,"$ 75,177",1.5%,US
+Paralegal,"$ 59,554",2.6%,US
+Pharmacist,"$ 121,098",-1.4%,US
+Pharmacy Technician,"$ 33,914",5.4%,US
+Physical Therapist,"$ 78,601",3.5%,US
+Process Engineer,"$ 84,011",1.9%,US
+Producer,"$ 64,460",3.0%,US
+Product Manager,"$ 104,438",2.4%,US
+Production Manager,"$ 71,738",2.4%,US
+Professor,"$ 99,806",1.6%,US
+Program Manager,"$ 85,779",2.1%,US
+Programmer Analyst,"$ 77,244",1.3%,US
+Project Manager,"$ 82,728",1.5%,US
+Property Manager,"$ 59,780",0.2%,US
+Quality Engineer,"$ 77,652",2.8%,US
+Recruiter,"$ 55,943",2.5%,US
+Registered Nurse,"$ 70,562",1.9%,US
+Research Assistant,"$ 33,785",2.5%,US
+Restaurant Cook,"$ 30,190",1.9%,US
+Restaurant Manager,"$ 53,020",2.5%,US
+Retail Key Holder,"$ 32,504",2.0%,US
+Sales Manager,"$ 74,286",2.8%,US
+Sales Representative,"$ 54,424",4.1%,US
+Security Officer,"$ 37,883",4.8%,US
+Server,"$ 36,641",1.8%,US
+Software Engineer,"$ 90,852",2.5%,US
+Solutions Architect,"$ 117,713",2.5%,US
+Store Manager,"$ 55,015",2.0%,US
+Systems Engineer,"$ 84,101",2.3%,US
+Tax Manager,"$ 103,352",1.8%,US
+Teacher,"$ 55,326",2.4%,US
+Technical Editor,"$ 55,859",2.1%,US
+Technical Support,"$ 54,516",3.1%,US
+Technician,"$ 49,962",2.5%,US
+Truck Driver,"$ 61,409",4.4%,US
+UX Designer,"$ 83,154",-0.1%,US
+Warehouse Associate,"$ 45,621",5.3%,US
+Web Designer,"$ 63,688",-0.3%,US
+Web Developer,"$ 78,081",2.5%,US
+Accountant,"$ 64,689",1.9%,US
+Administrative Assistant,"$ 52,171",2.1%,US
+Attorney,"$ 111,036",-0.1%,US
+Bank Teller,"$ 35,670",3.9%,US
+Barista,"$ 28,563",3.6%,US
+Bartender,"$ 44,748",1.5%,US
+Business Analyst,"$ 77,097",2.5%,US
+Business Development Manager,"$ 78,083",-3.4%,US
+Buyer,"$ 62,031",1.0%,US
+Cashier,"$ 31,204",3.7%,US
+Certified Nursing Assistant,"$ 35,265",4.0%,US
+Civil Engineer,"$ 75,932",3.2%,US
+Claims Adjuster,"$ 56,406",2.5%,US
+Communications Manager,"$ 86,666",3.0%,US
+Construction Laborer,"$ 50,441",5.0%,US
+Consultant,"$ 93,699",1.3%,US
+Customer Service Manager,"$ 61,061",1.7%,US
+Customer Service Representative,"$ 46,893",4.3%,US
+Data Analyst,"$ 72,818",3.4%,US
+Data Scientist,"$ 113,161",2.4%,US
+Delivery Driver,"$ 45,810",3.0%,US
+Design Engineer,"$ 92,703",1.6%,US
+Electrical Engineer,"$ 87,815",2.3%,US
+Emergency Medical Technician,"$ 42,441",3.6%,US
+Field Engineer,"$ 77,262",4.5%,US
+Financial Advisor,"$ 63,066",1.3%,US
+Financial Analyst,"$ 70,444",2.0%,US
+Graphic Designer,"$ 57,405",1.8%,US
+Human Resources Manager,"$ 86,938",0.2%,US
+Insurance Agent,"$ 44,944",1.3%,US
+IT Manager,"$ 108,290",2.1%,US
+Java Developer,"$ 94,003",0.9%,US
+Licensed Practical Nurse,"$ 57,791",2.8%,US
+Loan Officer,"$ 54,108",0.6%,US
+Machine Operator,"$ 45,787",4.9%,US
+Maintenance Technician,"$ 53,698",4.4%,US
+Maintenance Worker,"$ 45,588",-1.7%,US
+Manufacturing Engineer,"$ 81,809",2.7%,US
+Marketing Manager,"$ 85,568",3.6%,US
+Material Handler,"$ 44,134",1.8%,US
+Mechanical Engineer,"$ 84,477",2.2%,US
+Medical Assistant,"$ 41,375",2.4%,US
+Medical Technologist,"$ 65,642",2.6%,US
+Office Manager,"$ 60,437",3.2%,US
+Operations Analyst,"$ 62,730",1.6%,US
+Operations Manager,"$ 80,290",1.9%,US
+Paralegal,"$ 60,087",3.1%,US
+Pharmacist,"$ 118,167",-0.9%,US
+Pharmacy Technician,"$ 34,569",5.9%,US
+Physical Therapist,"$ 79,276",3.9%,US
+Process Engineer,"$ 86,363",2.4%,US
+Producer,"$ 66,690",3.4%,US
+Product Manager,"$ 113,353",2.8%,US
+Production Manager,"$ 73,256",2.8%,US
+Professor,"$ 121,399",2.1%,US
+Program Manager,"$ 88,811",2.5%,US
+Programmer Analyst,"$ 77,219",1.8%,US
+Project Manager,"$ 85,146",1.9%,US
+Property Manager,"$ 67,137",0.7%,US
+Quality Engineer,"$ 87,310",3.3%,US
+Recruiter,"$ 60,283",2.9%,US
+Registered Nurse,"$ 77,792",2.3%,US
+Research Assistant,"$ 37,666",2.9%,US
+Restaurant Cook,"$ 35,091",2.4%,US
+Restaurant Manager,"$ 57,258",3.0%,US
+Retail Key Holder,"$ 35,478",2.5%,US
+Sales Manager,"$ 80,176",3.2%,US
+Sales Representative,"$ 60,122",4.6%,US
+Security Officer,"$ 43,090",5.3%,US
+Server,"$ 41,453",2.2%,US
+Software Engineer,"$ 100,112",3.0%,US
+Solutions Architect,"$ 116,357",2.9%,US
+Store Manager,"$ 59,324",2.4%,US
+Systems Engineer,"$ 89,890",2.8%,US
+Tax Manager,"$ 103,629",2.2%,US
+Teacher,"$ 60,149",2.9%,US
+Technical Editor,"$ 59,052",2.6%,US
+Technical Support,"$ 58,851",3.6%,US
+Technician,"$ 51,538",2.9%,US
+Truck Driver,"$ 62,362",4.9%,US
+UX Designer,"$ 88,561",0.4%,US
+Warehouse Associate,"$ 50,653",5.7%,US
+Web Designer,"$ 67,650",0.2%,US
+Web Developer,"$ 84,423",3.0%,US
+Accountant,"$ 67,017",1.8%,US
+Administrative Assistant,"$ 50,526",2.1%,US
+Attorney,"$ 136,354",-0.2%,US
+Bank Teller,"$ 35,675",3.8%,US
+Barista,"$ 27,924",3.5%,US
+Bartender,"$ 40,777",1.4%,US
+Business Analyst,"$ 79,041",2.4%,US
+Business Development Manager,"$ 83,731",-3.5%,US
+Buyer,"$ 61,609",0.9%,US
+Cashier,"$ 29,552",3.6%,US
+Certified Nursing Assistant,"$ 32,651",3.9%,US
+Civil Engineer,"$ 78,825",3.1%,US
+Claims Adjuster,"$ 57,081",2.4%,US
+Communications Manager,"$ 87,311",2.9%,US
+Construction Laborer,"$ 44,504",5.0%,US
+Consultant,"$ 83,185",1.2%,US
+Customer Service Manager,"$ 58,021",1.6%,US
+Customer Service Representative,"$ 43,577",4.2%,US
+Data Analyst,"$ 74,352",3.3%,US
+Data Scientist,"$ 106,418",2.3%,US
+Delivery Driver,"$ 42,397",2.9%,US
+Design Engineer,"$ 86,831",1.5%,US
+Electrical Engineer,"$ 88,294",2.3%,US
+Emergency Medical Technician,"$ 42,528",3.5%,US
+Field Engineer,"$ 75,266",4.4%,US
+Financial Advisor,"$ 59,430",1.3%,US
+Financial Analyst,"$ 73,968",1.9%,US
+Graphic Designer,"$ 58,166",1.7%,US
+Human Resources Manager,"$ 84,688",0.1%,US
+Insurance Agent,"$ 45,119",1.2%,US
+IT Manager,"$ 109,617",2.0%,US
+Java Developer,"$ 82,686",0.8%,US
+Licensed Practical Nurse,"$ 50,065",2.7%,US
+Loan Officer,"$ 51,061",0.5%,US
+Machine Operator,"$ 40,301",4.8%,US
+Maintenance Technician,"$ 50,321",4.4%,US
+Maintenance Worker,"$ 44,652",-1.8%,US
+Manufacturing Engineer,"$ 80,397",2.6%,US
+Marketing Manager,"$ 80,952",3.5%,US
+Material Handler,"$ 38,875",1.7%,US
+Mechanical Engineer,"$ 81,683",2.1%,US
+Medical Assistant,"$ 38,993",2.3%,US
+Medical Technologist,"$ 59,811",2.5%,US
+Office Manager,"$ 58,593",3.1%,US
+Operations Analyst,"$ 73,179",1.5%,US
+Operations Manager,"$ 79,467",1.9%,US
+Paralegal,"$ 60,868",3.0%,US
+Pharmacist,"$ 124,013",-1.0%,US
+Pharmacy Technician,"$ 34,076",5.8%,US
+Physical Therapist,"$ 83,641",3.8%,US
+Process Engineer,"$ 87,420",2.3%,US
+Producer,"$ 70,027",3.3%,US
+Product Manager,"$ 113,497",2.7%,US
+Production Manager,"$ 73,967",2.8%,US
+Professor,"$ 101,407",2.0%,US
+Program Manager,"$ 100,339",2.5%,US
+Programmer Analyst,"$ 81,681",1.7%,US
+Project Manager,"$ 91,264",1.8%,US
+Property Manager,"$ 65,117",0.6%,US
+Quality Engineer,"$ 86,109",3.2%,US
+Recruiter,"$ 63,019",2.8%,US
+Registered Nurse,"$ 72,906",2.2%,US
+Research Assistant,"$ 35,432",2.8%,US
+Restaurant Cook,"$ 32,045",2.3%,US
+Restaurant Manager,"$ 55,991",2.9%,US
+Retail Key Holder,"$ 33,591",2.4%,US
+Sales Manager,"$ 74,221",3.1%,US
+Sales Representative,"$ 56,659",4.5%,US
+Security Officer,"$ 48,087",5.2%,US
+Server,"$ 37,035",2.1%,US
+Software Engineer,"$ 98,627",2.9%,US
+Solutions Architect,"$ 125,238",2.8%,US
+Store Manager,"$ 58,061",2.3%,US
+Systems Engineer,"$ 93,616",2.7%,US
+Tax Manager,"$ 111,032",2.1%,US
+Teacher,"$ 60,149",2.8%,US
+Technical Editor,"$ 65,568",2.5%,US
+Technical Support,"$ 59,480",3.5%,US
+Technician,"$ 53,444",2.8%,US
+Truck Driver,"$ 57,045",4.8%,US
+UX Designer,"$ 89,124",0.3%,US
+Warehouse Associate,"$ 44,685",5.6%,US
+Web Designer,"$ 67,865",0.1%,US
+Web Developer,"$ 89,435",2.9%,US

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_deel_org_chart_relationships
+    config:
+      group: data_platform
+    description: |
+      Mart table that shows Deel Company manager <> direct report relationships
+    columns:
+      - name: engage_org_profile_id
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_roots_engage_org__profile__slack_user_id") }}

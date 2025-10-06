@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: int_deel_it_collection_request_packaging
+    config:
+      group: deel_it
+
+    description: |
+      Enriched collection request packaging data with tracking information and sent dates.
+      This model joins collection request packagings with status updates to provide
+      comprehensive packaging information including when packages were sent to users.
+
+    columns:
+      - name: collection_request_id
+        description: |
+          {{ doc("int_deel_it_collection_request_packaging__collection_request_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: packaging_tracking_link
+        description: |
+          {{ doc("int_deel_it_collection_request_packaging__packaging_tracking_link") }}
+
+      - name: packaging_tracking_reference
+        description: |
+          {{ doc("int_deel_it_collection_request_packaging__packaging_tracking_reference") }}
+
+      - name: packaging_sent_to_user_date
+        description: |
+          {{ doc("int_deel_it_collection_request_packaging__packaging_sent_to_user_date") }}

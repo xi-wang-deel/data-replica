@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__ic_forecast_model_output_monthly_payout
+    config:
+      group: finance
+    description: |
+      
+      Table providing IC's payout forecast monthly with a set of metrics per agg_type (financial_account or currency_and_method) agg_column (one financial account id or one combination of currency and payment method).
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agg_type
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__agg_type") }}
+        data_tests:
+          - not_null
+
+      - name: agg_column
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__agg_column") }}
+        data_tests:
+          - not_null
+
+      - name: sum_one_day_forecast_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__sum_one_day_forecast_usd") }}
+
+      - name: sum_one_day_actual_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__sum_one_day_actual_usd") }}
+
+      - name: sum_one_day_absolute_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__sum_one_day_absolute_error_usd") }}
+
+      - name: pct_mean_one_day_absolute_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_mean_one_day_absolute_percentual_error") }}
+
+      - name: pct_min_one_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_min_one_day_percentual_error") }}
+
+      - name: pct_p05_one_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_p05_one_day_percentual_error") }}
+
+      - name: pct_p10_one_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_p10_one_day_percentual_error") }}
+
+      - name: min_one_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__min_one_day_error_usd") }}
+
+      - name: p05_one_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__p05_one_day_error_usd") }}
+
+      - name: p10_one_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__p10_one_day_error_usd") }}
+
+      - name: sum_three_day_forecast_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__sum_three_day_forecast_usd") }}
+
+      - name: sum_three_day_actual_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__sum_three_day_actual_usd") }}
+
+      - name: sum_three_day_absolute_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__sum_three_day_absolute_error_usd") }}
+
+      - name: pct_mean_three_day_absolute_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_mean_three_day_absolute_percentual_error") }}
+
+      - name: pct_min_three_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_min_three_day_percentual_error") }}
+
+      - name: pct_p05_three_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_p05_three_day_percentual_error") }}
+
+      - name: pct_p10_three_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_p10_three_day_percentual_error") }}
+
+      - name: min_three_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__min_three_day_error_usd") }}
+
+      - name: p05_three_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__p05_three_day_error_usd") }}
+
+      - name: p10_three_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__p10_three_day_error_usd") }}
+
+      - name: last_month_min_one_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__last_month_min_one_day_error_usd") }}
+
+      - name: pct_last_month_min_one_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_last_month_min_one_day_percentual_error") }}
+
+      - name: last_month_min_three_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__last_month_min_three_day_error_usd") }}
+
+      - name: pct_last_month_min_three_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_last_month_min_three_day_percentual_error") }}
+
+      - name: last_three_months_min_one_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__last_three_months_min_one_day_error_usd") }}
+
+      - name: pct_last_three_months_min_one_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_last_three_months_min_one_day_percentual_error") }}
+
+      - name: last_three_months_min_three_day_error_usd
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__last_three_months_min_three_day_error_usd") }}
+
+      - name: pct_last_three_months_min_three_day_percentual_error
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__pct_last_three_months_min_three_day_percentual_error") }}
+
+      - name: forecast_month
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__forecast_month") }}
+        data_tests:
+          - not_null
+
+      - name: saved_at
+        description: |
+          {{ doc("deel_treasury__ic_forecast_model_output_monthly_payout__saved_at") }}

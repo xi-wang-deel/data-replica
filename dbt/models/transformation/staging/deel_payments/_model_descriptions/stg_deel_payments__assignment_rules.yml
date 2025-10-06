@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__assignment_rules
+    config:
+      group: payments
+    description:  |
+
+      Rules used for auto assignment of payment related entities
+
+    columns:
+      - name: assignee_id
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__assignee_id") }}
+
+      - name: assignment_rules_id
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__assignment_rules_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__legal_entity_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__country") }}
+
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__payout_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__assignment_rules__updated_at") }}

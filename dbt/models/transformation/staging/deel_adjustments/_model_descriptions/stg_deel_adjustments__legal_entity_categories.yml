@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__legal_entity_categories
+    config:
+      group: payroll
+    description: |
+
+        Table which stores legal entities components categories for expenses
+
+    columns:
+      - name: legal_entity_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__legal_entity_category_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__legal_entity_id") }}
+
+      - name: adjustment_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__adjustment_category_id") }}
+
+      - name: last_updated_by_id
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__last_updated_by_id") }}
+
+      - name: client_component_id
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__client_component_id") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__legal_entity_categories__created_at") }}
+

@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_deel_public__draft_contracts
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Herman Havrysh (Contracts Team)
+
+      Staging model for deel_public.draft_contracts.
+
+    columns:
+      - name: draft_contract_id
+        description: |
+          {{ doc("deel_public_draft_contracts__draft_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("deel_public_draft_contracts__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_draft_contracts__organization_id") }}
+
+      - name: integration_type
+        description: |
+          {{ doc("deel_public_draft_contracts__integration_type") }}
+
+      - name: draft_name
+        description: |
+          {{ doc("deel_public_draft_contracts__draft_name") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("deel_public_draft_contracts__contract_type") }}
+
+      - name: data
+        description: |
+          {{ doc("deel_public_draft_contracts__data") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_draft_contracts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_draft_contracts__updated_at") }}

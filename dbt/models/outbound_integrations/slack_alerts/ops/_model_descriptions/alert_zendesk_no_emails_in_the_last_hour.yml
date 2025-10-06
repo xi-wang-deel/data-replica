@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_zendesk_no_emails_in_the_last_hour
+    config:
+      group: ops
+    description: |
+      This model checks whether there have been any Zendesk tickets created in the last hour through email, web, system, or API channels. It returns a flag indicating if no tickets were created in the past hour.
+    columns:
+      - name: send_if_true
+        description: |
+          {{ doc("alert_zendesk_no_emails_in_the_last_hour__send_if_true") }}

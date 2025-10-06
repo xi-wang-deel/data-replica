@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_hubspot_deel__contacts
+    config:
+      group: marketing
+    description: |
+      Table stores individual contact records from Hubspot and the information about each contact.
+    columns:
+      - name: hubspot_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_hubspot_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: email
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_email") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_created_at") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_created_date") }}
+
+      - name: salesforce_contact_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_contact_id") }}
+
+      - name: salesforce_lead_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_lead_id") }}
+
+      - name: salesforce_account_id
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_salesforce_account_id") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_name") }}
+
+      - name: lifecycle_stage
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_lifecycle_stage") }}
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_lead_source") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_modified_at") }}
+
+      - name: has_opted_out
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_has_opted_out") }}
+
+      - name: last_url
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_last_url") }}
+
+      - name: first_url
+        description: |
+          {{ doc("stg_hubspot_deel__contacts_first_url") }}

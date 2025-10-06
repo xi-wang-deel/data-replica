@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: stg_deel_peo_stream__peo_employee_terminations
+    config:
+      group: eor
+    description:  |
+
+      Table description
+
+    columns:
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__custom_termination_reason_id") }}
+
+      - name: deel_termination_reason_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__deel_termination_reason_id") }}
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__peo_contract_id") }}
+
+      - name: peo_employee_termination_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__peo_employee_termination_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__public_id") }}
+
+      - name: severance_document_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__severance_document_id") }}
+
+      - name: termination_impact_id
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__termination_impact_id") }}
+
+      - name: considerations
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__considerations") }}
+
+      - name: eligible_for_rehire
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__eligible_for_rehire") }}
+
+      - name: eligible_for_rehire_reason
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__eligible_for_rehire_reason") }}
+
+      - name: employee_email
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__employee_email") }}
+
+      - name: has_informed_employee
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__has_informed_employee") }}
+
+      - name: has_severance
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__has_severance") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__is_sensitive") }}
+
+      - name: missing_hours_from_cycle
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__missing_hours_from_cycle") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__payment_method") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__reason") }}
+
+      - name: severance_amount
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__severance_amount") }}
+
+      - name: severance_type
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__severance_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__status") }}
+
+      - name: termination_impact
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__termination_impact") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__termination_reason") }}
+
+      - name: time_off_unused_days
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__time_off_unused_days") }}
+
+      - name: time_off_used_days
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__time_off_used_days") }}
+
+      - name: time_off_vacation_days_policy
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__time_off_vacation_days_policy") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__created_at") }}
+
+      - name: desired_contract_end_date
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__desired_contract_end_date") }}
+
+      - name: final_payment_date
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__final_payment_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_peo_stream__peo_employee_terminations__updated_at") }}

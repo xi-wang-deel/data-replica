@@ -1,0 +1,45 @@
+version: 2
+
+snapshots:
+  - name: workforce_snapshot
+    config:
+      group: people  
+    description: |
+      Snapshot to support the decision of the workforce management
+    
+    columns:
+      - name: deel_people_id
+        description: |
+          {{ doc('ddd_int_employment_terms__deel_people_id') }}
+
+      - name: job_title
+        description: |
+          {{ doc('ddd_int_employment_terms__job_title') }}
+
+      - name: job_profile
+        description: |
+          {{ doc('dim_deel_employees_hris_cleaned__job_profile')}}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_org_structure__department_route') }}
+
+      - name: base_annual_compensation
+        description: |
+          {{ doc('ddd_int_employment_terms__annualized_compensation_estimated') }}
+
+      - name: base_pay_currency
+        description: |
+          {{ doc('ddd_int_employment_terms__compensation_currency') }}
+
+      - name: on_target_commission
+        description: |
+          {{ doc('dim_deel_employees_hris__on_target_commission') }}
+
+      - name: commission_currency
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_currency') }}
+
+      - name: bonus_currency
+        description: |
+          {{ doc('dim_deel_employees_hris__bonus_currency') }}

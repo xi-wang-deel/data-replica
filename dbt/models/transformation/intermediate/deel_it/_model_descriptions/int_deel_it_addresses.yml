@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_deel_it_addresses
+    config:
+      group: deel_it
+
+    description: |
+      Enriched addresses with country information and core country flags for deel_it domain
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_addresses__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: state
+        description: |
+          {{ doc("int_deel_it_addresses__state") }}
+
+      - name: country_code
+        description: |
+          {{ doc("int_deel_it_addresses__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_addresses__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_addresses__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_addresses__is_core") }} 

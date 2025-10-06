@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__payment_sessions
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for payment_sessions from the deel_it_public source. This model cleans and prepares the payment_sessions data for further transformation.
+      Includes payment session information with status, amounts, and payment methods.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__created_at") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__created_by") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__updated_at") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__updated_by") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__status") }}
+
+      - name: session_link
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__session_link") }}
+
+      - name: expires_at
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__expires_at") }}
+
+      - name: amount_amount
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__amount_amount") }}
+
+      - name: amount_currency
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__amount_currency") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__external_id") }}
+
+      - name: session_type
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__session_type") }}
+
+      - name: amount_from_currency
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__amount_from_currency") }}
+
+      - name: amount_exchange_rate
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__amount_exchange_rate") }}
+
+      - name: sales_order_id
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__sales_order_id") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__deleted_at") }}
+
+      - name: session_id
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__session_id") }}
+
+      - name: direct_debit_mandate_id
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__direct_debit_mandate_id") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__payment_method") }}
+
+      - name: error_code
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__error_code") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_deel_it_public__payment_sessions__error_message") }}

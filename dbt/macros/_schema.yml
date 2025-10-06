@@ -1,0 +1,96 @@
+version: 2
+
+macros:
+  - name: day_of_week_iso
+    description: "A macro that returns ISO day of week for a given date or timestamp."
+    arguments:
+      - name: input_date
+        description: "Any date or timestamp"
+
+  - name: datediff_hours_excluding_weekends
+    description:
+      "A macro returns duration in hours between two dates or timestamps (start and end), ignoring weekends. There are couple of scenarios we need to take into consideration:
+      1) Start and end are in the same week, Monday - Friday
+      2) Start is during weekend, end is Monday - Friday
+      3) Start is Monday - Friday, end is during weekend
+      4) Start and end are during the same weekend (result will be 0)
+      5) Start and end are during different weekends"
+    arguments:
+      - name: start_date
+        description: "Any start date or timestamp from which we want to calculate duration."
+      - name: end_date
+        description: "Any end date or timestamp to which we want to calculate duration."
+
+  - name: generate_custom_payment_method_name
+    description: |
+      A macro centralizes the custom mapping logic with which we generate payment method options names
+      based on data from payments and withdrawals.
+
+  - name: generate_admin_link
+    description: |
+      Centralizes the logic for admin link generation based on the entity.
+    arguments:
+      - name: entity
+        description: |
+          Currently the following entities can be selected:
+            * `user`,
+            * `organization`,
+            * `invoice`,
+            * `contract`, or
+            * `contracts_new`
+      - name: identifier
+        description: "Identifier for the selected entity, e.g., `profile_id`"
+
+  - name: create_lookml_view
+    description: "Create a Looker default well-formated LookML view which 1) retains the order of columns in your dbt relation, and 2) add column descriptions, IF they have been persisted to Snowflake"
+
+  - name: sorted_list
+    description: |
+      Outputs a concatenated list of unique elements sorted alphabetically
+    arguments:
+      - name: col
+        type: string
+        description: "Column to aggregate"
+      - name: separator
+        type: string
+        description: "List separator. Comma and space (', ') by default."
+
+  - name: calculate_csat_score
+    description: A macro to calculate the CSAT score using the most commonly accepted formula. The number of customers who are “very satisfied” (5) or “satisfied” (4) divided by the total number of responses.
+    arguments:
+      - name: ratings
+        type: integer
+        description: Column with individual CSAT ratings.
+
+  - name: convert_pascal_to_snake_case
+    description: |
+      Converts a PascalCase string into snake_case
+    arguments:
+      - name: input_string
+        type: string
+        description: The PascalCase string to convert
+
+  - name: generate_golden_deel_history_features_columns
+    description:
+      Generates the new/ongoing/churned adopter columns at day/week/month grain for all features in `int_gd_csm_scoring` model
+
+  - name: compare_pdh_feature_migration
+    arguments:
+      - name: database
+        type: string
+        description: "Name of the database in which the table is for the comparison"
+      - name: feature_name
+        type: string
+        description: "Name of the feature to compare"
+      - name: metric_category
+        type: string
+        description: "Metric category to compare (default is `adoption`)"
+      - name: max_avg_pct_cnt_orgs_diff
+        type: numeric
+        description: "When comparing the total number of organizations in both table, max average percentage difference
+          we allow to have before considering it is significant (default is 0.5%)"
+      - name: max_avg_pp_adoption_diff
+        type: numeric
+        description: "When comparing the pct of organizations that have the feature metric observed,
+          max average number of percentage points of difference we allow to have before considering
+          it is significant (default is 0.5pp)"

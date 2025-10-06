@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: amplitude_homepage_user_actions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model includes top 5 homepage actions per user-profile combination over the last 30 days.
+      Actions include both widget and menu interactions, ranked by occurrences.
+
+    columns:
+      - name: data
+        description: |
+          A json column containing the data from amplitude_homepage_user_actions table.
+        data_tests:
+          - not_null

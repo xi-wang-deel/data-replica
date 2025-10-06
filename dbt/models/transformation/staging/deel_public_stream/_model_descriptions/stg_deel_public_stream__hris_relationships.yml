@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__hris_relationships
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.HRIS_RELATIONSHIPS source for downstream data modeling.
+    columns:
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__external_id") }}
+      
+      - name: hris_relationship_type_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__hris_relationship_type_id") }}
+      
+      - name: hris_relationship_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: parent_hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__parent_hris_profile_id") }}
+      
+      - name: child_hris_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__child_hris_profile_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__public_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__organization_id") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__meta_op") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__flow_document") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__hris_relationships__flow_published_at") }}
+      

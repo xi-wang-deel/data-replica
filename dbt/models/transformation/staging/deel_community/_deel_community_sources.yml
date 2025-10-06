@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_community
+    database: RAW
+    schema: api
+    tables:
+      - name: deel_communities_bulk_data

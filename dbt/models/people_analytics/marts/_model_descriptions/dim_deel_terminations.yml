@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_deel_terminations
+    config:
+      group: people
+    description: |
+      Table containing the terminations for Deel internal workers. Each row is a worker.
+
+    columns:
+      - name: worker_id
+        description: |
+          {{ doc('ddd_int_employment_terms__worker_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: end_date
+        description: |
+          {{ doc("ddd_int_terminations__termination_end_date") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc('int_contract_terminations__termination_reason') }}
+
+      - name: termination_impact
+        description: |
+          {{ doc("ddd_int_terminations__termination_impact") }}
+
+      - name: termination_type
+        description: |
+          {{ doc('contract_terminations__termination_type') }}

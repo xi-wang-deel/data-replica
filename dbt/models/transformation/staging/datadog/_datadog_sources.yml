@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: data_dog
+    database: RAW
+    tables:
+      - name: deel_demo_api_logs
+        identifier: deel_demo_api_logs_v2

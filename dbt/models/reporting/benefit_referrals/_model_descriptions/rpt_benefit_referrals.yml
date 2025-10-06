@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: rpt_benefit_referrals
+    config:
+      group: marketing
+    description:  |
+      Model to analyse benefit referrals, which are tracked in the Opportunity object on Salesforce despite not being 
+      actual opportunities (i.e. they don't have products, no sales cycle etc), just revenue we get from referring customers 
+      to other companies. 
+      
+      Tracking expected to be moved from Salesforce to somewhere in the product in 2025, at which point we can set up a 
+      proper model
+
+    columns:
+      - name: opportunity_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: benefit_referrals_contract_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_benefit_category_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_referral_country
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_benefit_list
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_vendor_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}
+
+      - name: benefit_referrals_opportunity_progress
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__benefit_referrals") }}

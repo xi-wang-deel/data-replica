@@ -1,0 +1,211 @@
+version: 2
+
+models:
+  - name: golden_deel_max_adoption_per_org
+    config:
+      group: data_platform
+    description: |
+      This model aims to use golden_deel_history model to indicate maximum adoption levels per each organization.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_golden_deel__golden_deel_history_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: max_engagement_points
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_engagement_points") }}
+
+      - name: max_feature_points
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_feature_points") }}
+
+      - name: max_integration_points
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_integration_points") }}
+
+      - name: max_points_feature_autopay
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_autopay") }}
+
+      - name: max_points_feature_background_check
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_background_check") }}
+
+      - name: max_points_feature_benefits
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_benefits") }}
+
+      - name: max_points_feature_custom_field
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_custom_field") }}
+
+      - name: max_points_feature_deel_ai
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_deel_ai") }}
+
+      - name: max_points_feature_deel_hr
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_deel_hr") }}
+
+      - name: max_points_feature_peo_autopayroll
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_peo_autopayroll") }}
+
+      - name: max_points_eor_equity_service
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_eor_equity_service") }}
+
+      - name: max_points_feature_documents
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_documents") }}
+
+      - name: max_points_feature_equipment
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_equipment") }}
+
+      - name: max_points_feature_equity
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_equity") }}
+
+      - name: max_points_feature_expenses
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_expenses") }}
+
+      - name: max_points_feature_misclassification_assessment
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_misclassification_assessment") }}
+
+      - name: max_points_deel_hr_org_structure
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_deel_hr_org_structure") }}
+
+      - name: max_points_feature_roles
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_roles") }}
+
+      - name: max_points_feature_time_off
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_time_off") }}
+
+      - name: max_points_feature_travel_insurance
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_travel_insurance") }}
+
+      - name: max_points_feature_workflows
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_feature_workflows") }}
+
+      - name: max_points_integration_ats
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_ats") }}
+
+      - name: max_points_integration_bookkeeping
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_bookkeeping") }}
+
+      - name: max_points_integration_calendar
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_calendar") }}
+
+      - name: max_points_integration_company_communications
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_company_communications") }}
+
+      - name: max_points_integration_deel_engage
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_deel_engage") }}
+
+      - name: max_points_integration_expense_management
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_expense_management") }}
+
+      - name: max_points_integration_hris
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_hris") }}
+
+      - name: max_points_integration_sso
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_sso") }}
+
+      - name: max_points_product_eor
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_eor") }}
+
+      - name: max_points_product_eor_with_mobility
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_eor_with_mobility") }}
+
+      - name: max_points_product_gp
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_gp") }}
+
+      - name: max_points_product_hourly_eor
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_hourly_eor") }}
+
+      - name: max_points_product_ic
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_ic") }}
+
+      - name: max_points_product_ic_shielded
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_ic_shielded") }}
+
+      - name: max_points_product_org_entities
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_org_entities") }}
+
+      - name: max_points_product_peo
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_product_peo") }}
+
+      - name: max_product_points
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_product_points") }}
+
+      - name: max_total_points
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_total_points") }}
+
+      - name: deel_hr_first_adoption_date
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__deel_hr_first_adoption_date") }}
+
+      - name: max_points_eor_cost_calculator
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_eor_cost_calculator") }}
+
+      - name: max_points_deel_advance
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_deel_advance") }}
+
+      - name: max_points_deel_hr_custom_reports
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_deel_hr_custom_reports") }}
+
+      - name: max_points_client_payment_automated_billing
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_client_payment_automated_billing") }}
+
+      - name: max_points_gp_expenses
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_gp_expenses") }}
+
+      - name: max_points_integration_api
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_api") }}
+
+      - name: max_points_integration_equity
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_integration_equity") }}
+
+      - name: max_points_engagement_stakeholder_seniority_finance
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_engagement_stakeholder_seniority_finance") }}
+
+      - name: max_points_engagement_stakeholder_seniority_hr
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__max_points_engagement_stakeholder_seniority_hr") }}

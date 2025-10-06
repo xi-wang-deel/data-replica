@@ -1,0 +1,93 @@
+version: 2
+
+snapshots:
+  - name: slack_deel__users_snapshot
+    description: |
+      Data Owner: Central Ops
+      
+      This snapshot captures historical changes to Slack user data over time, enabling analysis of user profile evolution and temporal data patterns.
+
+    columns:
+      - name: slack_user_id
+        description: |
+          {{ doc("slack_deel__users_snapshot__slack_user_id") }}
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+
+      - name: slack_team_id
+        description: |
+          {{ doc("slack_deel__users_snapshot__slack_team_id") }}
+
+      - name: job_title
+        description: |
+          {{ doc("slack_deel__users_snapshot__job_title") }}
+
+      - name: profile_status_text
+        description: |
+          {{ doc("slack_deel__users_snapshot__profile_status_text") }}
+
+      - name: profile_last_name
+        description: |
+          {{ doc("slack_deel__users_snapshot__profile_last_name") }}
+
+      - name: profile_first_name
+        description: |
+          {{ doc("slack_deel__users_snapshot__profile_first_name") }}
+
+      - name: profile_display_name
+        description: |
+          {{ doc("slack_deel__users_snapshot__profile_display_name") }}
+
+      - name: slack_user_name
+        description: |
+          {{ doc("slack_deel__users_snapshot__slack_user_name") }}
+
+      - name: time_zone
+        description: |
+          {{ doc("slack_deel__users_snapshot__time_zone") }}
+
+      - name: time_zone_label
+        description: |
+          {{ doc("slack_deel__users_snapshot__time_zone_label") }}
+
+      - name: locale
+        description: |
+          {{ doc("slack_deel__users_snapshot__locale") }}
+
+      - name: profile_email
+        description: |
+          {{ doc("slack_deel__users_snapshot__profile_email") }}
+
+      - name: time_zone_offset
+        description: |
+          {{ doc("slack_deel__users_snapshot__time_zone_offset") }}
+
+      - name: utc_offset_hours
+        description: |
+          {{ doc("slack_deel__users_snapshot__utc_offset_hours") }}
+
+      - name: is_admin
+        description: |
+          {{ doc("slack_deel__users_snapshot__is_admin") }}
+
+      - name: is_bot
+        description: |
+          {{ doc("slack_deel__users_snapshot__is_bot") }}
+
+      - name: is_deactivated
+        description: |
+          {{ doc("slack_deel__users_snapshot__is_deactivated") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("slack_deel__users_snapshot__employee_start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("slack_deel__users_snapshot__updated_at") }}
+
+      - name: profile_fields
+        description: |
+          {{ doc("slack_deel__users_snapshot__profile_fields") }}

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_tickets_per_fail
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: product_category
+        description: |
+          {{ doc("stg_seeds__deel_it_tickets_per_fail__product_category") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: tickets_per_fail
+        description: |
+          {{ doc("stg_seeds__deel_it_tickets_per_fail__tickets_per_fail") }}
+        data_tests:
+          - not_null

@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__vendors
+    config:
+      group: payments
+    description: |
+
+        Table which stores all Deel adjustments related to vendors
+
+    columns:
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_adjustments__vendors__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_adjustments__vendors__name") }}

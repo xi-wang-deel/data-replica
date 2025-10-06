@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: deel_amendments_stream
+    database: RAW
+    tables:
+      - name: amendments
+      - name: signatures
+      - name: signature_requests
+
+
+

@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: treasury_vendor_bills
+    config:
+      group: finance
+    description: |
+
+      Vendors Bills that are synced from NetSuite
+
+    columns:
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__deel_legal_entity_id") }}
+
+      - name: vendor_bill_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__vendor_bill_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: netsuite_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__netsuite_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__vendor_id") }}
+
+      - name: vendor_payment_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__vendor_payment_id") }}
+
+      - name: amount_total
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__amount_total") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__currency") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__exchange_rate") }}
+
+      - name: memo
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__memo") }}
+
+      - name: reference
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__reference") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__created_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__due_date") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__issued_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills___fivetran_synced") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__creator_id") }}
+
+      - name: reviewer_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__reviewer_id") }}
+
+      - name: posting_period
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__posting_period") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_bills__reviewed_at") }}
+
+      - name: is_synced_from_netsuite
+        description: |
+          {{ doc("int_vendor_bills__is_synced_from_netsuite") }}

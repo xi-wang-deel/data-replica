@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fact_organization_whitelabel_monthly
+    config:
+      group: connectivity
+    description: |
+      This models returns active months of organizations using Whitelabel with one row per organization_id and month.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("common_fields__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: whitelabel_setting_id
+        description: |
+            {{ doc("stg_deel_public__whitelabel_settings__whitelabel_setting_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_enabled_at") }}
+
+      - name: whitelabel_disabled_at
+        description: |
+          {{ doc("stg_deel_public__whitelabel_settings__whitelabel_disabled_at") }}
+
+      - name: first_active_month
+        description: |
+          {{ doc("common_fields__first_active_month") }}
+
+      - name: last_active_month
+        description: |
+          {{ doc("common_fields__last_active_month") }}

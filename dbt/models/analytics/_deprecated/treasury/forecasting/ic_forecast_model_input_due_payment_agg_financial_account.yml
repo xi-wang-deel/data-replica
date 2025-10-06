@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_due_payment_agg_financial_account
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Table providing the due payment aggregated per financial account.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__payment_cycle_scale") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__contract_type_group") }}
+
+      - name: previous_payout_financial_account_id
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__previous_payout_financial_account_id") }}
+
+      - name: count_contract_due_next_day
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__count_contract_due_next_day") }}
+
+      - name: avg_payment_due_next_day
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__avg_payment_due_next_day") }}
+
+      - name: due_payment_reference_date
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment_agg_financial_account__due_payment_reference_date") }}

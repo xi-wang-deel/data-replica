@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_platform_contractor_balance
+    config:
+      group: finance
+    description:  |
+
+      This table calculates the balances of contractors using payins and withdrawals data, using platform date to aggregate it.
+      The model is needed specifically to be able to reconcile balances with netsuite by aggregating using the same date, since
+      other balance models use different dates for aggregations and reconciliation is not possible.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: profile_id
+        description: |
+          {{ doc("int_platform_contractor_balance__profile_id") }}
+
+      - name: balance_eod_usd
+        description: |
+          {{ doc("int_platform_contractor_balance__balance_eod_usd") }}
+
+      - name: is_last_day_month
+        description: |
+          {{ doc("int_platform_contractor_balance__is_last_day_month") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("int_platform_contractor_balance__balance_date") }}
+
+      - name: total_payins_to_date
+        description: |
+          {{ doc("int_platform_contractor_balance__total_payins_to_date") }}
+
+      - name: total_withdrawals_to_date
+        description: |
+          {{ doc("int_platform_contractor_balance__total_withdrawals_to_date") }}

@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: alert_oncall_weekly_summary
+    config:
+      group: data_platform
+    description: |
+      This alert sends a weekly summary of on-call shifts to the data platform team.
+      It also shares the performance of the dbt_core_deel_databases and dbt_core_midnight DAGs.
+    columns:
+      - name: message
+        description: |
+          {{ doc("alert_oncall_weekly_summary__message") }}
+    data_tests:
+    - dbt_expectations.expect_table_row_count_to_equal:
+        value: 1
+    - dbt_expectations.expect_table_column_count_to_equal:
+        value: 1

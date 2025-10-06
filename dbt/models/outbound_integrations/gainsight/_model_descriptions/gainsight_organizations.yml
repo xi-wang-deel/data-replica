@@ -1,0 +1,689 @@
+version: 2
+
+models:
+  - name: gainsight_organizations
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      Model Description: This model is for presenting organization level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Company data. 
+
+      This model will present a record per organization. The transformations for Gainsight Organizations are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
+
+      See below for column descriptions of each field.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_uuid
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}
+
+      - name: sf_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("export_gainsight_organizations__admin_link") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+        data_tests:
+          - not_null:
+              where: "deleted_at is null"
+
+      - name: sf_account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: domain
+        description: |
+          {{ doc("deel_public_organization__extracteddomain") }}
+
+      - name: financial_poc_full_name
+        description: |
+          {{ doc("export_gainsight_organizations__financial_poc_full_name") }}
+
+      - name: financial_poc_email
+        description: |
+          {{ doc("export_gainsight_organizations__financial_poc_email") }}
+
+      - name: churn_status
+        description: |
+          {{ doc("export_gainsight_organizations__churn_status") }}
+
+      - name: engage_billing_status
+        description: "billing status for the deel engage app - new, trial, free, activate or inactive"
+
+      - name: engage_apps_active_list
+        description: |
+          {{ doc("base_organization__engage_apps_active_list") }}    
+
+      - name: active_gp_country_codes_list
+        description: |
+          {{ doc("dim_organization__active_gp_country_codes_list") }}
+
+      - name: org_age_in_months
+        description: |
+          {{ doc("export_gainsight_organizations__org_age_in_months") }}
+
+      - name: churn_predicted_probability
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__churn_predicted_probability") }}
+
+      - name: average_ticket_sentiment
+        description: |
+          {{ doc("base_organization__average_ticket_sentiment") }}
+
+      - name: count_netx_days_until_payment_due
+        description: |
+          {{ doc("base_organization__netx_days_until_payment_due") }}
+
+      - name: golden_deel_total_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: nps_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__nps_score_last30d") }}
+
+      - name: csat_obm_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_obm_score_last30d") }}
+
+      - name: csat_csm_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_csm_score_last30d") }}
+
+      - name: csat_l1_support_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_l1_support_score_last30d") }}
+
+      - name: csat_l2_support_score_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__csat_l2_support_score_last30d") }}
+
+      - name: count_contracts_active_total
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active") }}
+
+      - name: count_contracts_active_eor
+        description: |
+          {{ doc("dim_organization__count_eor_contracts_active") }}
+
+      - name: count_contracts_active_milestone
+        description: |
+          {{ doc("dim_organization__count_milestone_contracts_active") }}
+
+      - name: count_contracts_active_fixed
+        description: |
+          {{ doc("dim_organization__count_fixed_contracts_active") }}
+
+      - name: count_contracts_active_payg
+        description: |
+          {{ doc("dim_organization__count_payg_contracts_active") }}
+
+      - name: count_contracts_active_shield
+        description: |
+          {{ doc("dim_organization__count_shielded_contracts_active") }}
+
+      - name: count_contracts_active_gp
+        description: |
+          {{ doc("dim_organization__count_gp_contracts_active") }}
+
+      - name: count_contracts_active_usp
+        description: |
+          {{ doc("dim_organization__count_usp_contracts_active") }}
+
+      - name: count_contracts_active_peo
+        description: |
+          {{ doc("dim_organization__count_peo_contracts_active") }}
+
+      - name: count_contracts_active_hris
+        description: |
+          {{ doc("dim_organization__count_hris_contracts_active") }}
+
+      - name: count_contracts_active_created_last6m
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_active_created_last6m") }}
+
+      - name: count_contracts_payg_no_work
+        description: |
+          {{ doc("export_gainsight_organizations__count_contracts_payg_no_work") }}
+
+      - name: count_contracts_active_w_premium
+        description: |
+          {{ doc("dim_organization__count_total_contracts_active_w_premium") }}
+
+      - name: count_terminations_eor_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_eor_requested_last30d") }}
+
+      - name: count_terminations_ic_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_ic_requested_last30d") }}
+
+      - name: count_terminations_shield_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_shield_requested_last30d") }}
+
+      - name: count_terminations_total_requested_last30d
+        description: |
+          {{ doc("export_gainsight_organizations__count_terminations_total_requested_last30d") }}
+
+      - name: count_countries_five_eor
+        description: |
+          {{ doc("dim_organization__count_countries_five_eor") }}
+
+      - name: count_countries_three_eor
+        description: |
+          {{ doc("dim_organization__count_countries_three_eor") }}
+
+      - name: last_month_revenue
+        description: |
+          {{ doc("dim_organization__last_month_revenue") }}
+
+      - name: last_month_revenue_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_saas") }}
+
+      - name: last_month_revenue_non_saas
+        description: |
+          {{ doc("dim_organization__last_month_revenue_non_saas") }}
+
+      - name: latest_revenue_saas_3m_diff
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_3m_diff") }}
+
+      - name: latest_revenue_saas_3m_change
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_3m_change") }}
+
+      - name: latest_revenue_saas_6m_diff
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_6m_diff") }}
+
+      - name: latest_revenue_saas_6m_change
+        description: |
+          {{ doc("export_gainsight_organizations__latest_revenue_saas_6m_change") }}
+
+      - name: total_revenue
+        description: |
+          {{ doc("dim_organization__total_revenue") }}
+
+      - name: total_revenue_eor
+        description: |
+          {{ doc("dim_organization__total_revenue_eor") }}
+
+      - name: total_revenue_contractor
+        description: |
+          {{ doc("dim_organization__total_revenue_contractor") }}
+
+      - name: total_revenue_saas
+        description: |
+          {{ doc("dim_organization__total_revenue_saas") }}
+
+      - name: total_revenue_shield
+        description: |
+          {{ doc("dim_organization__total_revenue_shield") }}
+
+      - name: total_revenue_other
+        description: |
+          {{ doc("dim_organization__total_revenue_other") }}
+
+      - name: mrr
+        description: |
+          {{ doc("dim_organization__mrr") }}
+
+      - name: mrr_eor
+        description: |
+          {{ doc("dim_organization__mrr_eor") }}
+
+      - name: mrr_contractor
+        description: |
+          {{ doc("export_gainsight_organizations__mrr_contractor") }}
+
+      - name: mrr_shield
+        description: |
+          {{ doc("dim_organization__mrr_shield") }}
+
+      - name: mrr_other
+        description: |
+          {{ doc("dim_organization__mrr_other") }}
+
+      - name: total_arr
+        description: |
+          {{ doc("dim_organization__total_arr") }}
+
+      - name: total_arr_saas
+        description: |
+          {{ doc("dim_organization__total_arr_saas") }}
+
+      - name: total_arr_non_saas
+        description: |
+          {{ doc("dim_organization__total_arr_non_saas") }}
+
+      - name: latest_revenue_saas_change
+        description: |
+          {{ doc("dim_organization__latest_revenue_saas_change") }}
+
+      - name: latest_revenue_change
+        description: |
+          {{ doc("dim_organization__latest_revenue_change") }}
+
+      - name: count_days_eor_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_eor_outstanding") }}
+
+      - name: count_invoices_eor_outstanding
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
+
+      - name: total_amount_usd_invoices_eor_outstanding
+        description: |
+          {{ doc("deel_public_organization__total_eor_overdue_invoices_amount") }}
+
+      - name: has_insights_enabled
+        description: |
+          {{ doc("deel_public_organization__has_insights_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("int_product_activations__is_global_payroll_enabled") }}
+
+      - name: is_deel_peo_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_peo_enabled") }}
+
+      - name: is_deel_shield_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_shield_enabled") }}
+      
+      - name: is_deel_it_enabled
+        description: |
+          {{ doc("base_organization__is_deel_it_enabled") }}  
+
+      - name: is_deel_hr_adopted
+        description: |
+          {{ doc("int_golden_deel__is_deel_hr_adopted") }}
+
+      - name: min_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}
+
+      - name: max_payment_date
+        description: |
+          {{ doc("base_organization__last_payment_date") }}
+
+      - name: max_saas_revenue_date
+        description: |
+          {{ doc("base_organization__last_saas_revenue_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("export_gainsight_organizations__created_date") }}
+
+      - name: max_discount_ic_end_at
+        description: |
+          {{ doc("dim_organization__max_discount_ic_end_at") }}
+
+      - name: min_integration_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_integration_date") }}
+
+      - name: max_churn_month
+        description: |
+          {{ doc("base_organization__max_churn_month") }}
+
+      - name: min_invoice_eor_outstanding_at
+        description: |
+          {{ doc("deel_public_organization__min_eor_overdue_invoice_due_at") }}
+
+      - name: onboarding_check_list_completed_at
+        description: |
+          {{ doc("dim_organization__onboarding_check_list_completed_at") }}
+
+      - name: churn_predicted_at
+        description: |
+          {{ doc("stg_data_science_deel__org_churn_prediction__predicted_at") }}
+
+      - name: deel_hr_first_adoption_date
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__deel_hr_first_adoption_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("export_gainsight_organizations__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("export_gainsight_organizations__deleted_at") }}
+
+      - name: max_contracts_active_usp_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_usp_in_1m_over_lifetime") }}
+
+      - name: max_contracts_active_ic_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_ic_in_1m_over_lifetime") }}
+
+      - name: max_contracts_active_gp_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_gp_in_1m_over_lifetime") }}
+
+      - name: max_contracts_active_peo_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_peo_in_1m_over_lifetime") }}
+
+      - name: max_contracts_active_dhr_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_dhr_in_1m_over_lifetime") }}
+
+      - name: max_contracts_active_shd_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_shd_in_1m_over_lifetime") }}
+
+      - name: max_contracts_active_eor_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_contracts_active_eor_in_1m_over_lifetime") }}
+
+      - name: max_arr_in_usd_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_arr_in_usd_in_1m_over_lifetime") }}
+          
+      - name: max_saas_arr_in_usd_in_1m_over_lifetime
+        description: |
+          {{ doc("export_gainsight_organizations__max_saas_arr_in_usd_in_1m_over_lifetime") }}
+
+      - name: is_deel_engage_activated
+        description: |
+          {{ doc("export_gainsight_organizations__is_deel_engage_activated") }}
+
+      - name: learning_enabled_at
+        description: |
+          {{ doc("stg_deel_public__hr_suite_organization_configurations__learning_enabled_at") }}
+
+      - name: performance_enabled_at
+        description: |
+          {{ doc("stg_deel_public__hr_suite_organization_configurations__performance_enabled_at") }}
+
+      - name: career_enabled_at
+        description: |
+          {{ doc("stg_deel_public__hr_suite_organization_configurations__career_enabled_at") }}
+
+      - name: total_amount_usd_invoices_peo_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_peo_outstanding") }}
+
+      - name: min_invoice_peo_outstanding_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_peo_outstanding_date") }}
+      
+      - name: count_invoices_peo_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_peo_outstanding") }}
+
+      - name: count_days_peo_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_peo_outstanding") }}
+
+      - name: total_amount_usd_invoices_gp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_gp_outstanding") }}
+
+      - name: min_invoice_gp_outstanding_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_gp_outstanding_date") }}
+      
+      - name: count_invoices_gp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_gp_outstanding") }}
+
+      - name: count_days_gp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_gp_outstanding") }}
+
+      - name: total_amount_usd_invoices_ic_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_ic_outstanding") }}
+
+      - name: min_invoice_ic_outstanding_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_ic_outstanding_date") }}
+      
+      - name: count_invoices_ic_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_ic_outstanding") }}
+
+      - name: count_days_ic_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_ic_outstanding") }}
+
+      - name: total_amount_usd_invoices_gp_pending
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_gp_pending") }}
+        
+      - name: min_invoice_gp_pending_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_gp_pending_date") }}
+
+      - name: count_invoices_gp_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_gp_pending") }}
+
+      - name: total_amount_usd_invoices_ic_pending
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_ic_pending") }}
+        
+      - name: min_invoice_ic_pending_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_ic_pending_date") }}
+
+      - name: first_expected_payroll_funding_date
+        description: |
+          {{ doc("export_gainsight_organizations__first_expected_payroll_funding_date") }}
+
+      - name: next_expected_payroll_funding_date
+        description: |
+          {{ doc("export_gainsight_organizations__next_expected_payroll_funding_date") }}
+
+      - name: count_invoices_ic_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_ic_pending") }}
+
+      - name: slack_node
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
+
+      - name: slack_channel_name
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_name") }}
+
+      - name: is_support_enabled
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}
+
+      - name: count_gp_entity_soft_churn
+        description: |
+          {{ doc("fact_gp_organizations__count_gp_entity_soft_churn") }}
+
+      - name: count_gp_entity_hard_churn
+        description: |
+          {{ doc("fact_gp_organizations__count_gp_entity_hard_churn") }}
+
+      - name: count_days_gp_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_gp_pending") }}
+
+      - name: count_days_ic_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_ic_pending") }}
+
+      - name: total_amount_usd_invoices_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_usp_outstanding") }}
+
+      - name: min_invoice_usp_outstanding_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_usp_outstanding_date") }}
+      
+      - name: count_invoices_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_usp_outstanding") }}
+
+      - name: count_days_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_usp_outstanding") }}
+
+      - name: count_entities
+        description: |
+          {{ doc("base_organization__count_entities") }}
+
+      - name: is_high_growth_client_3m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_3m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_6m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_6m_based_on_initial_segment") }}
+
+      - name: is_high_growth_client_12m_based_on_initial_segment
+        description: |
+          {{ doc("int_high_growth_monthly_activity__is_high_growth_client_12m_based_on_initial_segment") }}
+
+      - name: is_in_payroll_funding_reminders_list
+        description: |
+          {{ doc("gainsight_organizations__is_in_payroll_funding_reminders_list") }}
+      
+      - name: deel_it_organization_id
+        description: |
+          {{ doc("deel_public_organization__organization_uuid") }}
+      
+      - name: enabled_integrations
+        description: |
+          {{ doc("base_organization__enabled_integrations") }}
+      
+      - name: total_reporting_tool_usage
+        description: |
+          {{ doc("gainsight_organizations__total_reporting_tool_usage") }}
+      
+      - name: csm_segment
+        description: |
+          {{ doc("int_csm_segment__csm_segment") }}
+      
+      - name: key_client_tier_exception
+        description: |
+          {{ doc("stg_gainsight_deel__company__key_client_tier_exception") }}
+      
+      - name: is_mdm_enabled
+        description: |
+          {{ doc("gainsight_organizations__is_mdm_enabled") }}
+      
+      - name: is_host_agent_enabled
+        description: |
+          {{ doc("gainsight_organizations__is_host_agent_enabled") }}
+      
+      - name: total_dlm_enrolled_items
+        description: |
+          {{ doc("gainsight_organizations__total_dlm_enrolled_items") }}
+
+      - name: is_sgp
+        description: |
+          {{ doc("gainsight_organizations__is_sgp") }}
+      
+      - name: is_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_active_start_of_month") }}
+      
+      - name: is_churned_end_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__is_churned_end_of_month") }}
+      
+      - name: is_missing_churn_main_reason
+        description: |
+          {{ doc("fact_success_organization_monthly__is_missing_churn_main_reason") }}
+      
+      - name: csm_name
+        description: |
+          {{ doc("fact_success_organization_monthly__csm_name") }}
+      
+      - name: count_eor_overdue_invoices
+        description: |
+          {{ doc("deel_public_organization__count_eor_overdue_invoices") }}
+
+      - name: gainsight_organizations__deel_it_churn_status
+        description: |
+          {{ doc("gainsight_organizations__deel_it_churn_status") }}
+
+      - name: gsc_churn_reason
+        description: |
+          {{ doc("gainsight_organizations__gsc_churn_reason") }}
+
+      - name: gsc_churn_sub_reason
+        description: |
+          {{ doc("gainsight_organizations__gsc_churn_sub_reason") }}
+      
+      - name: expected_csm_client_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__expected_csm_client_segment") }}
+      
+      - name: count_active_pwac
+        description: |
+          {{ doc("gainsight_organizations__count_active_pwac") }}
+
+      - name: count_active_non_pwac
+        description: |
+          {{ doc("gainsight_organizations__count_active_non_pwac") }}
+      
+      - name: has_used_rentals
+        description: |
+          {{ doc("fact_deel_it_organizations__has_used_rentals") }}
+      
+      - name: is_service_desk_enabled
+        description: |
+          {{ doc("fact_deel_it_organizations__service_desk_enabled") }}
+      
+      - name: has_byod
+        description: |
+          {{ doc("gainsight_organizations__has_byod") }}
+      
+      - name: is_dlm_enrolled
+        description: |
+          {{ doc("fact_deel_it_items__is_dlm_enrolled") }}
+      
+      - name: has_deel_it_policies_outside_default
+        description: |
+          {{ doc("gainsight_organizations__has_deel_it_policies_outside_default") }}
+      
+      - name: count_deel_it_overdue_invoices
+        description: |
+          {{ doc("gainsight_organizations__count_deel_it_overdue_invoices") }}
+      
+      - name: hofy_admin_link
+        description: |
+          {{ doc("gainsight_organizations__hofy_admin_link") }}
+      
+      - name: contract_end_date
+        description: |
+          {{ doc("gainsight_organizations__contract_end_date") }}
+ 
+      - name: first_due_date
+        description: |
+          {{ doc("base_organization__first_due_date") }}
+
+      - name: has_key_logo_admin_tag
+        description: |
+          {{ doc("gainsight_organizations__has_key_logo_admin_tag") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_golden_deel__is_golden_organization") }}

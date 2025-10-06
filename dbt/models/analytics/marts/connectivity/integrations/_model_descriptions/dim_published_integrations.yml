@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: dim_published_integrations
+    config:
+      group: connectivity
+    description: |
+      This model contains one row for each published integration on the AppStore.
+
+    columns:
+      - name: integration_schema_id
+        description: |
+          {{ doc("dim_published_integrations__integration_schema_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: built_by
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__built_by") }}
+
+      - name: published_at
+        description: |
+          {{ doc("dim_published_integrations__published_at") }}

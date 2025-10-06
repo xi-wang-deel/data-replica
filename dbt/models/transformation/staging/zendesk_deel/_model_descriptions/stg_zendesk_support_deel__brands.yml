@@ -1,0 +1,46 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__brands
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Brands are your customer-facing identities. They might represent multiple products or services, or they might literally be multiple brands owned and represented by your company.
+    Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/account-configuration/brands/
+
+  columns:
+    # IDs
+  - name: brand_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__brand_id") }}
+    data_tests:
+    - unique
+    - not_null
+
+    # Strings
+  - name: brand_url
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__brand_url") }}
+
+  - name: name
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__name") }}
+
+  - name: subdomain
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__subdomain") }}
+
+  - name: url
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__url") }}
+
+    # Booleans
+  - name: is_active
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__is_active") }}
+
+  - name: is_default
+    description: |
+      {{ doc("stg_zendesk_support_deel__brands__is_default") }}

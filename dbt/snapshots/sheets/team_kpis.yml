@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: team_kpis_snapshot
+    description: Snapshot of KPIs from google sheet
+
+    columns:
+      - name: kpi_id
+        description: Google sheet ID
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

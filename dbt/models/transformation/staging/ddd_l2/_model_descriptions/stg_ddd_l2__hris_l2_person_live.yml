@@ -1,0 +1,136 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__hris_l2_person_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.hris_l2_person_live source for downstream data modeling.
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__organization_id") }}
+      
+      - name: external_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__external_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__transaction_id") }}
+      
+      - name: deel_people_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__slack_user_id") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live___id") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__worker_id") }}
+      
+      - name: work_email
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__work_email") }}
+      
+      - name: preferred_first_name
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__preferred_first_name") }}
+      
+      - name: personal_email
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__personal_email") }}
+      
+      - name: legal_first_name
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__legal_first_name") }}
+      
+      - name: legal_last_name
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__legal_last_name") }}
+      
+      - name: hiring_type
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__hiring_type") }}
+      
+      - name: birthday
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__birthday") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__source_schema") }}
+      
+      - name: preferred_last_name
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__preferred_last_name") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__version") }}
+      
+      - name: hiring_status
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__hiring_status") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__source_table") }}
+      
+      - name: pic_url
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__pic_url") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__start_date") }}
+      
+      - name: date_of_birth
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__date_of_birth") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__updated_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__processing_timestamp") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__created_at") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__source_system_timestamp") }}
+      
+      - name: citizenships
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__citizenships") }}
+      
+      - name: phone_numbers
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__phone_numbers") }}
+      
+      - name: demographics
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__demographics") }}
+      
+      - name: addresses
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__addresses") }}
+      
+      - name: emergency_contacts
+        description: |
+          {{ doc("stg_ddd_l2__hris_l2_person_live__emergency_contacts") }}
+      

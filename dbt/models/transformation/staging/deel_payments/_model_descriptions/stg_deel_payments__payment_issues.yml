@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_payments__payment_issues
+    config:
+      group: payments
+    description: |
+      This staging file is for preparing the raw.deel_payments.payment_issues source for downstream data modeling.
+    columns:
+      - name: payment_issue_id
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__payment_issue_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: provisional_credit_in_tx_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__provisional_credit_in_tx_uuid") }}
+      
+      - name: payment_id
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__payment_id") }}
+      
+      - name: provisional_credit_out_tx_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__provisional_credit_out_tx_uuid") }}
+      
+      - name: recall_in_tx_uuid
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__recall_in_tx_uuid") }}
+      
+      - name: result
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__result") }}
+      
+      - name: recall_status
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__recall_status") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__status") }}
+      
+      - name: file_s3_key
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__file_s3_key") }}
+      
+      - name: notes
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__notes") }}
+      
+      - name: issue_type
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__issue_type") }}
+      
+      - name: is_eligible_for_provisional_credit
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__is_eligible_for_provisional_credit") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__updated_at") }}
+      
+      - name: recall_initiated_at
+        description: |
+          {{ doc("stg_deel_payments__payment_issues__recall_initiated_at") }}
+      

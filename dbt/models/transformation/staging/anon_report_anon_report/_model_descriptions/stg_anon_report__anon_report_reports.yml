@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_anon_report__anon_report_reports
+    config:
+      group: eor
+    description:  |
+
+      Table to store reports for Anon Report
+
+    columns:
+      - name: anon_report_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__anon_report_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: anon_report_organization_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__anon_report_organization_id") }}
+
+      - name: case_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__case_id") }}
+
+      - name: category_id
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__category_id") }}
+
+      - name: category
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__category") }}
+
+      - name: recurrence_type
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__recurrence_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__created_at") }}
+
+      - name: incident_date
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__incident_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_anon_report__anon_report_reports__updated_at") }}

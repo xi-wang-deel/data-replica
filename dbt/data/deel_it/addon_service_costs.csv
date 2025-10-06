@@ -1,0 +1,11 @@
+addon_id,duration,addon_type,addon_name,service_cost_prc_of_purchase,service_cost_fixed_usd
+2f51828a-bce6-48e0-ad6c-f37f7745e4fe,12,service,Standard service (1 year),0.0000,8.19
+2f51828a-bce6-48e0-ad6c-f37f7745e4fe,24,service,Standard service (2 years),0.0000,20.62
+2f51828a-bce6-48e0-ad6c-f37f7745e4fe,36,service,Standard service (3 years),0.0000,37.32
+fc4f5b8d-20cc-4b4a-9b0b-37508aae2b6d,12,service,Standard & Loaner (1 year),0.0050,12.16
+fc4f5b8d-20cc-4b4a-9b0b-37508aae2b6d,24,service,Standard & Loaner (2 years),0.0110,30.16
+fc4f5b8d-20cc-4b4a-9b0b-37508aae2b6d,36,service,Standard & Loaner (3 years),0.0200,54.01
+b03bd570-0116-45cb-a43f-b1bfa847e5c1,12,warranty,Standard warranty (+1 years),0.0332,0.00
+b03bd570-0116-45cb-a43f-b1bfa847e5c1,24,warranty,Standard warranty (+2 years),0.0465,0.00
+bfe0ae15-8ca1-40dd-b694-a1a30fc89039,12,warranty,Global warranty (+1 years),0.0332,0.00
+bfe0ae15-8ca1-40dd-b694-a1a30fc89039,24,warranty,Global warranty (+2 years),0.0465,0.00

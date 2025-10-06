@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_ddd_l2__cexp_l2_payment_statement_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.ddd_l2.cexp_l2_payment_statement_live source for downstream data modeling.
+    columns:
+      - name: child_invoice_ids
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__child_invoice_ids") }}
+      
+      - name: _id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live___id") }}
+      
+      - name: payment_method_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__payment_method_id") }}
+      
+      - name: bill_to_entity_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__bill_to_entity_id") }}
+      
+      - name: bill_from_entity_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__bill_from_entity_id") }}
+      
+      - name: payment_statement_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__organization_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__transaction_id") }}
+      
+      - name: version
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__version") }}
+      
+      - name: source_schema
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__source_schema") }}
+      
+      - name: reconciliation_status
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__reconciliation_status") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__label") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__currency") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__status") }}
+      
+      - name: source_table
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__source_table") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__amount") }}
+      
+      - name: payment_initiated_by
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__payment_initiated_by") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__created_at") }}
+      
+      - name: source_system_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__source_system_timestamp") }}
+      
+      - name: money_received_at
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__money_received_at") }}
+      
+      - name: processing_timestamp
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__processing_timestamp") }}
+      
+      - name: user_rates
+        description: |
+          {{ doc("stg_ddd_l2__cexp_l2_payment_statement_live__user_rates") }}
+      

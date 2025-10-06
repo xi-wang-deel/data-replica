@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: payroll_support_messages
+    config:
+      group: payroll
+    description: |
+
+      This model is for surfacing the Payroll Communication Center support message data from PCC in the Analytics database. 
+      It joins together messages and support requests.
+
+    columns:
+      - name: payroll_support_request_message_id
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null

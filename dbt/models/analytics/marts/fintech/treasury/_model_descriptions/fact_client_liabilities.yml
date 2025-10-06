@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fact_client_liabilities
+    config:
+      group: finance
+    description: |
+      
+      Calculates the Client Liabilities Aggregation to show later the FX Exposure
+
+    columns:
+      - name: currency
+        description: |
+          {{ doc("fact_client_liabilities__currency") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: amount
+        description: |
+          {{ doc("fact_client_liabilities__amount") }}

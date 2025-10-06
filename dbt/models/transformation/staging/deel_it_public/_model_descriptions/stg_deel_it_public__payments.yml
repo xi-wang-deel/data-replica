@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__payments
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for payments from the deel_it_public source. This model cleans and prepares the payments data for further transformation.
+      Includes payment information with provider details and transaction timestamps.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__payments__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__payments__created_at") }}
+
+      - name: payment_session_id
+        description: |
+          {{ doc("stg_deel_it_public__payments__payment_session_id") }}
+
+      - name: transaction_on
+        description: |
+          {{ doc("stg_deel_it_public__payments__transaction_on") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_deel_it_public__payments__hofy_subsidiary_id") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("stg_deel_it_public__payments__billing_entity_id") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_it_public__payments__provider") }}

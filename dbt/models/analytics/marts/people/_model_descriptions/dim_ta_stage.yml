@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: dim_ta_stage
+    config:
+      group: people
+    description: |
+      Dimension table for Talent Acquisition stage data from Google Sheets ingestion. Contains job consideration information including candidate details, job information, interview stages, and hiring managers.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - candidate
+            - candidates_source
+            - current_interview_stage_name
+            - hiring_manager
+            - job
+            - job_status
+            - opening_id
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: candidate
+        description: |
+          {{ doc('dim_ta_stage__candidate') }}
+      
+      - name: candidates_source
+        description: |
+          {{ doc('dim_ta_stage__candidates_source') }}
+
+      - name: current_interview_stage_name
+        description: |
+          {{ doc('dim_ta_stage__current_interview_stage_name') }}
+
+      - name: days_in_current_interview_stage
+        description: |
+          {{ doc('dim_ta_stage__days_in_current_interview_stage') }}
+
+      - name: hiring_manager
+        description: |
+          {{ doc('dim_ta_stage__hiring_manager') }}
+
+      - name: job
+        description: |
+          {{ doc('dim_ta_stage__job') }}
+
+      - name: job_status
+        description: |
+          {{ doc('dim_ta_stage__job_status') }}
+
+      - name: opening_id
+        description: |
+          {{ doc('dim_ta_stage__opening_id') }}
+
+      - name: team
+        description: |
+          {{ doc('dim_ta_stage__team') }}
+
+      - name: recruiter
+        description: |
+          {{ doc('dim_ta_stage__recruiter') }}
+
+      - name: ta_cost_centers
+        description: |
+          {{ doc('dim_ta_stage__ta_cost_centers') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('dim_ta_stage__inserted_at') }}

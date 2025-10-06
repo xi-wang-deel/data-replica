@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__goal_sub_goals
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.goal_sub_goals source for downstream data modeling.
+    columns:
+      - name: goal_sub_goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__goal_sub_goal_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sub_goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__sub_goal_id") }}
+      
+      - name: goal_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__goal_id") }}
+      
+      - name: sub_goal_weight_updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__sub_goal_weight_updated_by_hris_organization_user_id") }}
+      
+      - name: sub_goal_weight
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__sub_goal_weight") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__goal_sub_goals__created_at") }}
+      

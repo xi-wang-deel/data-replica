@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: int_deel_ai_chat_support_conversations
+    config:
+      group: ops
+    description:  |
+
+      Table description
+
+    columns:
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_ticket_id
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__first_ticket_id") }}
+
+      - name: sunshine_conversation_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__sunshine_conversation_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("deel_wiki_conversations__channel") }}
+
+      - name: chat_support_conversation_status
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status") }}
+
+      - name: count_zd_tickets
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__count_of_zendesk_tickets") }}
+
+      - name: feedback_total_score
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__feedback_total_score") }}
+
+      - name: feedbacks_submitted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__feedbacks_submitted") }}
+
+      - name: is_escalated_immediately
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}
+
+      - name: is_escalated_without_ticket
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_without_ticket") }}
+
+      - name: is_support_suggested_by_ai
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai") }}
+
+      - name: is_support_suggestion_accepted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}
+
+      - name: negative_feedbacks_submitted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__negative_feedbacks_submitted") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("deel_wiki_conversations__profile_type") }}
+
+      - name: reason_for_chat
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__reason_for_chat") }}
+
+      - name: ticket_ids
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
+
+      - name: worker_type
+        description: |
+          {{ doc("deel_wiki_conversations__worker_type") }}
+
+      - name: conversation_initiated_at
+        description: |
+          {{ doc("deel_wiki_conversations__created_at") }}
+
+      - name: first_ticket_created_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__first_ticket_created_at") }}
+
+      - name: last_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__last_message_at") }}
+
+      - name: last_ai_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__last_ai_message_at") }}
+
+      - name: last_agent_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__last_agent_message_at") }}
+
+      - name: zd_mapped_root_cause
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}
+
+      - name: aisat_score
+        description: |
+          {{ doc("stg_data_science_deel__ai_sat_score__final_score") }}
+
+      - name: aisat_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: ai_root_cause_category_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category_probability") }}
+
+      - name: ai_root_cause_subcategory_probability
+        description: |
+         {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory_probability") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_summary") }}
+
+      - name: issue_itemised
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_itemised") }}
+
+      - name: messages
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__messages") }}
+
+      - name: ai_messages
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__ai_messages") }}
+
+      - name: agent_messages
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__agent_messages") }}
+
+      - name: first_message
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__first_message") }}
+
+      - name: length_first_message
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__length_first_message") }}
+
+      - name: domain_label
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_label") }}
+
+      - name: chat_length_calendar_seconds
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversations__chat_length_calendar_seconds") }}
+
+      - name: user_email
+        description: |
+          {{ doc("deel_wiki_conversations__user_email") }}

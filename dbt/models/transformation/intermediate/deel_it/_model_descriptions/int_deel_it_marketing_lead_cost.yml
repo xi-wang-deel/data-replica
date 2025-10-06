@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_deel_it_marketing_lead_cost
+    config:
+      group: deel_it
+
+    description: |
+      Marketing lead cost model calculating MQL cost by month based on marketing spend and inbound leads
+
+    columns:
+      - name: date_month
+        description: '{{ doc("int_deel_it_marketing_lead_cost__date_month") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: mql_cost_currency
+        description: '{{ doc("int_deel_it_marketing_lead_cost__mql_cost_currency") }}'
+
+      - name: sum_marketing_spend
+        description: '{{ doc("int_deel_it_marketing_lead_cost__sum_marketing_spend") }}'
+
+      - name: count_marketing_leads
+        description: '{{ doc("int_deel_it_marketing_lead_cost__count_marketing_leads") }}'
+
+      - name: mql_cost_amount
+        description: '{{ doc("int_deel_it_marketing_lead_cost__mql_cost_amount") }}'

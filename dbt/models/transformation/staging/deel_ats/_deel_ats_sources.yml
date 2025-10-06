@@ -1,0 +1,35 @@
+version: 2
+
+sources:
+  - name: deel_ats_stream
+    database: raw
+    tables:
+      - name: jobs
+      - name: job_postings
+      - name: candidates
+      - name: locations
+      - name: job_locations
+      - name: organizations
+      - name: applications
+      - name: feedback_forms
+      - name: job_employment_types
+      - name: employment_types
+      - name: job_activities
+      - name: job_interview_plans
+      - name: application_activities
+      - name: features
+      - name: organization_features
+      - name: application_interview_plan_stages
+      - name: interview_plans
+      - name: job_boards
+      - name: job_posting_publications
+      - name: job_posting_publication_states
+      - name: job_criterias
+      - name: application_jobs_criterias_matchings
+      - name: candidate_tags
+      - name: reasons
+      - name: sent_candidate_emails
+      - name: career_page_settings
+      - name: calcom_organizations
+      - name: scheduled_interviews
+      - name: activities

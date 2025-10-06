@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__g2n_report
+    config:
+      group: payroll
+    description: |
+
+      DEV Owner: Core Payroll
+
+      Staging model for deel_public.g2n_report source.
+
+    columns:
+      - name: g2n_report_id
+        description: "Unique key for each row"
+        data_tests:
+          - unique
+          - not_null

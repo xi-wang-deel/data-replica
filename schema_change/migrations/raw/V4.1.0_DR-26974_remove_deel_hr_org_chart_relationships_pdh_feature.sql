@@ -1,0 +1,1 @@
+delete from raw.data_team.manual_product_feature_ssot where product_item_name = 'deel_hr_org_chart_relationships';

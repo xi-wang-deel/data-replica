@@ -1,0 +1,17 @@
+-- golden_deel.sql
+
+{{ config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    unique_key = 'organization_id',
+    tags = ['golden_deel'],
+) }}
+
+
+with final as (
+    select *
+    from {{ ref('int_golden_deel') }}
+)
+
+select * from final

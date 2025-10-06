@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_deel_it_clearance_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates clearance costs for rental contracts.
+      This model applies recovery rates based on product category and rental length
+      to determine the cost to clear each contract item at the end of rental.
+    columns:
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_clearance_costs__rental_contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: clearance_cost_usd
+        description: |
+          {{ doc("int_deel_it_clearance_costs__clearance_cost_usd") }}

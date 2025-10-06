@@ -1,0 +1,17 @@
+version: 2
+
+snapshots:
+  - name: treasury_currencies_snapshot
+    description: ""
+
+    columns:
+      - name: currency_id
+        description: ""
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"
+      - name: type
+        description: "currency type: fiat or crypto"
+        data_tests:
+          - accepted_values:
+              values: ["Fiat", "Crypto"]

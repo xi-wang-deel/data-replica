@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: dim_admin_profile_eor_contracts
+    config:
+      group: connectivity
+    description: |
+      This model maps admin profiles to their associated EOR contracts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__admin_profile_eor_contracts__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_eor_contracts__admin_profile_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile_eor_contracts__eor_contract_id") }}
+    
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__admin_profile__user_id") }}
+    
+      - name: admin_profile_full_name
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_full_name") }}
+
+      - name: admin_profile_email
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_email") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("int_contract_country_mapping__contract_country") }}
+
+      - name: is_contract_active
+        description: |
+          {{ doc("int_contract_milestone_dates__is_active_now") }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc("stg_deel_public__contract__created_at") }}
+
+      - name: contract_activated_at
+        description: |
+          {{ doc("stg_deel_public__contract__activated_at") }}

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+
+  - name: stg_deel_common__language_locales
+    config:
+      group: contracts
+    description:  |
+        Dev Owner: None
+        
+        Table containing language names and their respective locales 
+
+    columns:
+      - name: language_locale_id
+        description: |
+          {{ doc("stg_deel_common__language_locales__language_locale_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_common__language_locales__is_active") }}
+
+      - name: language
+        description: |
+          {{ doc("stg_deel_common__language_locales__language") }}
+
+      - name: locale
+        description: |
+          {{ doc("stg_deel_common__language_locales__locale") }}

@@ -1,0 +1,63 @@
+version: 2
+
+models:
+- name: stg_jira_deel__comment
+  config:
+    group: ops
+  description: |
+    
+    This model is for storing the active records for the JIRA's comment table from Deel's instance.
+    These are comments on issues.
+  columns:
+    # IDs
+  - name: id
+    description: |
+      {{ doc("stg_jira_deel__comment__id") }}
+    data_tests:
+    - not_null
+    - unique
+
+  - name: issue_id
+    description: |
+      {{ doc("stg_jira_deel__comment__issue_id") }}
+
+  - name: author_id
+    description: |
+      {{ doc("stg_jira_deel__comment__author_id") }}
+
+  - name: update_author_id
+    description: |
+      {{ doc("stg_jira_deel__comment__update_author_id") }}
+
+    # Strings
+  - name: body
+    description: |
+      {{ doc("stg_jira_deel__comment__body") }}
+
+    # Numerics
+
+    # Booleans
+  - name: is_public
+    description: |
+      {{ doc("stg_jira_deel__comment__is_public") }}
+
+    # Dates
+
+    # Timestamps
+  - name: created
+    description: |
+      {{ doc("stg_jira_deel__comment__created") }}
+
+  - name: updated
+    description: |
+      {{ doc("stg_jira_deel__comment__updated") }}
+
+  - name: _fivetran_synced
+    description: |
+      {{ doc("stg_jira_deel__comment___fivetran_synced") }}
+
+  - name: _record_synced_at
+    description: |
+      {{ doc("stg_jira_deel__comment___record_synced_at") }}
+
+    # Semi-structured data

@@ -1,0 +1,133 @@
+version: 2
+
+models: 
+  - name: fact_slack_users_analytics_weekly
+    config:
+      group: people
+    description:
+      Table containing the weekly summary of Slack activity.
+      Each row is a user per week.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_user_id") }}
+  
+      - name: was_never_claimed
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__user_claimed_at") }}
+
+      - name: week
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__week') }}
+      
+      - name: total_channel_msg
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_channel_msg') }}
+      
+      - name: total_files_sent
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_files_sent') }}
+      
+      - name: total_messages_sent
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_messages_sent') }}
+      
+      - name: total_reactions
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_reactions') }}
+      
+      - name: total_searches
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_searches') }}
+      
+      - name: total_slack_calls
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_slack_calls') }}
+      
+      - name: total_huddles
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_huddles') }}
+      
+      - name: total_calls_count
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_calls_count') }}
+      
+      - name: total_active_days
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__total_active_days') }}
+      
+      - name: has_used_android
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__has_used_android') }}
+      
+      - name: has_used_apps
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__has_used_apps') }}
+      
+      - name: has_used_desktop
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__has_used_desktop') }}
+      
+      - name: has_used_ios
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__has_used_ios') }}
+      
+      - name: has_used_slack_connect
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__has_used_slack_connect') }}
+      
+      - name: has_used_workflows
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__has_used_workflows') }}
+      
+      - name: was_billable_seat
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__was_billable_seat') }}
+      
+      - name: was_guest
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__was_guest') }}
+      
+      - name: avg_daily_messages
+        description: |
+          {{ doc('fact_slack_users_analytics_weekly__avg_daily_messages') }}
+      
+      - name: was_never_claimed
+        description: |
+          {{ doc('int_slack_users_analytics_daily__was_never_claimed') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc("deel_employment_employees__preferred_name") }}
+
+      - name: original_email
+        description: |
+          {{ doc("fact_slack_users_analytics_weekly__original_email") }}
+
+      - name: current_email
+        description: |
+          {{ doc("fact_slack_users_analytics_weekly__current_email") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public__hris_employments__job_title") }}
+
+      - name: location
+        description: |
+          {{ doc("dim_deel_employees_hris__residence_country") }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_preferred_name") }}
+
+      - name: department
+        description: |
+          {{ doc("dim_deel_employees_hris__department") }}

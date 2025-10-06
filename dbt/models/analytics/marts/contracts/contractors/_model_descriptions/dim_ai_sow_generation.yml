@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: dim_ai_sow_generation
+    config:
+      group: contracts
+    description:  |
+        
+        Table contains the data related to the SOW generations by AI during the contract creation flow 
+        to support the client with faster contract creation.
+
+    columns:
+
+      - name: scope_generation_id
+        description: |
+          {{ doc("stg_deel_public__scope_generations__scope_generation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__scope_generations__public_id") }}
+
+      - name: draft_quote_id
+        description: |
+          {{ doc("stg_deel_public__scope_generations__draft_quote_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__scope_generations__contract_id") }}
+
+      - name: source_job_title_id
+        description: |
+          {{ doc("stg_deel_public__scope_generations__source_job_title_id") }}
+
+      - name: source_seniority_id
+        description: |
+          {{ doc("stg_deel_public__scope_generations__source_seniority_id") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("stg_deel_public__scope_generations__job_title_name") }}
+
+      - name: seniority_name
+        description: |
+          {{ doc("stg_deel_public__scope_generations__seniority_name") }}
+
+      - name: language_code
+        description: |
+          {{ doc("stg_deel_public__scope_generations__language_code") }}
+
+      - name: source_type
+        description: |
+          {{ doc("stg_deel_public__scope_generations__source_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__scope_generations__contract_type") }}
+
+      - name: result_status
+        description: |
+          {{ doc("stg_deel_public__scope_generations__result_status") }}
+
+      - name: generated_content
+        description: |
+          {{ doc("stg_deel_public__scope_generations__generated_content") }}
+
+      - name: reaction_type
+        description: |
+          {{ doc("stg_deel_public__scope_generations__reaction_type") }}
+
+      - name: feedback_comment
+        description: |
+          {{ doc("stg_deel_public__scope_generations__feedback_comment") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__scope_generations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__scope_generations__updated_at") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("dim_ai_sow_generation__hris_profile_id") }}
+
+      - name: generation_type
+        description: |
+          {{ doc("dim_ai_sow_generation__generation_type") }}

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: alert_looker_content_validation_errors_weekly_report
+    config:
+      group: ops
+    description: |
+      This model generates a weekly report summarizing the content validation errors in Looker, broken down by team owner and providing the total errors and the percentage of each team’s contribution to the total errors.
+    columns:
+      - name: team_owner
+        description: |
+          {{ doc("alert_looker_content_validation_errors_weekly_report__team_owner") }}
+
+      - name: error_count
+        description: |
+          {{ doc("alert_looker_content_validation_errors_weekly_report__error_count") }}
+
+      - name: percentage_of_total
+        description: |
+          {{ doc("alert_looker_content_validation_errors_weekly_report__percentage_of_total") }}

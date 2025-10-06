@@ -1,0 +1,424 @@
+version: 2
+
+models:
+  - name: fact_workers_daily_activity
+    config:
+      group: people
+    description: |
+      Table containing information about workers' daily activity. Each row is a contract on a given day, where the first day is 
+      the contract's start date and the last day is the termination/or current date.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("fact_workers_daily_activity__unique_key") }}
+
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+          
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_profile_id') }}
+          
+      - name: contract_oid
+        description: |
+          {{ doc('stg_deel_public__hris_employments__contract_oid') }}
+          
+      - name: contract_id
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_id') }}
+          
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('ddd_int_workers__work_email') }}
+          
+      - name: contract_country_code
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country_code') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country') }}
+                    
+      - name: target_annual_bonus
+        description: |
+          {{ doc('dim_deel_employees_hris__target_annual_bonus') }}
+          
+      - name: on_target_commission
+        description: |
+          {{ doc('dim_deel_employees_hris__on_target_commision') }}
+          
+      - name: start_date
+        description: |
+          {{ doc('deel_hr__hris_profiles__start_date') }}
+          
+      - name: completion_date
+        description: |
+          {{ doc('stg_deel_public__hris_employments__completion_date') }}
+          
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+      
+      - name: department
+        description: |
+          {{ doc('dim_deel_employees_hris__department') }}
+          
+      - name: is_manager
+        description: |
+          {{ doc('dim_deel_employees_hris__is_manager') }}
+          
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
+          
+      - name: region
+        description: |
+          {{ doc('dim_deel_employees_hris__region') }}
+          
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: simplified_job_title
+        description: |
+          {{ doc('fact_workers_monthly_activity__simplified_job_title') }}
+          
+      - name: legal_entity_name
+        description: |
+          {{ doc('dim_deel_employees_hris__legal_entity_name') }}
+          
+      - name: acquired_org
+        description: |
+          {{ doc('dim_deel_employees_hris__acquired_org') }}
+          
+      - name: base_pay_currency
+        description: |
+          {{ doc('dim_deel_employees_hris__base_pay_currency') }}
+
+      - name: base_annual_compensation
+        description: |
+          {{ doc('dim_deel_employees_hris__base_annual_compensation') }}
+
+      - name: on_target_commission
+        description: |
+          {{ doc('dim_deel_employees_hris__on_target_commission') }}
+
+      - name: business_control
+        description: |
+          {{ doc('dim_deel_employees_hris__business_control') }}
+
+      - name: nationality
+        description: |
+          {{ doc('dim_deel_employees_hris__nationality') }}
+
+      - name: hr_business_partner
+        description: |
+          {{ doc('dim_deel_employees_hris__hr_business_partner') }}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_employees_hris__department_route') }}
+
+      - name: parent_department
+        description: |
+          {{ doc('dim_department_lookup__parent_department') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: ops_department
+        description: |
+          {{ doc('fact_workers_monthly_activity__ops_department') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_5') }}
+
+      - name: department_tier_6
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_6') }}
+
+      - name: et_annualized_compensation_estimated
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
+
+      - name: et_annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
+
+      - name: et_compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+
+      - name: et_compensation_rate_usd
+        description: |
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
+
+      - name: is_future_contract
+        description: |
+          {{ doc("dim_deel_employees_hris__is_future_contract") }}
+
+      - name: et_effective_from
+        description: |
+          {{ doc("int_employment_terms__employment_term_effective_date") }}
+
+      - name: et_effective_to
+        description: |
+          {{ doc("dim_deel_employees_hris__et_effective_to") }}
+
+      - name: manager_route
+        description: |
+          {{ doc("dim_deel_employees_hris__manager_route") }}
+
+      - name: division
+        description: |
+          {{ doc("dim_deel_org_structure__division") }}
+      
+      - name: termination_type
+        description: |
+          {{ doc('int_contract_terminations__termination_type') }}
+
+      - name: termination_impact
+        description: |
+          {{ doc('int_contract_terminations__termination_impact') }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("fact_workers_daily_activity__termination_end_date") }}
+
+      - name: was_active_first_day_of_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_first_day_of_month") }}
+
+      - name: department_top_level
+        description: |
+          {{ doc("fact_workers_daily_activity__department_top_level") }}
+
+      - name: base_date
+        description: |
+          {{ doc("fact_workers_daily_activity__base_date") }}
+
+      - name: base_month
+        description: |
+          {{ doc("fact_workers_daily_activity__base_month") }}
+
+      - name: base_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__base_quarter") }}
+
+      - name: base_year
+        description: |
+          {{ doc("fact_workers_daily_activity__base_year") }}
+
+      - name: deel_workers_hris_id
+        description: |
+          {{ doc("fact_workers_daily_activity__deel_workers_hris_id") }}
+
+      - name: dept_head
+        description: |
+          {{ doc("fact_workers_daily_activity__dept_head") }}
+
+      - name: monthly_compensation_estimated_usd
+        description: |
+          {{ doc("fact_workers_daily_activity__monthly_compensation_estimated_usd") }}
+
+      - name: on_target_bonus_monthly_usd
+        description: |
+          {{ doc("fact_workers_daily_activity__on_target_bonus_monthly_usd") }}
+
+      - name: on_target_commission_monthly_usd
+        description: |
+          {{ doc("fact_workers_daily_activity__on_target_commission_monthly_usd") }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc("fact_workers_daily_activity__contract_start_date") }}
+
+      - name: is_first_amendment
+        description: |
+          {{ doc("fact_workers_daily_activity__is_first_amendment") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("fact_workers_daily_activity__unique_key") }}
+
+      - name: was_terminated_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_day") }}
+
+      - name: was_terminated_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_month") }}
+
+      - name: was_terminated_this_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_quarter") }}
+
+      - name: was_terminated_this_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_year") }}
+
+      - name: was_hired_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_month") }}
+
+      - name: was_hired_this_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_quarter") }}
+
+      - name: was_hired_this_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_year") }}
+
+      - name: was_hired_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_day") }}
+
+      - name: was_active_last_day_of_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_last_day_of_month") }}
+
+      - name: was_active_last_day_of_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_last_day_of_quarter") }}
+
+      - name: was_active_last_day_of_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_last_day_of_year") }}
+
+      - name: is_key_hire
+        description: |
+          {{ doc("fact_workers_daily_activity__is_key_hire") }}
+
+      - name: was_active_whole_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_whole_month") }}
+
+      - name: was_active_whole_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_whole_year") }}
+
+      - name: was_active_first_day_of_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_first_day_of_year") }}
+
+      - name: was_manager_changed_this_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_manager_changed_this_year") }}
+
+      - name: monthly_benefits_plan_cost_usd
+        description: |
+          {{ doc("fact_workers_daily_activity__monthly_benefits_plan_cost_usd") }}
+
+      - name: flc_multiplier
+        description: |
+          {{ doc("fact_workers_daily_activity__flc_multiplier") }}
+
+      - name: was_job_title_changed_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_job_title_changed_this_day") }}
+
+      - name: was_manager_changed_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_manager_changed_this_day") }}
+
+      - name: was_department_route_changed_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_department_route_changed_this_day") }}
+
+      - name: ote_usd
+        description: |
+          {{ doc("fact_workers_daily_activity__ote_usd") }}
+
+      - name: was_active_first_day_of_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_first_day_of_quarter") }}
+
+      - name: was_active_whole_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_whole_quarter") }}
+
+      - name: is_last_row
+        description: |
+          {{ doc("fact_workers_daily_activity__is_last_row") }}
+
+      - name: is_amendment_extrapolated
+        description: |
+          {{ doc("fact_workers_daily_activity__is_amendment_extrapolated") }}
+
+      - name: worker_cost_usd_estimated
+        description: |
+          {{ doc("fact_workers_daily_activity__worker_cost_usd_estimated") }}
+        data_tests:
+          - dbt_utils.expression_is_true:
+              name: test_worker_cost
+              expression: '= round(ote_usd * flc_multiplier + monthly_benefits_plan_cost_usd,2)'
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+      - name: was_department_route_changed_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_department_route_changed_this_month") }}
+
+      - name: was_department_route_changed_this_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_department_route_changed_this_quarter") }}
+
+      - name: was_department_route_changed_this_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_department_route_changed_this_year") }}
+
+      - name: was_job_title_changed_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_job_title_changed_this_month") }}
+
+      - name: was_job_title_changed_this_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_job_title_changed_this_quarter") }}
+
+      - name: was_job_title_changed_this_year
+        description: |
+          {{ doc("fact_workers_daily_activity__was_job_title_changed_this_year") }}
+
+      - name: was_manager_changed_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_manager_changed_this_month") }}
+
+      - name: was_manager_changed_this_quarter
+        description: |
+          {{ doc("fact_workers_daily_activity__was_manager_changed_this_quarter") }}
+
+      - name: is_active_today
+        description: |
+          {{ doc("fact_workers_daily_activity__is_active_today") }}
+
+      - name: residence_country
+        description: |
+          {{ doc('dim_deel_employees_hris__residence_country') }}

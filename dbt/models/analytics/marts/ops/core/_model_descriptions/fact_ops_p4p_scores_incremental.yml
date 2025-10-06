@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: fact_ops_p4p_scores_incremental
+    config:
+      group: ops
+    description:  |
+
+      Table containing the snapshots of the calculated P4P scores for operations employees based on all the applicable KPIs on each performance cycle. This table is built incrementally to keep an immutable history of the P4P scores over time, daily appending the MTD metrics.
+
+    columns:
+      - name: employee_email
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__employee_email") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__employee_name") }}
+
+      - name: kpi_scores
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__kpi_scores") }}
+
+      - name: manager_name
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__manager_name") }}
+
+      - name: manager_route
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__manager_route") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__reporting_month") }}
+
+      - name: team
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__team") }}
+
+      - name: team_route
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__team_route") }}
+
+      - name: total_score
+        description: |
+          {{ doc("fact_ops_p4p_score_calculation__total_score") }}
+
+      - name: snapshot_key
+        description: |
+          {{ doc("fact_ops_p4p_scores_incremental__snapshot_key") }}
+
+      - name: reference_date
+        description: |
+          {{ doc("fact_ops_p4p_scores_incremental__reference_date") }}
+
+      - name: snapshot_date
+        description: |
+          {{ doc("fact_ops_p4p_scores_incremental__snapshot_date") }}
+      
+      - name: snapshot_key
+        description: |
+          {{ doc("fact_ops_p4p_scores_incremental__snapshot_key") }}
+        data_tests:
+          - unique
+          - not_null
+

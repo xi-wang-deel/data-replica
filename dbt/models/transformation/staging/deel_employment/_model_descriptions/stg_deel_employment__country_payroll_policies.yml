@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__country_payroll_policies
+    config:
+      group: payroll
+    description: |
+
+      This staging file is for preparing the country_payroll_policies data for downstream data modeling.
+
+    columns:
+      - name: country_payroll_policies_id
+        data_tests:
+          - unique
+          - not_null

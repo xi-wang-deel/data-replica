@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_database_model_details
+    config:
+      group: data_platform
+    description: |
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique

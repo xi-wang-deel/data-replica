@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_attainment_billing_uplifts
+    config:
+      group: deel_it
+    description: |
+      Staging model for attainment billing uplifts seed data. Provides billing uplift percentages for 
+      different payment schemas and initial terms used in TCV calculations.
+    columns:
+      - name: attainment_billing_uplift_id
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_billing_uplifts__attainment_billing_uplift_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: payment_schema
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_billing_uplifts__payment_schema") }}
+        data_tests:
+          - not_null
+      - name: initial_term
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_billing_uplifts__initial_term") }}
+        data_tests:
+          - not_null
+      - name: attainment_billing_uplift
+        description: |
+          {{ doc("stg_seeds__deel_it_attainment_billing_uplifts__attainment_billing_uplift") }}
+        data_tests:
+          - not_null 

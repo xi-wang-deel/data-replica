@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: int_deel_ai_chat_support_conversation_statuses
+    config:
+      group: connectivity
+    description: |
+      This table categorizes chat support conversations by status and includes Zendesk ticket details.
+
+    columns:
+      - name: conversation_pk_id
+        description: |
+          {{ doc("fact_deel_ai_conversations__conversation_pk_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_content_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
+
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+
+      - name: sunshine_conversation_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__sunshine_conversation_id") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: answer
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer_type") }}
+
+      - name: message_type
+        description: |
+          {{ doc("stg_deel_wiki_conversation_content__message_type") }}
+
+      - name: user_category
+        description: |
+          {{ doc("deel_wiki_conversations__user_category") }}
+
+      - name: conversation_content_rank
+        description: |
+          {{ doc("fact_deel_ai_conversations__conversation_content_rank") }}
+
+      - name: message_created_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__created_at") }}
+
+      - name: conversation_initiated_at
+        description: |
+          {{ doc("deel_wiki_conversations__created_at") }}
+
+      - name: ticket_ids
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
+
+      - name: count_of_zendesk_tickets
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__count_of_zendesk_tickets") }}
+
+      - name: chat_support_conversation_status
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status") }}
+    
+      - name: is_escalated_without_ticket
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_without_ticket") }}
+
+      - name: is_escalated_immediately
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}
+
+      - name: is_support_suggested_by_ai
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai") }}
+
+      - name: is_support_suggestion_accepted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}
+
+      - name: first_ticket_id
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__first_ticket_id") }}
+
+      - name: first_ticket_created_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__first_ticket_created_at") }}
+
+      - name: last_message_at
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__last_message_at") }}
+      
+      - name: is_user_requested_agent_directly
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_user_requested_agent_directly") }}
+
+      - name: zd_mapped_root_cause
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_root_cause__root_cause") }}
+
+      - name: ai_root_cause_category
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_category") }}
+    
+      - name: ai_root_cause_subcategory
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_tagging_contextual_root_cause_ai__ai_root_cause_subcategory") }}
+
+      - name: issue_summary
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_summary") }}
+
+      - name: issue_itemised
+        description: |
+          {{ doc("stg_data_science_deel__deel_ai_conversation_summary__issue_itemised") }}

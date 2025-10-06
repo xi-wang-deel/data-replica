@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_public__custom_widget_entities
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.custom_widget_entities source for downstream data modeling.
+    columns:
+      - name: custom_widget_entity_id
+        description: |
+          {{ doc("stg_deel_public__custom_widget_entities__custom_widget_entity_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: custom_widget_id
+        description: |
+          {{ doc("stg_deel_public__custom_widget_entities__custom_widget_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__custom_widget_entities__organization_id") }}
+      
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_public__custom_widget_entities__entity_id") }}
+

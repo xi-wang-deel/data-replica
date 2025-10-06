@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_outreach_call_tags
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_outreach_call_tags__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: outreach_call_id
+        description: |
+          {{ doc("stg_outreach_calls__outreach_call_id") }}
+
+      - name: tag_name
+        description: |
+          {{ doc("stg_outreach_call_tags__tag_name") }}

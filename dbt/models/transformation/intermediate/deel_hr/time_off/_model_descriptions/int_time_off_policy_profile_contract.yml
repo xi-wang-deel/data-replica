@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_time_off_policy_profile_contract
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      Int table for time off policy worker assignment
+
+      Granularity: policy_id, profile_id, contract_id
+
+    columns:
+      - name: policy_profile_contract_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("int_time_off_policy_profile_contract__policy_profile_contract_id") }}
+
+      - name: policy_profile_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__policy_profile_id") }}
+
+      - name: time_off_employment_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__time_off_employment_id") }}
+
+      - name: time_off_profile_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__time_off_profile_id") }}
+
+      - name: policy_id
+        description: |
+          {{ doc("stg_deel_time_off__policy_profiles__policy_id") }}

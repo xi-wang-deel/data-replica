@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: dbt_machine_learning
+    database: transformation
+    tables:
+      - name: salary_quarterly_trends
+      - name: last_month_active_contracts
+      - name: all_active_contracts_org
+      - name: eor_duplicates

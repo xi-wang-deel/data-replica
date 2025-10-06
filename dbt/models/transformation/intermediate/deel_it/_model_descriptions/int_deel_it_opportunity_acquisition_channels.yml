@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_deel_it_opportunity_acquisition_channels
+    config:
+      group: deel_it
+
+    description: |
+      Opportunity acquisition channels model that maps opportunities to customer acquisition channels based on lead source taxonomy
+
+    columns:
+      - name: opportunity_id
+        description: '{{ doc("int_deel_it_opportunity_acquisition_channels__opportunity_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_acquisition_channel_l1
+        description: '{{ doc("int_deel_it_opportunity_acquisition_channels__customer_acquisition_channel_l1") }}'

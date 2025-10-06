@@ -1,0 +1,63 @@
+version: 2
+
+sources:
+  - name: deel_eor_experience_stream
+    database: raw
+    tables:
+      - name: adjustment_categories
+      - name: adjustment_category_groups
+      - name: adjustment_histories
+      - name: amendment_deposits
+      - name: amendment_documents
+      - name: amendment_flow_items
+      - name: amendment_flow_statuses
+      - name: amendment_flows
+      - name: amendment_settings
+      - name: amendment_settings_items
+      - name: amendment_statuses
+      - name: amendment_transition_logs
+      - name: contract_change_requests
+      - name: contract_redline_request
+      - name: contract_redline_request_item
+      - name: contract_redline_request_item_settings
+      - name: contracts_entity_movement
+      - name: contracts_entity_movement_item
+      - name: custom_amendment_items
+      - name: custom_employment_verification_letter_types
+      - name: downloaded_employee_documents
+      - name: eor_contract_copyright_tax_reliefs
+      - name: eor_contract_copyright_tax_relief_documents
+      - name: eor_employee_agreement_template_details
+      - name: employee_documents
+      - name: employment_verification_letter_requests
+      - name: fixed_adjustments
+      - name: incentive_plans
+      - name: offboarding_costs
+      - name: offboarding_costs_calculations
+      - name: offboarding_costs_calculations_contract
+      - name: organization_settings
+      - name: payroll_verification_details
+      - name: s3file
+      - name: taxreduction
+      - name: taxreductionrule
+      - name: templates
+      - name: template_events
+      - name: template_instances
+      - name: template_redline_requests
+      - name: template_redline_request_items
+      - name: template_redline_request_participants
+      - name: template_redline_request_item_settings
+      - name: template_types
+      - name: termination_flow_status
+      - name: termination_flows
+      - name: termination_next_employer_trackers
+      - name: termination_statuses
+      - name: termination_support_thread_messages
+      - name: termination_transition_logs
+      - name: variable_compensations
+
+  - name: deel_eor_experience
+    database: raw
+    tables:
+      - name: one_off_payments
+      - name: adjustmentrequest

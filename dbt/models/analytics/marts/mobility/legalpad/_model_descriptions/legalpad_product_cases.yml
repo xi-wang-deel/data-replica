@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: legalpad_product_cases
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table that joins Legalpad product users to cases for both beneficiaries and case owners.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

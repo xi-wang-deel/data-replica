@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: int_amplitude_cohere_deel__csat_events
+    config:
+      group: ops
+    description: |
+      This model is designed to understand the calendar availability of our internal Calcom users. It enumerates every possible minute-based timeslot for both user events and group events within a 1-month range from the earliest known slot date. 
+
+      The primary use case is to track the schedule that our users have open for new bookings by clients, whether for sales, support, or other types of calls. 
+
+      This table is primarily used for Calcom calendar availability and feeds into the analytics `fact_calcom_user_event_slots` model. It enables quantitative analysis of user availability and booking patterns, which can be crucial for optimizing resource allocation and improving client interactions.
+
+    columns:
+      ## IDs
+      - name: unique_key
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__session_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: _session_id
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__session_id") }}
+
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__zendesk_ticket_id") }}
+
+      ## Strings
+      - name: channel
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__channel") }}
+
+      - name: enduser_profile_type
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__enduser_profile_type") }}
+
+      - name: csat_status
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__csat_status") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__agent_email") }}
+
+      - name: csat_category
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__csat_category") }}
+
+      - name: csat_reason
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__csat_reason") }}
+
+      - name: csat_followup_answer
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__csat_followup_answer") }}
+
+      - name: csat_other_feedback
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__csat_other_feedback") }}
+
+      - name: resolution_question1_answer
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__resolution_question1_answer") }}
+
+      - name: resolution_question2_answer
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__resolution_question2_answer") }}
+
+      ## Numerics
+      - name: csat_score
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__csat_score") }}
+
+      ## Booleans
+      - name: resolution_question1_seen
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__resolution_question1_seen") }}
+
+      - name: resolution_question2_seen
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__resolution_question2_seen") }}
+
+      ## Timestamps
+      - name: created_at
+        description: |
+          {{ doc("int_amplitude_cohere_deel__csat_events__created_at") }}

@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__prospects_product_recs
+    config:
+      group: data_science
+    description: |
+      Weekly product recommendations generated for company size and country segments using Product Data Hub
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_data_science_deel__prospects_product_recs__unique_key") }}
+        data_tests:
+          - not_null
+          - unique

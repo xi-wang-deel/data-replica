@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: deel_eor_experience__eor_adjustment_requests_snapshot
+    description: snapshot for tracking eor adjustment data from raw.deel_eor_experience.adjustmentrequest
+
+    columns:
+      - name: id
+        description: unique key
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

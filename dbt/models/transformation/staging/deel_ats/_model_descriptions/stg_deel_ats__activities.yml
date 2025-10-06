@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_ats__activities
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_ats_stream.activities source for downstream data modeling.
+    columns:
+      - name: activity_id
+        description: |
+          {{ doc("stg_deel_ats__activities__activity_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: type_slug
+        description: |
+          {{ doc("stg_deel_ats__activities__type_slug") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_ats__activities__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_ats__activities__updated_at") }}
+
+      

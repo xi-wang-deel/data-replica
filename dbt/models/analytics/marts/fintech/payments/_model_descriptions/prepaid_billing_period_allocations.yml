@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: prepaid_billing_period_allocations
+    config:
+      group: payments
+    description: |
+      This table stores the allocation amounts of prepaid billing periods to specific products and legal entities.
+
+    columns:
+      - name: prepaid_billing_period_allocation_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__prepaid_billing_period_allocation_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: prepaid_billing_period_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__prepaid_billing_period_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__organization_id") }}
+      
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__legal_entity_id") }}
+      
+      - name: product_type
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__product_type") }}
+      
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__amount") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_period_allocations__updated_at") }}
+      

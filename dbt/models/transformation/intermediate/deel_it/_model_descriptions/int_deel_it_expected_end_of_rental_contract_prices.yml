@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: int_deel_it_expected_end_of_rental_contract_prices
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates expected end of rental contract prices including purchase and cancellation fees.
+      This model combines rental contract data with variant information, exchange rates, and pricing rules to determine
+      expected costs for end-of-contract purchases and early cancellation scenarios.
+
+    columns:
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__rental_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__contract_id") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__bundle_type") }}
+
+      - name: term_and_condition_id
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__term_and_condition_id") }}
+
+      - name: rollover_price
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__rollover_price") }}
+
+      - name: custom_discount
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__custom_discount") }}
+
+      - name: payment_schema_discount
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__payment_schema_discount") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__product_brand") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__parent_product_category") }}
+
+      - name: local_rrp_in_usd
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__local_rrp_in_usd") }}
+
+      - name: used_months
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__used_months") }}
+
+      - name: purchase_cost_as_pct_of_rrp
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__purchase_cost_as_pct_of_rrp") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__price_currency") }}
+
+      - name: fx_rate_from_usd
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__fx_rate_from_usd") }}
+
+      - name: expected_end_of_contract_purchase_price
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__expected_end_of_contract_purchase_price") }}
+
+      - name: uninvoiced_amount
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__uninvoiced_amount") }}
+
+      - name: cancellation_discount
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__cancellation_discount") }}
+
+      - name: expected_early_cancellation_fee
+        description: |
+          {{ doc("int_deel_it_expected_end_of_rental_contract_prices__expected_early_cancellation_fee") }} 

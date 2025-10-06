@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_termination_steps
+    description: |
+      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
+
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Gadi Maizler
+
+      This model is for staging our deel_public.hris_termination_steps data source in PostgreSQL.
+
+    columns:
+      - name: termination_step_id
+        description: |
+          {{ doc("deel_public__hris_termination_steps_termination_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("deel_public__hris_termination_steps_profile_id") }}
+
+      - name: termination_details_id
+        description: |
+          {{ doc("deel_public__hris_termination_steps_termination_details_id") }}
+
+      - name: action
+        description: |
+          {{ doc("deel_public__hris_termination_steps_action") }}

@@ -1,0 +1,192 @@
+version: 2
+models:
+  - name: int_account_enriched
+    config:
+      group: sales
+    columns:
+      - name: account_id
+        description: |
+         {{ doc("stg_salesforce_deel_accounts__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: website
+        description: |
+          {{ doc("int_account_enriched_website__account_website_clean") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__organization_id") }}
+
+      - name: account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__sdr_owner_id") }}
+
+      - name: account_onboarding_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_onboarding_manager_id") }}
+
+      - name: account_alliance_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_alliance_manager_id") }}
+
+      - name: account_record_type_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
+
+      - name: partner_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_account_id") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: revops_account_territory
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__revops_account_territory") }}
+
+      - name: num_employees_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched") }}
+
+      - name: segment_enriched
+        description: |
+          {{ doc("int_account_enriched_num_employees__segment_enriched") }}
+
+      - name: hq_country_iso_2_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched") }}
+
+      - name: hq_country_name_enriched
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_name_enriched") }}
+
+      - name: sub_region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__sub_region_enriched") }}
+
+      - name: region_enriched
+        description: |
+          {{ doc("int_account_enriched_country__region_enriched") }}
+
+      - name: num_employees_enriched_source
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_enriched_source") }}
+
+      - name: num_employees_sources_list
+        description: |
+          {{ doc("int_account_enriched_num_employees__num_employees_sources_list") }}
+
+      - name: hq_country_iso_2_enriched_source
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_source") }}
+
+      - name: hq_country_iso_2_enriched_sources_list
+        description: |
+          {{ doc("int_account_enriched_country__hq_country_iso_2_enriched_sources_list") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("int_account_users__partner_lead_source") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("int_account_users__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("int_account_users__utm_medium") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("int_account_users__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("int_account_users__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("int_account_users__utm_term") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("int_account_users__utm_term") }}
+
+      - name: sdr_owner_name
+        description: |
+          {{ doc("int_account_users__sdr_owner_name") }}
+
+      - name: sdr_owner_id
+        description: |
+          {{ doc("int_account_users__sdr_owner_id") }}
+      
+      - name: company_size_segment
+        description: |
+          {{ doc("int_account_enriched__company_size_segment") }}
+
+      - name: last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__last_enrichment_date") }}
+
+      - name: first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__first_enrichment_date") }}
+
+      - name: first_enrichment_country_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__first_enrichment_country_date") }}
+
+      - name: first_enrichment_employee_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__first_enrichment_employee_date") }}
+
+      - name: linkedin_last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_last_enrichment_date") }}
+
+      - name: linkedin_first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_first_enrichment_date") }}
+
+      - name: linkedin_first_enrichment_hq_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_first_enrichment_hq_date") }}
+
+      - name: linkedin_first_enrichment_employee_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__linkedin_first_enrichment_employee_date") }}
+
+      - name: zoominfo_last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_last_enrichment_date") }}
+
+      - name: zoominfo_first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_first_enrichment_date") }}
+
+      - name: zoominfo_first_enrichment_country_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_first_enrichment_country_date") }}
+
+      - name: zoominfo_first_enrichment_employees_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__zoominfo_first_enrichment_employees_date") }}
+
+      - name: cognism_last_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__cognism_last_enrichment_date") }}
+
+      - name: cognism_first_enrichment_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__cognism_first_enrichment_date") }}
+
+      - name: cognism_first_enrichment_employee_date
+        description: |
+          {{ doc("int_account_enriched_firmographics__cognism_first_enrichment_employee_date") }}

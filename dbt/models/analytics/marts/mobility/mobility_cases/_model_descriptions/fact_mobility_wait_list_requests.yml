@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: deel_mobility_wait_list_requests
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for storing the visa wait list data from the Mobility product database.
+
+    columns:
+      - name: visa_wait_list_request_id
+        description: |
+          {{ doc("fact_mobility_visa_wait_list_requests__id") }}
+        data_tests:
+          - unique
+          - not_null

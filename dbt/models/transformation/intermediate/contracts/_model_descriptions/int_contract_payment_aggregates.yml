@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: int_contract_payment_aggregates
+    config:
+      group: payroll
+    description: |
+      
+        Intermediate model with payment fields per contract and per payroll or payment cycle
+        There are old aggregated payment related fields data at contract level for workers that is consumed downstream in contracts models.
+        The invoice and hourly report fields are only filled by EOR and IC contracts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_oid") }}
+
+      - name: payment_cycle_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__payment_cycle_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__payroll_event_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_type") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_type_main") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("int_contract_payment_aggregates__is_parent_invoice") }}
+
+      - name: latest_hourly_report_status
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_status") }}
+
+      - name: latest_hourly_report_type
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_type") }}
+
+      - name: new_or_renewal_payment
+        description: |
+          {{ doc("int_contract_payment_aggregates__new_or_renewal_payment") }}
+
+      - name: paid_work_last_complete_month_amount_usd
+        description: |
+          {{ doc("int_contract_payment_aggregates__paid_work_last_complete_month_amount_usd") }}
+
+      - name: payment_cycle_status
+        description: |
+          {{ doc("int_contract_payment_aggregates__payment_cycle_status") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_contract_payment_aggregates__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_contract_payment_aggregates__cycle_start_date") }}
+
+      - name: first_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__first_payment_at") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__last_payment_at") }}
+
+      - name: latest_hourly_report_reported_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__latest_hourly_report_reported_at") }}
+
+      - name: next_payment_due_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__next_payment_due_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__paid_at") }}
+
+      - name: is_offcycle
+        description: |
+          {{ doc("int_contract_payment_aggregates__is_offcycle") }}

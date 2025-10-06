@@ -1,0 +1,156 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__payslips
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.PAYSLIPS source for downstream data modeling.
+    columns:
+      - name: hris_contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__hris_contract_id") }}
+      
+      - name: eorcontractid
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__eorcontractid") }}
+      
+      - name: escalated_by_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__escalated_by_id") }}
+      
+      - name: payslip_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__peo_contract_id") }}
+      
+      - name: employeeid
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__employeeid") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__contract_id") }}
+      
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__payroll_package_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__organization_id") }}
+      
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__payroll_event_external_id") }}
+      
+      - name: global_payroll_contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__global_payroll_contract_id") }}
+      
+      - name: ai_invalidation_reason
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__ai_invalidation_reason") }}
+      
+      - name: uploaderid
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__uploaderid") }}
+      
+      - name: rejectedbyid
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__rejectedbyid") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__status") }}
+      
+      - name: rejectreason
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__rejectreason") }}
+      
+      - name: payroll_event_external_reference
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__payroll_event_external_reference") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__meta_op") }}
+      
+      - name: file
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__file") }}
+      
+      - name: rejection_type
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__rejection_type") }}
+      
+      - name: payroll_event_external_type
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__payroll_event_external_type") }}
+      
+      - name: published_by
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__published_by") }}
+      
+      - name: is_escalated
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__is_escalated") }}
+      
+      - name: to
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__to") }}
+      
+      - name: from
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__from") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__flow_document") }}
+      
+      - name: ai_approval_logs
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__ai_approval_logs") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__updatedat") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__createdat") }}
+      
+      - name: uploadedat
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__uploadedat") }}
+      
+      - name: escalated_at
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__escalated_at") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__deletedat") }}
+      
+      - name: rejectedat
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__rejectedat") }}
+      
+      - name: schedule_publishing_date
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__schedule_publishing_date") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__flow_published_at") }}
+      
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_public_stream__payslips__published_at") }}
+      

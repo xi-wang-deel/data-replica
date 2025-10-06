@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: fact_deel_it_purchase_contracts
+    config:
+      group: deel_it
+    description:  |
+
+      Customer purchase contracts for when a customer chooses to buy an item from Deel IT rather than rent it (typically for whole life cost or op-ex vs cap-ex reasons). Only every one purchase contract per contract.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__contract_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: variant_id
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__variant_id") }}
+
+      - name: country_multiplier
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__country_multiplier") }}
+
+      - name: initial_service_addon_duration
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__initial_service_addon_duration") }}
+
+      - name: latest_service_addon_duration
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__latest_service_addon_duration") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__manufacturer_part_code") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__parent_product_category") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__price_amount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__price_currency") }}
+
+      - name: procurement_amount
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__procurement_amount") }}
+
+      - name: procurement_currency
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__procurement_currency") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__product_name") }}
+
+      - name: product_operating_system
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__product_operating_system") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__product_tier") }}
+
+      - name: purchased_on
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__purchased_on") }}
+
+      - name: sku
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__sku") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__status") }}
+
+      - name: storefront_fee
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__storefront_fee") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__unit_price_amount") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("fact_deel_it_purchase_contracts__variant_style") }}
+

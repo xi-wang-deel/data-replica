@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: country_assignment_with_required_roles
+    config:
+      group: ops
+    description: |
+      Country assignments with required roles for 'Country Owner', including active status and creation date.
+    columns:
+      - name: country_assignment_id
+        description: |
+          {{ doc("country_assignment_with_required_roles__country_assignment_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: assigned_full_name
+        description: |
+          {{ doc("stg_deel_public__admin_profile__admin_profile_full_name") }}
+
+      - name: assigned_slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__country_assignments__country_code") }}
+
+      - name: is_assigned_profile_active
+        description: |
+          {{ doc("stg_deel_public__admin_profile__is_admin_profile_active") }}
+
+      - name: country_assignment_created_at
+        description: |
+          {{ doc("stg_deel_public__country_assignments__created_at") }}

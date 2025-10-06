@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility_stream__vendors
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_mobility_stream.vendors source for downstream data modeling.
+    columns:
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__vendor_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__organization_id") }}
+      
+      - name: organization_public_id
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__organization_public_id") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__name") }}
+      
+      - name: meta
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__meta") }}
+      
+      - name: _record_merged_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors___record_merged_at") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__flow_published_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility_stream__vendors__updated_at") }}
+      

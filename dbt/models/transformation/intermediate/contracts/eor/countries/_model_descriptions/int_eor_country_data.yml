@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_eor_country_data
+    config:
+      group: eor
+    description:  |
+
+      Intermediate model consolidating data per EOR country
+
+    columns:
+      - name: country_data_id
+        data_tests:
+          - unique
+          - not_null
+

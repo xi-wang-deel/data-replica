@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: base_paid_platforms__capterra
+    config:
+      group: marketing
+    description: |
+
+      Platform data from Capterra, used for paid performance reporting. Source: Funnel.io
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_paid_platforms_capterra__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("stg_paid_platforms__traffic_date") }}
+
+      - name: iso_country_code_2
+        description: |
+          {{ doc("stg_paid_platforms__iso_country_code_2") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("base_paid_platforms__capterra__campaign_name") }}
+
+      - name: ad_name
+        description: |
+          {{ doc("base_paid_platforms__capterra__ad_name") }}          
+
+      - name: num_clicks
+        description: |
+          {{ doc("stg_paid_platforms__num_clicks") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("stg_paid_platforms__num_impressions") }}
+
+      - name: cost
+        description: |
+          {{ doc("stg_paid_platforms__cost") }}

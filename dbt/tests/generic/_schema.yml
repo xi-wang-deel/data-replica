@@ -1,0 +1,50 @@
+version: 2
+
+macros:
+  - name: test_warn_if_date_has_gaps
+    description: "A macro that returns the gaps (in days) of the date field when partitioned by the specified argument columns."
+    arguments:
+      - name: column_name
+        description: "The name of the date field column you want to test for gaps"
+      - name: partitioning_columns
+        description: "A list of columns to partition by"
+      - name: date_granularity
+        description: "Date granularity to set for date_diff function"
+
+  - name: test_warn_if_values_has_negatives
+    description: "A test to return warning if any values in a given column are negative."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test."
+
+  - name: test_warn_if_values_over_limit
+    description: "A test that returns a warning if a value in a column is above the value limit argument."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test."
+      - name: value_limit
+        description: "A numeric limit to test if any record is above the value specified."
+
+  - name: warn_if_timestamp_prior_to_value
+    description: "A test that returns a warning if a timestamp value in a column is before the specified duration from the current date."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test."
+      - name: value
+        description: "A numeric value for the number of periods in the interval."
+      - name: period
+        description: "The date granularity in the interval."
+
+  - name: test_warn_if_array_is_empty
+    description: "A test that returns a warning if there are no elements in an array."
+    arguments:
+      - name: column_name
+        description: "The name of the column to test. It has to be an ARRAY or VARIANT."
+
+  - name: test_sum_greater_than_zero
+    description: "A test that fails if the sum of the specified column is less than or equal to zero, ensuring joins or calculations are working correctly."
+    arguments:
+      - name: model
+        description: "The name of the model to test."
+      - name: column_name
+        description: "The name of the column to check for a positive sum."

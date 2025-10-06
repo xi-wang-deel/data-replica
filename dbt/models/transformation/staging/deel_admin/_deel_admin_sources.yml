@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: deel_admin_stream
+    database: raw
+    tables:
+      - name: payments_transaction_info
+      - name: profilenotes
+      - name: assignments
+      - name: notes

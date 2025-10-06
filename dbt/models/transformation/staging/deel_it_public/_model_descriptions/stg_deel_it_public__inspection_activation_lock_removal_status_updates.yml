@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__inspection_activation_lock_removal_status_updates
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for inspection activation lock removal status updates from the deel_it_public source. This model cleans and prepares the activation lock removal status update data for further transformation. Each row represents a single activation lock removal status update event for an inspection.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__inspection_activation_lock_removal_status_updates__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: inspection_id
+        description: |
+          {{ doc("stg_deel_it_public__inspection_activation_lock_removal_status_updates__inspection_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_it_public__inspection_activation_lock_removal_status_updates__status") }}
+
+      - name: updated_by_user_id
+        description: |
+          {{ doc("stg_deel_it_public__inspection_activation_lock_removal_status_updates__updated_by_user_id") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__inspection_activation_lock_removal_status_updates__updated_at") }}
+
+      - name: idx_inspection_update_desc
+        description: |
+          {{ doc("stg_deel_it_public__inspection_activation_lock_removal_status_updates__idx_inspection_update_desc") }} 

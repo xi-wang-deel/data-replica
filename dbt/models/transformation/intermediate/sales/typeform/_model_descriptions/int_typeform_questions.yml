@@ -1,0 +1,44 @@
+
+version: 2
+
+models:
+  - name: int_typeform_questions
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      DEV Owner: N/A
+
+      Model Description: This model parses the typeform question data
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_typeform_questions__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+  
+      - name: survey_id
+        description: |
+          {{ doc("stg_typeform_deel_questions__survey_id") }}
+  
+      - name: survey_title
+        description: |
+          {{ doc("stg_typeform_deel_questions__survey_title") }}
+
+      - name: question_id
+        description: |
+          {{ doc("int_typeform_questions__question_id") }}
+  
+      - name: question_title
+        description: |
+          {{ doc("int_typeform_questions__question_title") }}
+
+      - name: question_choice_id
+        description: |
+          {{ doc("int_typeform_questions__question_choice_id") }}
+  
+      - name: question_choice_title
+        description: |
+          {{ doc("int_typeform_questions__question_choice_title") }}

@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: fact_organization_post_onboarding
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table provides a comprehensive view of post-onboarding metrics for each organization and primary product. It tracks active contracts, revenue, and product adoption at 30, 90, and 180-day intervals after an organization completes its basic setup. It also includes a flag to identify outlier performance.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_organization_post_onboarding__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: product
+        description: |
+          {{ doc("fact_organization_post_onboarding__product") }}
+
+      - name: active_contracts_30_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__active_contracts_30_days_after_onboarding") }}
+
+      - name: active_contracts_90_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__active_contracts_90_days_after_onboarding") }}
+
+      - name: active_contracts_180_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__active_contracts_180_days_after_onboarding") }}
+
+      - name: revenue_30_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__revenue_30_days_after_onboarding") }}
+
+      - name: revenue_90_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__revenue_90_days_after_onboarding") }}
+
+      - name: revenue_180_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__revenue_180_days_after_onboarding") }}
+
+      - name: is_adopted_30_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__is_adopted_30_days_after_onboarding") }}
+
+      - name: is_adopted_90_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__is_adopted_90_days_after_onboarding") }}
+
+      - name: is_adopted_180_days_after_onboarding
+        description: |
+          {{ doc("fact_organization_post_onboarding__is_adopted_180_days_after_onboarding") }}
+
+      - name: is_adopted_now
+        description: |
+          {{ doc("fact_organization_post_onboarding__is_adopted_now") }}
+
+      - name: has_ever_adopted
+        description: |
+          {{ doc("fact_organization_post_onboarding__has_ever_adopted") }}

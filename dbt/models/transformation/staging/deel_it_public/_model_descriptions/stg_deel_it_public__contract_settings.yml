@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__contract_settings
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.contract_settings source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__organization_id") }}
+      
+      - name: parent_product_category
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__parent_product_category") }}
+      
+      - name: acquisition_type
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__acquisition_type") }}
+      
+      - name: rental_term
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__rental_term") }}
+      
+      - name: payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__payment_schema") }}
+      
+      - name: service_bundle_id
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__service_bundle_id") }}
+      
+      - name: service_payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__service_payment_schema") }}
+      
+      - name: extended_warranty
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__extended_warranty") }}
+      
+      - name: warranty_payment_schema
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__warranty_payment_schema") }}
+      
+      - name: service_duration
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__service_duration") }}
+      
+      - name: hardware_policy_id
+        description: |
+          {{ doc("stg_deel_it_public__contract_settings__hardware_policy_id") }} 

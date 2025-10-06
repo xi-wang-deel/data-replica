@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_deel_time_tracking_new
+    config:
+      group: deelhr_engage_onboarding
+    columns:
+      - name: deel_time_tracking_id
+        description: "unique key"
+        data_tests:
+          - unique
+          - not_null

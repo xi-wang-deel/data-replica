@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: alert_nps_monthly_quarterly_survey_audience_clients
+    config:
+      group: ops
+    description: |
+      This model selects a subset of active clients based on the months since their onboarding,
+      used for sending quarterly NPS surveys.
+
+    columns:
+      - name: first_name
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__last_name") }}
+
+      - name: email
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__email") }}
+
+      - name: company
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__company") }}
+
+      - name: client.poc_profile_id
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__client_poc_profile_id") }}
+
+      - name: client.poc_type
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__client_poc_type") }}
+
+      - name: client.poc_country
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__client_poc_country") }}
+
+      - name: client.organization_id
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__client_organization_id") }}
+
+      - name: client.organization_country
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__client_organization_country") }}
+
+      - name: months_since_active_for_nps
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__months_since_active_for_nps") }}
+
+      - name: current_month_of_survey_sendout
+        description: |
+          {{ doc("alert_nps_monthly_quarterly_survey_audience_clients__current_month_of_survey_sendout") }}

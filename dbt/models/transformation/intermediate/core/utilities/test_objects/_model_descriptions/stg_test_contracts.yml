@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_test_contracts
+    config:
+      group: data_platform
+    description:  |
+
+      Model to track test contracts in deel databases
+
+    columns:
+      - name: test_contract_id
+        description: |
+          {{ doc("stg_test_contracts__test_contract_id") }}
+
+      - name: test_contract_oid
+        description: |
+          {{ doc("stg_test_contracts__test_contract_oid") }}
+
+      - name: composite_key
+        description: |
+          {{ doc("stg_test_contracts__composite_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: source
+        description: |
+          {{ doc("stg_test_contracts__source") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_test_contracts__updated_at") }}

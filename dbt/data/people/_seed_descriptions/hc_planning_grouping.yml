@@ -1,0 +1,19 @@
+version: 2
+
+seeds:
+  - name: hc_planning_grouping
+
+    description: |
+      This table contains the relationship between the Department Route in HRIS and the HC planning group
+    columns:
+      - name: department_route_final_layer
+        description: |
+          {{ doc('hc_planning_grouping__department_route_final_layer') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hc_planning_group
+        description: |
+          {{ doc('ashby_teams__hc_planning_group') }}
+     

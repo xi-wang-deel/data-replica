@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_public__dfsworkplace_arrangements_settings
+    config:
+      group: eor
+    description: |
+      This staging file is for preparing the raw.deel_public.dfsworkplace_arrangements_settings source for downstream data modeling.
+    columns:
+
+      - name: dfsworkplace_arrangements_settings_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__dfsworkplace_arrangements_settings_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__client_legal_entity_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__organization_id") }}
+      
+      - name: eor_id
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__eor_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__updated_at") }}
+      
+      - name: allowed_workplace_arrangement_types
+        description: |
+          {{ doc("stg_deel_public__dfsworkplace_arrangements_settings__allowed_workplace_arrangement_types") }}
+      

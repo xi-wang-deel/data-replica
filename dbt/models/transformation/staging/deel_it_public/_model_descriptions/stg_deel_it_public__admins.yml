@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__admins
+    config:
+      group: deel_it
+
+    description: |
+      This staging file is for preparing the raw.deelit_public_stream.admins source for downstream data modeling.
+      Each row represents a single admin user record with basic cleaning and standardization applied.
+
+    columns:
+      - name: admin_id
+        description: |
+          {{ doc("stg_deel_it_public__admins__admin_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_it_public__admins__user_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_it_public__admins__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_it_public__admins__first_name") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_it_public__admins__last_name") }}
+
+      - name: full_name
+        description: |
+          {{ doc("stg_deel_it_public__admins__full_name") }}
+
+      - name: picture_url
+        description: |
+          {{ doc("stg_deel_it_public__admins__picture_url") }}
+
+      - name: roles
+        description: |
+          {{ doc("stg_deel_it_public__admins__roles") }}
+
+      - name: is_offboarded
+        description: |
+          {{ doc("stg_deel_it_public__admins__is_offboarded") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__admins__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__admins__updated_at") }}
+
+      - name: first_login_at
+        description: |
+          {{ doc("stg_deel_it_public__admins__first_login_at") }}
+
+      - name: last_login_at
+        description: |
+          {{ doc("stg_deel_it_public__admins__last_login_at") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__admins__created_by") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__admins__updated_by") }}
+

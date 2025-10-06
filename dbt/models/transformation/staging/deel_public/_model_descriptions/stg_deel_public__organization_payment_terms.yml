@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_payment_terms
+    config:
+      group: payments
+    description: |
+
+      Staging model for deel_public.organization_payment_terms
+      Tracking the changes of the organization payment terms allowing to receive a payment from them days after the money is released to their contractors.
+      Note, there is a uniqueness constraint on organization_id + status for status = 'ACTIVE'.
+      Thus, an organization can have only one ACTIVE record, but can have many OUTDATED records.
+
+    columns:
+      - name: organization_payment_terms_id
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__organization_payment_terms_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__organization_id") }}
+        data_tests:
+          - unique:
+              where: "netx_status = 'ACTIVE'"
+          - not_null
+
+      - name: netx_description
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_description") }}
+
+      - name: netx_type
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_type") }}
+
+      - name: netx_status
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_status") }}
+
+      - name: netx_days_until_payment_due
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_days_until_payment_due") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__updated_at") }}
+
+      - name: netx_fee
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}

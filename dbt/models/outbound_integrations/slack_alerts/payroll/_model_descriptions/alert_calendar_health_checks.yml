@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: alert_calendar_health_checks
+    config:
+      group: payroll
+    description: |
+      Slack alert to send payroll cycles with payroll calendar problems to notify CSMs to fix them
+    columns:
+      - name: action_owner_email
+        description: |
+          {{ doc("alert_calendar_health_checks__action_owner_email") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("alert_calendar_health_checks__entity_id") }}
+
+      - name: entity_country_code
+        description: |
+          {{ doc("alert_calendar_health_checks__entity_country_code") }}
+
+      - name: entity_name
+        description: |
+          {{ doc("alert_calendar_health_checks__entity_name") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("alert_calendar_health_checks__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("alert_calendar_health_checks__organization_name") }}
+
+      - name: cycle_reference
+        description: |
+          {{ doc("alert_calendar_health_checks__cycle_reference") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("alert_calendar_health_checks__cycle_start_date") }}
+
+      - name: calendar_link
+        description: |
+          {{ doc("alert_calendar_health_checks__calendar_link") }}
+
+      - name: calendar_health_check
+        description: |
+          {{ doc("alert_calendar_health_checks__calendar_health_check") }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc("alert_calendar_health_checks__manager_work_email") }}
+
+      - name: manager_slack_user_id
+        description: |
+          {{ doc("alert_calendar_health_checks__manager_slack_user_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("alert_calendar_health_checks__payroll_settings_id") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("alert_calendar_health_checks__experience_type") }}

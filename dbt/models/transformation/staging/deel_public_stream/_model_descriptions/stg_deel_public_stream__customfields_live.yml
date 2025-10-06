@@ -1,0 +1,116 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__customfields_live
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.deel_public_stream.customfields_live source for downstream data modeling.
+    columns:
+      - name: custom_field_id
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__id") }}
+        data_tests:
+            - unique
+            - not_null
+
+      - name: data_change_approval_policy_id
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__data_change_approval_policy_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__public_id") }}
+      
+      - name: teamid
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__teamid") }}
+      
+      - name: organizationid
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__organizationid") }}
+      
+      - name: provided_by
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__provided_by") }}
+      
+      - name: description
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__name") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__currency") }}
+      
+      - name: group_permission_set
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__group_permission_set") }}
+      
+      - name: association_name
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__association_name") }}
+      
+      - name: defaultvalue
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__defaultvalue") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__meta_op") }}
+      
+      - name: field_placement
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__field_placement") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__type") }}
+      
+      - name: is_multiselect
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__is_multiselect") }}
+      
+      - name: is_sensitive
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__is_sensitive") }}
+      
+      - name: enable_associations
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__enable_associations") }}
+      
+      - name: required
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__required") }}
+      
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__is_enabled") }}
+      
+      - name: values
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__values") }}
+      
+      - name: only_for_worker_types
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__only_for_worker_types") }}
+      
+      - name: createdat
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__createdat") }}
+      
+      - name: deletedat
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__deletedat") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__flow_published_at") }}
+      
+      - name: updatedat
+        description: |
+          {{ doc("stg_deel_public_stream__customfields_live__updatedat") }}
+      

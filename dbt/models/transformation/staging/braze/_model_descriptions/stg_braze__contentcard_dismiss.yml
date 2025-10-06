@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_braze__contentcard_dismiss
+    config:
+      group: marketing
+    description: |
+      Data Owner: Gavin Friel
+
+      Slack Channel ID: C04SEHYPA85
+
+      Banner Dismissal Event data from Braze
+
+    columns:
+      - name: dismiss_id
+        description: |
+          {{ doc('stg_braze__dismiss_id') }}
+        data_tests:
+          - unique:
+              config:
+                where: "dismiss_time >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "dismiss_time >= current_date - interval '3 days'"
+
+      - name: user_id
+        description: |
+          {{ doc('stg_braze__user_id') }}
+
+      - name: external_user_id
+        description: |
+          {{ doc('stg_braze__external_user_id') }}
+
+      - name: dismiss_time
+        description: |
+          {{ doc('stg_braze__dismiss_time') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('stg_braze__campaign_id') }}
+
+      - name: canvas_step_id
+        description: |
+          {{ doc('stg_braze__canvas_step_id') }}     
+

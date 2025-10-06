@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fact_custom_widgets
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This fact table captures all user interaction events with custom widgets on their profile homepage. Each row represents an action such as installing, moving, or deleting a widget. It is enriched with user and organization identifiers for detailed analysis.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__profile_widget_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: custom_widget_id
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__custom_widget_id") }}
+        tests:
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__profile_id") }}
+        tests:
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public__profile__user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__custom_widgets__organization_id") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__position") }}
+
+      - name: widget_order
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__widget_order") }}
+
+      - name: mobile_order
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__mobile_order") }}
+
+      - name: is_installed
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__is_installed") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__profile_widgets__deleted_at") }}

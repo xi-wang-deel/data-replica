@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: int_paygroup_cases
+    config:
+      group: customer_success
+    description: |
+      Ingestion of this sheet: 
+      https://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=1136222637#gid=1136222637
+
+    columns:
+      - name: case_number
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__case_number") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_legal_name
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__client_legal_name") }}
+
+      - name: client_group_name
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__client_group_name") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__country") }}
+
+      - name: implementation_manager_email
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__implementation_manager_email") }}
+
+      - name: implementation_phase
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__implementation_phase") }}
+
+      - name: actual_implementation_phase
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__actual_implementation_phase") }}
+
+      - name: paying_frequency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__paying_frequency") }}
+
+      - name: client_billing_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__client_billing_currency") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__currency") }}
+
+      - name: mrr_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__mrr_currency") }}
+
+      - name: module
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__module") }}
+
+      - name: contract_billing_type
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__contract_billing_type") }}
+
+      - name: implementation_status
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__implementation_status") }}
+
+      - name: min_processing_fee_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__min_processing_fee_in_local_currency") }}
+
+      - name: estimated_mrr_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__estimated_mrr_in_local_currency") }}
+
+      - name: estimated_implementation_setup_fee_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__estimated_implementation_setup_fee_in_local_currency") }}
+
+      - name: estimated_hc_mrr_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__estimated_hc_mrr_in_local_currency") }}
+
+      - name: charge_per_employee_per_month_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__charge_per_employee_per_month_in_local_currency") }}
+
+      - name: headcount_per_month
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__headcount_per_month") }}
+
+      - name: headcount_from_sales
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__headcount_from_sales") }}
+
+      - name: estimated_live_date_implementation
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__estimated_live_date_implementation") }}
+
+      - name: estimated_live_date_sales
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__estimated_live_date_sales") }}
+
+      - name: actual_go_live_date
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__actual_go_live_date") }}
+
+      - name: contract_date
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_cases__contract_date") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
+
+      - name: min_processing_fee_in_usd
+        description: |
+          {{ doc("int_paygroup_cases__min_processing_fee_in_usd") }}
+
+      - name: estimated_mrr_in_usd
+        description: |
+          {{ doc("int_paygroup_cases__estimated_mrr_in_usd") }}
+
+      - name: estimated_implementation_setup_fee_in_usd
+        description: |
+          {{ doc("int_paygroup_cases__estimated_implementation_setup_fee_in_usd") }}
+
+      - name: estimated_hc_mrr_in_usd
+        description: |
+          {{ doc("int_paygroup_cases__estimated_hc_mrr_in_usd") }}
+
+      - name: charge_per_employee_per_month_in_usd
+        description: |
+          {{ doc("int_paygroup_cases__charge_per_employee_per_month_in_usd") }}
+
+      - name: fx_rate_mrr
+        description: |
+          {{ doc("int_paygroup_cases__fx_rate_mrr") }}
+
+      - name: fx_rate_fee
+        description: |
+          {{ doc("int_paygroup_cases__fx_rate_fee") }}

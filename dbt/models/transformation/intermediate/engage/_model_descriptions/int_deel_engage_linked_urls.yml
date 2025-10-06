@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: int_deel_engage_linked_urls
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model gets the linked urls and url linked urls and combines them - these can be added to sub goals, related to the Parent goal - used in Deel Engage
+    columns:
+      - name: linked_url_id
+        description: |
+          {{ doc("stg_deel_hr_suite__linked_urls__linked_url_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: url_linkable_linked_url_id
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__url_linkable_linked_url_id") }}
+      
+      - name: url_linkable_id
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__url_linkable_id") }}
+      
+      - name: url_linkable_type
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__url_linkable_type") }}
+      
+      - name: url_linked_url_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__created_at") }}
+      
+      - name: url_linked_url_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__url_linkable_linked_urls__updated_at") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr_suite__linked_urls__name") }}
+      
+      - name: url
+        description: |
+          {{ doc("stg_deel_hr_suite__linked_urls__url") }}
+      
+      - name: linked_url_updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__linked_urls__updated_at") }}
+      
+      - name: linked_url_created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__linked_urls__created_at") }}
+      

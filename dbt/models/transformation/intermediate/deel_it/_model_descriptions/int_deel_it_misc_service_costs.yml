@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_deel_it_misc_service_costs
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates miscellaneous service costs for non-Hofy device charges. 
+      This model applies a 50% cost rate to the invoice amount and converts to USD using 
+      exchange rates to estimate the cost of goods sold for managing customer-owned devices.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_misc_service_costs__invoice_entry_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: non_hofy_device_charge_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_service_costs__non_hofy_device_charge_cost_usd") }}
+

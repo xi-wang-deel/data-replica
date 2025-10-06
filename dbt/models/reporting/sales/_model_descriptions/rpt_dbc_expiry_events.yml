@@ -1,0 +1,107 @@
+version: 2
+
+models:
+  - name: rpt_dbc_expiry_events
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Description: Model normalizes all types of calculated DBC expiry events such that there is only 1 event per day.
+      (1) no contracts remaining expiry events.
+      (2) yearly expiry events.
+
+      If the organization has no contracts remaining, then we can expiry their remaining PBC balance (pbc_balance_on_expiry_date).
+      Otherwise, we only expire the calculated_yearly_expiry.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_dbc_expiry_events__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_credit_consumption__organization_id") }}
+
+      - name: calculated_yearly_expiry
+        description: |
+          {{ doc("rpt_dbc_expiry_events_yearly__total_expiry") }}
+
+      - name: consumption_delta
+        description: |
+          {{ doc("rpt_credit_consumption__consumption_delta") }}
+
+      - name: consumption_threshold
+        description: |
+          {{ doc("rpt_credit_consumption__consumption_threshold") }}
+
+      - name: credit_rollover_percent
+        description: |
+          {{ doc("rpt_credit_consumption__credit_rollover_percent") }}
+
+      - name: dbc_expiry_amount
+        description: |
+          {{ doc("rpt_dbc_expiry_events__dbc_expiry_amount") }}
+
+      - name: elected_to_rollover
+        description: |
+          {{ doc("rpt_credit_consumption__elected_to_rollover") }}
+
+      - name: expired_elected_to_rollover
+        description: |
+          {{ doc("rpt_dbc_expiry_events_yearly__expired_elected_to_rollover") }}
+
+      - name: expired_paid_in_period
+        description: |
+          {{ doc("rpt_dbc_expiry_events_yearly__expired_paid_in_period") }}
+
+      - name: expiry_event_type
+        description: |
+          {{ doc("rpt_dbc_expiry_events__expiry_event_type") }}
+
+      - name: has_credit_rollover
+        description: |
+          {{ doc("rpt_credit_consumption__has_credit_rollover") }}
+
+      - name: has_no_contracts_remaining
+        description: |
+          {{ doc("rpt_dbc_expiry_events__has_no_contracts_remaining") }}
+
+      - name: max_credit_rollover_amount
+        description: |
+          {{ doc("rpt_credit_consumption__max_credit_rollover_amount") }}
+
+      - name: paid_prepaid_credits_in_period
+        description: |
+          {{ doc("rpt_credit_consumption__paid_prepaid_credits_in_period") }}
+
+      - name: prepaid_credit_valid_to
+        description: |
+          {{ doc("rpt_credit_consumption__prepaid_credit_valid_to") }}
+
+      - name: unique_key_no_contracts_remaining
+        description: |
+          {{ doc("rpt_dbc_expiry_events_no_contracts_remaining__unique_key") }}
+
+      - name: unique_key_yearly
+        description: |
+          {{ doc("rpt_credit_consumption__unique_key") }}
+
+      - name: dbc_expiry_date
+        description: |
+          {{ doc("rpt_dbc_expiry_events__dbc_expiry_date") }}
+
+      - name: fee_consumption_to_date
+        description: |
+          {{ doc("rpt_credit_consumption__fee_consumption_to_date") }}
+
+      - name: pbc_balance_max_transaction_date
+        description: |
+          {{ doc("rpt_dbc_expiry_events__pbc_balance_max_transaction_date") }}
+
+      - name: pbc_balance_on_expiry_date
+        description: |
+          {{ doc("rpt_dbc_expiry_events__pbc_balance_on_expiry_date") }}

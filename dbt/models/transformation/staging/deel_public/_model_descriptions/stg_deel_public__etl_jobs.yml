@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_deel_public__etl_jobs
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Alexey Panashchenko, Contracts Core
+
+      Staging model for storing details about csv upload job.
+
+    columns:
+      - name: etl_job_id
+        description: |
+          {{ doc("deel_public_etl_jobs__etl_job_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: creator_id
+        description: |
+          {{ doc("deel_public_etl_jobs__creator_id") }}
+
+      - name: status
+        description: |
+          {{ doc("deel_public_etl_jobs__status") }}
+
+      - name: input
+        description: |
+          {{ doc("deel_public_etl_jobs__input") }}
+
+      - name: preset
+        description: |
+          {{ doc("deel_public_etl_jobs__preset") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_etl_jobs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_etl_jobs__updated_at") }}
+
+      - name: config
+        description: |
+          {{ doc("deel_public_etl_jobs__config") }}
+
+      - name: headers
+        description: |
+          {{ doc("deel_public_etl_jobs__headers") }}
+
+      - name: error
+        description: |
+          {{ doc("deel_public_etl_jobs__error") }}
+
+      - name: params
+        description: |
+          {{ doc("deel_public_etl_jobs__params") }}

@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: fact_deel_it_service_uptake
+    config:
+      group: deel_it
+    description: |
+      Monthly service uptake metrics that aggregates daily service uptake data into monthly summaries. 
+      This model calculates the average number of distinct services used by organizations over a 12-month rolling window.
+      It provides insights into service adoption patterns and helps track the evolution of service usage over time.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: date_month
+        description: |
+          {{ doc("fact_deel_it_service_uptake__date_month") }}
+        data_tests:
+          - not_null
+
+      - name: avg_service_uptake
+        description: |
+          {{ doc("fact_deel_it_service_uptake__avg_service_uptake") }}

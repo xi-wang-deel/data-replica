@@ -1,0 +1,126 @@
+version: 2
+
+models:
+  - name: int_deel_it_original_rental_contracts_tcv
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that provides Total Contract Value (TCV) information for original rental contracts. 
+      This model consolidates rental contract data with organization, address, country, billing entity, 
+      and subsidiary information to provide a comprehensive view of rental contract values and associated 
+      business context.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__invoice_entry_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__rental_contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__purchase_contract_id") }}
+
+      - name: contract_addon_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__contract_addon_id") }}
+
+      - name: reporting_type
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__reporting_type") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__organization_id") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__organization_name") }}
+
+      - name: quantity
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__quantity") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__payment_schema") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__price_amount") }}
+
+      - name: tcv
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__tcv") }}
+
+      - name: tcv_discount
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__tcv_discount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__price_currency") }}
+
+      - name: exchange_rate_date
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__exchange_rate_date") }}
+
+      - name: exchange_rate_from_local_currency_to_gbp
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__exchange_rate_from_local_currency_to_gbp") }}
+
+      - name: gbp_tcv
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__gbp_tcv") }}
+
+      - name: country
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__country") }}
+
+      - name: country_name
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__country_name") }}
+
+      - name: region
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__region") }}
+
+      - name: is_core
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__is_core") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__billing_entity_id") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__billing_entity_name") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__hofy_subsidiary_id") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__hofy_subsidiary_name") }}
+
+      - name: initial_term
+        description: |
+          {{ doc("int_deel_it_original_rental_contracts_tcv__initial_term") }} 

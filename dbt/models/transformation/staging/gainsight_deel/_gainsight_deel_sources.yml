@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: gainsight_customer_success
+    database: raw
+    tables:
+      - name: activity_attendee
+      - name: call_to_action
+      - name: success_plan
+      - name: activity_timeline
+      - name: cs_task
+      - name: company
+      - name: email_log_v_2
+      - name: user
+      - name: da_picklist
+      - name: csat_survey_response
+      - name: survey_question
+      - name: survey_user_answer
+      - name: survey_view
+      - name: survey_participant

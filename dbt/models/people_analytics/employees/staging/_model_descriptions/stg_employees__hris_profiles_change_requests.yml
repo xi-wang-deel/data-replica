@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: stg_employees__hris_profiles_change_requests
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the people_analytics_raw.google_sheets.hris_profiles_change_requests source for downstream data modeling.
+    columns:
+      - name: employee_id
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__employee_id") }}
+      
+      - name: current_job_title
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__current_job_title") }}
+      
+      - name: effective_date
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__effective_date") }}
+      
+      - name: new_department
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_department") }}
+      
+      - name: old_variable_compensation
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__old_variable_compensation") }}
+      
+      - name: req_no_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__req_no_") }}
+      
+      - name: new_segment
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_segment") }}
+      
+      - name: acquired_company
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__acquired_company") }}
+      
+      - name: what_type_of_change_is_being_requested_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__what_type_of_change_is_being_requested_") }}
+      
+      - name: amendment_sent_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__amendment_sent_") }}
+      
+      - name: old_department
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__old_department") }}
+      
+      - name: new_region
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_region") }}
+      
+      - name: amendment_signed_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__amendment_signed_") }}
+      
+      - name: new_variable_compensation
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_variable_compensation") }}
+      
+      - name: sales_lead
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__sales_lead") }}
+      
+      - name: product_line
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__product_line") }}
+      
+      - name: sales_team
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__sales_team") }}
+      
+      - name: new_grant_amount_usd_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_grant_amount_usd_") }}
+      
+      - name: old_base_compensation
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__old_base_compensation") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__name") }}
+      
+      - name: old_commission_split
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__old_commission_split") }}
+      
+      - name: change_reason
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__change_reason") }}
+      
+      - name: new_commission_split
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_commission_split") }}
+      
+      - name: new_sub_region
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_sub_region") }}
+      
+      - name: new_manager
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_manager") }}
+      
+      - name: submitter
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__submitter") }}
+      
+      - name: new_team
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_team") }}
+      
+      - name: new_base_compensation
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_base_compensation") }}
+      
+      - name: list_names_of_new_direct_reports_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__list_names_of_new_direct_reports_") }}
+      
+      - name: new_job_title
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__new_job_title") }}
+      
+      - name: _row
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests___row") }}
+      
+      - name: will_this_result_in_a_change_to_direct_manager_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__will_this_result_in_a_change_to_direct_manager_") }}
+      
+      - name: will_there_be_an_adjustment_to_equity_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__will_there_be_an_adjustment_to_equity_") }}
+      
+      - name: will_this_result_in_a_change_to_direct_reports_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__will_this_result_in_a_change_to_direct_reports_") }}
+      
+      - name: does_this_adjustment_require_a_backfill_headcount_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__does_this_adjustment_require_a_backfill_headcount_") }}
+      
+      - name: will_there_be_an_adjustment_to_compensation_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__will_there_be_an_adjustment_to_compensation_") }}
+      
+      - name: submit_date_utc_
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests__submit_date_utc_") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_employees__hris_profiles_change_requests___fivetran_synced") }}
+      

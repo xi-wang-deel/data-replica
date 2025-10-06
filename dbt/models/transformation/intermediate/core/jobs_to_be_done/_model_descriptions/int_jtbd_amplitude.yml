@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: int_jtbd_amplitude
+    config:
+      group: data_platform
+    description: |
+        This model processes raw event data to reconstruct user sessions for defined 'jobs to be done'. Each row represents a single attempt by a user to complete a specific job, capturing the start time, end time, and completion status.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_jtbd_amplitude__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_uuid
+        description: |
+          {{ doc("int_jtbd_amplitude__user_uuid") }}
+        data_tests:
+          - not_null
+
+      - name: job_name
+        description: |
+          {{ doc("jobs_to_be_done_attributes__job_name") }}
+        data_tests:
+          - not_null
+
+      - name: start_time
+        description: |
+          {{ doc("int_jtbd_amplitude__start_time") }}
+        data_tests:
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_jtbd_amplitude__reporting_date") }}
+
+      - name: end_time
+        description: |
+          {{ doc("int_jtbd_amplitude__end_time") }}
+
+      - name: time_seconds_to_completion
+        description: |
+          {{ doc("int_jtbd_amplitude__time_seconds_to_completion") }}
+
+      - name: time_minutes_to_completion
+        description: |
+          {{ doc("int_jtbd_amplitude__time_minutes_to_completion") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("int_jtbd_amplitude__is_completed") }}

@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: rev_travel_insurance_service_report
+    config:
+      group: finance
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

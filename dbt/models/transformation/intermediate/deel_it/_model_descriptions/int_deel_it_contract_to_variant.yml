@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_deel_it_contract_to_variant
+    config:
+      group: deel_it
+    description: |
+      Mapping between contracts and their associated variants for deel_it domain
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_contract_to_variant__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: variant_id
+        description: |
+          {{ doc("int_deel_it_contract_to_variant__variant_id") }}
+
+      - name: contracted_variant_id
+        description: |
+          {{ doc("int_deel_it_contract_to_variant__contracted_variant_id") }} 

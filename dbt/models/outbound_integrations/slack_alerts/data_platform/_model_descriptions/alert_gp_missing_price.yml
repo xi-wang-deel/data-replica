@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: alert_gp_missing_price
+    config:
+      group: data_platform

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: alert_zendesk_customer_follow_up_message
+    config:
+      group: ops
+    description: |
+      This model generates follow-up messages for non-payroll groups in Zendesk.
+    columns:
+      - name: slack_message
+        description: |
+          {{ doc("alert_zendesk_customer_follow_up_message__slack_message") }}

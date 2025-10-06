@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: int_deel_it_mdm_costs
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates MDM costs for invoice entries with MDM type. 
+      This model applies a complex cost calculation formula based on quantity thresholds 
+      and provides cost estimates in USD for Mobile Device Management services.
+
+    columns:
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_mdm_costs__invoice_entry_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: mdm_cost_usd
+        description: |
+          {{ doc("int_deel_it_mdm_costs__mdm_cost_usd") }}
+

@@ -1,0 +1,300 @@
+version: 2
+
+models:
+  - name: stg_security_monitoring__admin_account_usage_query_history_archive
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the raw.security_monitoring.admin_account_usage_query_history_archive source for downstream data modeling.
+    columns:
+      - name: query_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: schema_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__schema_id") }}
+      
+      - name: session_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__session_id") }}
+      
+      - name: run_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__run_id") }}
+      
+      - name: transaction_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__transaction_id") }}
+      
+      - name: warehouse_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__warehouse_id") }}
+      
+      - name: database_id
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__database_id") }}
+      
+      - name: rows_unloaded
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__rows_unloaded") }}
+      
+      - name: external_function_total_sent_rows
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__external_function_total_sent_rows") }}
+      
+      - name: partitions_total
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__partitions_total") }}
+      
+      - name: rows_deleted
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__rows_deleted") }}
+      
+      - name: query_parameterized_hash
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_parameterized_hash") }}
+      
+      - name: external_function_total_received_rows
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__external_function_total_received_rows") }}
+      
+      - name: partitions_scanned
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__partitions_scanned") }}
+      
+      - name: release_version
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__release_version") }}
+      
+      - name: execution_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__execution_time") }}
+      
+      - name: execution_status
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__execution_status") }}
+      
+      - name: bytes_written_to_result
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_written_to_result") }}
+      
+      - name: outbound_data_transfer_region
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__outbound_data_transfer_region") }}
+      
+      - name: inbound_data_transfer_region
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__inbound_data_transfer_region") }}
+      
+      - name: transaction_blocked_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__transaction_blocked_time") }}
+      
+      - name: query_parameterized_hash_version
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_parameterized_hash_version") }}
+      
+      - name: total_elapsed_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__total_elapsed_time") }}
+      
+      - name: query_acceleration_bytes_scanned
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_acceleration_bytes_scanned") }}
+      
+      - name: error_code
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__error_code") }}
+      
+      - name: query_hash
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_hash") }}
+      
+      - name: query_acceleration_partitions_scanned
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_acceleration_partitions_scanned") }}
+      
+      - name: bytes_read_from_result
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_read_from_result") }}
+      
+      - name: bytes_written
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_written") }}
+      
+      - name: warehouse_size
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__warehouse_size") }}
+      
+      - name: role_name
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__role_name") }}
+      
+      - name: rows_produced
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__rows_produced") }}
+      
+      - name: warehouse_name
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__warehouse_name") }}
+      
+      - name: query_tag
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_tag") }}
+      
+      - name: schema_name
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__schema_name") }}
+      
+      - name: compilation_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__compilation_time") }}
+      
+      - name: rows_inserted
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__rows_inserted") }}
+      
+      - name: credits_used_cloud_services
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__credits_used_cloud_services") }}
+      
+      - name: rows_updated
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__rows_updated") }}
+      
+      - name: child_queries_wait_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__child_queries_wait_time") }}
+      
+      - name: query_load_percent
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_load_percent") }}
+      
+      - name: error_message
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__error_message") }}
+      
+      - name: inbound_data_transfer_bytes
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__inbound_data_transfer_bytes") }}
+      
+      - name: query_type
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_type") }}
+      
+      - name: query_acceleration_upper_limit_scale_factor
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_acceleration_upper_limit_scale_factor") }}
+      
+      - name: database_name
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__database_name") }}
+      
+      - name: query_hash_version
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_hash_version") }}
+      
+      - name: bytes_spilled_to_remote_storage
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_spilled_to_remote_storage") }}
+      
+      - name: bytes_scanned
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_scanned") }}
+      
+      - name: bytes_sent_over_the_network
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_sent_over_the_network") }}
+      
+      - name: external_function_total_sent_bytes
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__external_function_total_sent_bytes") }}
+      
+      - name: inbound_data_transfer_cloud
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__inbound_data_transfer_cloud") }}
+      
+      - name: queued_repair_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__queued_repair_time") }}
+      
+      - name: is_client_generated_statement
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__is_client_generated_statement") }}
+      
+      - name: queued_overload_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__queued_overload_time") }}
+      
+      - name: outbound_data_transfer_bytes
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__outbound_data_transfer_bytes") }}
+      
+      - name: user_name
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__user_name") }}
+      
+      - name: external_function_total_invocations
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__external_function_total_invocations") }}
+      
+      - name: query_text
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__query_text") }}
+      
+      - name: role_type
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__role_type") }}
+      
+      - name: bytes_deleted
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_deleted") }}
+      
+      - name: outbound_data_transfer_cloud
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__outbound_data_transfer_cloud") }}
+      
+      - name: cluster_number
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__cluster_number") }}
+      
+      - name: warehouse_type
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__warehouse_type") }}
+      
+      - name: bytes_spilled_to_local_storage
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__bytes_spilled_to_local_storage") }}
+      
+      - name: queued_provisioning_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__queued_provisioning_time") }}
+      
+      - name: percentage_scanned_from_cache
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__percentage_scanned_from_cache") }}
+      
+      - name: external_function_total_received_bytes
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__external_function_total_received_bytes") }}
+      
+      - name: list_external_files_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__list_external_files_time") }}
+      
+      - name: run_timestamp
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__run_timestamp") }}
+      
+      - name: start_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__start_time") }}
+      
+      - name: end_time
+        description: |
+          {{ doc("stg_security_monitoring__admin_account_usage_query_history_archive__end_time") }}
+      

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_payin_agg
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Represents all the pay-in to contractors aggregated by agg_column and agg_type.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__payment_cycle_scale") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__contract_type_group") }}
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__agg_column") }}
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__agg_type") }}
+
+      - name: sum_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__sum_amount_usd") }}
+
+      - name: count_contract_id
+        description: |
+          {{ doc("ic_forecast_model_input_payin_agg__count_contract_id") }}

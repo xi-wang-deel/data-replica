@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_deel_public__eor_deposit_refunds
+    config:
+      group: eor
+    description:  |
+
+      DEV Owner: 
+
+      Staging file containing source data from deel_public.eor_deposit_refunds
+
+    columns:
+      - name: deposit_refund_id
+        description: ""
+        data_tests:
+          - unique
+          - not_null

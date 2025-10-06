@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__contract_terminations
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.CONTRACT_TERMINATIONS source for downstream data modeling.
+    columns:
+      - name: contract_termination_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: termination_impact_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_impact_id") }}
+      
+      - name: parent_work_statement_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__parent_work_statement_id") }}
+      
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__contract_id") }}
+      
+      - name: amended_contract_termination_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__amended_contract_termination_id") }}
+      
+      - name: initiated_by_profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__initiated_by_profile_id") }}
+      
+      - name: termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_reason_id") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__public_id") }}
+      
+      - name: initiated_by_side
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__initiated_by_side") }}
+      
+      - name: termination_letter_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_letter_id") }}
+      
+      - name: applied_work_statement_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__applied_work_statement_id") }}
+      
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__custom_termination_reason_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__organization_id") }}
+      
+      - name: eligible_for_rehire_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__eligible_for_rehire_type") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__meta_op") }}
+      
+      - name: attachment_key
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__attachment_key") }}
+      
+      - name: payment_strategy
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__payment_strategy") }}
+      
+      - name: application_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__application_type") }}
+      
+      - name: applied_application_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__applied_application_type") }}
+      
+      - name: version_status
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__version_status") }}
+      
+      - name: source_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__source_type") }}
+      
+      - name: message_from_initiator
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__message_from_initiator") }}
+      
+      - name: action_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__action_type") }}
+      
+      - name: prolongation_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__prolongation_type") }}
+      
+      - name: termination_reason_description
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_reason_description") }}
+      
+      - name: termination_type
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_type") }}
+      
+      - name: update_status
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__update_status") }}
+      
+      - name: attachment_filename
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__attachment_filename") }}
+      
+      - name: eligible_for_rehire_reason
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__eligible_for_rehire_reason") }}
+      
+      - name: completion_plain_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__completion_plain_date") }}
+      
+      - name: termination_notice_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_notice_date") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__flow_document") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__flow_published_at") }}
+      
+      - name: termination_notice_timestamp
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__termination_notice_timestamp") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__updated_at") }}
+      
+      - name: completion_date
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__completion_date") }}
+      
+      - name: attachment_updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__attachment_updated_at") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__deleted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__contract_terminations__created_at") }}
+      

@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: peo_document_review_wb_integration
+    config:
+      group: ops
+    description: |
+      PEO Document Review WB Integration: Identifies PEO organizations with documents awaiting review, providing details and workbench links.
+    columns:
+      - name: peo_document_review_wb_integration_id
+        description: |
+          {{ doc("peo_document_review_wb_integration__peo_document_review_wb_integration_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_legal_entity_document_requests__organization_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("dim_organization_document_status__file_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: legal_entity_document_requirements_name
+        description: |
+          {{ doc("fact_legal_entity_document_requests__legal_entity_document_requirements_name") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_legal_entity_document_requests__status") }}
+
+      - name: is_submission_required
+        description: |
+          {{ doc("fact_legal_entity_document_requests__is_submission_required") }}
+
+      - name: is_approval_required
+        description: |
+          {{ doc("fact_legal_entity_document_requests__is_approval_required") }}
+
+      - name: is_checked
+        description: |
+          {{ doc("dim_organization_document_status__is_checked") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("fact_legal_entity_document_requests__submitted_at") }}

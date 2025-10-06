@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: int_deel_it_org_deciles_by_booked_tcv
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that calculates organization deciles based on booked TCV (Total Contract Value).
+      This model provides both all-time and monthly decile rankings for organizations based on their
+      cumulative and monthly TCV performance, enabling analysis of organization performance tiers
+      and market positioning over time.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: date_month
+        description: |
+          {{ doc("int_deel_it_org_deciles_by_booked_tcv__date_month") }}
+        data_tests:
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_org_deciles_by_booked_tcv__organization_id") }}
+        
+      - name: org_decile_all_time
+        description: |
+          {{ doc("int_deel_it_org_deciles_by_booked_tcv__org_decile_all_time") }}
+
+      - name: org_decile_monthly
+        description: |
+          {{ doc("int_deel_it_org_deciles_by_booked_tcv__org_decile_monthly") }}

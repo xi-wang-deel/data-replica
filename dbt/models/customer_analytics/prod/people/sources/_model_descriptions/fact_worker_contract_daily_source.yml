@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: fact_worker_contract_daily_source
+    config:
+      group: data_platform
+    description: |
+      A daily snapshot of worker contracts with related metrics including compensation, 
+      benefits, equity, immigration status, and payment information. Each row represents 
+      one contract for one day.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_worker_contract_daily_source__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__date") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_worker_contract_daily_source__contract_id") }}
+        data_tests:
+          - not_null
+
+      - name: deel_people_id
+        description: |
+          {{ doc("fact_worker_contract_daily_source__deel_people_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_worker_contract_daily_source__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("fact_worker_contract_daily_source__client_legal_entity_id") }}
+
+      - name: group_id
+        description: |
+          {{ doc("fact_worker_contract_daily_source__group_id") }}
+
+      - name: job_title
+        description: |
+          {{ doc("fact_worker_contract_daily_source__job_title") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("fact_worker_contract_daily_source__compensation_currency") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("fact_worker_contract_daily_source__compensation_scale") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("fact_worker_contract_daily_source__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("fact_worker_contract_daily_source__compensation_rate_usd") }}
+
+      - name: is_on_deel
+        description: |
+          {{ doc("fact_worker_contract_daily_source__is_on_deel") }}
+
+      - name: is_first_work_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__is_first_work_date") }}
+
+      - name: is_expected_end_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__is_expected_end_date") }}
+
+      - name: is_actual_end_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__is_actual_end_date") }}
+
+      - name: is_end_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__is_end_date") }}
+
+      - name: was_granted_equity_on_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__was_granted_equity_on_date") }}
+
+      - name: has_active_immigration_case_on_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__has_active_immigration_case_on_date") }}
+
+      - name: has_valid_immigration_document_on_date
+        description: |
+          {{ doc("fact_worker_contract_daily_source__has_valid_immigration_document_on_date") }}
+
+      - name: gross_worker_pay_usd
+        description: |
+          {{ doc("fact_worker_contract_daily_source__gross_worker_pay_usd") }}
+
+      - name: has_active_benefit
+        description: |
+          {{ doc("fact_worker_contract_daily_source__has_active_benefit") }}

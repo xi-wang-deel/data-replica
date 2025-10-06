@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__petition_section_ai_items
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_mobility.petition_section_ai_items source for downstream data modeling.
+    columns:
+      - name: petition_section_ai_item_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__petition_section_ai_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: group_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__group_id") }}
+      
+      - name: document_id
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__document_id") }}
+      
+      - name: link
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__link") }}
+      
+      - name: title
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__title") }}
+      
+      - name: strength
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__strength") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__status") }}
+      
+      - name: document_name
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__document_name") }}
+      
+      - name: summary
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__summary") }}
+      
+      - name: ranking
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__ranking") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items___fivetran_deleted") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__created_at") }}
+      
+      - name: details
+        description: |
+          {{ doc("stg_deel_mobility__petition_section_ai_items__details") }}
+      

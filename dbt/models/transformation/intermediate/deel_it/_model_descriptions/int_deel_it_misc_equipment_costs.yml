@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_deel_it_misc_equipment_costs
+    config:
+      group: deel_it
+    description: |
+      Intermediate model that calculates miscellaneous equipment costs for contracts.
+      This model handles various cost types including shipping, sourcing, repair,
+      replacement, and other miscellaneous charges.
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__contract_id") }}
+      - name: unique_key
+        description: |
+           {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: invoice_entry_id
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__invoice_entry_id") }}
+      - name: other_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__other_cost_usd") }}
+      - name: custom_sourcing_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__custom_sourcing_cost_usd") }}
+      - name: express_shipping_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__express_shipping_cost_usd") }}
+      - name: custom_shipping_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__custom_shipping_cost_usd") }}
+      - name: redistribution_fee_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__redistribution_fee_cost_usd") }}
+      - name: repair_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__repair_cost_usd") }}
+      - name: replacement_cost_usd
+        description: |
+          {{ doc("int_deel_it_misc_equipment_costs__replacement_cost_usd") }}

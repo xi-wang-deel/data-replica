@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_self_signup_size_map
+    config:
+      group: deel_it
+
+    description: |
+      Staging model for self signup size mapping that maps original company sizes to standardized size segments
+
+    columns:
+      - name: original_size
+        description: '{{ doc("stg_seeds__deel_it_self_signup_size_map__original_size") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: mapped_size
+        description: '{{ doc("stg_seeds__deel_it_self_signup_size_map__mapped_size") }}'
+        data_tests:
+          - not_null

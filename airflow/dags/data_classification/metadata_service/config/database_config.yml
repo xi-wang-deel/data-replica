@@ -1,0 +1,30 @@
+# Database Classification Configuration
+# Specifies which databases to process for classification generation
+
+# Default configuration for classification directory
+classification_dir: "classification/classification_target"
+
+# Thread pool configuration
+max_database_workers: 2  # Maximum concurrent database processing jobs
+max_table_workers: 4     # Maximum concurrent table processing jobs per database
+
+# Database configurations
+databases:
+  - name: RAW
+    description: "Main raw data warehouse"
+    enabled: true
+
+  - name: SAND_ELIJAHE_RAW
+    description: "Elijah's development sandbox"
+    enabled: false
+
+  - name: DEV_RAW
+    description: "Development environment raw database"
+    enabled: false
+
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"

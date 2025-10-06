@@ -1,0 +1,299 @@
+version: 2
+
+models:
+  - name: cs_workforce_management
+    config:
+      group: customer_success
+    description: |
+      This table, granular to Reporting Date & CSM ID, represents a daily overview on our CSMs' BoB.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("cs_workforce_management__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: csm_id
+        description: |
+          {{ doc("int_cs_base__account_csm_id") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_cs_base__account_csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("int_cs_base__account_csm_email") }}
+      
+      - name: csm_manager_name
+        description: |
+          {{ doc("int_cs_base__account_csm_manager_name") }}
+
+      - name: csm_job_title_adjusted
+        description: |
+          {{ doc("stg_salesforce_deel_users__cs_role") }}
+
+      - name: csm_job_title_client_revenue_segment
+        description: |
+          {{ doc("int_cs_workforce_management__csm_job_title_client_revenue_segment") }}
+
+      - name: csm_bob_client_ts_segment
+        description: |
+          {{ doc("int_cs_workforce_management__csm_bob_client_ts_segment") }}
+
+      - name: csm_region
+        description: |
+          {{ doc("int_cs_base__account_csm_region") }}
+
+      - name: csm_sub_region
+        description: |
+          {{ doc("int_cs_base__account_csm_sub_region") }}
+
+      - name: csm_bob_region
+        description: |
+          {{ doc("int_cs_workforce_management__csm_bob_region") }}
+
+      - name: csm_bob_sub_region
+        description: |
+          {{ doc("int_cs_workforce_management__csm_bob_sub_region") }}
+
+      - name: csm_region_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_region_final") }}
+
+      - name: csm_sub_region_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_sub_region_final") }}
+
+      - name: csm_segment_final
+        description: |
+          {{ doc("int_cs_workforce_management__csm_segment_final") }}
+
+      - name: csm_segment_final_with_peo
+        description: |
+          {{ doc("int_cs_workforce_management__csm_segment_final_with_peo") }}
+
+      - name: count_organizations
+        description: |
+          {{ doc("cs_workforce_management__count_organizations") }}
+
+      - name: count_organizations_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_excluding_scale") }}
+
+      - name: count_organizations_product_weight
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_product_weight") }}
+
+      - name: count_organizations_product_weight_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_product_weight_excluding_scale") }}
+
+      - name: count_organizations_entl1
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_entl1") }}
+
+      - name: count_organizations_entl2
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_entl2") }}
+
+      - name: count_organizations_entl3
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_entl3") }}
+
+      - name: count_organizations_mml1
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_mml1") }}
+
+      - name: count_organizations_mml2
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_mml2") }}
+
+      - name: count_organizations_mml3
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_mml3") }}
+
+      - name: count_organizations_smbl1
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_smbl1") }}
+
+      - name: count_organizations_smbl2
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_smbl2") }}
+
+      - name: count_organizations_smbl3
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_smbl3") }}
+
+      - name: count_organizations_entl1_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_entl1_excluding_scale") }}
+
+      - name: count_organizations_entl2_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_entl2_excluding_scale") }}
+
+      - name: count_organizations_entl3_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_entl3_excluding_scale") }}
+
+      - name: count_organizations_mml1_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_mml1_excluding_scale") }}
+
+      - name: count_organizations_mml2_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_mml2_excluding_scale") }}
+
+      - name: count_organizations_mml3_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_mml3_excluding_scale") }}
+
+      - name: count_organizations_smbl1_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_smbl1_excluding_scale") }}
+
+      - name: count_organizations_smbl2_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_smbl2_excluding_scale") }}
+
+      - name: count_organizations_smbl3_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__count_organizations_smbl3_excluding_scale") }}
+
+      - name: csm_book_size_usd
+        description: |
+          {{ doc("cs_workforce_management__csm_book_size_usd") }}
+
+      - name: csm_book_size_usd_excluding_scale
+        description: |
+          {{ doc("cs_workforce_management__csm_book_size_usd_excluding_scale") }}
+
+      - name: max_logos
+        description: |
+          {{ doc("cs_workforce_management__max_logos") }}
+
+      - name: max_logos_80perc
+        description: |
+          {{ doc("cs_workforce_management__max_logos_80perc") }}
+
+      - name: segment_weight
+        description: |
+          {{ doc("cs_workforce_management__segment_weight") }}
+
+      - name: segment_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__segment_weight_80perc") }}
+
+      - name: ideal_book_size_usd
+        description: |
+          {{ doc("cs_workforce_management__ideal_book_size_usd") }}
+
+      - name: entl1_weight
+        description: |
+          {{ doc("cs_workforce_management__entl1_weight") }}
+
+      - name: entl1_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__entl1_weight_80perc") }}
+
+      - name: entl2_weight
+        description: |
+          {{ doc("cs_workforce_management__entl2_weight") }}
+
+      - name: entl2_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__entl2_weight_80perc") }}
+
+      - name: entl3_weight
+        description: |
+          {{ doc("cs_workforce_management__entl3_weight") }}
+
+      - name: entl3_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__entl3_weight_80perc") }}
+
+      - name: mml1_weight
+        description: |
+          {{ doc("cs_workforce_management__mml1_weight") }}
+
+      - name: mml1_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__mml1_weight_80perc") }}
+
+      - name: mml2_weight
+        description: |
+          {{ doc("cs_workforce_management__mml2_weight") }}
+
+      - name: mml2_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__mml2_weight_80perc") }}
+
+      - name: mml3_weight
+        description: |
+          {{ doc("cs_workforce_management__mml3_weight") }}
+
+      - name: mml3_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__mml3_weight_80perc") }}
+
+      - name: smbl1_weight
+        description: |
+          {{ doc("cs_workforce_management__smbl1_weight") }}
+
+      - name: smbl1_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__smbl1_weight_80perc") }}
+
+      - name: smbl2_weight
+        description: |
+          {{ doc("cs_workforce_management__smbl2_weight") }}
+
+      - name: smbl2_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__smbl2_weight_80perc") }}
+
+      - name: smbl3_weight
+        description: |
+          {{ doc("cs_workforce_management__smbl3_weight") }}
+
+      - name: smbl3_weight_80perc
+        description: |
+          {{ doc("cs_workforce_management__smbl3_weight_80perc") }}
+
+      - name: total_minutes_called
+        description: |
+          {{ doc("cs_workforce_management__total_minutes_called") }}
+      
+      - name: total_calls
+        description: |
+          {{ doc("cs_workforce_management__total_calls") }}
+
+      - name: is_csm_ramping_up
+        description: |
+          {{ doc("int_cs_workforce_management__is_csm_ramping_up") }}
+
+      - name: is_peo_csm
+        description: |
+          {{ doc("int_cs_workforce_management__is_peo_csm") }}
+
+      - name: is_csm_segment_overridden
+        description: |
+          {{ doc("int_cs_workforce_management__is_csm_segment_overridden") }}
+
+      - name: is_last_available_reporting_date
+        description: |
+          {{ doc("int_cs_workforce_management__is_last_available_reporting_date") }}
+
+      - name: is_last_available_reporting_date_of_month
+        description: |
+          {{ doc("int_cs_workforce_management__is_last_available_reporting_date_of_month") }}
+
+      - name: is_long_term_pto
+        description: |
+          {{ doc("cs_workforce_management__is_long_term_pto") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_cs_workforce_management__reporting_date") }}

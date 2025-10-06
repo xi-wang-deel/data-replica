@@ -1,0 +1,316 @@
+version: 2
+
+models:
+  - name: stg_deel_public_stream__profile
+    config:
+      group: data_platform
+    description: |
+      This staging file is for preparing the LANDING.DEEL_PUBLIC_STREAM.PROFILE source for downstream data modeling.
+    columns:
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: salesforce_account_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__salesforce_account_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__user_id") }}
+      
+      - name: is_mobility_individual_profile
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_mobility_individual_profile") }}
+      
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__icp_id") }}
+      
+      - name: is_shield_provider
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_shield_provider") }}
+      
+      - name: stripe_gb_customer_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__stripe_gb_customer_id") }}
+      
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__company_id") }}
+      
+      - name: current_legal_entity_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__current_legal_entity_id") }}
+      
+      - name: last_organization_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__last_organization_id") }}
+      
+      - name: is_financial_data_hidden
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_financial_data_hidden") }}
+      
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__public_id") }}
+      
+      - name: icp_ids
+        description: |
+          {{ doc("stg_deel_public_stream__profile__icp_ids") }}
+      
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__address_id") }}
+      
+      - name: middle_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__middle_name") }}
+      
+      - name: employee_details_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__employee_details_id") }}
+      
+      - name: employee_external_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__employee_external_id") }}
+      
+      - name: stripe_customer_id
+        description: |
+          {{ doc("stg_deel_public_stream__profile__stripe_customer_id") }}
+      
+      - name: electronic_payment_consent
+        description: |
+          {{ doc("stg_deel_public_stream__profile__electronic_payment_consent") }}
+      
+      - name: signature
+        description: |
+          {{ doc("stg_deel_public_stream__profile__signature") }}
+      
+      - name: timezone
+        description: |
+          {{ doc("stg_deel_public_stream__profile__timezone") }}
+      
+      - name: referral_gift_country
+        description: |
+          {{ doc("stg_deel_public_stream__profile__referral_gift_country") }}
+      
+      - name: kyc
+        description: |
+          {{ doc("stg_deel_public_stream__profile__kyc") }}
+      
+      - name: preferred_first_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__preferred_first_name") }}
+      
+      - name: pic_url
+        description: |
+          {{ doc("stg_deel_public_stream__profile__pic_url") }}
+      
+      - name: compliance_review
+        description: |
+          {{ doc("stg_deel_public_stream__profile__compliance_review") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public_stream__profile__currency") }}
+      
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_public_stream__profile__job_title") }}
+      
+      - name: meta_op
+        description: |
+          {{ doc("stg_deel_public_stream__profile__meta_op") }}
+      
+      - name: icp_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__icp_name") }}
+      
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__first_name") }}
+      
+      - name: icp_type
+        description: |
+          {{ doc("stg_deel_public_stream__profile__icp_type") }}
+      
+      - name: preferred_last_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__preferred_last_name") }}
+      
+      - name: profile_type
+        description: |
+          {{ doc("stg_deel_public_stream__profile__profile_type") }}
+      
+      - name: daas_worker_consent
+        description: |
+          {{ doc("stg_deel_public_stream__profile__daas_worker_consent") }}
+      
+      - name: invitation_message
+        description: |
+          {{ doc("stg_deel_public_stream__profile__invitation_message") }}
+      
+      - name: country
+        description: |
+          {{ doc("stg_deel_public_stream__profile__country") }}
+      
+      - name: preferred_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__preferred_name") }}
+      
+      - name: email
+        description: |
+          {{ doc("stg_deel_public_stream__profile__email") }}
+      
+      - name: current_onboarding_step
+        description: |
+          {{ doc("stg_deel_public_stream__profile__current_onboarding_step") }}
+      
+      - name: signature_url
+        description: |
+          {{ doc("stg_deel_public_stream__profile__signature_url") }}
+      
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_public_stream__profile__last_name") }}
+      
+      - name: preferred_date_picker_format
+        description: |
+          {{ doc("stg_deel_public_stream__profile__preferred_date_picker_format") }}
+      
+      - name: citizen
+        description: |
+          {{ doc("stg_deel_public_stream__profile__citizen") }}
+      
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public_stream__profile__phone") }}
+      
+      - name: username
+        description: |
+          {{ doc("stg_deel_public_stream__profile__username") }}
+      
+      - name: flags
+        description: |
+          {{ doc("stg_deel_public_stream__profile__flags") }}
+      
+      - name: deel_fee_percent
+        description: |
+          {{ doc("stg_deel_public_stream__profile__deel_fee_percent") }}
+      
+      - name: last_team
+        description: |
+          {{ doc("stg_deel_public_stream__profile__last_team") }}
+      
+      - name: personal_team
+        description: |
+          {{ doc("stg_deel_public_stream__profile__personal_team") }}
+      
+      - name: is_internal_icp
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_internal_icp") }}
+      
+      - name: global_payroll_agent
+        description: |
+          {{ doc("stg_deel_public_stream__profile__global_payroll_agent") }}
+      
+      - name: auto_approve_withdrawal
+        description: |
+          {{ doc("stg_deel_public_stream__profile__auto_approve_withdrawal") }}
+      
+      - name: paper_tax_form
+        description: |
+          {{ doc("stg_deel_public_stream__profile__paper_tax_form") }}
+      
+      - name: employee
+        description: |
+          {{ doc("stg_deel_public_stream__profile__employee") }}
+      
+      - name: has_accepted_get_hired_program
+        description: |
+          {{ doc("stg_deel_public_stream__profile__has_accepted_get_hired_program") }}
+      
+      - name: is_auto_pay_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_auto_pay_enabled") }}
+      
+      - name: date_of_birth_consent
+        description: |
+          {{ doc("stg_deel_public_stream__profile__date_of_birth_consent") }}
+      
+      - name: is_eor
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_eor") }}
+      
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_auto_withdraw_enabled") }}
+      
+      - name: is_own_shareholder
+        description: |
+          {{ doc("stg_deel_public_stream__profile__is_own_shareholder") }}
+      
+      - name: has_booked_demo
+        description: |
+          {{ doc("stg_deel_public_stream__profile__has_booked_demo") }}
+      
+      - name: company
+        description: |
+          {{ doc("stg_deel_public_stream__profile__company") }}
+      
+      - name: flow_document
+        description: |
+          {{ doc("stg_deel_public_stream__profile__flow_document") }}
+      
+      - name: dashboard
+        description: |
+          {{ doc("stg_deel_public_stream__profile__dashboard") }}
+      
+      - name: data
+        description: |
+          {{ doc("stg_deel_public_stream__profile__data") }}
+      
+      - name: daas_worker_consent_date
+        description: |
+          {{ doc("stg_deel_public_stream__profile__daas_worker_consent_date") }}
+      
+      - name: book_demo_date
+        description: |
+          {{ doc("stg_deel_public_stream__profile__book_demo_date") }}
+      
+      - name: dob
+        description: |
+          {{ doc("stg_deel_public_stream__profile__dob") }}
+      
+      - name: electronic_payment_consent_date
+        description: |
+          {{ doc("stg_deel_public_stream__profile__electronic_payment_consent_date") }}
+      
+      - name: current_onboarding_step_date
+        description: |
+          {{ doc("stg_deel_public_stream__profile__current_onboarding_step_date") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public_stream__profile__created_at") }}
+      
+      - name: flow_published_at
+        description: |
+          {{ doc("stg_deel_public_stream__profile__flow_published_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public_stream__profile__updated_at") }}
+      
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public_stream__profile__archived_at") }}
+      
+      - name: last_login
+        description: |
+          {{ doc("stg_deel_public_stream__profile__last_login") }}
+      

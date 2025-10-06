@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_seeds_business_units_product_code_mapping
+    config:
+      group: data_platform
+
+    columns:
+      - name: domain_product_name
+        data_tests:
+          - unique
+          - not_null
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("stg_seeds_business_units_product_code_mapping__is_recurring") }}
+
+      - name: is_primary_recurring
+        description: |
+          {{ doc("stg_seeds_business_units_product_code_mapping__is_primary_recurring") }}
+
+      - name: product_category_comp
+      - name: is_product_sor
+      - name: is_product_credit_eligible
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_seeds_business_units_product_code_mapping__revenue_stream_id") }}

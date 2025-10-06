@@ -1,0 +1,51 @@
+version: 2
+
+models:
+
+  - name: int_entity_onboarding_steps
+    config:
+      group: deelhr_engage_onboarding
+    description:
+        
+        Intermediate table to track all the completed onboarding steps for entities
+
+    columns:
+      - name: onboarding_step_id
+        description: |
+          {{ doc("int_entity_onboarding_steps__onboarding_step_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_entity_onboarding_steps__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_entity_onboarding_steps__organization_id") }}
+
+      - name: checklist_type
+        description: |
+          {{ doc("int_entity_onboarding_steps__checklist_type") }}
+
+      - name: current_step
+        description: |
+          {{ doc("int_entity_onboarding_steps__current_step") }}
+
+      - name: is_dismissible
+        description: |
+          {{ doc("int_entity_onboarding_steps__is_dismissible") }}
+
+      - name: profile_type
+        description: |
+          {{ doc("int_entity_onboarding_steps__profile_type") }}
+
+      - name: current_step_completed_at
+        description: |
+          {{ doc("int_entity_onboarding_steps__current_step_completed_at") }}
+
+      - name: legal_entity_created_at
+        description: |
+          {{ doc("int_entity_onboarding_steps__legal_entity_created_at") }}
+    

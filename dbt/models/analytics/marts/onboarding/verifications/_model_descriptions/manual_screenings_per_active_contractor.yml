@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: manual_screenings_per_active_contractor
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table captures the number of manual screenings per active contractor per month
+
+    columns:
+      - name: month
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__month") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: new_contractors_and_eor
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__new_contractors_and_eor") }}
+
+      - name: total_active_contractors
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__total_active_contractors") }}
+
+      - name: total_screenings
+        description: |
+          {{ doc("manual_screenings_per_active_contractor__total_screenings") }}

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_deel_mobility__subscriptions
+    description: |
+      Data Owner: Elijah Evans, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      Dev Owner: Mikita Manichau, Mobility Engineering Team
+
+      Table storing Deel Mobility subscription data
+    columns:
+      - name: subscription_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        data_tests:
+          - not_null

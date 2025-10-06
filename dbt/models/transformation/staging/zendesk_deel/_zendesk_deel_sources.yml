@@ -1,0 +1,58 @@
+version: 2
+
+sources:
+  - name: zendesk_support_stream
+    database: RAW
+    tables:
+      - name: groups
+      - name: group_memberships
+      - name: organizations
+      - name: organization_memberships
+      - name: sla_policies
+      - name: tickets
+      - name: ticket_audits
+      - name: ticket_comments
+      - name: ticket_fields
+      - name: ticket_forms
+      - name: users
+
+  - name: zendesk_support
+    database: RAW
+    tables:
+      - name: user
+      - name: ticket_tag_history
+      - name: ticket_tag
+      - name: ticket_field_history
+      - name: ticket_comment
+      - name: ticket_comment_attachment
+      - name: ticket_custom_field
+      - name: ticket_field_option
+      - name: ticket_form_history
+      - name: ticket
+      - name: organization
+      - name: organization_tag
+      - name: organization_member
+      - name: group
+        identifier: "GROUP"
+        quoting:
+          identifier: true
+      - name: group_member
+      - name: forum_topic
+      - name: brand
+      - name: ticket_sla_policy
+      - name: sla_policy_history
+      - name: sla_policy_metric_history
+      - name: satisfaction_rating
+      - name: ticket_field_profile_type
+      - name: ticket_field_admin_tag
+      - name: ticket_field_sf_customer_tier
+      - name: ticket_field_sf_team_size_category
+      - name: help_support_fast_lane
+      - name: call_metric
+      - name: ticket_macro_reference
+      - name: macro
+
+  - name: google_sheets_inhouse_ingestion
+    database: RAW
+    tables:
+      - name: help_support_fast_lane

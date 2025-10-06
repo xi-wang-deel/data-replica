@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: ddd_int_custom_fields
+    config:
+      group: data_platform
+    description: |
+      This model represents all custom fields on Deel for both contracts and hris_profiles
+
+    columns:
+      - name: unique_key
+        description: | 
+          {{ doc("ddd_int_custom_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: | 
+          {{ doc("ddd_int_custom_fields__hris_profile_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_custom_fields__contract_id") }}
+
+      - name: type
+        description: |
+          {{ doc("ddd_int_custom_fields__type") }}
+
+      - name: custom_fields
+        description: |
+          {{ doc("ddd_int_custom_fields__custom_fields") }}

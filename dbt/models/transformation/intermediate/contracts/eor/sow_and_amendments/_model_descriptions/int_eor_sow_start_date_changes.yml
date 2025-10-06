@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: int_eor_sow_start_date_changes
+    config:
+      group: eor
+    description:  |
+      Log containing start date changes in EOR SOW due to Country Validation settings, late Onboarding, or amendments requested by the client.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__eor_contract_id") }}
+
+      - name: eor_sow_id
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__eor_sow_id") }}
+
+      - name: start_date_change_reason
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__start_date_change_reason") }}
+
+      - name: new_start_date
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__new_start_date") }}
+
+      - name: previous_start_date
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__previous_start_date") }}
+
+      - name: start_date_pushed_at
+        description: |
+          {{ doc("int_eor_sow_start_date_changes__start_date_pushed_at") }}

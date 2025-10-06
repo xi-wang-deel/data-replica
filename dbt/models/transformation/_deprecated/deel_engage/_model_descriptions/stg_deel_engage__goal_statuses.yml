@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__goal_statuses
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This model is for staging the data from the zavvy_public.goal_statuses source
+
+    columns:
+      - name: goal_status_id
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__goal_status_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__company_id") }}
+
+      - name: goal_status_label
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__goal_status_label") }}
+        tests:
+        - accepted_values:
+            values: ["Progressing", "On track", "Off track", "Not started", "Completed"]
+
+      - name: goal_status_slug
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__goal_status_slug") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__position") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__goal_statuses___fivetran_synced") }}

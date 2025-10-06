@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: airflow
+    database: RAW
+    tables:
+      - name: tasks
+      - name: dbt_log_parser

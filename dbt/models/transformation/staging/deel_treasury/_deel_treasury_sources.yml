@@ -1,0 +1,62 @@
+version: 2
+
+sources:
+  - name: deel_treasury
+    database: RAW
+    tables:
+      - name: balances
+      - name: date_balances
+      - name: currencies
+      - name: deel_legal_entities
+      - name: external_financial_accounts
+      - name: financial_accounts
+      - name: financial_institutions
+      - name: financial_transactions
+      - name: fx_orders
+      - name: reconciliation_transaction_tags
+      - name: forecast_facts
+      - name: forecasts
+      - name: funding_account_mappings
+      - name: funding_tasks
+      - name: reconciliations
+      - name: tags
+      - name: transfers
+      - name: users
+      - name: financial_account_balances_transactions_diffs
+      - name: financial_account_locks
+      - name: vendor_bank_accounts
+      - name: vendor_bills
+      - name: vendor_credits
+      - name: vendor_payments
+      - name: vendors
+      - name: vendor_deel_legal_entity_relationships
+      - name: ap_mappings
+      - name: sweep_contractor_automation_rules
+      - name: sweep_payroll_automation_rules
+      - name: deel_platform_oid
+      - name: revenue_summaries
+      - name: interest_rates
+  - name: deelquicksync_treasury
+    database: RAW
+    tables:
+      - name: users
+      - name: reconciliations
+      - name: financial_transactions
+  - name: machine_learning_deel
+    database: transformation
+    tables:
+      - name: ic_forecast_model_output_daily_payout
+      - name: ic_forecast_model_output_daily_payout_snapshot
+      - name: ic_forecast_model_output_daily_payin
+      - name: ic_forecast_model_output_daily_payin_snapshot
+      - name: ic_forecast_model_output_monthly_payout
+  - name: google_sheets
+    database: raw
+    tables:
+      - name: liquidity_manual_adjustments
+  - name: google_sheets_inhouse_ingestion
+    database: raw
+    tables:
+      - name: liquidity_manual_adjustments
+      - name: liquidity_eom_snapshot_lock
+      - name: fx_forecast_manual_input

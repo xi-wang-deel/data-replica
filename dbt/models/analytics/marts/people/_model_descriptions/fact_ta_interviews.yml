@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_ta_interviews
+    config:
+      group: people
+    description: |
+      Staging table for Ashby interviews data from Google Sheets ingestion. Contains interview timing information, interviewer details, and interview counts for job candidates.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - interviewer
+            - interviewers_job_title
+            - interview_title
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+
+    columns:
+      - name: hours_interview_time
+        description: |
+          {{ doc('fact_ta_interviews__hours_interview_time') }}
+
+      - name: hours_sum_all_interviewer_time
+        description: |
+          {{ doc('fact_ta_interviews__hours_sum_all_interviewer_time') }}
+
+      - name: interviewer
+        description: |
+          {{ doc('fact_ta_interviews__interviewer') }}
+
+      - name: interviewers_job_title
+        description: |
+          {{ doc('fact_ta_interviews__interviewers_job_title') }}
+
+      - name: interview_title
+        description: |
+          {{ doc('fact_ta_interviews__interview_title') }}
+
+      - name: number_of_interviews
+        description: |
+          {{ doc('fact_ta_interviews__number_of_interviews') }}
+
+      - name: inserted_at
+        description: |
+          {{ doc('fact_ta_interviews__inserted_at') }}

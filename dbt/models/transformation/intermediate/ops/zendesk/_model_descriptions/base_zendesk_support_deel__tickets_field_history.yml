@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: base_zendesk_support_deel__tickets_field_history
+    config:
+      group: ops
+    description: |
+      
+      Incremental Base Table to track changes to fields on ZD tickets, as well as the user who triggered the update. 
+      It surfaces the fields from 'stg_zendesk_support_deel__tickets_field_history', as well as a more readable field value by bringing in other staging models such as group and user names.
+
+    columns:
+      ## IDs
+      - name: ticket_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets__ticket_id") }}
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_history__user_id") }}
+
+      - name: tickets_field_history_unique_id
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      ## Strings
+      - name: field_name_raw
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name_raw") }}
+
+      - name: field_name
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_name") }}
+
+      - name: field_value_raw
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_value_raw") }}
+
+      - name: field_value
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__field_value") }}
+
+      - name: updated_by_user_name
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_name") }}
+
+      - name: updated_by_user_role
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__updated_by_user_role") }}
+
+    ## Booleans
+      - name: is_updated_by_automation_user
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
+
+    ## Timestamps
+      - name: field_updated_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__tickets_field_history__updated") }}
+
+     ## Macro
+      - name: build_source
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__build_source") }}

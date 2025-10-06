@@ -1,0 +1,1289 @@
+- name: test_send_query_results
+  owner: data_platform
+  type: send_query_results_loop
+  schedule_interval: '@weekly'
+  channel: U0665F70PL0
+  message: 'OMG! Okay, its happening, everybody stay calm!'
+  model: alert_test_send_query_results
+  slack_users_column: slack_user_id
+  slack_users_column_type: array
+
+- name: test_send_query_results_dm
+  owner: data_platform
+  type: send_query_results_dm
+  schedule_interval: '@weekly'
+  channel: None
+  message: This is a test
+  model: alert_test_send_query_results_dm
+  slack_users_column: slack_user_id
+
+- name: test_send_if_true
+  owner: data_platform
+  type: send_if_true
+  schedule_interval: '5 4 * * Mon-Fri'
+  channel: U0665F70PL0
+  message: |
+    OMG! Okay, its happening, everybody stay calm!
+    What's the procedure?
+    Everybody stay calm!
+  model: alert_test_send_if_true
+
+- name: test_query_output_to_message
+  owner: data_platform
+  type: query_output_to_message
+  schedule_interval: '@weekly'
+  channel: C06E8Q1SF1R
+  message: ''
+  model: alert_test_query_output_to_message
+
+- name: gp_missing_price
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 0 * * *'
+  channel: C060NDGGN7M
+  message: |
+    There are results found with missing pricing.
+    For expanded results, see the below csv.
+  model: alert_gp_missing_price
+
+- name: risky_payment
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C05LP08MY2E
+  message: |
+    These contracts have been created today, meeting the following criteria: 
+      - annual salary / contract rate greater than $300k USD
+  model: alert_risky_payment
+  dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
+
+- name: fivetran_mar_delta_over_25_perc
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 8 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    <!subteam^S07T0112Q5U|data-platform-oncall-engineers> See below for changes in daily volume of Fivetran MAR over 25%.
+      - Only consider tables that have a minimum of 10M MAR
+  model: alert_fivetran_mar_delta_over_25_perc
+
+- name: empty_utm_mediums
+  owner: marketing
+  type: send_if_true
+  schedule_interval: '0 6 * * *'
+  channel: C04SEHYPA85
+  message: |
+    Yesterday we had an increase in prospects with empty UTMs:
+    
+    https://deel.cloud.looker.com/looks/5956
+    
+    Please investigate!
+  model: alert_empty_utm_mediums
+
+- name: braze_freshness
+  owner: marketing
+  type: send_if_true
+  schedule_interval: '0 12 * * *'
+  channel: C04SEHYPA85
+  message: |
+    Braze hasn't updated in 28 hours, <@U0752U156MU> <@U04KBREFN0Z> get in!!
+  model: alert_braze_freshness
+
+- name: zd_audit_log_changes
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 6 * * *'
+  channel: C06DZ6CTCDQ
+  message: |
+    Please find below the list of main changes in Zendesk in the last 24 hours:
+
+    Automations
+    Groups
+    Macros
+    Rules
+    SLA policies
+    Triggers
+    
+    Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
+  model: alert_zendesk_audit_log_changes
+
+- name: jira_audit_log_changes
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 6 * * *'
+  channel: C06DZ6CTCDQ
+  message: |
+    Please find below the list of main changes in JIRA in the last 24 hours:
+
+    Projects
+    Workflows
+    Applications
+    Notifications
+    Custom Fields
+    
+    Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
+  model: alert_jira_audit_log_changes
+
+- name: payroll_zd_agent_pto
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C06RWBMPFGD
+  message: |
+    List of Zendesk assignees in the Payroll group with PTO in last 7 days
+  model: alert_payroll_zd_agent_pto
+
+- name: zendesk_no_chats_in_last_hour
+  owner: ops
+  type: send_if_true
+  schedule_interval: '30 * * * *'
+  channel: C05JUCFC5U0
+  message: |
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk chats have been created in the last 2hr! Please review the chat queue immediately! :red-siren:
+    
+    Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
+
+  model: alert_zendesk_no_chats_in_the_last_hour
+
+- name: zendesk_no_emails_in_last_hour
+  owner: ops
+  type: send_if_true
+  schedule_interval: '30 * * * *'
+  channel: C05JUCFC5U0
+  message: |
+    :red-siren: <!subteam^S02MD8LNNUA|cx-aa-team> Alert! No new Zendesk emails have been created in the last 2hr! Please review the email queue immediately! :red-siren:
+    
+    Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
+
+  model: alert_zendesk_no_emails_in_the_last_hour
+
+- name: on_call_weekly_summary
+  owner: data_platform
+  type: query_output_to_message
+  schedule_interval: '0 11 * * 0'
+  channel: C06BXR86VJ7
+  message: ''
+  model: alert_oncall_weekly_summary
+  dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
+
+- name: cs_unescalated_termination
+  owner: customer_success
+  type: send_query_results_loop
+  schedule_interval: '0 13 * * 1-5'
+  channel: C06GFRKDJ2H
+  message: |
+    Your client, listed below, triggered an addressable off-boarding.
+
+    We couldn't find a relevant Gainsight contraction note or escalation for that off-boarding.
+    
+    Needed actions:
+    1. Review the table below to see the relevant client and termination reason 
+    2. Populate plan as activity into Gainsight
+    3. Reply to this message with the plan set to address this off-boarding
+  slack_users_column: slack_user_id
+  model: alert_cs_unescalated_termination
+  slack_users_column_type: array
+
+- name: cs_model_skipped
+  owner: customer_success
+  type: send_query_results
+  schedule_interval: '0 14 * * 1-5'
+  channel: C06S9SETVN0
+  message: |
+    :red-siren: The following CS models are not up to date. Please take necessary action. :blush:
+  slack_users_column: slack_user_id
+  model: alert_cs_model_skipped
+
+- name: cs_personio_war_room
+  owner: customer_success 
+  type: send_query_results
+  schedule_interval: '30 14 * * 4'
+  channel: C08VD930A86
+  message: |
+    :bar_chart: Weekly Opportunity Report
+    Please find all the opportunities flagged for this week below.
+  model: alert_cs_personio_war_room
+
+- name: cs_personio_war_room_msg
+  owner: customer_success 
+  type: query_output_to_message
+  schedule_interval: '30 14 * * 4'
+  channel: C08VD930A86
+  message: ''
+  model: alert_cs_personio_war_room_msg
+
+- name: cs_bamboo_war_room
+  owner: customer_success 
+  type: send_query_results
+  schedule_interval: '30 14 * * 4'
+  channel: C08E8ADDL3C
+  message: |
+    :bar_chart: Weekly Opportunity Report
+    Please find all the opportunities flagged for this week below.
+  model: alert_cs_bamboo_war_room
+
+- name: cs_bamboo_war_room_msg
+  owner: customer_success 
+  type: query_output_to_message
+  schedule_interval: '30 14 * * 4'
+  channel: C08E8ADDL3C
+  message: ''
+  model: alert_cs_bamboo_war_room_msg
+
+- name: cs_rippling_war_room
+  owner: customer_success 
+  type: send_query_results
+  schedule_interval: '30 14 * * 4'
+  channel: C089VMP74RZ
+  message: |
+    :bar_chart: Weekly Opportunity Report
+    Please find all the opportunities flagged for this week below.
+  model: alert_cs_rippling_war_room
+
+- name: cs_rippling_war_room_msg
+  owner: customer_success 
+  type: query_output_to_message
+  schedule_interval: '30 14 * * 4'
+  channel: C089VMP74RZ
+  message: ''
+  model: alert_cs_rippling_war_room_msg
+
+- name: eor_contracts_sweden_in_old_entity
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C0724SRDAMS
+  message: |
+    :red-siren: Alert! These EOR contracts were added to the old Sweden entity and need to be moved. :red-siren:
+  model: alert_eor_contracts_sweden_in_old_entity
+
+- name: core_revenue_qc_comparison
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '10 11 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    Core Revenue QC Check cc: <!subteam^S07LYSCM3PZ|dp-analytics-engineering>
+  model: alert_core_revenue_qc_comparison
+
+- name: looker_content_validation_error
+  owner: ops
+  type: send_query_results_loop
+  schedule_interval: '0 1 * * 1'
+  channel: C07GRSXL9JL
+  message: |
+    :bell: Weekly :looker_: Reminder: Please review your team's LookML errors.
+    
+    Check the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator"> or the errors path to fix them :looker_:
+    
+    Note that some errors might be due to ongoing developments on your local branches and can be disregarded.
+    
+    As of midnight, these were the errors linked to your team's Explores:
+
+  model: alert_looker_content_validation_errors
+  slack_users_column: slack_users_column
+
+- name: looker_new_explore_created
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 0 * * 5'
+  channel: C07GRSXL9JL
+  message: |
+    :red-siren: These new Looker Explore were created last week! Please assign yourself and your team as owner for the Explores you created in the following link!  :red-siren:
+    
+    <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
+  model: alert_looker_new_explore_created
+
+- name: looker_content_validation_error_weekly_report
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 1 * * 1'
+  channel: C05M9E5KXDK
+  message: |
+    :mag: Here are the total errors we currently have in our :looker_: project. Please follow these steps to resolve them:
+    
+    :deel-speed: Action: Review the errors in <https://letsdeel.slack.com/archives/C07GRSXL9JL|"#data_looker_alerts">. Fix the errors by using the provided links or use the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator">.
+    
+    Let's keep :looker_: clean :broom:
+    
+  model: alert_looker_content_validation_errors_weekly_report
+
+- name: zendesk_unused_macros_cleanup
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 7 15 *  *'
+  channel: C07CUMDL7MY
+  message: |
+    :mag: <!here> These are the macros we currently have in our :zendesk: project, showing their usage in the last 30 days.
+    
+    :deel-speed: Action: Delete any macros that are no longer in use.
+
+  model: alert_zendesk_unused_macros_cleanup
+
+- name: hrx_india_eors_rejoining_in_same_month
+  owner: ops
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C039AKN5LRF
+  message: |
+    
+    :mag: Attention Team, the following employee(s) in India have an ending contract and a starting contract in the same month. Please take necessary action.
+  model: alert_hrx_india_eors_rejoining_in_same_month
+
+- name: test_snowflake_admin_usage
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: 'Yesterday, following people used high end roles:'
+  slack_users_column: slack_user_id
+  model: alert_snowflake_admin_usage
+
+- name: test_snowflake_warehouse_change
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: |
+    <!subteam^S07T0112Q5U|data-platform-oncall-engineers> Following Warehouse States changed:
+  model: alert_snowflake_warehouse_change
+  dbt_command:  "dbt --use-experimental-parser build -s tag:security_monitoring"
+
+- name: snowflake_warehouse_alter
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: 'Yesterday, following people used ALTER WAREHOUSE queries:'
+  slack_users_column: slack_user_id
+  model: alert_snowflake_warehouse_alter
+
+- name: snowflake_crud_usage
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: 'Yesterday, following people used key CRUD statements:'
+  slack_users_column: slack_user_id
+  model: alert_snowflake_crud_usage
+
+- name: no_compliance_issue_for_country_ever
+  owner: ops
+  type: send_query_results_loop
+  schedule_interval: '0 8 1 * *' # first day of the month
+  channel: C067SSVKKJ6
+  message: |
+    :bell: Weekly Compliance Reminder:
+    
+    We have not received a compliance issue _ever_ for this country.
+    
+    Please submit updates to: <https://letsdeel.atlassian.net/servicedesk/customer/portal/1106/group/1369/create/2316|"Deels Compliance Service Desk">
+
+  model: alert_no_compliance_issue_for_country_ever
+  slack_users_column: user_group_id
+
+- name: no_compliance_issue_for_country_in_last_8_weeks
+  owner: ops
+  type: send_query_results_loop
+  schedule_interval: '0 8 * * 1'
+  channel: C067SSVKKJ6
+  message: |
+    :bell: Weekly Compliance Reminder:
+    
+    We have not received a compliance issue for this country in the last 8 weeks. See below for the last issue submitted.
+    
+    Please submit updates to: <https://letsdeel.atlassian.net/servicedesk/customer/portal/1106/group/1369/create/2316|"Deels Compliance Service Desk">
+
+  model: alert_no_compliance_issue_for_country_in_last_8_weeks
+  slack_users_column: user_group_id
+
+- name: treasury_financial_account_quality_control_flag
+  owner: finance
+  type: send_query_results_loop
+  schedule_interval: '0 8 * * 1'
+  channel: C07RBKFTBPT
+  message: |
+    :bell: Daily Reminder: Please review these financial accounts:
+    
+    Check the <https://deel.cloud.looker.com/dashboards/2249?Financial+Account+ID=&Name=&Account+Type=&Account+Use=&Display+Name=&Provider=&Account+Status=Active&Quality+Control+Flag=&Opening+Date=not+null&Account+Deel+Group=&Is+Finance+Analytics+Tracked=Yes|Financial Account Balances Dashboard> for the complete list of errors    
+    or use the link in the file below to access the Financial Account Balance Diff Dashboard
+
+  model: alert_treasury_financial_account_quality_control_flag
+  slack_users_column: slack_user_id
+
+- name: fintech_integrity_freshness
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 */3 * * 1-5'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) exceed expected freshness. Please investigate.
+  model: alert_fintech_integrity_freshness
+
+- name: fintech_dbt_worst_performers
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 11 * * 0'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) are the top 5 worst performing models.
+  model: alert_fintech_dbt_worst_performers
+
+- name: fintech_dbt_unreferenced_models
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 11 * * 0'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) do not have any dbt references
+  model: alert_fintech_dbt_unreferenced_models
+
+- name: fintech_dbt_least_queried_models
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 11 * * 0'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) are the top 10 least queried fintech models.
+  model: alert_fintech_dbt_least_queried_models
+
+- name: fintech_dbt_invoice_models_monitoring
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C07RLCELSGG
+  message: |
+    <!here> This performance of the invoice models for the past week, with comparisons
+    agains the previous 2 weeks. 
+  model: alert_fintech_dbt_invoice_models_monitoring
+
+
+- name: treasury_last_financial_transaction
+  owner: finance
+  type: send_query_results_loop
+  schedule_interval: '0 8 * * 1'
+  channel: C07TUHFJJP4
+  message: |
+    :bell: +5d Last Transaction: Please review these financial accounts:
+
+  model: alert_treasury_last_financial_transaction
+  slack_users_column: slack_user_id
+
+- name: treasury_unreconciled_transactions
+  owner: finance
+  type: send_query_results_loop
+  schedule_interval: '0 8 * * 1'
+  channel: C07TUHFJJP4
+  message: |
+    :bell: +75 Unreconciled Transactions: Please review these financial accounts:
+
+  model: alert_treasury_unreconciled_transactions
+  slack_users_column: slack_user_id
+
+- name: ltpd_overdue_backlog
+  owner: ops
+  type: send_query_results_loop
+  schedule_interval: '0 10 * * 1'
+  channel: C07U21AU58F
+  message: |
+    :wave: Weekly Overdue Assigments:
+    
+    You have overdue project assignments: please take action ASAP!
+
+    Below is a CSV of the overdue project assignments:
+
+  model: alert_ltpd_overdue_backlog
+  slack_users_column: slack_user_id
+
+- name: payroll_nl_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C080KGT9SLB
+  message: |
+    :bell: Here are today’s NL payroll cycle rejections:
+  model: alert_payroll_nl_cycles_rejected
+
+- name: pdh_and_gd_long_dbt_runtimes
+  owner: data_platform
+  type: send_query_results_dm
+  schedule_interval: '@weekly'
+  channel: U07LQ3J2W3B # Thomas Couzineau
+  message: | 
+    These Product Data Hub and Golden Deel dbt models had an average runtime of more than 22 minutes last week.
+    Once the 2000s is reached (33 minutes) the query will fail in production. 
+    Consider review them for performance improvements
+  model: alert_pdh_and_gd_long_dbt_runtimes
+
+- name: zendesk_cx_core_reachout
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C082FCE9NMB
+  message: None
+  model: alert_zendesk_cx_core_reachout
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: ddd_skysystems_ic_work_w_time_tracked
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '30 8 1,15 * *'
+  channel: U07SZJJF3NG # User ID for Nicole Flaherty, CSM for SkySystems
+  message: |
+    Here is the bi-weekly SkySystems report on PAYG IC_WORK invoices and Time Tracked per Contract.
+  model: alert_skysystems_ic_work_time_tracked
+
+- name: ddd_insights_global_monthly_worker_spend_report
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '30 8 1,15 * *'
+  channel: U063ARWL4P7 # User ID for Barbara MacDonald, CSM for Insight Global
+  message: |
+    Here is the Insight Global Worker Spend monthly report for the last completed month.
+  model: alert_insights_global_monthly_worker_spend_report
+
+- name: ddd_legalsoft_ic_withdrawal_fees
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '30 8 15,1 * *'
+  channel: U03TH1A4XFE # User ID for Paulina Azzario, CSM for Legalsoft
+  message: |
+    Here is the bi-weekly Legalsoft report on IC Withdrawal Fees
+  model: alert_ddd_legalsoft_withdrawals
+
+- name: negative_deel_ai_conversations
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 */3 * * *'
+  channel: C089LE11U4T
+  message: ''
+  model: alert_negative_deel_ai_conversations
+
+- name: alert_csm_accounting_integration_churn
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 8 1 * *'
+  channel: C08UQ6KRQCQ
+  message: ''
+  model: alert_csm_accounting_integration_churn
+
+- name: alert_accounting_integration_churn_no_csm
+  owner: connectivity
+  type: send_query_results
+  schedule_interval: '0 8 1 * *'
+  channel: C08UQ6KRQCQ
+  model: alert_accounting_integration_churn_no_csm
+  message: 'Here are churned/deleted accounting integrations for clients without a CSM. Please review and follow up. cc: <@U05M68KB188> <@U08C70ZFSL8>'
+
+- name: alert_accounting_integration_not_activated
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '@weekly'
+  channel: C08UQ6KRQCQ
+  message: ''
+  model: alert_accounting_integration_not_activated
+
+- name: alert_accounting_integration_not_activated_no_csm
+  owner: connectivity
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C08UQ6KRQCQ
+  model: alert_accounting_integration_not_activated_no_csm
+  message: 'Here are accounting integrations connected but not activated after 6 weeks for clients without a CSM. Please review and follow up. cc: <@U05M68KB188> <@U08C70ZFSL8>'
+
+- name: alert_email_template_spam_cooldown
+  owner: connectivity
+  type: query_output_to_message
+  schedule_interval: '0 6 * * *'
+  channel: C0999S652DR
+  message: ''
+  model: alert_email_template_spam_cooldown
+
+- name: alert_email_template_high_send_recipients
+  owner: connectivity
+  type: send_query_results
+  schedule_interval: '2 6 * * *'
+  channel: C0999S652DR
+  model: alert_email_template_high_send_recipients
+  message: 'Full recipient list for yesterday’s high send volume alerts. Please review and follow up. (CSV attached)'
+
+- name: zendesk_abusive_worker_alert
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '30 */2 * * *'
+  channel: C0858LUFPDK
+  message: None
+  model: alert_zendesk_abusive_worker_alert
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: payroll_it_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C086UJXMSD8
+  message: |
+    :bell: Here are today’s IT payroll cycle rejections:
+  model: alert_payroll_it_cycles_rejected
+
+- name: payroll_es_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C086UGF7V9R
+  message: |
+    :bell: Here are today’s ES payroll cycle rejections:
+  model: alert_payroll_es_cycles_rejected
+
+- name: payroll_fr_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C086E3JJ807
+  message: |
+    :bell: Here are today’s FR payroll cycle rejections:
+  model: alert_payroll_fr_cycles_rejected
+
+- name: zendesk_client_dsat
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C08747KP6CU
+  message: None
+  model: alert_zendesk_client_dsat
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: zendesk_client_dsat_payroll
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C087YT9SSEN
+  message: None
+  model: alert_zendesk_client_dsat_payroll
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: deel_hr_time_off_approval_issue
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 10 * * *'
+  channel: C085JLY2468
+  message: None
+  model: alert_deel_hr_time_off_approval_issue
+
+- name: zendesk_customer_follow_up_message
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C0883SSVCNR
+  message: None
+  model: alert_zendesk_customer_follow_up_message
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: zendesk_customer_follow_up_message_payroll
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 * * * *'
+  channel: C087YT9SSEN
+  message: None
+  model: alert_zendesk_customer_follow_up_message_payroll
+  dbt_command: "dbt --use-experimental-parser build -s +base_zendesk_ops_slack_alerts_log.sql"
+
+- name: payments_alviere_payment_statements_limit
+  owner: payments
+  type: send_query_results_loop
+  schedule_interval: '0 * * * *'
+  channel: C08944A3P7V
+  message: |
+    :bell: New high-volume Alviere transaction(s) detected:
+    
+    Looker dashboard: https://deel.cloud.looker.com/dashboards/5856
+    
+    :deel-speed: *CSM Action Needed*: Reminder that our US banking partner has temporarily revised its wire processing rules. For US payroll and US ICs,wires exceeding $250,000
+    and ACH debits exceeding $2.5M cannot be promptly processed. Please *confirm with your client* :white_check_mark: that they plan to split payments into multiple wires to avoid delays.
+
+    :warning: *Note*: This is not a failed payment alert, just a heads-up to ensure your client is aware of the restriction.
+    
+    cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
+  model: alert_payments_alviere_payment_statements_limit
+  slack_users_column: csm_slack_id
+  dbt_command: "dbt --use-experimental-parser build -s tag:alviere-alerts"
+
+- name: payroll_de_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C088ZAV89PX
+  message: |
+    :bell: Here are today’s DE payroll cycle rejections:
+  model: alert_payroll_de_cycles_rejected
+
+- name: payroll_mx_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C08925XPFM0
+  message: |
+    :bell: Here are today’s MX payroll cycle rejections:
+  model: alert_payroll_mx_cycles_rejected
+
+- name: payroll_ph_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C089ESELD2M
+  message: |
+    :bell: Here are today’s PH payroll cycle rejections:
+  model: alert_payroll_ph_cycles_rejected
+
+- name: payroll_pl_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C088ZAVSTV3
+  message: |
+    :bell: Here are today’s PL payroll cycle rejections:
+  model: alert_payroll_pl_cycles_rejected
+
+- name: alert_centralized_payroll_reporting
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '30 9 * * 3'
+  channel: C084VLQDJ4R
+  message: None
+  model: alert_centralized_payroll_reporting
+
+- name: alert_techops_weekly_performance_overview
+  owner: ops
+  type: query_output_to_message
+  schedule_interval: '0 13 * * 1'
+  channel: C05AXTSU3GE
+  message: None
+  model: alert_techops_weekly_performance_overview
+
+- name: contracts_missing_payroll_group
+  owner: payroll
+  type: send_query_results_loop
+  schedule_interval: '0 13 1 * *'
+  channel: C08E0LP42PJ
+  message: '*:loudspeaker: Contracts Missing Payroll Group:*'
+  model: alert_contracts_missing_payroll_group
+  slack_users_column: csm_slack_user_id
+
+- name: data_payroll_on_call_schedule
+  owner: payroll
+  type: query_output_to_message
+  schedule_interval: '0 7 * * 1'
+  channel: C05BGTUMZ9Q
+  message: None
+  model: alert_data_payroll_on_call_schedule
+  dbt_command: "dbt seed --full-refresh -s data_payroll_oncall_schedule"
+
+- name: ddd_openai_worker_spend_eor
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 12 1 * *'
+  channel: U02TAAQ501G # User ID for Sky Ramirez, the CSM for OpenAI
+  message: |
+    Here is the monthly report for OpenAI on EOR Worker Spend
+  model: alert_openai_worker_spend_eor
+
+- name: ddd_openai_worker_spend_cor
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 12 1 * *'
+  channel: U02TAAQ501G # User ID for Sky Ramirez, the CSM for OpenAI
+  message: |
+    Here is the monthly report for OpenAI on COR Worker Spend
+  model: alert_openai_worker_spend_cor
+
+- name: suspected_churned_entities
+  owner: payroll
+  type: send_query_results_loop
+  schedule_interval: '37 10 1 * *'
+  channel: C08DC707E67
+  message: ':loudspeaker: This entity has missed payroll submission for two times in a row. *Please follow-up with the client*'
+  model: alert_pg_with_payroll_submissions_missed
+  slack_users_column: csm_slack_user_id
+
+- name: payroll_calendar_health_checks
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 9 20 * *'
+  channel: C08E1F4U0RW
+  message: |
+    :loudspeaker: Action Required: Fix Non-Compliant Payroll Calendars :rotating_light:
+    @CSMs, below is a list of your clients with non-compliant calendars for cycles in the next 3 months. These calendars need urgent corrections to prevent escalations!
+    :x: What makes a calendar non-compliant?
+    :small_blue_diamond: Missing Mandatory Dates
+    :small_blue_diamond: Calendar Dates Out of Sequence
+    :small_blue_diamond: Dates 30+ days before or 61+ days after the cycle start date
+    
+    :white_check_mark: What you need to do:
+    :pushpin: Update the calendars before the cycle starts to avoid escalations.
+    :pushpin: Make quick changes for a single cycle <https://drive.google.com/file/d/1lySDnnVr2aBiPUGv1OvtrSmwxzEqkp40/view?usp=sharing|"(see demo)"> or upload a new calendar for the year <https://drive.google.com/file/d/1sMmiQd4ZfSEnsnuY4BgCuT2U_jS63GtM/view?usp=sharing|"(see demo)"> to correct recurring issues.
+    
+    :warning1: If changes are not made before the cycle start date, you must get PRM approval and only then raise an OSHD and get  Tech Ops can manually fix it.
+    :zap: Act now to prevent delays! Thank you for your cooperation. :raised_hands:
+    :clipboard: Client - Cycle - Error Types
+    :clipboard: Client - Cycle - Error Types
+    :clipboard: Client - Cycle - Error Types
+
+  model: alert_calendar_health_checks
+  slack_users_column: manager_slack_user_id
+
+- name: fintech_ic_forecast_dod_variation
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following financial account(s) exceed expected DoD variation. Please investigate.
+  model: alert_fintech_ic_forecast_dod
+
+- name: fintech_ic_forecast_mom_variation
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following financial account(s) exceed expected MoM variation. Please investigate.
+  model: alert_fintech_ic_forecast_mom
+
+- name: fintech_ic_forecast_outdated_accounts
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following financial account(s) do not have recent snapshot_saved_date values. Please investigate.
+  model: alert_fintech_ic_forecast_outdated_accounts
+
+- name: fintech_ic_forecast_distinct_input_financial_accounts
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following date has >5% variation in financial account(s). Please investigate input model: ic_forecast_model_input_payin_enriched
+  model: alert_fintech_ic_forecast_input_account_cnt
+
+- name: fintech_ic_forecast_input_future_data
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08HAM1GFBJ
+  message: |
+    <!here> The following date has >30% variation in financial account(s). Please investigate input model: ic_forecast_model_input_payment_cycle_enriched
+  model: alert_fintech_ic_forecast_input_future_data
+
+- name: ddd_data_ingestion_landing_freshness
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: 0 * * * *
+  channel: C06FPFFQKS9
+  message: |
+    :red-siren: :snowflake: *Snowflake Freshness Monitoring* - :warning: *A Data Delivery Lag Has Been Identified*
+
+    Hey @data-platform-oncall-engineers, We've identified outdated datasets in the `landing.ddd_l2` schema, please check the list below:
+  model: alert_ddd_landing_freshness
+
+- name: ddd_data_ingestion_raw_freshness
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: 0 * * * *
+  channel: C06FPFFQKS9
+  message: |
+    :red-siren: :snowflake: *Snowflake Freshness Monitoring* - :warning: *A Data Delivery Lag Has Been Identified*
+
+    Hey @data-platform-oncall-engineers, We've identified outdated datasets in the `raw.ddd_l2` schema, please check the list below:
+  model: alert_ddd_raw_freshness
+
+- name: mercury_account_migration
+  owner: payments
+  type: send_query_results_loop
+  schedule_interval: '0 9 * * *'
+  channel: C08J9ED2T4K
+  message: |
+    Here’s a list of transactions from your client that went to the old Mercury account. Please check with the client to make sure they use the correct bank details for their next payment. 
+
+    Our old Mercury account will be deprecated on April 1, so it's important they update their records. Once confirmed, just mark this message with :white_check_mark:.
+
+    Thanks for handling this quickly!
+
+  model: alert_treasury_mercury_account_migration
+  slack_users_column: csm_slack_id
+
+- name: alert_payments_alviere_weekly_clients_usp
+  owner: payments
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08944A3P7V
+  message: |
+    Here is a list of the USP clients that had high-volume Alviere transaction(s) last week:
+    
+    cc: <@U04CF0AB5ST>, <@U03RFATB2JH>
+  model: alert_payments_alviere_weekly_clients_usp
+
+- name: ddd_amazon_au_dsp_missing_data
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 2 * * 1' # Every Monday at 0200 UTC
+  channel: U02JMB8TLGM # User ID for Luke Bethel, Sr CSM for AU DSPs
+  message: |
+    Here is the weekly report on AU DSPs that are missing key datapoints
+  model: alert_amazon_au_dsp_missing_data
+
+- name: alert_payroll_event_payment_package
+  owner: payments
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08K6UX2ZDE
+  message: |
+    Here is a list of the approved PEO payroll event with more than one approved payment package
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package
+
+- name: alert_payroll_event_payment_package_funding_total
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the PEO payroll event that have a payment package bigger than the funding invoice total
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package_funding_total
+
+- name: alert_payroll_event_payment_package_contracts
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08SBVDM3HP
+  message: |
+    Here is a list of the PEO payroll event payout package payment requests that are not linked to contracts that exist on the event g2n and event employments
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package_contracts
+
+- name: alert_payroll_event_payment_package_account_setup
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C08K6UX2ZDE
+  message: |
+    Here is a list of the payment requests that should be check, as the employee has any bank account setup as check payment
+    
+    cc: <@U08KD726J8Z>
+  model: alert_payroll_event_payment_package_account_setup
+
+- name: alert_tax_payment_file_without_payment_request_match
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * 1'
+  channel: C03NUD6DFTQ
+  message: |
+    Here is a list of the tax payment files whose id doesn't have a match in payment requests:
+    
+    cc: <@S060LSZE4GM>
+  model: alert_tax_payment_file_without_payment_request_match
+
+- name: alert_usp_alivere
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C08S264EUEB
+  message: |
+    Clients with activated US Payroll and not Alivere Approved:
+
+  model: alert_usp_alivere
+
+- name: alert_fintech_child_invoice_missing_description
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 10 * * *'
+  channel: C08TMQP15EV
+  message: |
+    Child invoices created yesterday with missing underpayment description:
+
+    cc: <@UU056J6L9SM8>
+  model: alert_fintech_child_invoice_missing_description
+
+- name: nps_monthly_quarterly_survey_audience_clients
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 7 5 *  *'
+  channel: C07N670A1R7
+  message: |
+    :mag: <@U04GUC9AAR4>
+    
+    Find below the Client audience file for the Quarterly NPS distribution. :deel-speed:
+
+  model: alert_nps_monthly_quarterly_survey_audience_clients
+
+- name: nps_monthly_quarterly_survey_audience_workers
+  owner: ops
+  type: send_query_results
+  schedule_interval: '0 7 5 *  *'
+  channel: C07N670A1R7
+  message: |
+    :mag: <@U04GUC9AAR4>
+    
+    Find below the Workers audience file for the Quarterly NPS distribution. :deel-speed:
+
+  model: alert_nps_monthly_quarterly_survey_audience_workers
+
+- name: cs_reactivated_churned_organizations
+  owner: customer_success
+  type: send_query_results
+  schedule_interval: '45 23 * * *'
+  channel: C08UKCFB1UN
+  message: |
+    New SaaS revenue has been recorded for the following churned SMB organizations:
+
+  model: alert_cs_reactivated_churned_organizations
+  
+- name: new_source_columns
+  owner: people
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C08TUNW71JP
+  message: |
+    The following columns were added to the People models sources
+  model: alert_new_source_columns
+
+- name: onboarding_step_changes
+  owner: deelhr_engage_onboarding
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C053J8H89K2
+  message: |
+    :warning: *Onboarding Step Changes Detected* :warning:
+
+    The onboarding steps have changed since the last run. This may affect dynamically generated columns in dbt models and downstream Looker reports.
+    cc: <@U051BQY2EF4> <@U08JVUEA6G6> <@U03BFGDE4NS>
+  model: alert_onboarding_step_changes
+
+- name: adopt_parsing_engine
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 7 * * *'
+  channel: C08JC9GPB2Q
+  message: |
+    :alarm_clock: *Save Time! Use the Parsing Engine tool to extract data!* :alarm_clock:
+
+    *Go to Parsing Engine :arrow_right: <https://admin.deel.network/payroll/data-parsing|Click here>*
+    _Need help? Check out <https://wiki.deel.network/i/35349|this article> for the SOP and support contact details_
+  model: alert_entities_to_adopt_parsing_engine
+  slack_users_column: pim_slack_user_id
+
+- name: alert_fintech_revenue_stream_anomaly
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C08UM8K15E1
+  message: |
+    The following revenue stream(s) show a change of +/- 3% or more for the following month(s):
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_fintech_revenue_stream_anomaly
+
+- name: alert_upcoming_employee_start
+  owner: deelhr_engage_onboarding
+  type: query_output_to_message
+  schedule_interval: '0 5 * * 1-5'
+  channel: C093NU9BB6C
+  message: ''
+  model: alert_upcoming_employee_start
+
+- name: alert_revenue_eor_monthly_fee
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 9 * * *'
+  channel: C08UM8K15E1
+  message: |
+    EOR Monthly Fee Revenue Stream has experienced a variance of +/- 5% or more:
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_revenue_eor_monthly_fee
+
+- name: ddd_l3_data_freshness
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: 0/15 * * * *
+  channel: C06FPFFQKS9
+  message: |
+    :red-siren: :snowflake: *L3 Freshness Monitoring* - :warning: *A Data Transformation Lag Has Been Identified*
+
+    Hey @data-platform-oncall-engineers, We've identified stale L3 models in the `customer_analytics_reporting` database, please check the list below:
+  model: alert_ddd_l3_model_freshness
+  
+- name: test_sales_crediting_arr_change_rate
+  owner: sales 
+  type: query_output_to_message
+  schedule_interval: 0 */2 * * *
+  channel: C092GR0RJE4
+  message: ''
+  model: alert_sales_crediting_arr_change_rate
+
+- name: test_sales_crediting_bookings_change_rate
+  owner: sales 
+  type: query_output_to_message
+  schedule_interval: 0 */2 * * *
+  channel: C092GR0RJE4
+  message: ''
+  model: alert_sales_crediting_bookings_change_rate
+
+- name: alert_pyg_report_null_blank_values
+  owner: payroll
+  type: send_query_results
+  schedule_interval: 0 12 * * 1,4
+  channel: C07LP5C6R50
+  message: |
+    :exclamation: <@U04BV81RWTU> <@U04APUWJRDZ> <@U04AQ2HGA9G> The Paygroup Gsheets report has one or more rows with null, empty or '#VALUE!' values
+    Please, go to Gsheets and fix the rows - <https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877|Gsheets Link>
+
+    cc: <@U05H5BBV8H2>
+  model: alert_pyg_report_null_blank_values
+
+- name: salesforce_sync_perc_contact
+  owner: marketing
+  type: send_query_results
+  schedule_interval: 0 6 * * *
+  channel: C095DGDF802
+  message: | 
+    Yesterday > 5% of marketing qualified contacts failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+  model: alert_salesforce_sync_perc_contact
+
+- name: salesforce_sync_perc_lead
+  owner: marketing
+  type: send_query_results
+  schedule_interval: 0 6 * * *
+  channel: C095DGDF802
+  message: | 
+    Yesterday > 5% of marketing qualified leads failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+  model: alert_salesforce_sync_perc_lead
+
+- name: salesforce_sync_errors_contact
+  owner: marketing
+  type: send_query_results
+  schedule_interval: 5 6 * * *
+  channel: C095DGDF802
+  message: |
+    Most common sync errors on Contact
+  model: alert_salesforce_sync_errors_contact
+
+- name: salesforce_sync_errors_lead
+  owner: marketing
+  type: send_query_results
+  schedule_interval: 5 6 * * *
+  channel: C095DGDF802
+  message: |
+    Most common sync errors on Lead
+  model: alert_salesforce_sync_errors_lead
+
+- name: alert_new_payroll_event_actions
+  owner: payroll
+  type: send_query_results
+  schedule_interval: 0 13 * * 5
+  channel: C09AZRY01GR
+  message: |
+    This alert has been configured to track the addition of new payroll event steps.
+    <@U05H5BBV8H2> The following actions were added in the current week or last week. You need to add them in the logic of the model
+    `int_payroll_event_steps_mapped.sql`. 
+    
+    The line `record added just to send the csv :)` was added just to send the CSV file and remind you that the alert is running. There is no action when there is only this line :pepe-ok:
+  model: alert_new_payroll_event_actions
+
+- name: salesforce_sync_errors_opportunity_qsc
+  owner: marketing
+  type: send_query_results
+  schedule_interval: '0 */12 * * *'
+  channel: C095DGDF802
+  message: |
+    More than 5% of opportunity QSC values failed to push to Salesforce <@U04KBREFN0Z> <@U07LB9R6919>
+    See the attached CSV file for more details.
+  model: alert_salesforce_sync_errors_opportunity_qsc
+
+- name: pdh_feature_adoption_monitoring
+  owner: data_platform 
+  type: send_query_results
+  schedule_datasets:
+    - DBT_PDH_GOLDEN_DEEL_REFRESH__DBT_BUILD
+  channel: C097ADWC5FH
+  message: |
+    :exclamation: Change in adoption Levels
+    Please find all features that has an adoption level change over 20% from yesterday to today. 
+    We look at the avg output metric value of the given the day per feature when calculating this.
+  model: alert_pdh_feature_adoption_monitoring
+  slack_users_column: slack_user_id
+
+- name: new_contracts_through_deel_talent
+  owner: contractors 
+  type: send_query_results
+  schedule_interval: '0 8 * * *'
+  channel: C08JB14A8HX
+  message: |
+    Following contracts were activated via Deel talent yesterday.
+    cc <@U0802D6AD0D>, <@U06L907PLJZ>, <@U04L2J9NU9G>
+  model: alert_new_contracts_through_deel_talent
+
+- name: review_payroll_calendar_changes
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '0 * * * *'
+  channel: C07EXSDQ6BE
+  message: |
+    :bell: *Pending Payroll Calendar Changes*
+    The following calendar change requests have been open for 64 hours and are approaching the 72-hour SLA deadline
+    *Action Required:* Review pending requests in the PRM portal
+    *Go to PRM Portal:* <https://prm.deel.com/|Link>
+
+    cc: <!subteam^S07G2EE8AV7|@payroll-urgent-assist-team>
+  model: alert_review_payroll_calendar_changes
+
+- name: alert_revenue_new_deel_it_line_item_types
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C08UM8K15E1
+  message: |
+    New Deel IT line item type which is not present in the revenue models:
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_revenue_new_deel_it_line_item_types
+
+- name: alert_unmapped_revenue_line_item_types
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C08UM8K15E1
+  message: |
+    New line item type(s) which are not present in line item revenue base: 
+    
+    cc: <@U044KT6KV9R> <@U055JM3494J>
+  model: alert_unmapped_revenue_line_item_types
+
+- name: eor_mass_terminations
+  owner: eor
+  type: send_query_results_loop
+  schedule_interval: '@daily'
+  channel: C08S8E03GG4
+  message: |
+    The following organization has >= 5 active terminations, with at least 1 termination requested in the past day.
+    
+    cc: <@U03TXCL6325> <!subteam^S0884RGN01H>
+  slack_users_column: slack_user_ids
+  slack_users_column_type: array
+  model: alert_eor_mass_terminations
+
+- name: customer_conversations
+  owner: eor
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C09KDEXHM2L
+  message: |
+    Some Customer Conversations does not have the expected Data Freshness.
+    
+    cc: <@U05LV7MKGKT>
+  model: alert_customer_conversation_interactions
+  slack_users_column: slack_user_id

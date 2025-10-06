@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__hris_configs
+    config:
+      group: deel_it
+
+    description: Staging model for hris_configs from the deel_it_public source. This model cleans and prepares the hris_configs data for further transformation.
+
+    columns:
+      - name: id
+        description: '{{ doc("stg_deel_it_public__hris_configs__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: '{{ doc("stg_deel_it_public__hris_configs__organization_id") }}'
+
+      - name: platform
+        description: '{{ doc("stg_deel_it_public__hris_configs__platform") }}'
+
+      - name: status
+        description: '{{ doc("stg_deel_it_public__hris_configs__status") }}'
+
+      - name: first_sync_at
+        description: '{{ doc("stg_deel_it_public__hris_configs__first_sync_at") }}'
+
+      - name: idx_latest_sync
+        description: '{{ doc("stg_deel_it_public__hris_configs__idx_latest_sync") }}' 

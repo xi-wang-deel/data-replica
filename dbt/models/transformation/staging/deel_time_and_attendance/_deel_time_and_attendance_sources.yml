@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: time_and_attendance_time_and_attendance_stream
+    database: raw
+    tables:
+      - name: shifts

@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: payspace_managed_payroll
+    config:
+      group: customer_success
+    description: |
+      Ingestion of this sheet: 
+      https://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=183831314#gid=183831314
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__country") }}
+
+      - name: account_manager_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__account_manager_name") }}
+
+      - name: case_title
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__case_title") }}
+
+      - name: implementation_type
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__implementation_type") }}
+
+      - name: local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__local_currency") }}
+
+      - name: payspace_edition
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__payspace_edition") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__opportunity_name") }}
+
+      - name: opportunity_owner_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__opportunity_owner_name") }}
+
+      - name: implementation_stage
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__implementation_stage") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__account_name") }}
+
+      - name: business_manager_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__business_manager_name") }}
+
+      - name: mrr_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__mrr_in_local_currency") }}
+
+      - name: case_created_date
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__case_created_date") }}
+
+      - name: expected_go_live_date
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__expected_go_live_date") }}
+
+      - name: mrr_in_usd
+        description: |
+          {{ doc("int_payspace_managed_payroll__mrr_in_usd") }}
+
+      - name: days_implementation_duration
+        description: |
+          {{ doc("int_payspace_managed_payroll__days_implementation_duration") }}

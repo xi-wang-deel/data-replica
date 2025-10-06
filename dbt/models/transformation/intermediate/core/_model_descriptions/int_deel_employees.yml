@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_deel_employees
+    config:
+      group: data_platform
+    description: |
+      This model is a source of truth for Deel Employees on the Deel org chart. 
+      This table includes foreign keys to other key systems like Jira, Deel Admin, Salesforce, and Zendesk.
+
+    columns:
+      - name: engage_org_profile_id
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_user_id
+        description: |
+          {{ doc("int_deel_employees__slack_user_id") }}

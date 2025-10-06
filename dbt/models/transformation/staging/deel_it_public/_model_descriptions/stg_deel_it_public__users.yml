@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__users
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.users source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__users__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_it_public__users__first_name") }}
+      
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_it_public__users__last_name") }}
+      
+      - name: user_name
+        description: |
+          {{ doc("stg_deel_it_public__users__user_name") }}
+      
+      - name: employee_start_date
+        description: |
+          {{ doc("stg_deel_it_public__users__employee_start_date") }}
+      
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_it_public__users__address_id") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__users__created_at") }}
+      
+      - name: created_date
+        description: |
+          {{ doc("stg_deel_it_public__users__created_date") }}
+      
+      - name: active_at
+        description: |
+          {{ doc("stg_deel_it_public__users__active_at") }}
+      
+      - name: is_offboarded
+        description: |
+          {{ doc("stg_deel_it_public__users__is_offboarded") }}
+      
+      - name: offboarded_at
+        description: |
+          {{ doc("stg_deel_it_public__users__offboarded_at") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__users__organization_id") }}
+      
+      - name: identity_id
+        description: |
+          {{ doc("stg_deel_it_public__users__identity_id") }}
+      
+      - name: deel_profile_uuid
+        description: |
+          {{ doc("stg_deel_it_public__users__deel_profile_uuid") }}
+      
+      - name: deel_hris_profile_uuid
+        description: |
+          {{ doc("stg_deel_it_public__users__deel_hris_profile_uuid") }}
+      
+      - name: email_target
+        description: |
+          {{ doc("stg_deel_it_public__users__email_target") }}
+      
+      - name: zendesk_id
+        description: |
+          {{ doc("stg_deel_it_public__users__zendesk_id") }}
+      
+      - name: it_policy_id
+        description: |
+          {{ doc("stg_deel_it_public__users__it_policy_id") }}
+      
+      - name: roles
+        description: |
+          {{ doc("stg_deel_it_public__users__roles") }}
+      
+      - name: first_login_at
+        description: |
+          {{ doc("stg_deel_it_public__users__first_login_at") }}
+      
+      - name: last_login_at
+        description: |
+          {{ doc("stg_deel_it_public__users__last_login_at") }}
+      
+      - name: has_logged_on
+        description: |
+          {{ doc("stg_deel_it_public__users__has_logged_on") }}
+      
+      - name: has_logged_on_more_then_once
+        description: |
+          {{ doc("stg_deel_it_public__users__has_logged_on_more_then_once") }} 

@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fact_mysales_users_daily
+    config:
+      group: connectivity
+    description: |
+      This model shows the daily activity of account executives/managers based on MySales page views from Amplitude.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: reporting_date
+        description: |
+          {{ doc("common_fields__reporting_date") }}
+
+      - name: salesforce_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile__profile_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__email") }}
+
+      - name: sales_role
+        description: |
+          {{ doc("int_salesforce_users_daily__sales_role") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__region") }}
+
+      - name: segment
+        description: |
+          {{ doc("int_salesforce_users_daily__segment") }}
+
+      - name: products
+        description: |
+          {{ doc("stg_salesforce_deel_users_daily__products") }}
+
+      - name: is_active_mysales_user
+        description: |
+          {{ doc("fact_mysales_users_daily__is_active_mysales_user") }}
+
+      - name: is_viewed_quota_credits
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_quota_credits") }}
+
+      - name: is_viewed_accounts
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_accounts") }}
+
+      - name: is_viewed_book_of_business
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_book_of_business") }}
+      
+      - name: is_viewed_client_intel_hub
+        description: |
+          {{ doc("fact_mysales_users_daily__is_viewed_client_intel_hub") }}
+
+      - name: is_manager
+        description: |
+          {{ doc("stg_salesforce_deel_users__is_manager") }}

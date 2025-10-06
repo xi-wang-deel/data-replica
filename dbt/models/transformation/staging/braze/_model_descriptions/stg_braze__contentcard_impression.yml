@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_braze__contentcard_impression
+    config:
+      group: marketing
+    description: |
+      Data Owner: Gavin Friel
+
+      Slack Channel ID: C04SEHYPA85
+
+      Banner Impression Event data from Braze
+
+    columns:
+      - name: impression_id
+        description: |
+          {{ doc('stg_braze__impression_id') }}
+        data_tests:
+          - unique:
+              config:
+                where: "impression_time >= current_date - interval '3 days'"
+          - not_null:
+              config:
+                where: "impression_time >= current_date - interval '3 days'"
+
+      - name: user_id
+        description: |
+          {{ doc('stg_braze__user_id') }}
+
+      - name: external_user_id
+        description: |
+          {{ doc('stg_braze__external_user_id') }}
+
+      - name: impression_time
+        description: |
+          {{ doc('stg_braze__impression_time') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('stg_braze__campaign_id') }}
+
+      - name: canvas_step_id
+        description: |
+          {{ doc('stg_braze__canvas_step_id') }}     
+

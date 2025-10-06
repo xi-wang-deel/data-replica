@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__scorecard_form_definitions
+    config:
+      group: people
+    description: |
+      Each row in this table represents the structure of your scorecard form definition.
+    
+    columns:
+      - name: scorecard_form_definition_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__scorecard_form_definition_id") }}
+        data_tests:
+          - unique
+          - not_null
+          
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__organization_id") }}
+      
+      - name: interview_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__interview_id") }}
+      
+      - name: local_to_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__local_to_id") }}
+      
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__imported_id") }}
+      
+      - name: import_source
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__import_source") }}
+      
+      - name: local_to_type
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__local_to_type") }}
+      
+      - name: scorecard_form_definition_title
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__scorecard_form_definition_title") }}
+      
+      - name: is_default_form
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__is_default_form") }}
+      
+      - name: is_archived
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__is_archived") }}
+      
+      - name: scorecard_form_definition_created_at
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__scorecard_form_definition_created_at") }}
+      
+      - name: scorecard_form_definition_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__scorecard_form_definition_updated_at") }}
+      
+      - name: form_definition
+        description: |
+          {{ doc("stg_ashby_deel__scorecard_form_definitions__form_definition") }}
+      

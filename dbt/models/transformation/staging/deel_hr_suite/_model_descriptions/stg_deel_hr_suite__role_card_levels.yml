@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__role_card_levels
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.role_card_levels source for downstream data modeling.
+      This model contains career path level data for Deel Engage, used in the Career module
+    columns:
+      - name: role_card_level_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__role_card_level_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__role_card_id") }}
+      
+      - name: updated_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__updated_by_hris_organization_user_id") }}
+      
+      - name: created_by_hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__created_by_hris_organization_user_id") }}
+      
+      - name: career_leveling_framework_level_id
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__career_leveling_framework_level_id") }}
+      
+      - name: richtext_description
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__richtext_description") }}
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__name") }}
+      
+      - name: label
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__label") }}
+      
+      - name: seniority_level_position
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__seniority_level_position") }}
+      
+      - name: position
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__position") }}
+      
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__deleted_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__role_card_levels__updated_at") }}
+      

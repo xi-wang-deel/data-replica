@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: stg_deel_public__product_subscriptions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.product_subscriptions source for downstream data modeling.
+    columns:
+      - name: product_subscription_id
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__product_subscription_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_id
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__product_id") }}
+      
+      - name: contract_signer_profile_id
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__contract_signer_profile_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__organization_id") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__status") }}
+      
+      - name: min_seats_committed
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__min_seats_committed") }}
+      
+      - name: min_period_committed
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__min_period_committed") }}
+      
+      - name: org_size_at_signing
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__org_size_at_signing") }}
+      
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__start_date") }}
+      
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__cancelled_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__updated_at") }}
+      
+      - name: expiration_date
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__expiration_date") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__product_subscriptions__created_at") }}

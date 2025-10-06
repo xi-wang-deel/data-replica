@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__subscription_options
+    config:
+      group: deel_it
+    description: |
+      Staging model for subscription options from Deel IT public stream.
+      Contains subscription configuration options including renewal settings and billing entity associations.
+    columns:
+      - name: subscription_option_id
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__subscription_option_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: subscription_id
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__subscription_id") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__billing_entity_id") }}
+
+      - name: organization_contract_id
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__organization_contract_id") }}
+
+      - name: created_by
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__created_by") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__updated_by") }}
+
+      - name: do_not_renew
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__do_not_renew") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_it_public__subscription_options__updated_at") }}

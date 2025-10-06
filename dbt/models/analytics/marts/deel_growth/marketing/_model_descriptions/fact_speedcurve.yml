@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fact_speedcurve
+    description: |
+      Data Owner: Petter Premberg
+
+      Site speed index metrics
+
+    columns:
+      - name: site_name
+        description: |
+          {{ doc("stg_api_speedcurve__site_name") }}
+      - name: speed_index
+        description: |
+          {{ doc("stg_api_speedcurve__speed_index") }}
+      - name: first_contentful_paint
+        description: |
+          {{ doc("stg_api_speedcurve__first_contentful_paint") }}
+      - name: largest_contentful_paint
+        description: |
+          {{ doc("stg_api_speedcurve__largest_contentful_paint") }}
+      - name: time_to_interactive
+        description: |
+          {{ doc("stg_api_speedcurve__time_to_interactive") }}
+      - name: total_blocking_time
+        description: |
+          {{ doc("stg_api_speedcurve__total_blocking_time") }}
+      - name: cumulative_layout_shift
+        description: |
+          {{ doc("stg_api_speedcurve__cumulative_layout_shift") }}
+      - name: created_at
+        description: |
+          {{ doc("stg_api_speedcurve__created_at") }}

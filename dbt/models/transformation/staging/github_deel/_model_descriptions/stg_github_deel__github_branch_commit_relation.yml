@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_github_deel__github_branch_commit_relation
+    config:
+      group: ops
+    description: |
+      Staging model for branch-to-commit relationships from GitHub.
+
+    columns:
+           # IDs
+      - name: unique_key
+        description: |
+          {{ doc("stg_github_deel__github_branch_commit_relation__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: commit_sha
+        description: |
+          {{ doc("stg_github_deel__github_branch_commit_relation__commit_sha") }}
+
+      # Strings
+      - name: branch_name
+        description: |
+          {{ doc("stg_github_deel__github_branch_commit_relation__branch_name") }}
+
+      # Timestamps
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_github_deel__github_branch_commit_relation___fivetran_synced") }}
+

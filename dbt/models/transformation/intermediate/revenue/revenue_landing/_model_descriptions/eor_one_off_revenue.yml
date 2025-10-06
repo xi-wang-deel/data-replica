@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: eor_one_off_revenue
+    config:
+      group: revenue
+    description: |
+        Storing the charges of one off revenues to be part of revenue landing
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("eor_one_off_revenue__reporting_date") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("eor_one_off_revenue__contract_id") }}
+
+      - name: one_off_management_fee_revenue
+        description: |
+          {{ doc("eor_one_off_revenue__one_off_management_fee_revenue") }}     
+
+      - name: contract_forecast_classification
+        description: |
+          {{ doc("eor_one_off_revenue__contract_forecast_classification") }}

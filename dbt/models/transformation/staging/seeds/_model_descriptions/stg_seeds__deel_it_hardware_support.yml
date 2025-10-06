@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_seeds__deel_it_hardware_support
+    config:
+      group: deel_it
+    description: |
+      TBD
+    columns:
+      - name: rental_length
+        description: |
+          {{ doc("stg_seeds__deel_it_hardware_support__rental_length") }}
+        data_tests:
+          - not_null
+          - unique
+      - name: hardware_support
+        description: |
+          {{ doc("stg_seeds__deel_it_hardware_support__hardware_support") }}
+        data_tests:
+          - not_null

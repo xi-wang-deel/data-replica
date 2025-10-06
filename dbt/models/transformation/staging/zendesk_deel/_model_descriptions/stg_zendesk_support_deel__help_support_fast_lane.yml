@@ -1,0 +1,98 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__help_support_fast_lane
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Fast Lane Escalated Tickets in Slack Channel
+    Fivretran documentation link: https://docs.google.com/spreadsheets/d/1E-ENuW3BGnb6GDamPJyXvJP1jGA1XBNDmVaFYDdOlSU/edit#gid=1494063400
+
+  columns:
+    # IDs
+    - name: id_row
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__id_row") }}
+      data_tests:
+        - not_null
+        - unique
+
+    # Strings
+    - name: requester
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__requester") }}
+
+    - name: requester_department
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__requester_department") }}
+
+    - name: reason_for_fast_lane
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__reason_for_fast_lane") }}
+
+    - name: support_category
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__support_category") }}
+
+    - name: zendesk_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__zendesk_link") }}
+
+    - name: zendesk_ticket_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__zendesk_ticket_link") }}
+
+    - name: jira_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__jira_link") }}
+
+    - name: jira_issue_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__jira_issue_link") }}
+
+    - name: jira_assignee
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__jira_assignee") }}
+
+    - name: customer_email
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__customer_email") }}
+
+    - name: admin_contract_link
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__admin_contract_link") }}
+
+    - name: issue_description
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__issue_description") }}
+
+    - name: approver
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__approver") }}
+
+    - name: company_trust_source
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__company_trust_source") }}
+
+    - name: company_trust_main_issue_driver
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__company_trust_main_issue_driver") }}
+
+    - name: reviews_team_approval_status
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__reviews_team_approval_status") }}
+
+    - name: rca
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__rca") }}
+
+    # Timestamps
+    - name: created_time
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__created_time") }}
+
+    - name: approval_time
+      description: |
+        {{ doc("stg_zendesk_support_deel__help_support_fast_lane__approval_time") }}

@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__warehouses
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.warehouses source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__warehouses__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_it_public__warehouses__address_id") }}
+      
+      - name: hofy_warehouse_id
+        description: |
+          {{ doc("stg_deel_it_public__warehouses__hofy_warehouse_id") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_it_public__warehouses__name") }}

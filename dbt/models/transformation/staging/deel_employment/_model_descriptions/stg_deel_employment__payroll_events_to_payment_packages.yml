@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__payroll_events_to_payment_packages
+    config:
+      group: payroll
+    description: |
+      This staging file is for preparing the raw.deel_employment.payroll_events_to_payment_packages source for downstream data modeling.
+    columns:
+      - name: payroll_event_to_payment_package_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__payroll_event_to_payment_package_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__payroll_event_id") }}
+      
+      - name: payment_package_client_ref
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__payment_package_client_ref") }}
+      
+      - name: package_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__package_name") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__currency") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__status") }}
+      
+      - name: payout_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__payout_type") }}
+      
+      - name: has_been_updated
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__has_been_updated") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__created_at") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__updated_at") }}
+      
+      - name: due_date
+        description: |
+          {{ doc("stg_deel_employment__payroll_events_to_payment_packages__due_date") }}
+      

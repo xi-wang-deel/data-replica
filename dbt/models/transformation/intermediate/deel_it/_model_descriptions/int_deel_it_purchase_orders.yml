@@ -1,0 +1,179 @@
+version: 2
+
+models:
+  - name: int_deel_it_purchase_orders
+    config:
+      group: deel_it
+
+    description: |
+      Comprehensive intermediate model that consolidates purchase order information including supplier details,
+      warehouse information, shipment tracking, and financial data with currency conversions. This model provides
+      a complete view of purchase orders with their operational context and financial metrics.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("int_deel_it_purchase_orders__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: purchase_order_reference
+        description: |
+          {{ doc("int_deel_it_purchase_orders__purchase_order_reference") }}
+
+      - name: purchase_order_supplier_reference
+        description: |
+          {{ doc("int_deel_it_purchase_orders__purchase_order_supplier_reference") }}
+
+      - name: supplier_id
+        description: |
+          {{ doc("int_deel_it_purchase_orders__supplier_id") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("int_deel_it_purchase_orders__supplier_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("int_deel_it_purchase_orders__supplier_name_top_20") }}
+
+      - name: supplier_billing_country_code
+        description: |
+          {{ doc("int_deel_it_purchase_orders__supplier_billing_country_code") }}
+
+      - name: supplier_billing_country_name
+        description: |
+          {{ doc("int_deel_it_purchase_orders__supplier_billing_country_name") }}
+
+      - name: status
+        description: |
+          {{ doc("int_deel_it_purchase_orders__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_deel_it_purchase_orders__created_at") }}
+
+      - name: ordered_on
+        description: |
+          {{ doc("int_deel_it_purchase_orders__ordered_on") }}
+
+      - name: pending_receipt_on
+        description: |
+          {{ doc("int_deel_it_purchase_orders__pending_receipt_on") }}
+
+      - name: pending_billing_at
+        description: |
+          {{ doc("int_deel_it_purchase_orders__pending_billing_at") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("int_deel_it_purchase_orders__approved_at") }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc("int_deel_it_purchase_orders__estimated_receive_on") }}
+
+      - name: handling_cost_amount
+        description: |
+          {{ doc("int_deel_it_purchase_orders__handling_cost_amount") }}
+
+      - name: handling_cost_currency
+        description: |
+          {{ doc("int_deel_it_purchase_orders__handling_cost_currency") }}
+
+      - name: handling_cost_amount_gbp
+        description: |
+          {{ doc("int_deel_it_purchase_orders__handling_cost_amount_gbp") }}
+
+      - name: handling_cost_amount_usd
+        description: |
+          {{ doc("int_deel_it_purchase_orders__handling_cost_amount_usd") }}
+
+      - name: total_net_price_amount
+        description: |
+          {{ doc("int_deel_it_purchase_orders__total_net_price_amount") }}
+
+      - name: total_net_price_currency
+        description: |
+          {{ doc("int_deel_it_purchase_orders__total_net_price_currency") }}
+
+      - name: total_net_price_amount_gbp
+        description: |
+          {{ doc("int_deel_it_purchase_orders__total_net_price_amount_gbp") }}
+
+      - name: total_net_price_amount_usd
+        description: |
+          {{ doc("int_deel_it_purchase_orders__total_net_price_amount_usd") }}
+
+      - name: to_warehouse_id
+        description: |
+          {{ doc("int_deel_it_purchase_orders__to_warehouse_id") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("int_deel_it_purchase_orders__warehouse_name") }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc("int_deel_it_purchase_orders__warehouse_country_code") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("int_deel_it_purchase_orders__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("int_deel_it_purchase_orders__warehouse_country_region") }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("int_deel_it_purchase_orders__is_warehouse_in_core_country") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("int_deel_it_purchase_orders__is_main_hofy_warehouse") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("int_deel_it_purchase_orders__hofy_subsidiary_id") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("int_deel_it_purchase_orders__hofy_subsidiary_name") }}
+
+      - name: is_dropship
+        description: |
+          {{ doc("int_deel_it_purchase_orders__is_dropship") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("int_deel_it_purchase_orders__shipment_type") }}
+
+      - name: shipment_from_type
+        description: |
+          {{ doc("int_deel_it_purchase_orders__shipment_from_type") }}
+
+      - name: shipment_to_type
+        description: |
+          {{ doc("int_deel_it_purchase_orders__shipment_to_type") }}
+
+      - name: shipment_booked_on
+        description: |
+          {{ doc("int_deel_it_purchase_orders__shipment_booked_on") }}
+
+      - name: shipment_with_courier_on
+        description: |
+          {{ doc("int_deel_it_purchase_orders__shipment_with_courier_on") }}
+
+      - name: shipment_completed_on
+        description: |
+          {{ doc("int_deel_it_purchase_orders__shipment_completed_on") }}
+
+      - name: processing_time
+        description: |
+          {{ doc("int_deel_it_purchase_orders__processing_time") }}
+
+      - name: delivery_time
+        description: |
+          {{ doc("int_deel_it_purchase_orders__delivery_time") }}

@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: base_revops_monthly_product_metrics
+    config:
+      group: finance
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null

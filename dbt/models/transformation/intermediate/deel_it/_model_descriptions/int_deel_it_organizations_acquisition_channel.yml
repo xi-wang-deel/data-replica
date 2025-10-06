@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: int_deel_it_organizations_acquisition_channel
+    config:
+      group: deel_it
+
+    description: |
+      Intermediate model that determines organization acquisition channels by combining account data,
+      partner information, and platform tier configurations. This model identifies whether organizations
+      came through inbound channels (self-signup or trial) or outbound channels (partners, sales, etc.).
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("int_deel_it_organizations_acquisition_channel__organization_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc("int_deel_it_organizations_acquisition_channel__customer_acquisition_channel_l1") }} 

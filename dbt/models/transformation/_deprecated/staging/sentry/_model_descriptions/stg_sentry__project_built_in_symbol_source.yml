@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_built_in_symbol_source
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_built_in_symbol_source source for downstream data modeling.
+    columns:
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_built_in_symbol_source__project_id") }}
+      
+      - name: project_built_in_symbol_source
+        description: |
+          {{ doc("stg_sentry__project_built_in_symbol_source__project_built_in_symbol_source") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_built_in_symbol_source___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_built_in_symbol_source___fivetran_synced") }}
+      

@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__tasks
+    config:
+      group: marketing
+    description: |
+
+      Tasks from Salesforce, feeding into the Salesforce Activities model
+
+    columns:
+      - name: activity_id
+        data_tests:
+          - unique
+          - not_null
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_id") }}
+
+      - name: activity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_owner_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__account_id") }}
+
+      - name: who_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__who_id") }}
+
+      - name: activity_creator_id
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_creator_id") }}
+
+      - name: activity_category
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_category") }}
+
+      - name: activity_sub_category
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_sub_category") }}
+
+      - name: activity_type
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_type") }}
+
+      - name: meeting_type
+        description: |
+          {{ doc("stg_salesforce_deel_activities__meeting_type") }}   
+
+      - name: inbound_product_interest
+        description: |
+          {{ doc("stg_salesforce_deel_activities__inbound_product_interest") }}
+
+      - name: response_status
+        description: |
+          {{ doc("stg_salesforce_deel_activities__response_status") }}
+
+      - name: task_type_details
+        description: |
+          {{ doc("stg_salesforce_deel_activities__task_type_details") }}
+
+      - name: call_duration_in_seconds
+        description: |
+          {{ doc("stg_salesforce_deel_activities__call_duration_in_seconds") }}
+
+      - name: is_more_than_three_mins
+        description: |
+          {{ doc("stg_salesforce_deel_activities__is_more_than_three_mins") }}
+
+      - name: activity_date
+        description: |
+          {{ doc("stg_salesforce_deel_activities__activity_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_salesforce_deel_activities__created_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_salesforce_deel_activities__completed_at") }}
+
+      - name: last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_activities__last_modified_at") }}

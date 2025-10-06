@@ -1,0 +1,37 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__tickets_field_sf_team_size_category
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+
+    Returns a list of fields for the custom drop-down profile_type.
+
+  columns:
+    # IDs
+  - name: unique_key
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_team_size_category__unique_key") }}
+    data_tests:
+      - unique
+      - not_null
+
+  - name: sf_team_size_category_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_team_size_category__sf_team_size_category_id") }}
+
+  - name: ticket_id
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_team_size_category__ticket_id") }}
+
+    # Strings
+  - name: value
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_team_size_category__value") }}
+
+    # Numerics
+  - name: index
+    description: |
+      {{ doc("stg_zendesk_support_deel__tickets_field_sf_team_size_category__index") }}

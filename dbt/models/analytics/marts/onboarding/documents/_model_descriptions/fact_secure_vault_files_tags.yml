@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_secure_vault_files_tags
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+
+      Analytics table to track the use of secure vault file tags
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: document_tag_id
+        description: |
+          {{ doc("stg_deel_public__document_tags__document_tag_id") }}
+
+      - name: file_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_files__file_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags__organization_id") }}
+
+      - name: document_tag_description
+        description: |
+          {{ doc("stg_deel_public__document_tags__description") }}
+
+      - name: document_tag_name
+        description: |
+          {{ doc("stg_deel_public__document_tags__name") }}
+
+      - name: document_tag_added_at
+        description: |
+          {{ doc("stg_deel_public__hris_profile_secure_vault_file_tags__created_at") }}
+
+      - name: document_tag_created_at
+        description: |
+          {{ doc("stg_deel_public__document_tags__created_at") }}

@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: peo_garnishment_task
+    config:
+      group: ops
+    description: |
+      This model identifies PEO garnishments and provides details about the associated contracts and organizations.
+      It consolidates garnishment information with contract and organization details for operational tasks.
+
+    columns:
+      - name: peo_garnishment_task_id
+        description: |
+          {{ doc("peo_garnishment_task__peo_garnishment_task_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__peo_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__organization_id") }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("int_contract_country_mapping__client_legal_entity_id") }}
+
+      - name: peo_garnishment_id
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__peo_garnishment_id") }}
+
+      - name: deel_contract_oid
+        description: |
+          {{ doc("stg_deel_public__contract__contract_oid") }}
+
+      - name: admin_contract_status
+        description: |
+          {{ doc("stg_deel_public__contract__status") }}
+
+      - name: company_name
+        description: |
+          {{ doc("deel_public_organization__name") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__status") }}
+
+      - name: reject_reason
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__reject_reason") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__created_at") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__requested_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_peo__peo_garnishments__rejected_at") }}

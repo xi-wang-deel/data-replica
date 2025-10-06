@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__ai_root_cause
+    config:
+      group: data_science
+    description: |
+      This model stores AI root causes for ZD tickets.
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("stg_data_science_deel__ai_root_cause__ticket_id") }}
+        data_tests:
+          - not_null
+          - unique
+      
+      - name: ai_root_cause
+        description: |
+          {{ doc("stg_data_science_deel__ai_root_cause__ai_root_cause") }}
+
+      - name: ai_root_cause_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}

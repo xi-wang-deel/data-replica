@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_fivetran_deel__credits_used
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model is for storing data coming from our fivetran_log.credits_used source.
+
+    columns:
+      - name: unique_key
+        description: "Unique Key"
+        data_tests:
+          - unique
+          - not_null

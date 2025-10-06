@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_deel_public__i9_representative_invitations
+    config:
+      group: contracts
+    description:  |
+
+      DEV Owner: EOR Team
+
+      Staging file containing data from the raw table public.stg_deel_public__i9_representative_invitations.
+
+    columns:
+      - name: representative_invitation_id
+        description: "Primary key - ID of the invitation"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: "Contract ID - foreign key to contracts table."
+
+      - name: name
+        description: "Representative name."
+
+      - name: email
+        description: "Representative email."
+
+      - name: code
+        description: "Randomly generated 6-digits invitation code."
+
+      - name: created_at
+        description: "Timestamp when the record was created."
+
+      - name: updated_at
+        description: "Timestamp when the record was updated."

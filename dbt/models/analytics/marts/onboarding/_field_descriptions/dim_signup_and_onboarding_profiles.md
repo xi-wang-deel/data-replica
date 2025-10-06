@@ -1,0 +1,203 @@
+
+# dim_signup_and_onboarding_profiles
+
+{% docs dim_signup_and_onboarding_profiles__profile_id %}
+"The id associated with one of the users' profiles which can only be associated 
+with a single user_id. This id is only used in the back-end of the app"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__add_bank_details %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__additional_details %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__bank_details %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__company_address_updated %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__company_created %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__compliance_docs %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__configure_your_organization %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__create_a_contract %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__create_employee_account %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__create_time_off_policy %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__days_start_to_finish %}
+"time spent from first to last step in days"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_legal_entity_address_updated %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_legal_entity_created %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_team_created %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__onboarding_completed %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__payroll_additional_info %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__payroll_and_compliance_info %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__personal_address_updated %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__personal_details_completed %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__personal_general_updated %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__profile_completed %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__profile_type %}
+"profile type of the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__profile_type_chosen %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__provide_your_company_details %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__set_a_withdrawal_method %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__set_up_a_payment_method %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__sexual_harassment_training %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__sign_your_agreement %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__sign_your_contract %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__submit_additional_details %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__sync_employee_and_job_information %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__upload_compliance_documents %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__user_registered %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__user_verified %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__verify_your_identity %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__verify_your_shareholders %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__visa_assessment_information %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__visa_assessment_information_additional_questions %}
+"onboarding or signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_invoice_paid_at %}
+""timestamp at which the first invoice was paid at""
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_effective_date %}
+"Timestamp of the first contract created for this profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_client_signed_at %}
+"Timestamp of the signature from the client side for the first contract of the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_contractor_signed_at %}
+"Timestamp of the signature from the contractor/eor side for the first contract of the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_created_at %}
+"Timestamp of the creation of the first contract for the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_updated_at %}
+"Timestamp of the update of the first contract for the profile"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__is_onboarding_completed %}
+"Boolean that indicates if the profile completed the final onboarding step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__is_signup_activated %}
+"Boolean that indicates if the profile completed the final signup step"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__is_signup_completed %}
+"Boolean that indicates if the profile has been activated after signing up"
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__first_contract_status %}
+""
+{% enddocs %}
+
+{% docs dim_signup_and_onboarding_profiles__is_activation_completed %}
+""
+{% enddocs %}

@@ -1,0 +1,27 @@
+version: 2
+
+seeds:
+  - name: lead_scoring_mql_reason_mapping
+    description: |
+      A list of lead scoring events and their associated scores.
+    config:
+      group: marketing
+      column_types:
+        event_category: string
+        marketing_qualified_reason: string
+        marketing_qualified_reason_group: string
+
+    columns:
+      - name: event_category
+        description: '{{ doc("int_account_user_events__event_action") }}'
+        tests:
+          - not_null
+          - unique
+      
+      - name: marketing_qualified_reason
+        description: '{{ doc("lead_scoring_mql_reason_mapping__marketing_qualified_reason") }}'
+        tests:
+          - not_null
+      
+      - name: marketing_qualified_reason_group
+        description: '{{ doc("int_lead_scoring_events__marketing_qualified_reason_group") }}'

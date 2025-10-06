@@ -1,0 +1,184 @@
+version: 2
+
+models:
+  - name: fact_notifications
+    config:
+      group: connectivity
+    description: |
+      This model returns one row per sent notification with its attributes, event timestamps, and flags.
+
+    columns:
+      - name: notification_id
+        description: |
+          {{ doc("stg_deel_notifications__notifications__notification_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: template_version_id
+        description: |
+          {{ doc("stg_deel_notifications__notifications__template_version_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_notifications__notifications__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_notifications__notifications__organization_id") }}
+
+      - name: owner_slack_group_id
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_group_id") }}
+
+      - name: channel
+        description: |
+          {{ doc("stg_deel_notifications__notifications__channel") }}
+
+      - name: recipient_email
+        description: |
+          {{ doc("stg_deel_notifications__notifications__recipient_email") }}
+
+      - name: is_recipient_deel
+        description: |
+          {{ doc("stg_deel_notifications__notifications__is_recipient_deel") }}
+
+      - name: template_name
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_name") }}
+
+      - name: template_status
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_status") }}
+
+      - name: template_description
+        description: |
+          {{ doc("stg_deel_notifications__templates__template_description") }}
+
+      - name: template_title
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__template_title") }}
+
+      - name: email_subject
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__email_subject") }}
+
+      - name: template_category
+        description: |
+          {{ doc("stg_deel_public__notification_groups__notification_group_title") }}
+
+      - name: audiences
+        description: |
+          {{ doc("stg_deel_notifications__templates__audiences") }}
+
+      - name: owner_team
+        description: |
+          {{ doc("int_notification_template_versions__owner_team") }}
+
+      - name: owner_slack_team
+        description: |
+          {{ doc("stg_deel_notifications__owners__owner_slack_team") }}
+
+      - name: criticality
+        description: |
+          {{ doc("stg_deel_notifications__templates__criticality") }}
+
+      - name: delivery_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__delivery_type") }}
+
+      - name: trigger_type
+        description: |
+          {{ doc("stg_deel_notifications__templates__trigger_type") }}
+
+      - name: event_name
+        description: |
+          {{ doc("stg_deel_notifications__templates__event_name") }}
+
+      - name: in_app_cta_link
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_cta_link") }}
+
+      - name: in_app_message
+        description: |
+          {{ doc("stg_deel_notifications__template_versions__in_app_message") }}
+
+      - name: is_multi_channel
+        description: |
+          {{ doc("int_notification_template_versions__is_multi_channel") }}
+
+      - name: is_mandatory
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_mandatory") }}
+
+      - name: is_actionable
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_actionable") }}
+
+      - name: is_digestible
+        description: |
+          {{ doc("stg_deel_notifications__templates__is_digestible") }}
+
+      - name: has_sensitive_information
+        description: |
+          {{ doc("stg_deel_notifications__templates__has_sensitive_information") }}
+
+      - name: is_accepted
+        description: |
+          {{ doc("fact_notifications__is_accepted") }}
+
+      - name: is_delivered
+        description: |
+          {{ doc("fact_notifications__is_delivered") }}
+
+      - name: is_opened
+        description: |
+          {{ doc("fact_notifications__is_opened") }}
+
+      - name: is_clicked
+        description: |
+          {{ doc("fact_notifications__is_clicked") }}
+
+      - name: is_bounced
+        description: |
+          {{ doc("fact_notifications__is_bounced") }}
+
+      - name: is_complained
+        description: |
+          {{ doc("fact_notifications__is_complained") }}
+
+      - name: sent_at
+        description: |
+          {{ doc("fact_notifications__sent_at") }}
+
+      - name: accepted_at
+        description: |
+          {{ doc("fact_notifications__accepted_at") }}
+
+      - name: delivered_at
+        description: |
+          {{ doc("fact_notifications__delivered_at") }}
+
+      - name: opened_at
+        description: |
+          {{ doc("fact_notifications__opened_at") }}
+
+      - name: clicked_at
+        description: |
+          {{ doc("fact_notifications__clicked_at") }}
+
+      - name: bounced_at
+        description: |
+          {{ doc("fact_notifications__bounced_at") }}
+
+      - name: complained_at
+        description: |
+          {{ doc("fact_notifications__complained_at") }}
+
+      - name: notification_created_at
+        description: |
+          {{ doc("stg_deel_notifications__notifications__notification_created_at") }}
+
+      - name: notification_updated_at
+        description: |
+          {{ doc("stg_deel_notifications__notifications__notification_updated_at") }}

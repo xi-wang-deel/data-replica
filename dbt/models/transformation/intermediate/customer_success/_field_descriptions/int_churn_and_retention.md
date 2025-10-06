@@ -1,0 +1,228 @@
+{% docs int_churn_and_retention__analysed_month %}
+Month that activity was recorded.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contract_id %}
+Contract ID from Deel platform.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contract_activity_type %}
+Contract churn activity label, derived from revenue changes month over month.
+
+| Activity Type     | Description                                                         |
+|-------------------|---------------------------------------------------------------------|
+| new               | first month that both, contract and organization record revenue     |
+| upsell            | an existing organization has a new contract                         |
+| price up          | positive revenue change when compared to previous month             |
+| flat              | either local or US based revenue is equal to previous month         |
+| price down        | negative revenue change when compared to previous month             |
+| at risk           | no revenue records* recorded for a first consecutive month          |
+| no payment        | no revenue records* recorded for a second consecutive month         |
+| return price up   | positive revenue change after contract labeled at risk              |
+| return flat       | either local or US based revenue is equal to previous at risk month |
+| return price down | negative revenue change after contract labeled at risk              |
+| saved price up    | positive revenue change after contract labeled no payment           |
+| saved flat        | US revenue is equal after contract labeled at risk                  |
+| saved price down  | negative revenue change after contract labeled no payment           |
+* no revenue records means that we have a lack of any records. If a contract records with $0 then we treat this as a realized record.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contract_completed_at %}
+Returns the contract completed_at value for months in which the completion data is greater than or equal to the given month
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_contract_churn_final %}
+True when churn event is latest activity from contract, meaning the contract did not return to generate revenue.
+{% enddocs %}
+
+{% docs int_churn_and_retention__organization_activity_type %}
+Org churn activity label, derived from revenue and contract changes month over month.
+
+| Activity Type      | Description                                                         |
+|--------------------|---------------------------------------------------------------------|
+| new                | organizations’ first month with revenue records                     |
+| growth             | realized MRR is higher than the expected MRR (excluding flat MRR*)  |
+| flat               | realized MRR is within +/-1 from expected MRR (excluding flat MRR*) |
+| contraction        | realized MRR is less than the expected MRR (excluding flat MRR)     |
+| at risk            | no contracts generated revenue and at least 1 is at risk            |
+| return after risk  | an organization generates revenue after an at risk event            |
+| churn              | no contracts generated revenue and all contracts show no payment    |
+| return after churn | an organization generates new revenue after a churn event           |
+* flat_MRR represents the change in revenue that occurs when either US or local revenue is equal to the month before. The assumption is that this revenue change in USD will be equal to the change caused from FX changes.
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_org_churn_final %}
+True when churn event is latest activity from organization, meaning the organization did not return to generate revenue.
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_contract_free %}
+True if previous record from contract displayed revenue record with $0 dollars.
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_discount_end %}
+True when the previous month had $0, but now the contract has revenue over $0.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contract_first_month %}
+First month where the contracts had SaaS revenue records.
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_contract_first_month %}
+True when analysed month is equal to the contracts first month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_contract_saved %}
+True when the contract is returning after a churn (no payment) event.
+{% enddocs %}
+
+{% docs int_churn_and_retention__organization_id %}
+Organization ID from Deel platform.
+{% enddocs %}
+
+{% docs int_churn_and_retention__org_first_month %}
+First month where the organization had SaaS revenue records.
+{% enddocs %}
+
+{% docs int_churn_and_retention__is_org_first_month %}
+True when analysed month is equal to the organizations first month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__prev_org_churn_month %}
+Previous month value in the case of returning after churn.
+{% enddocs %}
+
+{% docs int_churn_and_retention__revenue_stream %}
+List aggregation of revenue streams recorded for a contract in a given month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__local_currency %}
+List aggregation of local currencies recorded for a contract in a given month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_expected %}
+Number of contracts that were present at the end of he previous month, and expected in the current month. This includes at risk contracts from the previous month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_new %}
+Number of contracts created in an orgs first month, or contracts returning after a churn (no payment) event.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_upsell %}
+Number of contracts created by an existing organization.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_price_up %}
+Number of contracts that displayed a positive change in revenue when compared to the previous month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_flat %}
+Number of contracts that had no revenue change when comparing local or US revenues.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_price_down %}
+Number of contracts that displayed a negative change in revenue when compared to the previous month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_at_risk %}
+Number of contracts that displayed no revenue records for a single consecutive month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_no_payment %}
+Number of contracts that displayed no revenue records for a second consecutive month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_realized %}
+Number of contracts that were not churned or at risk.
+{% enddocs %}
+
+{% docs int_churn_and_retention__contracts_retained %}
+Number of contracts present at the beginning of a month and not churned.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_expected %}
+SaaS revenue that is present at end of the previous month. This includes at risk MRR from the previous month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_new %}
+SaaS revenue collected during an organizations first month, or contracts returning after a churn event.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_upsell %}
+SaaS revenue changes derived from contracts created at existing organizations.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_price_up %}
+SaaS revenue changes from contracts that experienced a positive change when compared to the previous month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_flat %}
+SaaS revenue changes from flat contracts. This represents the FX changes when local or US payment remains constant.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_price_down %}
+SaaS revenue changes from contracts that experienced a negative change when compared to the previous month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_at_risk %}
+SaaS revenue "possible loss" from contracts with no revenue records for a single consecutive month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_no_payment %}
+SaaS revenue loss from contracts with no revenue records for a second consecutive month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_retained %}
+SaaS revenue present at the beginning of a month and not churned.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_realized %}
+SaaS revenues in a month that were not churned or at risk.
+{% enddocs %}
+
+{% docs int_churn_and_retention__mrr_diff %}
+The change between expected and realized MRR in a given month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_expected %}
+The number of organization present in the last period, and expected in the current period. This includes at risk organizations from the previous period.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_new %}
+Number of organizations entering the churn model in their first month, or returning after a churn event.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_growth %}
+Number of organizations with realized MRR higher than the expected MRR.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_flat %}
+Number of organizations with realized MRR equal to the expected MRR. Removing flat (FX) changes from the comparison.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_contraction %}
+Number of organizations with realized MRR lower than the expected MRR.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_at_risk %}
+Number of organization that had no contracts record SaaS revenue for a single month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_return %}
+Number of organization that returned after an at risk event.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_churned %}
+Number of organization that had no contracts record SaaS revenue for a second consecutive month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_retained %}
+Number of organizations that were present at the end of the previous period, and not churned during the current month.
+{% enddocs %}
+
+{% docs int_churn_and_retention__orgs_active %}
+Number of organizations that were present during a given month, an not at risk or churned.
+{% enddocs %}
+
+{% docs int_churn_and_retention__unique_key %}
+Unique key representing a contract per organization per month.
+{% enddocs %}

@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: int_payroll__ic_contracts
+    config:
+      group: people
+    description: |
+      Aggregated invoice amounts by contract and month for independent contractors (IC), categorized by payment type.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - contract_id
+            - created_date
+          config:
+            severity: warn
+            meta: {'slack_channel_id': 'C08UCT8NFU1'}
+            
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc('stg_deel_public__contract__contract_id') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: contract_oid
+        description: |
+          {{ doc('stg_deel_public__contract__contract_oid') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: contract_type_main
+        description: |
+          {{ doc('stg_deel_public__contract__contract_type_main') }}
+        tests:
+          - accepted_values:
+              values: ['ic']
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: created_date
+        description: |
+          {{ doc('int_payroll__ic_contracts__created_date') }}
+        tests:
+          - not_null:
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}
+      - name: base_salary
+        description: |
+          {{ doc('int_payroll__ic_contracts__base_salary') }}
+      - name: bonus
+        description: |
+          {{ doc('int_payroll__ic_contracts__bonus') }}
+      - name: commission
+        description: |
+          {{ doc('int_payroll__ic_contracts__commission') }}
+      - name: expenses_reimbursement
+        description: |
+          {{ doc('int_payroll__ic_contracts__expenses_reimbursement') }}
+      - name: total_wage_additions  
+        description: |
+          {{ doc('int_payroll__ic_contracts__total_wage_additions') }}
+      - name: other_adjustments
+        description: |
+          {{ doc('int_payroll__ic_contracts__other_adjustments') }}
+      - name: funding_amount
+        description: |
+          {{ doc('int_payroll__ic_contracts__funding_amount') }}
+      - name: not_found
+        description: |
+          {{ doc('int_payroll__ic_contracts__not_found') }}
+        tests:
+          - accepted_values:
+              values: [0]
+              config:
+                severity: warn
+                meta: {'slack_channel_id': 'C08UCT8NFU1'}

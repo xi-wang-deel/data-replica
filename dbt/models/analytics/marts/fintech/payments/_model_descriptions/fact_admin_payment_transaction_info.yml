@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_admin_payment_transaction_info
+    config:
+      group: payments
+    description: |
+
+      Analytics model for payment transaction info from the deel_admin schema.
+
+    columns:
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__payments_transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payment_type
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__payment_type") }}
+
+      - name: review_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__review_status") }}
+
+      - name: allocation_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__allocation_status") }}          
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__withdrawal_id") }}  
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__organization_id") }}  
+
+      - name: org_id_source
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__org_id_source") }}  
+
+      - name: allocated_amount
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__allocated_amount") }}

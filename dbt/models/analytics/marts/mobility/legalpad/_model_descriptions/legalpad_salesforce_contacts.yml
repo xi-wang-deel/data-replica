@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: legalpad_salesforce_contacts
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for storing Legalpad Sales contact data from Salesforce.
+
+    columns:
+      - name: contact_id
+        description: |
+          {{ doc("contact_id_lp") }}
+        data_tests:
+          - unique
+          - not_null

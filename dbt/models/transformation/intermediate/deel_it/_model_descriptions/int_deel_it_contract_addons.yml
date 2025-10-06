@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: int_deel_it_contract_addons
+    config:
+      group: deel_it
+
+    description: Intermediate model that consolidates contract addon information across rental, purchase, and management contracts. This model calculates pricing, discounts, billing dates, and provides comprehensive addon metadata including FX conversions and business logic for device lifecycle management.
+
+    columns:
+      - name: id
+        description: '{{ doc("int_deel_it_contract_addons__id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: '{{ doc("int_deel_it_contract_addons__contract_id") }}'
+
+      - name: rental_contract_id
+        description: '{{ doc("int_deel_it_contract_addons__rental_contract_id") }}'
+
+      - name: purchase_contract_id
+        description: '{{ doc("int_deel_it_contract_addons__purchase_contract_id") }}'
+
+      - name: management_contract_id
+        description: '{{ doc("int_deel_it_contract_addons__management_contract_id") }}'
+
+      - name: status
+        description: '{{ doc("int_deel_it_contract_addons__status") }}'
+
+      - name: ordered_on
+        description: '{{ doc("int_deel_it_contract_addons__ordered_on") }}'
+
+      - name: organization_id
+        description: '{{ doc("int_deel_it_contract_addons__organization_id") }}'
+
+      - name: organization_name
+        description: '{{ doc("int_deel_it_contract_addons__organization_name") }}'
+
+      - name: addon_type
+        description: '{{ doc("int_deel_it_contract_addons__addon_type") }}'
+
+      - name: addon_id
+        description: '{{ doc("int_deel_it_contract_addons__addon_id") }}'
+
+      - name: addon_name
+        description: '{{ doc("int_deel_it_contract_addons__addon_name") }}'
+
+      - name: is_premium
+        description: '{{ doc("int_deel_it_contract_addons__is_premium") }}'
+
+      - name: created_date
+        description: '{{ doc("int_deel_it_contract_addons__created_date") }}'
+
+      - name: active_on
+        description: '{{ doc("int_deel_it_contract_addons__active_on") }}'
+
+      - name: billing_start_date
+        description: '{{ doc("int_deel_it_contract_addons__billing_start_date") }}'
+
+      - name: billing_end_date
+        description: '{{ doc("int_deel_it_contract_addons__billing_end_date") }}'
+
+      - name: price_currency
+        description: '{{ doc("int_deel_it_contract_addons__price_currency") }}'
+
+      - name: monthly_price_amount
+        description: '{{ doc("int_deel_it_contract_addons__monthly_price_amount") }}'
+
+      - name: duration
+        description: '{{ doc("int_deel_it_contract_addons__duration") }}'
+
+      - name: total_contract_current_value_amount
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_current_value_amount") }}'
+
+      - name: total_contract_current_value_currency
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_current_value_currency") }}'
+
+      - name: initial_duration
+        description: '{{ doc("int_deel_it_contract_addons__initial_duration") }}'
+
+      - name: total_contract_initial_value_amount
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_initial_value_amount") }}'
+
+      - name: total_contract_initial_value_currency
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_initial_value_currency") }}'
+
+      - name: total_contract_current_value_gbp
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_current_value_gbp") }}'
+
+      - name: total_contract_initial_value_gbp
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_initial_value_gbp") }}'
+
+      - name: total_contract_current_value_usd
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_current_value_usd") }}'
+
+      - name: total_contract_initial_value_usd
+        description: '{{ doc("int_deel_it_contract_addons__total_contract_initial_value_usd") }}'
+
+      - name: payment_schema
+        description: '{{ doc("int_deel_it_contract_addons__payment_schema") }}'
+
+      - name: payment_schema_discount
+        description: '{{ doc("int_deel_it_contract_addons__payment_schema_discount") }}'
+
+      - name: custom_discount
+        description: '{{ doc("int_deel_it_contract_addons__custom_discount") }}'
+
+      - name: total_discount
+        description: '{{ doc("int_deel_it_contract_addons__total_discount") }}'
+
+      - name: list_price
+        description: '{{ doc("int_deel_it_contract_addons__list_price") }}'
+
+      - name: custom_discount_value_amount
+        description: '{{ doc("int_deel_it_contract_addons__custom_discount_value_amount") }}'
+
+      - name: country_code
+        description: '{{ doc("int_deel_it_contract_addons__country_code") }}'
+
+      - name: country_name
+        description: '{{ doc("int_deel_it_contract_addons__country_name") }}'
+
+      - name: region
+        description: '{{ doc("int_deel_it_contract_addons__region") }}'
+
+      - name: is_core
+        description: '{{ doc("int_deel_it_contract_addons__is_core") }}'
+
+      - name: billing_entity_id
+        description: '{{ doc("int_deel_it_contract_addons__billing_entity_id") }}'
+
+      - name: billing_entity_name
+        description: '{{ doc("int_deel_it_contract_addons__billing_entity_name") }}'
+
+      - name: hofy_subsidiary_id
+        description: '{{ doc("int_deel_it_contract_addons__hofy_subsidiary_id") }}'
+
+      - name: hofy_subsidiary_name
+        description: '{{ doc("int_deel_it_contract_addons__hofy_subsidiary_name") }}'
+
+      - name: is_latest_addon_type_entry
+        description: '{{ doc("int_deel_it_contract_addons__is_latest_addon_type_entry") }}'
+
+      - name: is_device_lifecycle_management
+        description: '{{ doc("int_deel_it_contract_addons__is_device_lifecycle_management") }}'
+
+      - name: sub_contract_type
+        description: '{{ doc("int_deel_it_contract_addons__sub_contract_type") }}' 

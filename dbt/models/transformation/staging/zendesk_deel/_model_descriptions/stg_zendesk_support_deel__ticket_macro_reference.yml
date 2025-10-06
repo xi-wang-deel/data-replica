@@ -1,0 +1,28 @@
+version: 2
+
+models:
+- name: stg_zendesk_support_deel__ticket_macro_reference
+  config:
+    group: ops
+  description: |
+    OPS Owner: jesuloluwa@deel.com/steven.underwood@deel.com
+    Staging model for Zendesk Support Ticket Macro References, storing the relationship between tickets and macros along with creation timestamps.  
+
+
+  columns:
+      # IDs
+    - name: ticket_macro_reference_id
+      description: |
+        {{ doc("stg_zendesk_support_deel__ticket_macro_reference__ticket_macro_reference_id") }}
+      data_tests:
+        - unique
+        - not_null
+
+    - name: macro_id
+      description: |
+        {{ doc("stg_zendesk_support_deel__ticket_macro_reference__macro_id") }}
+
+      # Timestamps
+    - name: created_at
+      description: |
+        {{ doc("stg_zendesk_support_deel__ticket_macro_reference__created_at") }}

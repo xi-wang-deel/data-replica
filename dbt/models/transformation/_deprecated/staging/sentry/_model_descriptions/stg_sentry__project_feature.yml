@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_sentry__project_feature
+    config:
+      group: ops
+    description: |
+      This staging file is for preparing the raw.sentry.project_feature source for downstream data modeling.
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_sentry__project_feature__pk") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: project_id
+        description: |
+          {{ doc("stg_sentry__project_feature__project_id") }}
+      
+      - name: feature
+        description: |
+          {{ doc("stg_sentry__project_feature__feature") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_sentry__project_feature___fivetran_deleted") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_sentry__project_feature___fivetran_synced") }}
+      

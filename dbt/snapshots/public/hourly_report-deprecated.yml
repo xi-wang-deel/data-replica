@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: hourly_report_snapshot
+    description: ""
+
+    columns:
+      - name: hourly_report_id
+        description: Natural key
+        data_tests:
+          - unique:
+              where: "dbt_valid_to is null"

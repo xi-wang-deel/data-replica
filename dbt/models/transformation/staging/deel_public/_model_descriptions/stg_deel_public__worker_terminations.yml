@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: stg_deel_public__worker_terminations
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_public.worker_terminations source for downstream data modeling.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: custom_termination_reason_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__custom_termination_reason_id") }}
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__hris_profile_id") }}
+      
+      - name: resignation_reason_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__resignation_reason_id") }}
+      
+      - name: termination_reason_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__termination_reason_id") }}
+      
+      - name: custom_resignation_reason_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__custom_resignation_reason_id") }}
+      
+      - name: requestor_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__requestor_id") }}
+      
+      - name: approval_request_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__approval_request_id") }}
+      
+      - name: termination_impact_id
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__termination_impact_id") }}
+      
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__type") }}
+      
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__status") }}
+      
+      - name: details
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__details") }}
+      
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__updated_by") }}
+      
+      - name: active
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__active") }}
+      
+      - name: termination_during_probation
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__termination_during_probation") }}
+      
+      - name: eligible_for_rehire
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__eligible_for_rehire") }}
+      
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__worker_terminations___fivetran_deleted") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__updated_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__created_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__worker_terminations___fivetran_synced") }}
+      
+      - name: last_date_of_work
+        description: |
+          {{ doc("stg_deel_public__worker_terminations__last_date_of_work") }}
+      

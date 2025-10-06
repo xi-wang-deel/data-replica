@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: int_sales_crediting_partner_hub
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("base_organization__organization_id") }}
+
+      - name: account_name
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: primary_product_code
+        description: |
+            {{ doc("business_units__primary_product_code") }}
+
+      - name: partner_account_id
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
+
+      - name: partner_account_name
+        description: |
+            {{ doc("int_sales_crediting_resellers_pros__partner_account_name") }}
+
+      - name: partner_relationship_name
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_name") }}
+
+      - name: type
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__type") }}
+
+      - name: pro_created_date
+        description: |
+            {{ doc("stg_salesforce_deel_partner_relationship__created_date") }}
+
+      - name: is_perpetuity_eligible
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__is_perpetuity_eligible") }}
+
+      - name: partner_commercial_model
+        description: |
+            {{ doc("stg_salesforce_deel_accounts__partner_commercial_model") }}
+
+      - name: partner_offer_amount
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__partner_offer_amount") }}
+
+      - name: revenue_month
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__revenue_month") }}
+
+      - name: first_revenue_month
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__first_revenue_month") }}
+
+      - name: credited_mrr
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__credited_mrr") }}
+
+      - name: revenue_type
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__revenue_type") }}
+
+      - name: partner_payout_amount
+        description: |
+            {{ doc("int_sales_crediting_partner_hub__partner_payout_amount") }}

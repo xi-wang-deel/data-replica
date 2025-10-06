@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: fact_requisition_activity
+    config:
+      group: contractors
+    description: |
+
+      Final model for tracking requisition activity in Deel talent.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_requisition_activity__unique_key") }}       
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("fact_requisition_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("fact_requisition_activity__is_month_last_day_or_now") }}
+      
+      - name: requisition_id
+        description: |
+          {{ doc("stg_deel_vms__requisitions__requisition_id") }}
+
+      - name: approval_policy_id
+        description: |
+          {{ doc("stg_deel_vms__requisitions__approval_policy_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_vms__requisitions__created_by_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_vms__requisitions__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_vms__requisitions__public_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("stg_deel_vms__requisitions__updated_by_id") }}
+
+      - name: close_note
+        description: |
+          {{ doc("stg_deel_vms__requisitions__close_note") }}
+
+      - name: close_reason
+        description: |
+          {{ doc("stg_deel_vms__requisitions__close_reason") }}
+
+      - name: contract_length_type
+        description: |
+          {{ doc("stg_deel_vms__requisitions__contract_length_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_vms__requisitions__contract_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_vms__requisitions__currency") }}
+
+      - name: job_description
+        description: |
+          {{ doc("stg_deel_vms__requisitions__job_description") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("stg_deel_vms__requisitions__employment_type") }}
+
+      - name: hours_per_month
+        description: |
+          {{ doc("stg_deel_vms__requisitions__hours_per_month") }}
+
+      - name: locations
+        description: |
+          {{ doc("stg_deel_vms__requisitions__locations") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_vms__requisitions__quantity") }}
+
+      - name: rate_max
+        description: |
+          {{ doc("stg_deel_vms__requisitions__rate_max") }}
+
+      - name: rate_min
+        description: |
+          {{ doc("stg_deel_vms__requisitions__rate_min") }}
+
+      - name: rate_scale
+        description: |
+          {{ doc("stg_deel_vms__requisitions__rate_scale") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_vms__requisitions__title") }}
+
+      - name: work_mode
+        description: |
+          {{ doc("stg_deel_vms__requisitions__work_mode") }}
+
+      - name: yoe_min
+        description: |
+          {{ doc("stg_deel_vms__requisitions__yoe_min") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__requisitions__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_vms__requisitions__end_date") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_vms__requisitions__start_date") }}
+
+      - name: count_of_candidates_on_date
+        description: |
+          {{ doc("fact_requisition_activity__count_of_candidates_on_date") }}
+
+      - name: count_of_candidates_w_active_contracts_on_date
+        description: |
+          {{ doc("fact_requisition_activity__count_of_candidates_w_active_contracts_on_date") }}

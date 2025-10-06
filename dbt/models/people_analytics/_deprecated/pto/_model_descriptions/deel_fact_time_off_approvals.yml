@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: deel_fact_time_off_approvals
+    config:
+      group: people
+    description: |
+      This model represents each individual Time Off Approval Event in Deel.
+
+    columns:
+        - name: time_off_approval_id
+          description: |
+            {{ doc("deel_time_off_approvals__time_off_approval_id") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: time_off_id
+          description: |
+            {{ doc("deel_time_off_approvals__time_off_id") }}
+
+        - name: approval_status
+          description: |
+            {{ doc("deel_time_off_approvals__status") }}
+
+        - name: approval_comment
+          description: |
+            {{ doc("deel_time_off_approvals__comment") }}
+
+        - name: created_at
+          description: |
+            {{ doc("deel_time_off_approvals__created_at") }}
+
+        - name: updated_at
+          description: |
+            {{ doc("deel_time_off_approvals__updated_at") }}
+
+        - name: reviewer_worker_id
+          description: |
+              {{ doc("deel_time_off_requests__requestor_worker_id") }}
+
+        - name: reviewer_preferred_name
+          description: |
+            {{ doc('ddd_int_workers__full_name') }}
+
+        - name: is_reviewer_manager
+          description: |
+            {{ doc('deel_fact_time_off_approvals__is_reviewer_manager') }}

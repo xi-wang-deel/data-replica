@@ -1,0 +1,129 @@
+--int_ongoing_contractor_monthly_checks.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'business_control',
+    tags = ['daily', 'business_control'],
+) }}
+
+with fee as ( -- noqa: PRS
+    select
+        fi.parent_invoice_id,
+        fi.created_at,
+        fi.issued_at,
+        contracts.contract_id,
+        fi.invoice_id,
+        fi.organization_id,
+        fi.description,
+        split_part(fi.description, 'for contract ', 2) as contract_oid,
+        fi.amount_usd
+    from
+        {{ ref('int_child_invoices') }} as fi
+        left join
+            {{ ref('int_contracts') }} as contracts
+            on split_part(fi.description, 'for contract ', 2) = contracts.contract_oid
+    where
+        fi.contract_id = -208 --filtering by this contract to get all contractor fees invoices
+        and fi.is_paid
+),
+
+base as (
+    select
+        date_trunc('month', dd.date)::date as month,
+        contract_fee.team_id,
+        contracts.contract_id,
+        do.name as company_name,
+        contracts.contract_type,
+        do.organization_id,
+        fee.contract_oid,
+        fee.invoice_id,
+        fee.created_at::date as invoice_created_at,
+        fee.issued_at::date as invoice_issued_at,
+        fee.amount_usd as charged_saas_fee,
+        fee.description,
+        max(contract_fee.amount) as saas_fee_contract_amount
+    from
+        {{ ref('int_date') }} as dd
+        left join {{ ref('saasfees_snapshot') }} as contract_fee
+        --this is a snapshot join with cohorts, so here is a few info to help us understand better the join:
+        --first, once the contract it's created, it will check month over month to if we charged correctly
+        --so for that we to join the creation date with the date in dim_date
+            on date_trunc('month', contract_fee.created_at)::date <= date_trunc('month', dd.date)::date
+            --second, the snapshot valid to has to be higher or equal than the date in dim_date. that means we are getting the version
+            --that was active in that specific month. If null means the version is still active and we'll use the current date
+            and (
+                coalesce(contract_fee.dbt_valid_to, current_date()) >= dd.date::date
+                and contract_fee.dbt_valid_from::date < dd.date::date
+            )
+            --to complement this join, the valid from has to be smaller than the date in dim_date. that allow us to have the dim_date
+            --inside of the period between valid from and valid to.
+            and contract_fee.type != 'per_equipment'
+        --here we are adding the type different than per_equipment to make sure we are not bringing equipment fee
+        left join {{ ref('int_contracts') }} as contracts
+            on
+                contract_fee.team_id = contracts.team_id
+                and date_trunc('month', dd.date)::date
+                between date_trunc('month', contracts.effective_date)
+                and coalesce(date_trunc('month', contracts.actual_end_date), current_date())
+                and contracts.contract_type = 'ongoing_time_based'
+        left join fee
+            on
+                contracts.contract_id = fee.contract_id
+                and date_trunc('month', dd.date)::date = date_trunc('month', fee.issued_at)::date
+        left join {{ ref('base_organization') }} as do
+            on contracts.organization_id = do.organization_id
+    where
+        dd.date between contracts.effective_date
+        and date_trunc('month', current_date()) - 1
+    group by all
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['month','contract_id', 'team_id', 'invoice_id', 'organization_id']) }} as unique_key,
+        month,
+        team_id,
+        contract_id,
+        company_name,
+        contract_type,
+        organization_id,
+        contract_oid,
+        invoice_id,
+        invoice_created_at,
+        invoice_issued_at,
+        saas_fee_contract_amount,
+        charged_saas_fee,
+        description,
+        charged_saas_fee - saas_fee_contract_amount as total_impact,
+        -(49 - saas_fee_contract_amount) as standard_price_deviation,
+        case
+            when description ilike '%January%' then 'January'
+            when description ilike '%February%' then 'February'
+            when description ilike '%March%' then 'March'
+            when description ilike '%April%' then 'April'
+            when description ilike '%May%' then 'May'
+            when description ilike '%June%' then 'June'
+            when description ilike '%July%' then 'July'
+            when description ilike '%August%' then 'August'
+            when description ilike '%September%' then 'September'
+            when description ilike '%October%' then 'October'
+            when description ilike '%November%' then 'November'
+            when description ilike '%December%' then 'December'
+        end as month_description,
+        case
+            when
+                total_impact = 0
+                and invoice_id is not null then 'Correct'
+            when
+                total_impact < 0
+                and invoice_id is not null then 'Undercharged'
+            when
+                total_impact > 0
+                and invoice_id is not null then 'Overcharged'
+            else 'Not charged'
+        end as checking_flag
+    from base
+)
+
+select * from final

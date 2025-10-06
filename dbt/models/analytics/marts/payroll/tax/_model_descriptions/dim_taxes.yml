@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: dim_taxes
+    config:
+      group: payroll
+    description:  |
+
+      Dim model with tax dimensions
+      DBdocs: https://dbdocs.deel.network/deel/tax_store/tables/taxes.html
+
+    columns:
+      - name: tax_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: agency_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__agency_id") }}
+
+      - name: entity_rate_field_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__entity_rate_field_id") }}
+
+      - name: jurisdiction_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__jurisdiction_id") }}
+
+      - name: tax_agency_id_field_id
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_agency_id_field_id") }}
+
+      - name: tax_name
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_name") }}
+
+      - name: tax_code
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_code") }}
+
+      - name: tax_type
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__tax_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_tax_store__taxes__updated_at") }}
+
+      - name: registration_name
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__registration_name") }}
+
+      - name: agency_name
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__agency_name") }}
+
+      - name: display_name
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__display_name") }}

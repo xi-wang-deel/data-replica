@@ -1,0 +1,198 @@
+version: 2
+
+models:
+  - name: fact_ops_deelers_daily
+    config:
+      group: ops
+    description:  |
+      This model tracks the headcount on a daily basis in the individual level. Each row is a worker on a given day
+
+    columns:
+      ## Primary key
+      - name: unique_key
+        description: |
+          {{ doc("fact_ops_deeler_headcount__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      ## IDs
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+
+      ## Strings
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('deel_public_hris_profiles__work_email') }}
+
+      - name: department_top_level
+        description: |
+          {{ doc('dim_deel_employees_hris__department_top_level')}}
+
+      - name: ops_department
+        description: |
+          {{ doc('fact_workers_monthly_activity__ops_department') }}
+
+      - name: ops_subteam
+        description: |
+          {{ doc("stg_google_sheets_deel__deel_employee_subteam_mapping__subteam") }}
+
+      - name: division
+        description: |
+          {{ doc("dim_deel_org_structure__division") }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: contract_country
+        description: |
+          {{ doc('dim_deel_employees_hris__contract_country') }}
+
+      - name: simplified_job_title
+        description: |
+          {{ doc('fact_ops_deeler_headcount__simplified_job_title') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('ddd_int_workers__manager_work_email') }}
+
+      - name: manager_job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: manager_simplified_job_title
+        description: |
+          {{ doc('fact_ops_deeler_headcount__simplified_job_title') }}
+
+      - name: role_type
+        description: |
+          {{ doc("fact_ops_deelers_daily__role_type") }}
+
+      - name: ooo_duration_type
+        description: |
+          {{ doc("dim_deelers_absences__leave_duration_category") }}
+
+      - name: ooo_date_category
+        description: |
+          {{ doc("fact_ops_deelers_daily__ooo_date_category") }}
+
+      ## Dates
+      - name: base_month
+        description: |
+          {{ doc('fact_ops_deeler_headcount__base_month') }}
+
+      - name: base_date
+        description: |
+          {{ doc("fact_workers_daily_activity__base_date") }}
+
+      ## Boolean
+      - name: was_active_first_day_of_month
+        description: |
+          {{ doc('fact_ops_deeler_headcount__was_active_first_day_of_month') }}
+
+      - name: was_active_last_day_of_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_last_day_of_month") }}
+
+      - name: was_active_whole_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_active_whole_month") }}
+
+      - name: was_hired_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_month") }}
+
+      - name: was_hired_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_hired_this_day") }}
+
+      - name: was_terminated_this_month
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_month") }}      
+
+      - name: was_terminated_this_day
+        description: |
+          {{ doc("fact_workers_daily_activity__was_terminated_this_day") }}
+
+      - name: is_active_end_of_month_or_now
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_active_end_of_month_or_now") }}
+
+      - name: moved_out_of_cogs_this_day
+        description: |
+          {{ doc("fact_ops_deelers_daily__moved_out_of_cogs_this_day") }}
+
+      - name: moved_into_cogs_this_day
+        description: |
+          {{ doc("fact_ops_deelers_daily__moved_into_cogs_this_day") }}
+
+      - name: moved_into_cogs_this_month
+        description: |
+          {{ doc("fact_ops_deelers_daily__moved_into_cogs_this_month") }}
+
+      - name: moved_out_of_cogs_this_month
+        description: |
+          {{ doc("fact_ops_deelers_daily__moved_out_of_cogs_this_month") }}
+
+      - name: is_active_role_type
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_active_role_type") }}
+
+      - name: is_ooo_on_this_date
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_ooo_on_this_date") }}
+
+      - name: is_ooo_start_date
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_ooo_start_date") }}
+
+      - name: is_ooo_end_date
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_ooo_end_date") }}
+
+      - name: is_ooo_in_between_start_and_end_date
+        description: |
+          {{ doc("fact_ops_deelers_daily__is_ooo_in_between_start_and_end_date") }}
+
+      ## Numerics
+      - name: ooo_weeks_out
+        description: |
+          {{ doc("dim_deelers_absences__weeks_out") }}
+
+      - name: monthly_role_type_count
+        description: |
+          {{ doc("fact_ops_deelers_daily__monthly_role_type_count") }}
+
+      - name: cumulative_ooo_days_ytd
+        description: |
+          {{ doc("fact_ops_deelers_daily__cumulative_ooo_days_ytd") }}
+
+      - name: cumulative_distinct_ooo_instances_ytd
+        description: |
+          {{ doc("fact_ops_deelers_daily__cumulative_distinct_ooo_instances_ytd") }}
+
+      - name: ooo_instance_day_index
+        description: |
+          {{ doc("fact_ops_deelers_daily__ooo_instance_day_index") }}

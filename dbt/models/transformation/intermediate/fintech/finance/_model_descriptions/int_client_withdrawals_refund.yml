@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: int_client_withdrawals_refund
+    config:
+      group: finance
+    description: |
+      Aggregates refund details for client withdrawals, combining payment, treasury and revenue
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_client_withdrawals_refund__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("int_client_withdrawals_refund__withdrawal_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("int_client_withdrawals_refund__transaction_id") }}
+
+      - name: reconciliation_id
+        description: |
+          {{ doc("int_client_withdrawals_refund__reconciliation_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_client_withdrawals_refund__financial_transaction_id") }}
+
+      - name: initial_withdrawal_currency
+        description: |
+          {{ doc("int_client_withdrawals_refund__initial_withdrawal_currency") }}
+
+      - name: final_withdrawal_currency
+        description: |
+          {{ doc("int_client_withdrawals_refund__final_withdrawal_currency") }}
+
+      - name: cashout_currency
+        description: |
+          {{ doc("int_client_withdrawals_refund__cashout_currency") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_client_withdrawals_refund__provider") }}
+
+      - name: initial_withdrawal_amount
+        description: |
+          {{ doc("int_client_withdrawals_refund__initial_withdrawal_amount") }}
+
+      - name: initial_withdrawal_amount_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__initial_withdrawal_amount_usd") }}
+
+      - name: final_withdrawal_amount_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__final_withdrawal_amount_usd") }}
+
+      - name: settlement_amount
+        description: |
+          {{ doc("int_client_withdrawals_refund__settlement_amount") }}
+
+      - name: tms_fee_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__tms_fee_usd") }}
+
+      - name: extra_cost_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__extra_cost_usd") }}
+
+      - name: fx_payout_spread_revenue
+        description: |
+          {{ doc("int_client_withdrawals_refund__fx_payout_spread_revenue") }}
+
+      - name: fx_payout_spread_revenue_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__fx_payout_spread_revenue_usd") }}
+
+      - name: payout_exchange_fixed_revenue
+        description: |
+          {{ doc("int_client_withdrawals_refund__payout_exchange_fixed_revenue") }}
+
+      - name: payout_exchange_fixed_revenue_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__payout_exchange_fixed_revenue_usd") }}
+
+      - name: payout_exchange_variable_revenue
+        description: |
+          {{ doc("int_client_withdrawals_refund__payout_exchange_variable_revenue") }}
+
+      - name: payout_exchange_variable_revenue_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__payout_exchange_variable_revenue_usd") }}
+
+      - name: provider_fixed_revenue
+        description: |
+          {{ doc("int_client_withdrawals_refund__provider_fixed_revenue") }}
+
+      - name: provider_fixed_revenue_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__provider_fixed_revenue_usd") }}
+
+      - name: revenue_lc
+        description: |
+          {{ doc("int_client_withdrawals_refund__revenue_lc") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_client_withdrawals_refund__revenue_usd") }}
+
+      - name: is_tms_paired
+        description: |
+          {{ doc("int_client_withdrawals_refund__is_tms_paired") }}
+
+      - name: is_client_balance_paired
+        description: |
+          {{ doc("int_client_withdrawals_refund__is_client_balance_paired") }}
+
+      - name: amount_diff
+        description: |
+          {{ doc("int_client_withdrawals_refund__amount_diff") }}
+
+      - name: unique_withdrawal_filter
+        description: |
+          {{ doc("int_client_withdrawals_refund__unique_withdrawal_filter") }}
+
+      - name: payment_created_at
+        description: |
+          {{ doc("int_client_withdrawals_refund__payment_created_at") }}
+
+      - name: withdrawal_created_at
+        description: |
+          {{ doc("int_client_withdrawals_refund__withdrawal_created_at") }}
+
+      - name: withdrawal_paid_at
+        description: |
+          {{ doc("int_client_withdrawals_refund__withdrawal_paid_at") }}
+
+      - name: tms_transaction_date
+        description: |
+          {{ doc("int_client_withdrawals_refund__tms_transaction_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_client_withdrawals_refund__fivetran_synced") }}

@@ -1,0 +1,225 @@
+version: 2
+
+models:
+  - name: fact_payslips
+    config:
+      group: payroll
+    description: |
+        
+        Analytics model for public.payslip database enriched with useful information to complement the payslip data source.
+
+    columns:
+      - name: payslip_id
+        description: |
+          {{ doc("fact_payslips__payslip_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payslips__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payslips__contract_oid") }}
+
+      - name: employee_profile_id
+        description: |
+          {{ doc("fact_payslips__employee_profile_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("fact_payslips__eor_contract_id") }}
+
+      - name: global_payroll_details_id
+        description: |
+          {{ doc("fact_payslips__global_payroll_details_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("fact_payslips__payroll_event_external_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("fact_payslips__payroll_package_id") }}
+
+      - name: publisher_user_id
+        description: |
+          {{ doc("fact_payslips__publisher_user_id") }}
+
+      - name: rejected_by_user_id
+        description: |
+          {{ doc("fact_payslips__rejected_by_user_id") }}
+
+      - name: uploader_user_id
+        description: |
+          {{ doc("fact_payslips__uploader_user_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_payslips__contract_type_main") }}
+
+      - name: count_payslip_approver
+        description: |
+          {{ doc("fact_payslips__count_payslip_approver") }}
+
+      - name: days_till_expected_payslip_publishing
+        description: |
+          {{ doc("fact_payslips__days_till_expected_payslip_publishing") }}
+
+      - name: filename
+        description: |
+          {{ doc("fact_payslips__filename") }}
+
+      - name: is_api_integration
+        description: |
+          {{ doc("fact_payslips__is_api_integration") }}
+
+      - name: list_approver_user_email
+        description: |
+          {{ doc("fact_payslips__list_approver_user_email") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("fact_payslips__net_pay") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("fact_payslips__payroll_event_type") }}
+
+      - name: payslip_publishing_datediff
+        description: |
+          {{ doc("fact_payslips__payslip_publishing_datediff") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("fact_payslips__payslip_publishing_status") }}
+
+      - name: payslip_status
+        description: |
+          {{ doc("fact_payslips__payslip_status") }}
+
+      - name: publisher_user_email
+        description: |
+          {{ doc("fact_payslips__publisher_user_email") }}
+
+      - name: rejected_reason
+        description: |
+          {{ doc("fact_payslips__rejected_reason") }}
+
+      - name: rejector_user_email
+        description: |
+          {{ doc("fact_payslips__rejector_user_email") }}
+
+      - name: uploader_user_email
+        description: |
+          {{ doc("fact_payslips__uploader_user_email") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_payslips__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_payslips__cycle_start_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("fact_payslips__expected_payslips_published_date") }}
+
+      - name: first_bot_approval_at
+        description: |
+          {{ doc("fact_payslips__first_bot_approval_at") }}
+
+      - name: first_manual_approval_at
+        description: |
+          {{ doc("fact_payslips__first_manual_approval_at") }}
+
+      - name: last_bot_approval_at
+        description: |
+          {{ doc("fact_payslips__last_bot_approval_at") }}
+
+      - name: last_manual_approval_at
+        description: |
+          {{ doc("fact_payslips__last_manual_approval_at") }}
+
+      - name: payslip_created_at
+        description: |
+          {{ doc("fact_payslips__payslip_created_at") }}
+
+      - name: payslip_published_at
+        description: |
+          {{ doc("fact_payslips__payslip_published_at") }}
+
+      - name: payslip_rejected_at
+        description: |
+          {{ doc("fact_payslips__payslip_rejected_at") }}
+
+      - name: payslip_updated_at
+        description: |
+          {{ doc("fact_payslips__payslip_updated_at") }}
+
+      - name: payslip_uploaded_at
+        description: |
+          {{ doc("fact_payslips__payslip_uploaded_at") }}
+      
+      - name: is_payslip_ai_validated
+        description: |
+          {{ doc("deel_public__payslips_is_payslip_ai_validated") }}
+      
+      - name: is_gross_amount_matched
+        description: |
+          {{ doc("int_payslip_enriched__is_gross_amount_matched") }}
+
+      - name: is_net_payment_matched
+        description: |
+          {{ doc("int_payslip_enriched__is_net_payment_matched") }}
+
+      - name: is_pay_cycle_matched
+        description: |
+          {{ doc("int_payslip_enriched__is_pay_cycle_matched") }}
+
+      - name: ai_approval_matched_on
+        description: |
+          {{ doc("deel_public__payslips_ai_approval_matched_on") }}
+
+      - name: first_approver_user_id
+        description: |
+          {{ doc("int_payslip_enriched__first_approver_user_id") }}
+
+      - name: last_approver_user_id
+        description: |
+          {{ doc("int_payslip_enriched__last_approver_user_id") }}
+
+      - name: first_approver_user_email
+        description: |
+          {{ doc("int_payslip_enriched__first_approver_user_email") }}
+
+      - name: last_approver_user_email
+        description: |
+          {{ doc("int_payslip_enriched__last_approver_user_email") }}
+
+      - name: first_approval_at
+        description: |
+          {{ doc("int_payslip_enriched__first_approval_at") }}
+
+      - name: last_approval_at
+        description: |
+          {{ doc("int_payslip_enriched__last_approval_at") }}
+
+      - name: client_to_manual_approval_hourdiff
+        description: |
+          {{ doc("int_payslip_enriched__client_to_manual_approval_hourdiff") }}
+
+      - name: upload_to_manual_approval_hourdiff
+        description: |
+          {{ doc("int_payslip_enriched__upload_to_manual_approval_hourdiff") }}
+
+      - name: manual_approval_payslip_hours
+        description: |
+          {{ doc("int_payslip_enriched__manual_approval_payslip_hours") }}
+      
+      - name: payslip_publish_mode
+        description: |
+          {{ doc("int_payslip_enriched__payslip_publish_mode") }}

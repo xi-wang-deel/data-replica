@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_hr_suite__form_submissions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This staging file is for preparing the raw.deel_hr_suite.form_submissions source for downstream data modeling
+      This table contains user form submissions for the Hris_organization_users table - used in the Learning and Survey modules for Deel Engage
+    columns:
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions__form_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_organization_user_id
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions__hris_organization_user_id") }}
+      
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions__form_id") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions___fivetran_synced") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions__updated_at") }}
+      
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions__submitted_at") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_hr_suite__form_submissions__created_at") }}
+      

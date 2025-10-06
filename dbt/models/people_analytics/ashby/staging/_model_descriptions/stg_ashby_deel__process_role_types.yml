@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_ashby_deel__process_role_types
+    config:
+      group: people
+    description: |
+      This staging file is for preparing the ashby_data_share.shares.process_role_type source for downstream data modeling.
+    columns:
+      - name: process_role_type_id
+        description: |
+          {{ doc("stg_ashby_deel__process_role_types__process_role_type_id") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: imported_id
+        description: |
+          {{ doc("stg_ashby_deel__process_role_types__imported_id") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_ashby_deel__process_role_types__organization_id") }}
+      
+      - name: process_role_type_title
+        description: |
+          {{ doc("stg_ashby_deel__process_role_types__process_role_type_title") }}
+      
+      - name: process_role_type_created_at
+        description: |
+          {{ doc("stg_ashby_deel__process_role_types__process_role_type_created_at") }}
+      
+      - name: process_role_type_updated_at
+        description: |
+          {{ doc("stg_ashby_deel__process_role_types__process_role_type_updated_at") }}
+      

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_sproutsocial_deel__tags
+    config:
+      group: marketing
+    description: |
+      Staging model for Sprout Social tags.
+
+    columns:
+      - name: tag_id
+        description: |
+          {{ doc("stg_sproutsocial_deel__tags__tag_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: group_ids
+        description: |
+          {{ doc("stg_sproutsocial_deel__tags__group_ids") }}
+
+      - name: tag
+        description: |
+          {{ doc("stg_sproutsocial_deel__tags__tag") }}
+
+      - name: tag_type
+        description: |
+          {{ doc("stg_sproutsocial_deel__tags__tag_type") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_sproutsocial_deel__tags__is_active") }}
+
+      - name: is_in_any_group
+        description: |
+          {{ doc("stg_sproutsocial_deel__tags__is_in_any_group") }}

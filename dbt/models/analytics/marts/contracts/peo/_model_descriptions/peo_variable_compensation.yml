@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: peo_variable_compensation
+    config:
+      group: contracts
+    description:  |
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table to store PEO Variable Compensations from Profile
+
+    columns:
+      - name: peo_variable_compensation_id
+        description: |
+          {{ doc("deel_peo_variable_compensations__peo_variable_compensation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: peo_contract_id
+        description: |
+          {{ doc("deel_peo_variable_compensations__peo_contract_id") }}
+
+      - name: variable_compensation_public_id
+        description: |
+          {{ doc("deel_peo_variable_compensations__variable_compensation_public_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_peo_variable_compensations__organization_id") }}
+
+      - name: variable_compensation_title
+        description: |
+          {{ doc("deel_peo_variable_compensations__variable_compensation_title") }}
+
+      - name: incentive_plan_details
+        description: |
+          {{ doc("deel_peo_variable_compensations__incentive_plan_details") }}
+
+      - name: rate_type
+        description: |
+          {{ doc("deel_peo_variable_compensations__rate_type") }}
+
+      - name: timeline
+        description: |
+          {{ doc("deel_peo_variable_compensations__timeline") }}
+
+      - name: compensation_amount
+        description: |
+          {{ doc("deel_peo_variable_compensations__compensation_amount") }}
+
+      - name: has_incentive_plan
+        description: |
+          {{ doc("deel_peo_variable_compensations__has_incentive_plan") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("deel_peo_variable_compensations__effective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_peo_variable_compensations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_peo_variable_compensations__updated_at") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("deel_peo_variable_compensations__fivetran_synced") }}

@@ -1,0 +1,24 @@
+snowflake:
+  target: transformation
+  outputs:
+    transformation:
+      &snowflake-common
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_DBT_USER') }}"
+      role: DEVELOPER
+      private_key_path: /usr/local/deel_user_files/rsa_snowflake_key.p8
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE') }}"
+      database: DEV_TRANSFORMATION
+      warehouse: DEV
+      schema: dbt
+      threads: 3
+      client_session_keep_alive: False
+      query_tag: "{{ env_var('QUERY_TAG') }}"
+
+    analytics:
+      <<: *snowflake-common
+      database: DEV_ANALYTICS
+    dev_refresh:
+      <<: *snowflake-common
+      role: PEOPLE_ANALYTICS_DEVELOPER

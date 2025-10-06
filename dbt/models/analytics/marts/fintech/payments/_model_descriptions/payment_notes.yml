@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: payment_notes
+    config:
+      group: finance
+    description: |
+      This model exposes the payment notes data for analytics, sourced from the staging model `stg_deel_admin__notes`.
+    columns:
+      - name: note_id
+        description: |
+          {{ doc("stg_deel_admin__notes__note_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_deel_admin__notes__entity_id") }}
+      
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_admin__notes__user_id") }}
+      
+      - name: context
+        description: |
+          {{ doc("stg_deel_admin__notes__context") }}
+      
+      - name: text
+        description: |
+          {{ doc("stg_deel_admin__notes__text") }}
+      
+      - name: entity_type
+        description: |
+          {{ doc("stg_deel_admin__notes__entity_type") }}
+      
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_admin__notes__updated_at") }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields___fivetran_synced") }}
+      
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_admin__notes__created_at") }}
+      

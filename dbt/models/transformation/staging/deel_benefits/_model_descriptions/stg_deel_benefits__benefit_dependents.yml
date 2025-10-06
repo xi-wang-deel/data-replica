@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_benefits__benefit_dependents
+    config:
+      group: eor
+    description:  |
+
+      This model stores dependents related to employees that receive benefit coverages.
+
+    columns:
+      - name: ba_benefit_dependent_id
+        description: |
+          {{ doc("stg_deel_benefits__contract_benefit_dependents__dependent_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: beneficiary_type
+        description: |
+          {{ doc("stg_deel_benefits__benefit_dependents__beneficiary_type") }}
+
+      - name: dependent_type
+        description: |
+          {{ doc("stg_deel_benefits__benefit_dependents__dependent_type") }}
+
+      - name: relation_type
+        description: |
+          {{ doc("stg_deel_benefits__benefit_dependents__relation_type") }}
+
+      - name: benefit_precedence
+        description: |
+          {{ doc("stg_deel_benefits__benefit_dependents__benefit_precedence") }}
+
+      - name: benefit_percent
+        description: |
+          {{ doc("stg_deel_benefits__benefit_dependents__benefit_percent") }}

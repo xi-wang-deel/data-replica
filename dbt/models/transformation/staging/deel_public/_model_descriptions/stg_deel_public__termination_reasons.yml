@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_deel_public__termination_reasons
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: 
+
+      This model is for staging the deel_public.termination_reasons table.
+
+    columns:
+      - name: termination_reason_id
+        description: |
+          {{ doc("deel_public_termination_reasons__id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: termination_reason
+        description: |
+          {{ doc("deel_public_termination_reasons__name") }}
+
+      - name: termination_type
+        description: |
+          {{ doc("deel_public_termination_reasons__type") }}
+
+      - name: frequency
+        description: |
+          {{ doc("deel_public_termination_reasons__frequency") }}
+
+      - name: is_addressable
+        description: |
+          {{ doc("deel_public_termination_reasons__is_addressable") }}

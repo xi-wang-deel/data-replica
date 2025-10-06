@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_deel_it_public__hardware_policies
+    config:
+      group: deel_it
+    description: |
+      This staging file is for preparing the raw.deel_it_public.hardware_policies source for downstream data modeling.
+      It cleans and transforms hardware policy data including allowance settings and approval configurations.
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: name
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__name") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__organization_id") }}
+      
+      - name: allowance_amount
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__allowance_amount") }}
+      
+      - name: allowance_currency
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__allowance_currency") }}
+      
+      - name: over_budget_action
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__over_budget_action") }}
+      
+      - name: within_budget_action
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__within_budget_action") }}
+      
+      - name: allowance_products_count
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__allowance_products_count") }}
+      
+      - name: auto_approve_first_laptop
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__auto_approve_first_laptop") }}
+      
+      - name: team_member_create_order_enabled
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__team_member_create_order_enabled") }}
+      
+      - name: override_company_default_contract_settings
+        description: |
+          {{ doc("stg_deel_it_public__hardware_policies__override_company_default_contract_settings") }} 

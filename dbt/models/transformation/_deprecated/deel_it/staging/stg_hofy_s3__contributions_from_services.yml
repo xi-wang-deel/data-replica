@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__contributions_from_services
+    config:
+      group: deel_it
+    description:  |
+
+      Financial table showing the forecast CM1 margin per service booking. We make some estimated about the TCV and COGs expected for each service type and apply them to each booking. Sibling table to contributions_from_equipment.
+
+    columns:
+
+      - name: invoice_entry_id
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__invoice_entry_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__organization_id") }}
+
+      - name: cogs_cm1_usd
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__cogs_cm1_usd") }}
+
+      - name: cogs_usd_mdm
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__cogs_usd_mdm") }}
+
+      - name: cogs_usd_non_hofy_device_charge
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__cogs_usd_non_hofy_device_charge") }}
+
+      - name: cogs_usd_saas
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__cogs_usd_saas") }}
+
+      - name: invoice_entry_type
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__invoice_entry_type") }}
+
+      - name: invoice_time
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__invoice_time") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__organization_name") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__tcv_usd") }}
+
+      - name: tcv_usd_mdm
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__tcv_usd_mdm") }}
+
+      - name: tcv_usd_non_hofy_device_charge
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__tcv_usd_non_hofy_device_charge") }}
+
+      - name: tcv_usd_saas
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__tcv_usd_saas") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("stg_hofy_s3__contributions_from_services__reporting_date") }}
+

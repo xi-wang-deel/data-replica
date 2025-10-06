@@ -1,0 +1,129 @@
+--int_deel_invoicing__invoice.sql
+{{
+  config(
+    materialized = 'table',
+    schema = 'fintech',
+    tags = ['hourly']
+  )
+}}
+
+with invoices as (
+    select * from {{ ref('stg_deel_invoicing__invoice') }}
+),
+
+-- getting business emails of the external clients
+business_emails as (
+    select
+        business_name,
+        email as recipient_email
+    from {{ ref('stg_sorted_public__business_customer') }}
+    qualify row_number() over (partition by business_name order by created_at asc) = 1
+),
+
+-- joining with external invoices
+invoices_with_emails as (
+    select
+        i.*,
+        b.recipient_email
+    from invoices as i
+        left join business_emails as b
+            on i.recipient_name = b.business_name
+),
+
+-- External Client Becomes Deel Client
+deel_client as (
+    select
+        name,
+        created_date,
+        poc_email
+    from {{ ref('dim_organization') }}
+    qualify row_number() over (partition by name order by created_date asc) = 1
+),
+
+-- External Client Becomes SF Lead
+-- and External Client Interacted With Deel Marketing Tools After Receiving The Invoice (But Not a Deel Client yet)
+salesforce_prospects as (
+    select
+        account_id,
+        prospect_company,
+        prospect_email,
+        prospect_created_at,
+        marketing_qualified_at,
+        opportunity_close_date,
+        is_won,
+        lead_source_category
+    from {{ ref('int_salesforce_prospects') }}
+    qualify row_number() over (partition by lower(prospect_company) order by prospect_created_at asc) = 1
+),
+
+final as (
+    select
+        -- IDs
+        i.invoice_id,
+        i.issuer_vat_id,
+        i.issuer_id,
+        i.issuer_tax_id,
+        i.recipient_tax_id,
+
+        -- Strings
+        i.tax_amount,
+        i.footer,
+        i.description,
+        i.language,
+        i.issuer_email,
+        i.currency,
+        i.issuer_phone,
+        i.payment_method,
+        i.issuer_name,
+        i.use_case,
+        i.filename,
+        i.invoice_number_override,
+        i.recipient_name,
+        o.name as org_company_name,
+        i.recipient_email,
+
+        -- Numerics
+        i.amount_remaining,
+        i.total,
+        i.amount_due,
+        i.sub_total,
+        i.sequencing_index,
+
+        -- Booleans
+        i.paid as is_paid,
+        coalesce(o.name is not null or o2.poc_email is not null, false) as has_become_deel_client,
+        coalesce(sp.prospect_company is not null, false) as has_become_sf_lead,
+        sp.marketing_qualified_at is not null and sp.opportunity_close_date is null as is_non_closed_sf_qualified_lead,
+        iff(
+            not sp.is_won and sp.lead_source_category = 'Inbound-Marketing',
+            coalesce(sp.prospect_company is not null, false),
+            false
+        ) as has_marketing_interaction_but_not_deel_client,
+
+        -- Dates
+        i.due_date,
+
+        -- Timestamps
+        i.created_at,
+        i.updated_at,
+        i.voided_at,
+        i.issued_at
+
+        -- Semi-structured data
+
+    from invoices_with_emails as i
+
+        -- External Client Becomes Deel Client
+        left join deel_client as o
+            on (lower(i.recipient_name) = lower(o.name)) and i.created_at < o.created_date
+        left join deel_client as o2
+            on (lower(i.recipient_email) = lower(o2.poc_email)) and i.created_at < o2.created_date
+
+        -- External Client Becomes SF Lead
+        left join salesforce_prospects as sp
+            on lower(i.recipient_name) = lower(sp.prospect_company) and i.created_at < sp.prospect_created_at
+
+)
+
+select *
+from final

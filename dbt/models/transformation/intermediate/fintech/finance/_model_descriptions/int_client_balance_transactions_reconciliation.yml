@@ -1,0 +1,158 @@
+version: 2
+
+models:
+  - name: int_client_balance_transactions_reconciliation
+    config:
+      group: finance
+    description: |
+
+      This data model explains each ‘client balance transaction’ using other models (payments_transaction_allocations, fintech_margin_payin, tms, refunds) 
+      to ensure data consistency (verifying the bridge and matching amounts)
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_contract_deposits__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__client_balance_transaction_id") }}
+
+      - name: client_balance_transaction_oid
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__client_balance_transaction_oid") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__financial_transaction_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__item_id") }}
+
+      - name: adjusted_item_id
+        description: |
+          {{ doc("int_client_balance_transactions__adjusted_item_id") }}          
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__payments_transaction_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__organization_id") }}
+
+      - name: withdrawal_settlement_currency
+        description: |
+          {{ doc("stg_deel_public__withdrawal__settlement_currency") }}
+
+      - name: amount
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount") }}
+
+      - name: amount_diff_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_diff_lc") }}
+
+      - name: amount_diff_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_diff_usd") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__amount_usd") }}
+
+      - name: revenue_lc
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__revenue_lc") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__revenue_usd") }}
+
+      - name: tms_fee_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__tms_fee_usd") }}
+
+      - name: extra_cost_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__extra_cost_usd") }}          
+
+      - name: cumulative_sum_amount_local_currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__cumulative_sum_amount_local_currency") }}
+
+      - name: cumulative_sum_amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__cumulative_sum_amount_usd") }}          
+
+      - name: general_funds_local_currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__general_funds_local_currency") }}
+
+      - name: general_funds_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__general_funds_usd") }}
+
+      - name: eor_early_invoicing_funds_local_currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_local_currency") }}
+
+      - name: eor_early_invoicing_funds_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__eor_early_invoicing_funds_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__currency") }}
+
+      - name: idempotency_key
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__idempotency_key") }}
+
+      - name: is_current_balance
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_current_balance") }}
+
+      - name: is_eod_balance
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_eod_balance") }}
+
+      - name: is_amount_consistent_usd
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_amount_consistent_usd") }}
+
+      - name: is_paired
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_paired") }}
+
+      - name: is_currency_consistent
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_currency_consistent") }}
+
+      - name: is_possible_duplicated_movement
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__is_possible_duplicated_movement") }}          
+
+      - name: join_type
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__join_type") }}
+
+      - name: type
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__type") }}
+
+      - name: adjusted_type
+        description: |
+          {{ doc("int_client_balance_transactions__adjusted_type") }}
+
+      - name: available_at
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__available_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_client_balance_transactions_reconciliation__created_at") }}
