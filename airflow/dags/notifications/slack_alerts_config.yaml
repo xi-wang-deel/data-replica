@@ -1275,3 +1275,15 @@
   slack_users_column: slack_user_ids
   slack_users_column_type: array
   model: alert_eor_mass_terminations
+
+- name: customer_conversations
+  owner: eor
+  type: send_query_results
+  schedule_interval: '@daily'
+  channel: C09KDEXHM2L
+  message: |
+    Some Customer Conversations does not have the expected Data Freshness.
+    
+    cc: <@U05LV7MKGKT>
+  model: alert_customer_conversation_interactions
+  slack_users_column: slack_user_id
