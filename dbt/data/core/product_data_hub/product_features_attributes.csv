@@ -153,6 +153,7 @@ deel_engage_learning_enablement,deel_engage,feature,"Deel HR, Engage & Onboardin
 deel_engage_performance_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1,
 deel_engage_survey_enablement,deel_engage,feature,"Deel HR, Engage & Onboarding",TRUE,FALSE,FALSE,N/A, not enabled: 0; enabled: 1
 deel_it,deel_it,product,"Deel IT",TRUE,TRUE,TRUE,csm,not enabled: 0; enabled: 1,"Deel IT is a product that allows clients to manage their employees' IT equipment and services."
+deel_it_equipment,deel_it,feature,"Deel IT",TRUE,TRUE,TRUE,csm,no_adoption: 0 active rental contracts; adopted: >=1 active rental contract,"Equipment rental adoption tracking for Deel IT organizations"
 deel_hr_de_contract_edits,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,FALSE,,,"enabled: >= 1 count"
 deel_hr_plugins,hr,feature,"Deel HR, Engage & Onboarding",FALSE,FALSE,TRUE,,,"enabled: >= 1 plugin active/enabled"
 sales_global_device_lifecycle_mgmt,sales_deel_it,product,Product Data Hub code owners,TRUE,FALSE,TRUE,sales,not_purchased: 0 purchased: 1,"Global Device Lifecycle Management is a comprehensive solution offered by Deel IT to automate and streamline the entire process of managing employee devices worldwide."
