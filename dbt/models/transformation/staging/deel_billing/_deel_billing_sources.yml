@@ -8,4 +8,5 @@ sources:
       - name: fee_billing_invoices
       - name: fee_billing_periods
       - name: fee_billing_settings
+      - name: collection_events
 
