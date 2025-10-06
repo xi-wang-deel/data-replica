@@ -256,7 +256,7 @@ client_balance_transactions_joined as ( /*join int_client_balance_transactions w
                 cb.adjusted_item_id = fbta.fee_balance_transaction_id
                 and cb.adjusted_type in ('MANUAL_ADJUSTMENT')
                 and cb.amount > 0
-                and fbta.type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT','DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT')
+                and fbta.type in ('PREPAID_BILLING_EXPIRED_CREDIT', 'PREPAID_BILLING_DEBIT', 'DEEL_CREDIT_SPENDING', 'DEEL_CREDIT_EXPIRED_CREDIT')
 
         left join int_fee_balance_transactions as fbtb
             on
